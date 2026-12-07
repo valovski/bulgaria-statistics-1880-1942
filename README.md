@@ -7,7 +7,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24783495.svg)](https://doi.org/10.5281/zenodo.24783495)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0000--6215--0707-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0000-6215-0707)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-2b6cb0.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Verification](https://img.shields.io/badge/verify__all.py-2%2C287%20checks%20%7C%200%20errors-2f855a.svg)](datasets/verify_all.py)
+[![Verify Datasets](https://github.com/valovski/bulgaria-statistics-1880-1942/actions/workflows/verify.yml/badge.svg)](https://github.com/valovski/bulgaria-statistics-1880-1942/actions/workflows/verify.yml)
 [![Data Package](https://img.shields.io/badge/Tables-64%20CSVs%20%7C%2043%20SPSS%20%7C%206%20DDF-4a5568.svg)](datasets/DATA_COVERAGE_MATRIX.md)
 
 [Overview](#overview) · [Pipeline](#verification-pipeline) · [Data Layers](#four-layer-data-architecture) · [Empirical Highlights](#empirical-highlights) · [Quick Start](#quick-start) · [Safeguards](#key-methodological-safeguards) · [Citation](#citation--license) · [Български](#резюме-на-български)

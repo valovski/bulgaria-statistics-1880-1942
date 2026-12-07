@@ -1,0 +1,62 @@
+name: Verify Datasets
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Deterministic Verification (2,287 checks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run zero-dependency verify_all.py (2,287 checks)
+        run: python datasets/verify_all.py
+
+      - name: Validate Frictionless datapackage.json, Gapminder DDF schemas & export inventory
+        run: |
+          python - << 'EOF'
+          import csv, glob, json, os
+
+          # 1. Validate Frictionless datapackage.json (all 64 canonical CSVs)
+          with open("datasets/datapackage.json", encoding="utf-8") as f:
+              dp = json.load(f)
+          assert dp["total_resources"] == 64, f"Expected 64 resources, got {dp['total_resources']}"
+          assert len(dp["resources"]) == 64
+          for res in dp["resources"]:
+              path = os.path.join("datasets", res["path"])
+              assert os.path.exists(path), f"Missing CSV: {path}"
+              with open(path, encoding="utf-8-sig", newline="") as cf:
+                  reader = csv.reader(cf)
+                  header = next(reader)
+                  nrows = sum(1 for _ in reader)
+              assert nrows == res["rows"], f"{path}: rows {nrows} != {res['rows']}"
+              expected_cols = [fld["name"] for fld in res["schema"]["fields"]]
+              assert header == expected_cols, f"{path}: header mismatch"
+
+          # 2. Validate 6 native Gapminder DDF packages
+          ddf_dirs = sorted(glob.glob("datasets/exports/gapminder/ddf_with_descriptions/ddf_*"))
+          assert len(ddf_dirs) == 6, f"Expected 6 DDF folders, got {len(ddf_dirs)}"
+          for dd in ddf_dirs:
+              with open(os.path.join(dd, "datapackage.json"), encoding="utf-8") as df:
+                  ddp = json.load(df)
+              assert "ddfSchema" in ddp, f"{dd} missing ddfSchema"
+              for r in ddp["resources"]:
+                  assert os.path.exists(os.path.join(dd, r["path"])), f"{dd} missing {r['path']}"
+
+          # 3. Validate export counts
+          assert len(glob.glob("datasets/exports/spss/*.sav")) == 43
+          assert len(glob.glob("datasets/exports/excel/*.xlsx")) == 4
+          assert len(glob.glob("datasets/audit/audit_*.html")) == 7
+          print("[OK] All 64 CSV schemas, 6 Gapminder DDF packages, 43 SPSS .sav, 4 Excel workbooks & 7 HTML audits verified!")
+          EOF
