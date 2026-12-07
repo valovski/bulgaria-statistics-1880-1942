@@ -1,0 +1,141 @@
+﻿census_date,role_code,role_bg,role_en,education_code,education_bg,education_en,sex,count,source_ref
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,primary_incomplete,Основно незавършено,Primary incomplete,male,38,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,primary_complete,Основно завършено,Primary complete,male,98,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,primary_complete,Основно завършено,Primary complete,female,0,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,secondary_incomplete,Средно незавършено,Secondary incomplete,male,201,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,secondary_incomplete,Средно незавършено,Secondary incomplete,female,7,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,secondary_complete,Средно завършено,Secondary complete,male,814,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,secondary_complete,Средно завършено,Secondary complete,female,24,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,higher_incomplete,Висше незавършено,Higher incomplete,male,162,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,higher_incomplete,Висше незавършено,Higher incomplete,female,8,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,higher_complete,Висше завършено,Higher complete,male,561,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,higher_complete,Висше завършено,Higher complete,female,7,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,unspecified,Непоказано,Unspecified,male,1,1942_G34_p90-91
+1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,unspecified,Непоказано,Unspecified,female,0,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,primary_incomplete,Основно незавършено,Primary incomplete,male,333,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,primary_incomplete,Основно незавършено,Primary incomplete,female,2,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,primary_complete,Основно завършено,Primary complete,male,869,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,primary_complete,Основно завършено,Primary complete,female,33,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,secondary_incomplete,Средно незавършено,Secondary incomplete,male,1575,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,secondary_incomplete,Средно незавършено,Secondary incomplete,female,235,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,secondary_complete,Средно завършено,Secondary complete,male,3575,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,secondary_complete,Средно завършено,Secondary complete,female,718,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,higher_incomplete,Висше незавършено,Higher incomplete,male,509,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,higher_incomplete,Висше незавършено,Higher incomplete,female,69,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,higher_complete,Висше завършено,Higher complete,male,811,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,higher_complete,Висше завършено,Higher complete,female,64,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,unspecified,Непоказано,Unspecified,male,3,1942_G34_p90-91
+1936-06-01,office_clerks,Канцеларски персонал — Изпълнители,Office clerks / staff,unspecified,Непоказано,Unspecified,female,0,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,primary_incomplete,Основно незавършено,Primary incomplete,male,115,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,primary_incomplete,Основно незавършено,Primary incomplete,female,1,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,primary_complete,Основно завършено,Primary complete,male,214,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,primary_complete,Основно завършено,Primary complete,female,1,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,secondary_incomplete,Средно незавършено,Secondary incomplete,male,253,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,secondary_incomplete,Средно незавършено,Secondary incomplete,female,5,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,secondary_complete,Средно завършено,Secondary complete,male,314,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,secondary_complete,Средно завършено,Secondary complete,female,2,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,higher_incomplete,Висше незавършено,Higher incomplete,male,43,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,higher_incomplete,Висше незавършено,Higher incomplete,female,0,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,higher_complete,Висше завършено,Higher complete,male,70,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,higher_complete,Висше завършено,Higher complete,female,0,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,unspecified,Непоказано,Unspecified,male,3,1942_G34_p90-91
+1936-06-01,traveling_sales,Пътуващи служители,Traveling salesmen / agents,unspecified,Непоказано,Unspecified,female,0,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,primary_incomplete,Основно незавършено,Primary incomplete,male,12,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,primary_incomplete,Основно незавършено,Primary incomplete,female,4,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,primary_complete,Основно завършено,Primary complete,male,7,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,primary_complete,Основно завършено,Primary complete,female,0,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,secondary_incomplete,Средно незавършено,Secondary incomplete,male,9,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,secondary_incomplete,Средно незавършено,Secondary incomplete,female,5,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,secondary_complete,Средно завършено,Secondary complete,male,18,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,secondary_complete,Средно завършено,Secondary complete,female,19,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,higher_incomplete,Висше незавършено,Higher incomplete,male,6,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,higher_incomplete,Висше незавършено,Higher incomplete,female,1,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,higher_complete,Висше завършено,Higher complete,male,4,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,higher_complete,Висше завършено,Higher complete,female,0,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,unspecified,Непоказано,Unspecified,male,0,1942_G34_p90-91
+1936-06-01,artists,Хора на изкуството,Arts personnel,unspecified,Непоказано,Unspecified,female,0,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,primary_incomplete,Основно незавършено,Primary incomplete,male,0,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,primary_complete,Основно завършено,Primary complete,male,0,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,primary_complete,Основно завършено,Primary complete,female,0,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,secondary_incomplete,Средно незавършено,Secondary incomplete,male,1,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,secondary_incomplete,Средно незавършено,Secondary incomplete,female,0,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,secondary_complete,Средно завършено,Secondary complete,male,12,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,secondary_complete,Средно завършено,Secondary complete,female,52,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,higher_incomplete,Висше незавършено,Higher incomplete,male,6,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,higher_incomplete,Висше незавършено,Higher incomplete,female,29,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,higher_complete,Висше завършено,Higher complete,male,130,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,higher_complete,Висше завършено,Higher complete,female,53,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,unspecified,Непоказано,Unspecified,male,0,1942_G34_p90-91
+1936-06-01,pharmacists,Аптекари,Pharmacists,unspecified,Непоказано,Unspecified,female,0,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,primary_incomplete,Основно незавършено,Primary incomplete,male,2,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,primary_incomplete,Основно незавършено,Primary incomplete,female,1,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,primary_complete,Основно завършено,Primary complete,male,1,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,primary_complete,Основно завършено,Primary complete,female,16,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,secondary_incomplete,Средно незавършено,Secondary incomplete,male,6,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,secondary_incomplete,Средно незавършено,Secondary incomplete,female,31,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,secondary_complete,Средно завършено,Secondary complete,male,2,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,secondary_complete,Средно завършено,Secondary complete,female,32,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,higher_incomplete,Висше незавършено,Higher incomplete,male,0,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,higher_incomplete,Висше незавършено,Higher incomplete,female,2,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,higher_complete,Висше завършено,Higher complete,male,38,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,higher_complete,Висше завършено,Higher complete,female,5,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,unspecified,Непоказано,Unspecified,male,0,1942_G34_p90-91
+1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,unspecified,Непоказано,Unspecified,female,1,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,primary_incomplete,Основно незавършено,Primary incomplete,male,2,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,primary_complete,Основно завършено,Primary complete,male,46,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,primary_complete,Основно завършено,Primary complete,female,7,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,secondary_incomplete,Средно незавършено,Secondary incomplete,male,27,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,secondary_incomplete,Средно незавършено,Secondary incomplete,female,21,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,secondary_complete,Средно завършено,Secondary complete,male,104,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,secondary_complete,Средно завършено,Secondary complete,female,277,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,higher_incomplete,Висше незавършено,Higher incomplete,male,21,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,higher_incomplete,Висше незавършено,Higher incomplete,female,65,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,higher_complete,Висше завършено,Higher complete,male,142,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,higher_complete,Висше завършено,Higher complete,female,84,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,unspecified,Непоказано,Unspecified,male,2,1942_G34_p90-91
+1936-06-01,teachers,Учители (частни),Private teachers,unspecified,Непоказано,Unspecified,female,1,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_incomplete,Основно незавършено,Primary incomplete,male,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_complete,Основно завършено,Primary complete,male,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_complete,Основно завършено,Primary complete,female,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,secondary_incomplete,Средно незавършено,Secondary incomplete,male,10,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,secondary_incomplete,Средно незавършено,Secondary incomplete,female,1,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,secondary_complete,Средно завършено,Secondary complete,male,15,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,secondary_complete,Средно завършено,Secondary complete,female,7,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,higher_incomplete,Висше незавършено,Higher incomplete,male,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,higher_incomplete,Висше незавършено,Higher incomplete,female,3,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,higher_complete,Висше завършено,Higher complete,male,3,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,higher_complete,Висше завършено,Higher complete,female,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,unspecified,Непоказано,Unspecified,male,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,unspecified,Непоказано,Unspecified,female,0,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,primary_incomplete,Основно незавършено,Primary incomplete,male,64,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,primary_complete,Основно завършено,Primary complete,male,59,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,primary_complete,Основно завършено,Primary complete,female,1,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,secondary_incomplete,Средно незавършено,Secondary incomplete,male,53,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,secondary_incomplete,Средно незавършено,Secondary incomplete,female,3,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,secondary_complete,Средно завършено,Secondary complete,male,222,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,secondary_complete,Средно завършено,Secondary complete,female,1,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,higher_incomplete,Висше незавършено,Higher incomplete,male,49,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,higher_incomplete,Висше незавършено,Higher incomplete,female,0,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,higher_complete,Висше завършено,Higher complete,male,316,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,higher_complete,Висше завършено,Higher complete,female,3,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,unspecified,Непоказано,Unspecified,male,2,1942_G34_p90-91
+1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,unspecified,Непоказано,Unspecified,female,0,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,primary_incomplete,Основно незавършено,Primary incomplete,male,229,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,primary_incomplete,Основно незавършено,Primary incomplete,female,3,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,primary_complete,Основно завършено,Primary complete,male,261,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,primary_complete,Основно завършено,Primary complete,female,6,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,secondary_incomplete,Средно незавършено,Secondary incomplete,male,266,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,secondary_incomplete,Средно незавършено,Secondary incomplete,female,14,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,secondary_complete,Средно завършено,Secondary complete,male,521,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,secondary_complete,Средно завършено,Secondary complete,female,19,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,higher_incomplete,Висше незавършено,Higher incomplete,male,60,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,higher_incomplete,Висше незавършено,Higher incomplete,female,6,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,higher_complete,Висше завършено,Higher complete,male,82,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,higher_complete,Висше завършено,Higher complete,female,5,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,unspecified,Непоказано,Unspecified,male,0,1942_G34_p90-91
+1936-06-01,special_executors,Други специални служби — Изпълнители,Other special roles — Staff,unspecified,Непоказано,Unspecified,female,0,1942_G34_p90-91

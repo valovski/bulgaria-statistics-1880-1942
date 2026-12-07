@@ -1,0 +1,13 @@
+﻿year,sex,law_type,crime_group,total_convicted,general_crime_convicted,recidivists,recidivism_pct,source_ref
+1941,male,penal_code,state,1352,1338,335,25.0,SG_1942_p805_pdf827
+1941,male,penal_code,persons,5452,1648,434,26.3,SG_1942_p805_pdf827
+1941,male,penal_code,property,10979,10870,3324,30.6,SG_1942_p805_pdf827
+1941,male,penal_code,office,231,228,58,25.4,SG_1942_p805_pdf827
+1941,male,special_laws,state,1935,1933,361,18.7,SG_1942_p805_pdf827
+1941,male,special_laws,property,1119,1117,265,23.7,SG_1942_p805_pdf827
+1941,female,penal_code,state,129,128,10,7.8,SG_1942_p805_pdf827
+1941,female,penal_code,persons,1892,467,44,9.4,SG_1942_p805_pdf827
+1941,female,penal_code,property,1176,1153,161,14.0,SG_1942_p805_pdf827
+1941,female,penal_code,office,2,2,0,0.0,SG_1942_p805_pdf827
+1941,female,special_laws,state,87,87,5,5.7,SG_1942_p805_pdf827
+1941,female,special_laws,property,69,69,4,5.8,SG_1942_p805_pdf827

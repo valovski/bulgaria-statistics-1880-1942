@@ -1,0 +1,55 @@
+# Methodology, Epistemology & Quality Assurance (`METHODOLOGY_EN.md`, v7.1.0)
+
+This document summarizes the archival provenance, digitization protocol, quality-assurance pipeline, and methodological and epistemological considerations for the **Historical Statistical Datasets of the Kingdom of Bulgaria (1880–1942)** (`64` canonical CSV tables). For the complete chronological research log in Bulgarian, see `../МЕТОДОЛОГИЯ.md`.
+
+---
+
+## 1. Archival Provenance & Source Integrity
+All numerical tables originate from the official 23-volume corpus of the *Statistical Yearbooks of the Kingdom of Bulgaria* (*Статистически годишник на Българското царство / Annuaire statistique du Royaume de Bulgarie*, Vols. I–XXXIV, 1909–1942; 15,582 digitized pages), published by the General Directorate of Statistics (GSB) in Sofia:
+- **22 volumes (1909–1924, 1926–1942):** National Statistical Institute (NSI) Digital Library — `https://statlib.nsi.bg/bg` (exact catalog IDs preserved in `../catalog.csv`).
+- **1925 volume (Vol. XVII):** NSI Publications Portal — `https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192` (direct PDF: `https://www.nsi.bg/file/17371/God1925.pdf`).
+
+**Documented Defects in Official Source PDFs:**
+1. `1912_Г04` (`SG_1912_1915.pdf`) contains no embedded OCR layer.
+2. `1942_Г34` (`SG_6_1941_1942_OCR_BW.pdf`) is missing scanned printed pages `833–894` (*Aperçu international*); international benchmarks (`04_international_context/`) were therefore extracted from the complete `1941_Г33` volume (pp. 829–853).
+3. National ethnicity and religion census tables were removed from the Yearbooks after 1938; the complete `1887–1926` series and `1910–1926` literacy-by-nationality series were therefore extracted from `1931_Г23` (pp. 32, 34) and `1936_Г28` (p. 30).
+
+---
+
+## 2. Four-Stage Verification Pipeline (0% Raw OCR for Numbers)
+Embedded OCR fails systematically on pre-1945 Bulgarian orthography (`ѣ`, `ѫ`, `ъ`) and dense numerical grids. Accordingly, **zero numerical values in `datasets/` were extracted via OCR**. Every table passed four stages:
+1. **High-Resolution Visual Transcription:** Primary PDF pages were rendered at 240–360 DPI and visually transcribed using an AI-assisted vision workflow (disclosed transparently in accordance with COPE / ICMJE / *Nature* 2024–2025 scientific transparency guidelines). *(French-column OCR from the bilingual `Table des matières` was used exclusively for the non-numerical root finding aid `../archive_toc_inventory.csv`, reducing unclassified `"Other"` entries from 34.1% to 2.6%.)*
+2. **Deterministic Mathematical Verification (`verify_all.py`):** Every canonical CSV is validated by a zero-dependency Python 3 script executing **`2,287` independent arithmetic, horizontal/vertical sum, cross-table, and denominator-hygiene checks** (`0` errors).
+3. **350–360 DPI Targeted Zoom Resolution:** Every discrepancy flagged by checksums was re-inspected on high-resolution crops. Confirmed transcription slips were corrected; confirmed printer errors in the original GSB books were preserved faithfully (see Section 4).
+4. **Manual Verification by the Curator (`audit/audit_01..07.html`):** All tables are paired with 7 offline, self-contained HTML verification files displaying embedded page scans alongside extracted data grids; all **`55 / 55` verification blocks (`100%`)** have been manually verified by the curator against the original scans.
+
+---
+
+## 3. International Standards Implemented
+- **Architecture by Unit of Analysis & Data Tier (ICPSR / CESSDA / Harvard Dataverse):**
+  - `01_national_time_series/` — `Bulgaria × Year` (`primary_national`; 30 CSVs incl. the 62-year × 218-variable Master Panel).
+  - `02_structural_crosstabs_surveys/` — `Subgroup Cell` (20 census/survey tables; requires `WEIGHT BY` in SPSS where cell frequencies are stored, with explicit slice-filter rules in `exports/spss/README_SPSS.md`).
+  - `03_subnational_regions/` — `Okrug (pre-1934) / Oblast (1934–1942) × Period/Year` (10 CSVs; **IPUMS Geographic Harmonization / Eurostat NUTS History** via `admin_system` + machine-readable `region_crosswalk_okruzi_to_oblasti.csv`).
+  - `04_international_context/` — `Country × Year/Period` (4 CSVs; explicitly tagged `secondary_compiled` League of Nations data reproduced via GSB `1941_Г33`).
+- **Metadata & FAIR Interoperability:** **Frictionless Data Package 1.0** (`datapackage.json`), **DDI-Codebook 2.5** (`CODEBOOK.md` + 100% variable/value labels across all 43 SPSS `.sav` files), **Gapminder DDF** (6 native DDF folders with official `ddfSchema` and full descriptions), **Datasheets for Datasets** (Gebru et al., 2021), **CESSDA-ELSST**, **ISO 8601**, **ISO 3166-1 alpha-3**, `CITATION.cff`, and cryptographic **SHA-256** (`SHA256SUMS.txt`).
+
+---
+
+## 4. Diplomatic Transcription Standard (`*_printed` vs. `*_calc` & Original Print Quirks)
+Following the **ICPSR / IPUMS / Clio Infra Diplomatic Transcription Standard**, authentic printer/typesetter arithmetic discrepancies in the original 1931–1942 Yearbooks are **never silently altered** in canonical CSVs. Instead, all 8 confirmed quirks (e.g., 1934 households p. 33 `336` vs. `386`; 1927–28 civil servants budgets p. 346 `33,875` vs. `38,875`; 1942 health p. 150 feldshers `1,180` vs. `1,190`; 1941 British India p. 833 `+200`) are preserved **as printed** and explicitly documented in `source_note`, `CODEBOOK.md`, and `verify_all.py`. Researchers wishing to run sensitivity checks should apply adjustments programmatically in their own analysis scripts.
+
+**Explicit Analytical Rule — Which Value Enters Derived Indicators & Correlations (`*_calc` vs. `*_printed`):**
+- Across all 64 canonical CSVs, there is **exactly one** paired `*_printed` vs. `*_calc` variable: **`wage_worker_idx1929`** in `01_national_time_series/tables/economy_01_wages_1895_1941.csv`, where the 1942 Yearbook clearly printed an inverted metal-type `6` for `1933` (`96.3` instead of `40.16 / 60.57 × 100 = 66.3`; all other 46 years match `0.0` exactly).
+- **`bulgaria_master_panel_1881_1942.csv`, SPSS, and Gapminder exclusively include `wage_worker_idx1929_calc` (`66.3`)** and compute `real_wage_worker_idx1929` for `1933` using `66.3 / 68.2 × 100 = 97.2` (avoiding a spurious `+44%` spike to `141.2` in correlations). *(The only other `*_calc` columns in the package — `pct_of_total_calc` and `natural_increase_rate_calc` — have no printed counterpart in the original tables and are purely derived indicators.)*
+- All remaining **8 documented `[QUIRK]` values** enter analyses **as printed** (note that the 1937 `col_misc_1929 = 85.8` typo affects only the Miscellaneous sub-index; the headline `col_total_1929 = 58.1` used to deflate real wages is unaffected).
+
+---
+
+## 5. Methodological & Epistemological Notes
+Users of this dataset collection should account for the following methodological and epistemological considerations:
+1. **Statistical Categories as State Constructions (Desrosières, 1998; Hacking, 1990):** Official classifications (*"Orthodox divorces"*, *"non-Bulgarian / ethnic-minority (`инородни`) chitalishta"*, *"convicted by nationality"*, *"probable causes of suicide"*) reflect ecclesiastical, police, and administrative taxonomies of the Kingdom of Bulgaria rather than neutral clinical or sociological measurements.
+2. **Political Regimes & Structural Censorship:** Zero recorded labor strikes after 1936 (`labor_01_strikes_1922_1936.csv`) reflect the post-1934 authoritarian ban on strikes rather than industrial harmony; the disappearance of national ethnicity/religion census tables after 1938 reflects pre-WWII state policy.
+3. **Territorial Discontinuities & Denominator Hygiene (MAUP):** National borders shifted across six official territorial regimes between 1881 and 1942 (`97,985.1 → 96,345.5 → 111,836.9 → 114,424.5 → 103,146.2 → 110,842.0 km²`; `territory_code = 1..6`). Within the single volume `1942_Г34`, demographic tables cover `110,842 km²` (`flag_includes_wwii_territories=0`), whereas 1941–1942 cultural, postal/telephone, and prison tables include WWII newly administered territories (`flag_includes_wwii_territories=1`). All derived per-capita series in this collection enforce matched denominators (leaving `NA` for 1941 where scopes diverge, and for Ruse Oblast pre-1941).
+4. **Nominal vs. Real Monetary Series:** Wages, budgets, and nominal leva trade series span four monetary regimes (pre-1912 Gold Lev, ~26–27× WWI/post-WWI depreciation, 1928 stabilization, and 1940–42 wartime inflation). For inflation-free longitudinal trade analysis (`1891–1941`), always use the official **Swiss Franc (`*_1000chf` / `*_chf_pc`)** columns.
+5. **Missingness Semantics:** `0` denotes a verified zero count; empty cells (`NA` / SPSS `SYSMIS`) denote uncollected, wartime-interrupted (`1913–1918`), or structurally inapplicable values and must never be imputed as zero.
+6. **Ecological Fallacy (Robinson, 1950):** All tables report administrative aggregates or group means, not individual microdata; aggregate correlations cannot establish individual-level causality.

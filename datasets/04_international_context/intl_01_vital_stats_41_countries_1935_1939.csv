@@ -1,0 +1,124 @@
+﻿region,country_code_iso3,country_bg,country_en,year,pop_midyear,marriages,marriage_rate_per_1000,divorces,divorce_rate_per_1000,live_births,birth_rate_per_1000,illegitimate_births,illegitimate_pct_births,deaths,death_rate_per_1000,infant_deaths_under_1,infant_mort_per_100_births,natural_increase,natural_increase_per_1000,source_note,data_tier,source_ref
+Europe,BEL,Белгия,Belgium,1937,8346089,63435,7.6,3208,0.38,127506,15.3,3207,2.5,109140,13.1,9461,7.4,18366,2.2,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,BEL,Белгия,Belgium,1938,8373887,61549,7.34,3501,0.42,132345,15.8,3317,2.6,109631,13.1,9853,7.5,22714,2.7,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,BEL,Белгия,Belgium,1939,8391415,54871,6.42,3423,0.41,128758,15.3,3150,2.4,115586,13.8,9457,8.2,13172,1.5,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,BGR,България,Bulgaria,1937,6207300,51141,8.24,1637,0.26,150771,24.3,4340,2.9,84674,13.6,22605,15.0,66097,10.7,Fn.1: Divorces for Greek-Orthodox population only,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,BGR,България,Bulgaria,1938,6252600,53275,8.52,1715,0.27,142415,22.8,4190,2.9,85373,13.6,20656,14.4,57042,9.1,Fn.1: Divorces for Greek-Orthodox population only,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,BGR,България,Bulgaria,1939,6290200,57107,9.08,1723,0.27,134833,21.4,4292,3.2,84150,13.4,18723,13.9,50683,8.1,Fn.1: Divorces for Greek-Orthodox population only,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GBR_EW,Англия и Уелс,England and Wales,1937,41031000,359160,8.75,4886,0.12,610557,14.9,25341,4.2,509574,12.4,34917,5.8,100983,2.5,Great Britain constituent unit,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GBR_EW,Англия и Уелс,England and Wales,1938,41215000,360349,8.78,,,621627,15.1,,,478827,11.6,32473,5.2,142800,3.5,Great Britain constituent unit,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GBR_EW,Англия и Уелс,England and Wales,1939,41460000,439694,10.61,,,619352,14.9,,,498968,12.0,30927,5.0,120384,2.9,Great Britain constituent unit,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GBR_SCT,Шотландия,Scotland,1937,4978500,38351,7.7,649,0.13,87810,17.6,5404,6.2,68942,13.9,7050,8.0,18868,3.7,Great Britain constituent unit,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GBR_SCT,Шотландия,Scotland,1938,4985300,38747,7.77,788,0.16,88627,17.7,5449,6.1,62953,12.6,6163,7.0,25674,5.1,Great Britain constituent unit,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GBR_SCT,Шотландия,Scotland,1939,5010500,46257,9.23,,,86899,17.4,5192,6.0,64413,12.9,5955,6.9,22486,4.5,Great Britain constituent unit,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GBR_NIR,Северна Ирландия,Northern Ireland,1937,1281000,8623,6.73,,,25412,19.8,1183,4.7,19282,15.1,1964,7.7,6130,4.7,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GBR_NIR,Северна Ирландия,Northern Ireland,1938,1285000,8587,6.71,,,25742,20.0,,,17649,13.7,1927,7.5,8093,6.3,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GBR_NIR,Северна Ирландия,Northern Ireland,1939,1295000,,,,,25254,19.5,,,17549,13.6,1760,7.0,7705,5.9,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,IRL,Независима Ирландия,Irish Free State / Ireland,1937,2948000,14780,5.01,,,56488,19.2,1813,3.2,45086,15.3,4121,7.3,11402,3.9,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,IRL,Независима Ирландия,Irish Free State / Ireland,1938,2937000,14893,5.07,,,56925,19.4,1878,3.3,40041,13.6,3794,6.7,16884,5.8,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,IRL,Независима Ирландия,Irish Free State / Ireland,1939,2934000,,,,,56097,19.1,,,41730,14.2,3650,6.5,14367,4.9,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,DEU,Германия,Germany,1937,67829500,620265,9.14,46786,0.69,1277046,18.8,,,794367,11.7,81731,6.4,482679,7.1,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,DEU,Германия,Germany,1938,68424800,645062,9.42,49497,0.72,1348534,19.6,,,799220,11.6,80815,6.0,549314,8.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,DEU,Германия,Germany,1939,69600000,772106,11.09,,,1407490,20.3,,,853410,12.3,84449,6.0,554080,8.0,Fn.2: Excludes military deaths in Polish campaign,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,AUT,Австрия,Austria,1936,6758200,46369,6.86,6280,0.93,88264,13.1,21050,23.9,89078,13.2,8215,9.3,-814,-0.1,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,AUT,Австрия,Austria,1937,6757000,46359,6.86,,,86190,12.8,,,90210,13.4,7671,8.9,-4020,-0.6,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,AUT,Австрия,Austria,1938,6760000,85837,12.7,,,94384,14.0,,,94992,14.1,7536,8.3,-608,-0.1,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GRC,Гърция,Greece,1937,6973151,45833,6.57,,,183868,26.4,,,105674,15.2,22462,12.2,78194,11.2,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GRC,Гърция,Greece,1938,7060890,46027,6.52,,,184509,26.1,,,93766,13.3,,,90743,12.8,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,GRC,Гърция,Greece,1939,7155000,47021,6.57,,,175159,24.5,,,98511,13.8,,,76648,10.7,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,DNK,Дания (без Фарьорските о-ви),Denmark (excl. Faroe Islands),1937,3749000,34130,9.1,3344,0.89,67440,18.0,5952,8.8,40442,10.8,4455,6.6,26998,7.2,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,DNK,Дания (без Фарьорските о-ви),Denmark (excl. Faroe Islands),1938,3777000,33625,8.9,3394,0.9,68463,18.1,6135,8.9,39058,10.3,4022,5.9,29405,7.8,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,DNK,Дания (без Фарьорските о-ви),Denmark (excl. Faroe Islands),1939,3805000,35856,9.4,3647,0.96,67914,17.8,5879,8.7,38535,10.1,3945,5.8,29379,7.7,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,EST,Естония,Estonia,1937,1130652,9562,8.46,,,18190,16.1,1611,8.9,16614,14.7,1649,9.1,1576,1.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,EST,Естония,Estonia,1938,1132539,9549,8.39,,,18453,16.2,1548,8.4,16496,14.5,1430,7.7,1957,1.7,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,EST,Естония,Estonia,1939,1131500,9610,8.49,,,18450,16.3,,,16940,15.0,1510,8.2,1510,1.3,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ISL,Исландия,Iceland,1936,116375,629,5.4,38,0.32,2557,22.0,562,22.0,1253,10.8,120,4.7,1304,11.2,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ISL,Исландия,Iceland,1937,117286,645,5.5,44,0.37,2393,20.4,516,21.6,1317,11.2,77,3.2,1076,9.2,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ISL,Исландия,Iceland,1938,118296,644,5.44,,,2326,19.7,,,1204,10.2,65,2.8,1122,9.5,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ESP,Испания,Spain,1936,24821500,135933,5.45,,,602178,24.1,,,406331,16.3,65637,10.9,195847,7.8,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ESP,Испания,Spain,1937,25086500,134841,5.35,,,536801,21.3,,,452232,17.9,69631,13.0,84569,3.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ESP,Испания,Spain,1938,25356500,93716,3.68,,,453585,17.8,,,417919,16.4,54108,11.9,35666,1.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ITA,Италия,Italy,1937,43402265,377219,8.69,,,991867,22.9,41191,4.2,615420,14.2,107877,10.9,376447,8.7,Fn.3: Excludes military deaths in Africa and Spain,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ITA,Италия,Italy,1938,43730642,324844,7.43,,,1037180,23.7,42134,4.1,612223,14.0,109886,10.6,424957,9.7,Fn.3: Excludes military deaths in Africa and Spain,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ITA,Италия,Italy,1939,44300000,322592,7.28,,,1040413,23.5,42650,4.1,590652,13.4,100920,9.7,449761,10.1,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,LVA,Латвия,Latvia,1937,1967677,15971,8.12,1279,0.65,34863,17.7,3328,9.6,28083,14.3,2965,8.5,6780,3.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,LVA,Латвия,Latvia,1938,1976000,16735,8.47,1601,0.81,36386,18.4,3450,9.5,26703,13.5,2478,6.8,9683,4.9,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,LVA,Латвия,Latvia,1939,1973000,18146,9.2,1927,0.98,36932,18.5,,,27827,13.9,2580,7.0,9105,4.6,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,LTU,Литва,Lithuania,1936,2513032,18843,7.5,,,60446,24.1,4157,6.9,33440,13.3,7755,12.8,27006,10.8,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,LTU,Литва,Lithuania,1937,2538101,18742,7.38,,,56393,22.2,3872,6.9,33260,13.1,6795,12.0,23133,9.1,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,LTU,Литва,Lithuania,1938,2562515,20248,7.9,,,57951,22.5,3866,6.7,32256,12.6,6520,11.3,25695,9.9,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,LUX,Люксембург,Luxembourg,1937,299399,2486,8.27,110,0.37,4514,15.0,146,3.2,3555,11.8,302,6.7,959,3.2,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,LUX,Люксембург,Luxembourg,1938,301049,2474,8.22,123,0.41,4486,14.9,139,3.1,3811,12.7,369,8.2,675,2.2,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,LUX,Люксембург,Luxembourg,1939,301000,2213,7.35,,,4511,15.0,,,3804,12.6,,,707,2.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,NOR,Норвегия,Norway,1937,2900064,23940,8.25,1049,0.36,44482,15.3,2670,6.0,30025,10.3,1824,4.1,14457,5.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,NOR,Норвегия,Norway,1938,2913718,24335,8.35,1237,0.42,45319,15.6,2716,6.0,29211,10.0,1692,3.7,16108,5.6,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,NOR,Норвегия,Norway,1939,2929181,25926,8.85,1129,0.39,46919,16.0,2793,6.0,29539,10.1,,,17380,5.9,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,POL,Полша,Poland,1936,34022000,284425,8.36,,,892320,26.2,,,482633,14.2,125772,14.1,409687,12.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,POL,Полша,Poland,1937,34368000,275560,8.02,,,856064,24.9,,,481594,14.0,116652,13.6,374470,10.9,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,POL,Полша,Poland,1938,34682000,278713,8.04,,,849873,24.5,,,479602,13.8,118798,14.0,370271,10.7,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,PRT,Португалия,Portugal,1937,7340500,46801,6.38,714,0.1,198127,27.0,31232,15.8,117291,16.0,29917,15.1,80836,11.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,PRT,Португалия,Portugal,1938,7420000,48847,6.58,897,0.12,199467,26.4,31124,15.6,115331,15.5,27369,13.7,84136,11.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,PRT,Португалия,Portugal,1939,7499500,48536,6.47,788,0.11,198888,26.5,31225,15.7,116075,15.5,,,82813,11.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ROU,Румъния,Romania,1937,19535398,185102,9.48,12380,0.63,601310,30.8,55625,9.3,377812,19.3,106870,17.8,223498,11.5,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ROU,Румъния,Romania,1938,19750004,173639,8.79,13223,0.67,585197,29.6,54465,9.3,379278,19.2,106814,18.3,205919,10.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,ROU,Румъния,Romania,1939,19933802,156933,7.87,10728,0.54,563763,28.3,,,370287,18.6,99139,17.6,193476,9.7,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,SUN_EUR,СССР (Европейска част),USSR (European part),1926,108144397,1191043,11.01,,,4696283,43.4,,,2175781,20.1,,,2520502,23.3,Historical 1926-1928 European USSR only,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,SUN_EUR,СССР (Европейска част),USSR (European part),1927,110274655,1161145,10.53,306388,2.78,4783990,43.4,,,2339659,21.2,955938,20.0,2444331,22.2,Historical 1926-1928 European USSR only,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,SUN_EUR,СССР (Европейска част),USSR (European part),1928,113649426,1150669,10.12,319150,2.81,4812853,42.3,,,2080215,18.3,768950,16.0,2732638,24.0,Historical 1926-1928 European USSR only,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,HUN,Унгария,Hungary,1936,8967356,77217,8.61,5729,0.64,183369,20.4,15867,8.7,128333,14.3,25489,13.9,55036,6.1,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,HUN,Унгария,Hungary,1937,9014684,80259,8.9,5751,0.64,182449,20.2,15376,8.5,128049,14.2,23987,13.4,54400,6.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,HUN,Унгария,Hungary,1938,9060283,74276,8.2,5754,0.64,182206,20.1,15227,8.4,130628,14.4,23933,13.1,51578,5.7,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,FIN,Финландия,Finland,1936,3592600,29841,8.31,1435,0.41,68895,19.2,4803,7.0,49723,13.8,4543,6.6,19172,5.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,FIN,Финландия,Finland,1937,3616500,32464,8.98,1649,0.46,72319,20.0,5050,7.0,47150,13.0,4960,6.9,25169,7.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,FIN,Финландия,Finland,1938,3644800,33609,9.22,1797,0.49,76695,21.0,5063,6.6,47901,13.1,5203,6.8,28794,7.9,Fn.1: De facto population excluding foreign nationals,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,FRA,Франция,France,1936,41910000,279902,6.68,22135,0.53,630818,15.0,41036,6.5,642318,15.3,42245,6.7,-11500,-0.3,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,FRA,Франция,France,1937,41950000,274122,6.53,23614,0.56,616863,14.7,,,628603,15.0,40084,6.5,-11740,-0.3,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,FRA,Франция,France,1938,41980000,273903,6.52,24318,0.58,612138,14.6,,,646879,15.4,40113,6.6,-34741,-0.8,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,NLD,Холандия,Netherlands,1937,8598258,66040,7.68,3420,0.4,170220,19.8,2355,1.4,75516,8.8,6488,3.8,94704,11.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,NLD,Холандия,Netherlands,1938,8684082,67040,7.71,3262,0.38,178422,20.5,2557,1.4,74043,8.5,6518,3.7,104379,12.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,NLD,Холандия,Netherlands,1939,8778989,80598,9.18,,,180913,20.6,2357,1.3,75863,8.6,6101,3.4,105050,12.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,CSK,Чехословашко,Czechoslovakia,1935,15126873,115634,7.64,5297,0.35,270925,17.9,27638,10.2,204133,13.5,33203,12.3,66792,4.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,CSK,Чехословашко,Czechoslovakia,1936,15187000,121145,7.98,5610,0.37,264647,17.4,25698,9.7,202471,13.3,32694,12.4,62176,4.1,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,CSK,Чехословашко,Czechoslovakia,1937,15239000,126298,8.29,5373,0.35,262526,17.2,,,202359,13.3,31963,12.2,60167,3.9,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,CHE,Швейцария,Switzerland,1937,4176400,30394,7.28,3379,0.81,62480,15.0,2295,3.7,47274,11.3,2920,4.7,15206,3.7,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,CHE,Швейцария,Switzerland,1938,4187200,31031,7.41,3390,0.85,63790,15.2,2232,3.5,48576,11.6,2729,4.3,15214,3.6,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,CHE,Швейцария,Switzerland,1939,4198600,31513,7.51,2996,0.71,63837,15.2,2221,3.5,49484,11.8,2722,4.3,14353,3.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,SWE,Швеция,Sweden,1937,6275805,54442,8.67,3152,0.5,89942,14.3,11384,12.7,75278,12.0,4104,4.6,14664,2.3,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,SWE,Швеция,Sweden,1938,6297468,58130,9.23,3484,0.55,93946,14.9,11960,12.7,72693,11.5,3992,4.3,21253,3.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,SWE,Швеция,Sweden,1939,6325759,60147,9.51,3541,0.56,96866,15.3,11864,12.3,72753,11.5,3753,3.9,24113,3.8,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,YUG,Югославия,Yugoslavia,1936,15061580,108571,7.21,4883,0.32,435600,28.9,22499,5.2,240824,16.0,59527,13.7,194776,12.9,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,YUG,Югославия,Yugoslavia,1937,15286892,117646,7.7,,,423794,27.7,,,242184,15.8,59755,14.1,181610,11.9,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Europe,YUG,Югославия,Yugoslavia,1938,15384000,121363,7.89,,,411362,26.7,,,240302,15.6,59230,14.4,171060,11.1,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,ARG,Аржентина,Argentina,1937,11838123,86503,7.31,,,288161,24.0,71044,24.7,143463,11.9,27087,9.4,144698,12.1,Fn.2: Excludes national territories,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,ARG,Аржентина,Argentina,1938,12860000,84777,6.59,,,294102,22.9,,,150163,11.7,29105,9.9,143939,11.2,Fn.2: Excludes national territories,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,ARG,Аржентина,Argentina,1939,13043500,,,,,296912,22.8,,,141267,10.8,27300,9.2,155645,12.0,Fn.2: Excludes national territories,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,CAN,Канада,Canada,1936,11014000,80904,7.35,1526,0.14,220371,20.0,8633,3.9,107050,9.7,14333,6.5,113321,10.3,Fn.3: Excludes Yukon and NW Territories,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,CAN,Канада,Canada,1937,11106000,87800,7.91,1870,0.17,220235,19.8,8574,3.9,113824,10.2,16693,7.6,106411,9.6,Fn.3: Excludes Yukon and NW Territories,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,CAN,Канада,Canada,1938,11209000,88438,7.89,1885,0.17,229446,20.5,9228,4.0,106817,9.5,14517,6.3,122629,11.0,Fn.3: Excludes Yukon and NW Territories,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,USA,Съединени щати,United States,1936,127172000,1327000,10.43,218000,1.71,2155105,16.9,222006,10.3,1392752,10.9,120138,5.6,762353,6.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,USA,Съединени щати,United States,1937,128429000,1369000,10.66,,,2144790,16.7,,,1479228,11.5,122535,5.7,665562,5.2,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,USA,Съединени щати,United States,1938,130215000,,,,,2286962,17.6,,,1381391,10.6,116635,5.1,905571,7.0,Fn.4: Births registration area states,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,URY,Уругвай,Uruguay,1936,2065986,12087,5.89,466,0.23,40755,19.8,11852,29.1,19843,9.7,3735,9.2,20912,10.1,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,URY,Уругвай,Uruguay,1937,2093331,13979,6.72,576,0.28,41337,19.9,12333,29.8,21561,10.4,,,19776,9.5,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,URY,Уругвай,Uruguay,1938,2106500,14709,6.98,597,0.28,41701,19.8,,,21568,10.2,4130,9.9,20133,9.6,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,CHL,Чили,Chile,1937,4572147,38079,8.33,,,153354,33.5,44160,28.8,109795,24.0,36914,24.1,43559,9.5,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,CHL,Чили,Chile,1938,4616000,37487,8.12,,,154927,33.4,,,113719,24.9,36511,23.6,41208,8.5,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Americas,CHL,Чили,Chile,1939,4635000,,,,,163589,35.2,,,114141,24.6,36800,22.5,49448,10.6,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Asia,IND_BRI,Британска Индия,British India,1935,277902000,,,,,9698794,34.9,,,6578711,23.6,1590602,16.4,3120083,11.3,"Fn.3: Registration area only, not entire country",secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Asia,IND_BRI,Британска Индия,British India,1936,281953000,,,,,9981143,35.4,,,6375731,22.6,1616945,16.2,3605412,12.8,"Fn.3: Registration area only, not entire country",secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Asia,IND_BRI,Британска Индия,British India,1937,323902000,,,,,9388457,29.0,,,6112575,18.9,1520930,16.2,3276082,10.1,"Fn.3: Registration area only; ORIGINAL_1941_PRINT_QUIRK: births-deaths=3,275,882 vs printed 3,276,082 (+200)",secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Asia,JPN,Япония (без владенията),Japan (proper),1936,70258200,549116,7.82,46167,0.66,2101969,29.9,116745,5.6,1230278,17.5,245335,11.7,871691,12.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Asia,JPN,Япония (без владенията),Japan (proper),1937,71252800,674500,9.47,46500,0.65,2180734,30.6,,,1207899,17.0,231158,10.6,972835,13.6,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Asia,JPN,Япония (без владенията),Japan (proper),1938,72222700,538831,7.46,44656,0.62,1928321,26.7,94470,4.9,1259805,17.4,219800,11.4,668516,9.3,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Africa,EGY,Египет,Egypt,1936,16690400,217683,13.04,53811,3.22,698186,44.3,,,455832,28.9,114331,16.4,242354,15.4,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Africa,EGY,Египет,Egypt,1937,15904525,209838,13.19,,,694086,43.5,,,434208,27.9,114524,16.5,259878,16.3,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Africa,EGY,Египет,Egypt,1938,16235000,196141,12.08,60023,3.71,704376,43.4,,,429248,26.4,114810,16.3,275128,17.0,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Africa,ZAF_W,Южноафрикански съюз (бяло нас.),Union of South Africa (White pop.),1937,2043700,23121,11.31,,,51289,25.1,,,20432,10.0,2984,5.8,30857,15.1,Fn.5: White population in 4 provinces only,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Africa,ZAF_W,Южноафрикански съюз (бяло нас.),Union of South Africa (White pop.),1938,2081400,22974,11.04,,,52065,25.0,,,19733,9.5,2742,5.2,32332,15.5,Fn.5: White population in 4 provinces only,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Africa,ZAF_W,Южноафрикански съюз (бяло нас.),Union of South Africa (White pop.),1939,2116500,,,,,53805,25.4,,,19846,9.4,2690,5.0,33959,16.0,Fn.5: White population in 4 provinces only,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Oceania,AUS,Австралия,Australia,1937,6833375,59448,8.7,,,119131,17.4,5163,4.3,64496,9.4,4534,3.8,54635,8.0,Fn.6: Excludes indigenous population,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Oceania,AUS,Австралия,Australia,1938,6894847,62411,9.05,,,120415,17.5,5049,4.2,66451,9.6,4607,3.8,53964,7.9,Fn.6: Excludes indigenous population,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Oceania,AUS,Австралия,Australia,1939,6963500,,,,,122872,17.7,,,68684,9.9,,,54188,7.8,Fn.6: Excludes indigenous population,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Oceania,NZL,Нова Зеландия,New Zealand,1937,1504826,14364,9.55,917,0.61,26014,17.3,1210,4.7,13658,9.1,812,3.1,12356,8.2,Fn.6: Excludes Maori / indigenous population,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Oceania,NZL,Нова Зеландия,New Zealand,1938,1519606,15328,10.09,1050,0.69,27249,17.9,1164,4.3,14754,9.7,971,3.6,12495,8.2,Fn.6: Excludes Maori / indigenous population,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833
+Oceania,NZL,Нова Зеландия,New Zealand,1939,1618000,,,,,28833,18.8,,,14158,9.2,890,3.1,14675,8.6,Fn.6: Excludes Maori / indigenous population,secondary_compiled (League of Nations via GSB 1941),1941_G33_p830-833

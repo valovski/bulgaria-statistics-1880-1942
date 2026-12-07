@@ -1,0 +1,27 @@
+﻿census_date,dimension,category_code,category_bg,category_en,sex,count,source_ref
+1936-09-15,education,primary_incomplete,Основно незавършено,Primary incomplete,male,51317,1942_G34_p72-73
+1936-09-15,education,primary_incomplete,Основно незавършено,Primary incomplete,female,1882,1942_G34_p72-73
+1936-09-15,education,primary_complete,Основно завършено,Primary complete,male,9858,1942_G34_p72-73
+1936-09-15,education,primary_complete,Основно завършено,Primary complete,female,848,1942_G34_p72-73
+1936-09-15,education,secondary_incomplete,Средно незавършено,Secondary incomplete,male,3117,1942_G34_p72-73
+1936-09-15,education,secondary_incomplete,Средно незавършено,Secondary incomplete,female,450,1942_G34_p72-73
+1936-09-15,education,secondary_complete,Средно завършено,Secondary complete,male,834,1942_G34_p72-73
+1936-09-15,education,secondary_complete,Средно завършено,Secondary complete,female,119,1942_G34_p72-73
+1936-09-15,education,higher_incomplete,Висше незавършено,Higher incomplete,male,48,1942_G34_p72-73
+1936-09-15,education,higher_incomplete,Висше незавършено,Higher incomplete,female,8,1942_G34_p72-73
+1936-09-15,education,higher_complete,Висше завършено,Higher complete,male,73,1942_G34_p72-73
+1936-09-15,education,higher_complete,Висше завършено,Higher complete,female,6,1942_G34_p72-73
+1936-09-15,education,illiterate,Неграмотни,Illiterate,male,3161,1942_G34_p72-73
+1936-09-15,education,illiterate,Неграмотни,Illiterate,female,102,1942_G34_p72-73
+1936-09-15,nationality,bulgarians,Българи,Bulgarians,male,61585,1942_G34_p72-73
+1936-09-15,nationality,bulgarians,Българи,Bulgarians,female,3169,1942_G34_p72-73
+1936-09-15,nationality,turks,Турци,Turks,male,3185,1942_G34_p72-73
+1936-09-15,nationality,turks,Турци,Turks,female,11,1942_G34_p72-73
+1936-09-15,nationality,roma,Цигани,Roma,male,622,1942_G34_p72-73
+1936-09-15,nationality,roma,Цигани,Roma,female,1,1942_G34_p72-73
+1936-09-15,nationality,armenians,Арменци,Armenians,male,1266,1942_G34_p72-73
+1936-09-15,nationality,armenians,Арменци,Armenians,female,61,1942_G34_p72-73
+1936-09-15,nationality,jews,Евреи,Jews,male,968,1942_G34_p72-73
+1936-09-15,nationality,jews,Евреи,Jews,female,118,1942_G34_p72-73
+1936-09-15,nationality,other,Други и непоказани,Other and unspecified,male,782,1942_G34_p72-73
+1936-09-15,nationality,other,Други и непоказани,Other and unspecified,female,55,1942_G34_p72-73

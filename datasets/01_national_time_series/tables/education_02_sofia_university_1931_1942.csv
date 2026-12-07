@@ -1,0 +1,133 @@
+﻿academic_year,year_end,section,category_code,category_bg,category_en,enrolled_male,enrolled_female,enrolled_total,graduated_male,graduated_female,graduated_total,flag_preliminary,source_ref
+1931/32,1932,by_faculty,hist_phil,Историко-филологически,History and Philology,790,1020,1810,52,81,133,0,1942_G34_p750
+1931/32,1932,by_faculty,phys_math,Физико-математически,Physics and Mathematics,390,308,698,57,56,113,0,1942_G34_p750
+1931/32,1932,by_faculty,law,Юридически,Law,1611,333,1944,160,12,172,0,1942_G34_p750
+1931/32,1932,by_faculty,medicine,Медицински,Medicine,513,129,642,65,13,78,0,1942_G34_p750
+1931/32,1932,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,416,34,450,72,6,78,0,1942_G34_p750
+1931/32,1932,by_faculty,theology,Богословски,Theology,217,17,234,17,0,17,0,1942_G34_p750
+1931/32,1932,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,321,9,330,34,2,36,0,1942_G34_p750
+1931/32,1932,by_faculty,total,Всичко,Total,4258,1850,6108,457,170,627,0,1942_G34_p750
+1931/32,1932,prior_occupation,pupils,Ученици,Secondary school pupils,,,4739,,,,0,1942_G34_p750
+1931/32,1932,prior_occupation,other_univ,Студенти другаде,Students from another university,,,219,,,,0,1942_G34_p750
+1931/32,1932,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,723,,,,0,1942_G34_p750
+1931/32,1932,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,427,,,,0,1942_G34_p750
+1932/33,1933,by_faculty,hist_phil,Историко-филологически,History and Philology,1132,1193,2325,50,96,146,0,1942_G34_p750
+1932/33,1933,by_faculty,phys_math,Физико-математически,Physics and Mathematics,397,313,710,48,42,90,0,1942_G34_p750
+1932/33,1933,by_faculty,law,Юридически,Law,2016,342,2358,225,15,240,0,1942_G34_p750
+1932/33,1933,by_faculty,medicine,Медицински,Medicine,563,142,705,58,12,70,0,1942_G34_p750
+1932/33,1933,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,450,41,491,86,7,93,0,1942_G34_p750
+1932/33,1933,by_faculty,theology,Богословски,Theology,245,8,253,19,0,19,0,1942_G34_p750
+1932/33,1933,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,356,6,362,37,2,39,0,1942_G34_p750
+1932/33,1933,by_faculty,total,Всичко,Total,5159,2045,7204,523,174,697,0,1942_G34_p750
+1932/33,1933,prior_occupation,pupils,Ученици,Secondary school pupils,,,5620,,,,0,1942_G34_p750
+1932/33,1933,prior_occupation,other_univ,Студенти другаде,Students from another university,,,284,,,,0,1942_G34_p750
+1932/33,1933,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,790,,,,0,1942_G34_p750
+1932/33,1933,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,510,,,,0,1942_G34_p750
+1933/34,1934,by_faculty,hist_phil,Историко-филологически,History and Philology,1104,1242,2346,56,78,134,0,1942_G34_p750
+1933/34,1934,by_faculty,phys_math,Физико-математически,Physics and Mathematics,406,304,710,43,59,102,0,1942_G34_p750
+1933/34,1934,by_faculty,law,Юридически,Law,2307,338,2645,250,24,274,0,1942_G34_p750
+1933/34,1934,by_faculty,medicine,Медицински,Medicine,616,157,773,48,15,63,0,1942_G34_p750
+1933/34,1934,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,421,33,454,89,8,97,0,1942_G34_p750
+1933/34,1934,by_faculty,theology,Богословски,Theology,218,9,227,13,1,14,0,1942_G34_p750
+1933/34,1934,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,343,4,347,47,3,50,0,1942_G34_p750
+1933/34,1934,by_faculty,total,Всичко,Total,5415,2087,7502,546,188,734,0,1942_G34_p750
+1933/34,1934,prior_occupation,pupils,Ученици,Secondary school pupils,,,6116,,,,0,1942_G34_p750
+1933/34,1934,prior_occupation,other_univ,Студенти другаде,Students from another university,,,258,,,,0,1942_G34_p750
+1933/34,1934,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,674,,,,0,1942_G34_p750
+1933/34,1934,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,454,,,,0,1942_G34_p750
+1934/35,1935,by_faculty,hist_phil,Историко-филологически,History and Philology,728,1152,1880,42,101,143,0,1942_G34_p750
+1934/35,1935,by_faculty,phys_math,Физико-математически,Physics and Mathematics,358,289,647,65,49,114,0,1942_G34_p750
+1934/35,1935,by_faculty,law,Юридически,Law,1978,273,2251,218,27,245,0,1942_G34_p750
+1934/35,1935,by_faculty,medicine,Медицински,Medicine,651,152,803,59,17,76,0,1942_G34_p750
+1934/35,1935,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,376,31,407,109,9,118,0,1942_G34_p750
+1934/35,1935,by_faculty,theology,Богословски,Theology,227,11,238,31,1,32,0,1942_G34_p750
+1934/35,1935,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,341,0,341,38,2,40,0,1942_G34_p750
+1934/35,1935,by_faculty,total,Всичко,Total,4659,1908,6567,562,206,768,0,1942_G34_p750
+1934/35,1935,prior_occupation,pupils,Ученици,Secondary school pupils,,,5525,,,,0,1942_G34_p750
+1934/35,1935,prior_occupation,other_univ,Студенти другаде,Students from another university,,,231,,,,0,1942_G34_p750
+1934/35,1935,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,478,,,,0,1942_G34_p750
+1934/35,1935,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,333,,,,0,1942_G34_p750
+1935/36,1936,by_faculty,hist_phil,Историко-филологически,History and Philology,691,990,1681,70,119,189,0,1942_G34_p750
+1935/36,1936,by_faculty,phys_math,Физико-математически,Physics and Mathematics,337,255,592,55,53,108,0,1942_G34_p750
+1935/36,1936,by_faculty,law,Юридически,Law,1797,225,2022,303,48,351,0,1942_G34_p750
+1935/36,1936,by_faculty,medicine,Медицински,Medicine,643,147,790,69,20,89,0,1942_G34_p750
+1935/36,1936,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,354,29,383,85,8,93,0,1942_G34_p750
+1935/36,1936,by_faculty,theology,Богословски,Theology,264,6,270,19,1,20,0,1942_G34_p750
+1935/36,1936,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,301,0,301,56,0,56,0,1942_G34_p750
+1935/36,1936,by_faculty,total,Всичко,Total,4387,1652,6039,657,249,906,0,1942_G34_p750
+1935/36,1936,prior_occupation,pupils,Ученици,Secondary school pupils,,,5155,,,,0,1942_G34_p750
+1935/36,1936,prior_occupation,other_univ,Студенти другаде,Students from another university,,,190,,,,0,1942_G34_p750
+1935/36,1936,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,379,,,,0,1942_G34_p750
+1935/36,1936,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,315,,,,0,1942_G34_p750
+1936/37,1937,by_faculty,hist_phil,Историко-филологически,History and Philology,660,994,1654,97,159,256,0,1942_G34_p750
+1936/37,1937,by_faculty,phys_math,Физико-математически,Physics and Mathematics,346,265,611,50,37,87,0,1942_G34_p750
+1936/37,1937,by_faculty,law,Юридически,Law,1657,204,1861,377,27,404,0,1942_G34_p750
+1936/37,1937,by_faculty,medicine,Медицински,Medicine,654,136,790,81,25,106,0,1942_G34_p750
+1936/37,1937,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,342,29,371,83,5,88,0,1942_G34_p750
+1936/37,1937,by_faculty,theology,Богословски,Theology,305,6,311,21,0,21,0,1942_G34_p750
+1936/37,1937,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,274,0,274,60,0,60,0,1942_G34_p750
+1936/37,1937,by_faculty,total,Всичко,Total,4238,1634,5872,769,253,1022,0,1942_G34_p750
+1936/37,1937,prior_occupation,pupils,Ученици,Secondary school pupils,,,5077,,,,0,1942_G34_p750
+1936/37,1937,prior_occupation,other_univ,Студенти другаде,Students from another university,,,145,,,,0,1942_G34_p750
+1936/37,1937,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,336,,,,0,1942_G34_p750
+1936/37,1937,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,314,,,,0,1942_G34_p750
+1937/38,1938,by_faculty,hist_phil,Историко-филологически,History and Philology,601,955,1556,109,191,300,0,1942_G34_p750
+1937/38,1938,by_faculty,phys_math,Физико-математически,Physics and Mathematics,364,263,627,60,41,101,0,1942_G34_p750
+1937/38,1938,by_faculty,law,Юридически,Law,1512,191,1703,416,46,462,0,1942_G34_p750
+1937/38,1938,by_faculty,medicine,Медицински,Medicine,627,135,762,78,28,106,0,1942_G34_p750
+1937/38,1938,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,329,28,357,81,9,90,0,1942_G34_p750
+1937/38,1938,by_faculty,theology,Богословски,Theology,318,20,338,27,7,34,0,1942_G34_p750
+1937/38,1938,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,235,0,235,60,0,60,0,1942_G34_p750
+1937/38,1938,by_faculty,total,Всичко,Total,3986,1592,5578,831,322,1153,0,1942_G34_p750
+1937/38,1938,prior_occupation,pupils,Ученици,Secondary school pupils,,,4814,,,,0,1942_G34_p750
+1937/38,1938,prior_occupation,other_univ,Студенти другаде,Students from another university,,,141,,,,0,1942_G34_p750
+1937/38,1938,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,296,,,,0,1942_G34_p750
+1937/38,1938,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,327,,,,0,1942_G34_p750
+1938/39,1939,by_faculty,hist_phil,Историко-филологически,History and Philology,661,1028,1689,77,202,279,0,1942_G34_p750
+1938/39,1939,by_faculty,phys_math,Физико-математически,Physics and Mathematics,395,275,670,47,40,87,0,1942_G34_p750
+1938/39,1939,by_faculty,law,Юридически,Law,1752,156,1908,322,39,361,0,1942_G34_p750
+1938/39,1939,by_faculty,medicine,Медицински,Medicine,643,128,771,111,19,130,0,1942_G34_p750
+1938/39,1939,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,392,30,422,67,6,73,0,1942_G34_p750
+1938/39,1939,by_faculty,theology,Богословски,Theology,308,36,344,43,0,43,0,1942_G34_p750
+1938/39,1939,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,226,0,226,64,0,64,0,1942_G34_p750
+1938/39,1939,by_faculty,total,Всичко,Total,4377,1653,6030,731,306,1037,0,1942_G34_p750
+1938/39,1939,prior_occupation,pupils,Ученици,Secondary school pupils,,,5190,,,,0,1942_G34_p750
+1938/39,1939,prior_occupation,other_univ,Студенти другаде,Students from another university,,,174,,,,0,1942_G34_p750
+1938/39,1939,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,336,,,,0,1942_G34_p750
+1938/39,1939,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,330,,,,0,1942_G34_p750
+1939/40,1940,by_faculty,hist_phil,Историко-филологически,History and Philology,861,1203,2064,71,214,285,0,1942_G34_p750
+1939/40,1940,by_faculty,phys_math,Физико-математически,Physics and Mathematics,503,272,775,44,36,80,0,1942_G34_p750
+1939/40,1940,by_faculty,law,Юридически,Law,2153,155,2308,278,29,307,0,1942_G34_p750
+1939/40,1940,by_faculty,medicine,Медицински,Medicine,854,167,1021,111,28,139,0,1942_G34_p750
+1939/40,1940,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,516,34,550,71,4,75,0,1942_G34_p750
+1939/40,1940,by_faculty,theology,Богословски,Theology,330,72,402,41,1,42,0,1942_G34_p750
+1939/40,1940,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,276,0,276,52,0,52,0,1942_G34_p750
+1939/40,1940,by_faculty,total,Всичко,Total,5493,1903,7396,668,312,980,0,1942_G34_p750
+1939/40,1940,prior_occupation,pupils,Ученици,Secondary school pupils,,,6260,,,,0,1942_G34_p750
+1939/40,1940,prior_occupation,other_univ,Студенти другаде,Students from another university,,,475,,,,0,1942_G34_p750
+1939/40,1940,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,295,,,,0,1942_G34_p750
+1939/40,1940,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,366,,,,0,1942_G34_p750
+1940/41,1941,by_faculty,hist_phil,Историко-филологически,History and Philology,806,1450,2256,66,163,229,0,1942_G34_p750
+1940/41,1941,by_faculty,phys_math,Физико-математически,Physics and Mathematics,607,335,942,38,33,71,0,1942_G34_p750
+1940/41,1941,by_faculty,law,Юридически,Law,2752,205,2957,271,20,291,0,1942_G34_p750
+1940/41,1941,by_faculty,medicine,Медицински,Medicine,1248,258,1506,102,25,127,0,1942_G34_p750
+1940/41,1941,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,738,91,829,85,4,89,0,1942_G34_p750
+1940/41,1941,by_faculty,theology,Богословски,Theology,290,62,352,16,1,17,0,1942_G34_p750
+1940/41,1941,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,400,0,400,46,0,46,0,1942_G34_p750
+1940/41,1941,by_faculty,total,Всичко,Total,6841,2401,9242,624,246,870,0,1942_G34_p750
+1940/41,1941,prior_occupation,pupils,Ученици,Secondary school pupils,,,7421,,,,0,1942_G34_p750
+1940/41,1941,prior_occupation,other_univ,Студенти другаде,Students from another university,,,1238,,,,0,1942_G34_p750
+1940/41,1941,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,308,,,,0,1942_G34_p750
+1940/41,1941,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,275,,,,0,1942_G34_p750
+1941/42,1942,by_faculty,hist_phil,Историко-филологически,History and Philology,656,1529,2185,59,132,191,1,1942_G34_p750
+1941/42,1942,by_faculty,phys_math,Физико-математически,Physics and Mathematics,652,364,1016,63,28,91,1,1942_G34_p750
+1941/42,1942,by_faculty,law,Юридически,Law,3041,258,3299,223,25,248,1,1942_G34_p750
+1941/42,1942,by_faculty,medicine,Медицински,Medicine,1314,261,1575,114,25,139,1,1942_G34_p750
+1941/42,1942,by_faculty,agron_forest,Агрономо-лесовъдски,Agronomy and Forestry,845,96,941,95,5,100,1,1942_G34_p750
+1941/42,1942,by_faculty,theology,Богословски,Theology,202,110,312,30,3,33,1,1942_G34_p750
+1941/42,1942,by_faculty,vet_med,Ветеринарно-медицински,Veterinary Medicine,416,0,416,36,0,36,1,1942_G34_p750
+1941/42,1942,by_faculty,total,Всичко,Total,7126,2618,9744,620,218,838,1,1942_G34_p750
+1941/42,1942,prior_occupation,pupils,Ученици,Secondary school pupils,,,7927,,,,1,1942_G34_p750
+1941/42,1942,prior_occupation,other_univ,Студенти другаде,Students from another university,,,926,,,,1,1942_G34_p750
+1941/42,1942,prior_occupation,teachers_officials,"Учители, офицери и други чиновници","Teachers, officers and other civil servants",,,449,,,,1,1942_G34_p750
+1941/42,1942,prior_occupation,other_unspecified,Други и без определени занятия,Other and without specified occupation,,,442,,,,1,1942_G34_p750

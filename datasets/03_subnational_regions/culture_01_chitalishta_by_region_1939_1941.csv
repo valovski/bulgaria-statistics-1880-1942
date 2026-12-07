@@ -1,0 +1,29 @@
+﻿admin_system,ethnicity_type,region_code,region_bg,region_en,residence,flag_includes_wwii_territories,founded_pre1870,founded_1871_1880,founded_1881_1890,founded_1891_1900,founded_1901_1905,founded_1906_1910,founded_1911_1915,founded_1916_1920,founded_1921_1925,founded_1926_1930,founded_1931_1935,founded_1936_1940,founded_1941,founded_total,active_1939,active_1940,active_1941,stagnant_1939,stagnant_1940,stagnant_1941,ceased_1939,ceased_1940,ceased_1941,source_ref
+oblast_1941_1942,bulgarian,bitola,Битоля,Bitola,urban,1,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,1,0,0,1,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,bitola,Битоля,Bitola,rural,1,0,0,0,0,0,0,0,0,0,0,0,0,7,7,0,0,1,0,0,6,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,burgas,Бургас,Burgas,urban,0,3,0,1,3,1,0,3,0,2,1,0,8,0,22,18,18,17,0,4,5,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,burgas,Бургас,Burgas,rural,0,1,1,1,5,1,12,2,3,11,214,34,41,3,329,238,225,208,71,90,110,9,11,11,1942_G34_p761
+oblast_1941_1942,bulgarian,belomorie,Беломорие,Belomorie (Aegean Thrace),urban,1,0,0,0,0,0,0,0,0,0,0,0,0,4,4,0,0,2,0,0,2,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,belomorie,Беломорие,Belomorie (Aegean Thrace),rural,1,0,0,0,0,0,0,0,0,0,0,0,0,7,7,0,0,1,0,0,6,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,vratsa,Враца,Vratsa,urban,0,3,1,0,4,1,0,0,0,0,0,0,0,0,9,9,9,8,0,0,1,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,vratsa,Враца,Vratsa,rural,0,0,0,1,27,10,14,10,7,32,246,24,27,0,398,335,317,307,57,75,85,6,6,6,1942_G34_p761
+oblast_1941_1942,bulgarian,plovdiv,Пловдив,Plovdiv,urban,0,4,1,0,5,3,3,1,1,1,1,1,7,0,28,25,24,21,1,4,7,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,plovdiv,Пловдив,Plovdiv,rural,0,1,1,3,15,9,22,9,11,36,150,23,50,3,333,257,254,237,55,69,89,6,7,7,1942_G34_p761
+oblast_1941_1942,bulgarian,pleven,Плевен,Pleven,urban,0,8,1,3,4,0,1,1,2,1,1,1,0,0,23,21,20,19,1,2,3,1,1,1,1942_G34_p761
+oblast_1941_1942,bulgarian,pleven,Плевен,Pleven,rural,0,4,7,19,73,42,41,19,22,65,207,30,12,3,544,495,479,479,37,56,59,7,6,6,1942_G34_p761
+oblast_1941_1942,bulgarian,ruse,Русе,Ruse,urban,0,1,0,1,1,1,0,0,0,0,1,0,1,2,8,5,5,7,1,1,1,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,ruse,Русе,Ruse,rural,0,0,1,5,14,3,14,9,9,27,73,4,8,38,205,162,155,167,5,11,37,0,1,1,1942_G34_p761
+oblast_1941_1942,bulgarian,skopje,Скопие,Skopje,urban,1,0,0,0,0,0,0,0,0,0,0,0,0,14,14,0,0,3,0,0,11,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,skopje,Скопие,Skopje,rural,1,0,0,0,0,0,0,0,0,0,0,0,0,16,16,0,0,2,0,0,14,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,sofia,София,Sofia,urban,0,4,1,2,6,0,0,3,6,11,13,5,6,1,58,45,42,35,8,10,16,4,5,7,1942_G34_p761
+oblast_1941_1942,bulgarian,sofia,София,Sofia,rural,0,0,0,2,14,8,19,5,16,57,269,52,44,11,497,254,228,199,205,238,278,20,20,20,1942_G34_p761
+oblast_1941_1942,bulgarian,stara_zagora,Стара Загора,Stara Zagora,urban,0,1,2,0,5,0,0,3,1,0,2,2,1,0,17,13,15,15,4,2,2,0,0,0,1942_G34_p761
+oblast_1941_1942,bulgarian,stara_zagora,Стара Загора,Stara Zagora,rural,0,2,1,4,9,17,27,6,14,37,214,42,60,7,440,370,349,348,44,78,84,7,6,8,1942_G34_p761
+oblast_1941_1942,bulgarian,shumen,Шумен,Shumen,urban,0,3,1,1,2,1,0,0,0,0,2,2,3,2,17,14,14,12,1,1,3,0,0,2,1942_G34_p761
+oblast_1941_1942,bulgarian,shumen,Шумен,Shumen,rural,0,0,2,1,14,20,22,12,14,40,205,19,42,97,488,341,317,371,35,66,112,10,8,5,1942_G34_p761
+oblast_1941_1942,armenian,plovdiv,Пловдив (Арменски),Plovdiv (Armenian),urban,0,0,0,1,0,0,1,0,0,0,0,0,0,0,2,1,1,1,1,1,1,0,0,0,1942_G34_p761
+oblast_1941_1942,armenian,shumen,Шумен (Арменски),Shumen (Armenian),urban,0,0,0,0,2,0,0,0,0,0,0,0,0,0,2,2,2,2,0,0,0,0,0,0,1942_G34_p761
+oblast_1941_1942,jewish,sofia,София (Еврейски),Sofia (Jewish),urban,0,0,0,0,0,0,1,0,0,1,0,0,1,0,3,2,1,1,0,1,1,1,1,1,1942_G34_p761
+oblast_1941_1942,turkish,vratsa,Враца (Турски),Vratsa (Turkish),urban,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,1942_G34_p761
+oblast_1941_1942,turkish,shumen,Шумен (Турски),Shumen (Turkish),urban,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0,0,0,1942_G34_p761
+oblast_1941_1942,turkish,shumen,Шумен (Турски),Shumen (Turkish),rural,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,1,1,1,0,0,0,0,0,0,1942_G34_p761

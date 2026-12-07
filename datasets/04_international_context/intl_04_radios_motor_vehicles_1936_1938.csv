@@ -1,0 +1,46 @@
+﻿region,country_code_iso3,country_bg,country_en,radios_1936,radios_1937,radios_1938,radios_per_1000_pop,automobiles_1937,trucks_1937,vehicles_total_1937,inhabitants_per_vehicle_1937,automobiles_1938,trucks_1938,vehicles_total_1938,inhabitants_per_vehicle_1938,vehicles_per_1000_pop_1938,motorcycles_1938,data_tier,source_ref,source_note
+Americas,ARG,Аржентина,Argentina,950000.0,1095000.0,1100000.0,91.0,211994.0,55763.0,267757.0,45.0,221396.0,57871.0,279267.0,46.0,21.74,2000.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Oceania,AUS,Австралия,Australia,887015.0,1008595.0,1102000.0,161.0,518165.0,231966.0,750131.0,13.0,578000.0,221750.0,799750.0,9.0,111.11,80250.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,AUT,Австрия,Austria,593815.0,619623.0,,92.0,,,,,,,,,,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,per_1000 = 1937
+Europe,BEL,Белгия,Belgium,890323.0,1018108.0,1126000.0,134.0,145114.0,75259.0,220373.0,38.0,150681.0,76226.0,226907.0,37.0,27.03,67946.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,BGR,България,Bulgaria,20531.0,31658.0,46600.0,7.0,,,,,,,,,,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Americas,BRA,Бразилия,Brazil,,,,,93030.0,53800.0,146830.0,289.0,112050.0,58250.0,170300.0,281.0,3.56,1630.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Americas,CAN,Канада,Canada,1380500.0,1104000.0,1214000.0,109.0,1106542.0,199843.0,1306385.0,8.0,1163500.0,217603.0,1381103.0,8.0,125.0,12034.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,CHE,Швейцария,Switzerland,464332.0,504132.0,549000.0,131.0,,,,,,,,,,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Americas,CHL,Чили,Chile,,,,,29600.0,10200.0,39800.0,114.0,33312.0,12469.0,45781.0,100.0,10.0,700.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Asia,CHN,Китай,China,,,,,,,,,31250.0,13500.0,44750.0,10056.0,0.1,2000.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,CSK,Чехословашко,Czechoslovakia,928112.0,1044382.0,764000.0,73.0,82217.0,25412.0,107629.0,141.0,81921.0,23606.0,105527.0,144.0,6.94,34000.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,1938 excl. Sudetenland
+Europe,DEU,Германия,Germany,8167957.0,9087454.0,11503000.0,133.0,1125727.0,320016.0,1445743.0,47.0,1326400.0,381096.0,1707496.0,39.0,25.64,1582872.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,1938 incl. Austria & Sudetenland
+Europe,DNK,Дания,Denmark,652255.0,704062.0,774000.0,205.0,105192.0,40600.0,145792.0,26.0,110093.0,40685.0,150778.0,25.0,40.0,29324.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Africa,DZA,Алжир,Algeria,56467.0,74445.0,91000.0,12.0,55000.0,9550.0,64550.0,113.0,60500.0,8600.0,69100.0,105.0,9.52,4400.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Africa,EGY,Египет,Egypt,57633.0,69923.0,80000.0,5.0,28024.0,4867.0,32891.0,473.0,29525.0,5300.0,34825.0,446.0,2.24,2875.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,ESP,Испания,Spain,,,,,,,,,,,125000.0,199.0,5.03,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,EST,Естония,Estonia,37800.0,48949.0,66000.0,50.0,3033.0,2252.0,5285.0,214.0,3510.0,2850.0,6360.0,178.0,5.62,2840.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,FIN,Финландия,Finland,177376.0,231696.0,294000.0,78.0,27502.0,16897.0,44399.0,81.0,29862.0,17875.0,47737.0,75.0,13.33,6350.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,FRA,Франция,France,3218541.0,4163692.0,4706000.0,112.0,1650000.0,550000.0,2200000.0,19.0,1783000.0,468000.0,2251000.0,18.0,55.56,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,GBR,Великобритания,Great Britain,7914506.0,8479500.0,8908000.0,193.0,1846491.0,460343.0,2306834.0,21.0,2003762.0,538532.0,2542294.0,20.0,50.0,436231.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,GRC,Гърция,Greece,13717.0,17964.0,23000.0,4.0,8600.0,6300.0,14900.0,460.0,8775.0,5225.0,14000.0,495.0,2.02,1000.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,HUN,Унгария,Hungary,365354.0,383274.0,419000.0,47.0,16890.0,4260.0,21150.0,425.0,17250.0,4800.0,22050.0,410.0,2.44,10000.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Asia,IND,Британска Индия,British India,39081.0,52554.0,,0.1,150360.0,22883.0,173243.0,2100.0,181528.0,24640.0,206168.0,1711.0,0.58,14416.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,per_1000 = 1937
+Europe,IRL,Независима Ирландия,Irish Free State / Ireland,98949.0,112192.0,149000.0,50.0,,,,,,,,,,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,ISL,Исландия,Iceland,12938.0,14407.0,15000.0,131.0,,,,,,,,,,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,ITA,Италия,Italy,625350.0,795000.0,996000.0,23.0,322700.0,107000.0,429700.0,99.0,354900.0,114500.0,469400.0,93.0,10.75,154500.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Asia,JPN,Япония съ Корея,Japan (incl. Korea),2870986.0,3402489.0,,35.0,95800.0,70200.0,166000.0,610.0,105054.0,70707.0,175761.0,565.0,1.77,62000.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,per_1000 = 1937
+Europe,LTU,Литва,Lithuania,35234.0,45437.0,60000.0,23.0,2160.0,570.0,2730.0,926.0,2384.0,1039.0,3423.0,745.0,1.34,1380.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,LUX,Люксембург,Luxembourg,25000.0,30000.0,32000.0,101.0,,,,,,,,,,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,LVA,Латвия,Latvia,96331.0,114305.0,135000.0,69.0,2779.0,1963.0,4742.0,412.0,3850.0,3000.0,6850.0,288.0,3.47,2500.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Americas,MEX,Мексико,Mexico,250000.0,350000.0,,19.0,68976.0,31180.0,100156.0,186.0,81340.0,18130.0,99470.0,193.0,5.18,3350.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,per_1000 = 1937
+Europe,NLD,Холандия,Netherlands,989115.0,1071869.0,1109000.0,133.0,97398.0,50407.0,147805.0,58.0,97000.0,56750.0,153750.0,56.0,17.86,57000.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,NOR,Норвегия,Norway,240251.0,304913.0,365000.0,126.0,49434.0,30358.0,79792.0,36.0,57601.0,33180.0,90781.0,32.0,31.25,16876.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Oceania,NZL,Нова-Зеландия,New Zealand,231364.0,279054.0,314000.0,196.0,190452.0,49205.0,239657.0,7.0,212482.0,52546.0,265028.0,6.0,166.67,19733.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,POL,Полша,Poland,677404.0,861256.0,1016000.0,29.0,,,,,,,,,,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,PRT,Португалия,Portugal,53659.0,69102.0,81000.0,11.0,35680.0,10250.0,45930.0,150.0,37050.0,11280.0,48330.0,151.0,6.62,4620.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Asia,PSE,Палестина,Palestine,20388.0,28515.0,36000.0,25.0,,,,,,,,,,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,ROU,Румъния,Romania,162766.0,215808.0,270000.0,14.0,,,,,20500.0,7250.0,27750.0,708.0,1.41,1300.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,SUN,С.С.С.Р.,USSR,3760400.0,,,22.0,65096.0,449344.0,514440.0,322.0,85387.0,592610.0,677997.0,217.0,4.61,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,per_1000 = 1936
+Europe,SWE,Швеция,Sweden,944487.0,1074473.0,1227000.0,195.0,138854.0,53093.0,191947.0,33.0,161467.0,57734.0,219201.0,29.0,34.48,43551.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,TUR,Турция,Turkey,9033.0,22000.0,46000.0,3.0,4167.0,5317.0,9484.0,1739.0,4167.0,5317.0,9484.0,1704.0,0.59,1000.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Americas,URY,Уругвай,Uruguay,,,,,43538.0,13356.0,56894.0,36.0,46729.0,14193.0,60922.0,34.0,29.41,,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Americas,USA,Съединени-Щати,United States,24269000.0,26411000.0,28000000.0,215.0,25531551.0,4123296.0,29654847.0,4.0,25283317.0,4202367.0,29485684.0,4.0,250.0,110126.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Europe,YUG,Югославия,Yugoslavia,97111.0,112918.0,135000.0,9.0,11200.0,3432.0,14632.0,1037.0,14295.0,4353.0,18648.0,826.0,1.21,7892.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,
+Africa,ZAF,Южноафрикански съюз,South Africa,160000.0,180227.0,,19.0,275439.0,40267.0,315706.0,43.0,303468.0,46813.0,350281.0,24.0,41.67,27500.0,secondary_compiled (League of Nations via GSB 1941),1941_G33_p850_853,per_1000 = 1937

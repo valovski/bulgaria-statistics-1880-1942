@@ -1,0 +1,6198 @@
+{
+  "profile": "tabular-data-package",
+  "id": "https://doi.org/10.5281/zenodo.24783495",
+  "name": "kingdom-of-bulgaria-statistical-yearbooks-1881-1942",
+  "title": "Complete Historical National, Structural, Subnational (Okruzi & Oblasti), and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)",
+  "version": "7.1.0",
+  "created": "2026-12-03",
+  "contributors": [
+    {
+      "title": "Vladimir Valovski",
+      "role": "author",
+      "organization": "Sofia University St. Kliment Ohridski",
+      "path": "https://orcid.org/0009-0000-6215-0707"
+    },
+    {
+      "title": "General Directorate of Statistics of the Kingdom of Bulgaria (Главна дирекция на статистиката)",
+      "role": "source"
+    }
+  ],
+  "standards": [
+    "Frictionless Data Package 1.0",
+    "DDI-Codebook 2.5",
+    "FAIR Principles",
+    "Datasheets for Datasets (Gebru et al., 2021)",
+    "IPUMS Geographic Harmonization / Eurostat NUTS",
+    "CESSDA-ELSST",
+    "ISO 8601",
+    "ISO 3166-1 alpha-3"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NSI Digital Library — 22 volumes (1909–1924, 1926–1942)",
+      "path": "https://statlib.nsi.bg/bg"
+    },
+    {
+      "title": "NSI Publications Portal — 1925 Yearbook (Vol. XVII)",
+      "path": "https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192"
+    },
+    {
+      "title": "Direct PDF — 1925 Yearbook (Vol. XVII)",
+      "path": "https://www.nsi.bg/file/17371/God1925.pdf"
+    }
+  ],
+  "total_resources": 64,
+  "resources": [
+    {
+      "name": "bulgaria_master_panel_1881_1942",
+      "path": "01_national_time_series/bulgaria_master_panel_1881_1942.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 48686,
+      "rows": 62,
+      "hash": "sha256:2c1b2386276710d54e9186e52ba49ccd365ab2729f1893ff1a1e571c6df86643",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "is_census_start",
+            "type": "integer"
+          },
+          {
+            "name": "area_km2",
+            "type": "number"
+          },
+          {
+            "name": "pop_start_male",
+            "type": "integer"
+          },
+          {
+            "name": "pop_start_female",
+            "type": "integer"
+          },
+          {
+            "name": "pop_start_total",
+            "type": "integer"
+          },
+          {
+            "name": "pop_mid_male",
+            "type": "number"
+          },
+          {
+            "name": "pop_mid_female",
+            "type": "number"
+          },
+          {
+            "name": "pop_mid_total",
+            "type": "number"
+          },
+          {
+            "name": "density_start_per_km2",
+            "type": "number"
+          },
+          {
+            "name": "territory_regime",
+            "type": "string"
+          },
+          {
+            "name": "territory_code",
+            "type": "integer"
+          },
+          {
+            "name": "flag_calendar_1916",
+            "type": "integer"
+          },
+          {
+            "name": "flag_war_period",
+            "type": "integer"
+          },
+          {
+            "name": "pop_mid_vital_scope",
+            "type": "number"
+          },
+          {
+            "name": "marriages",
+            "type": "number"
+          },
+          {
+            "name": "live_births_male",
+            "type": "number"
+          },
+          {
+            "name": "live_births_female",
+            "type": "number"
+          },
+          {
+            "name": "live_births_total",
+            "type": "number"
+          },
+          {
+            "name": "stillbirths_male",
+            "type": "number"
+          },
+          {
+            "name": "stillbirths_female",
+            "type": "number"
+          },
+          {
+            "name": "stillbirths_total",
+            "type": "number"
+          },
+          {
+            "name": "deaths_male",
+            "type": "number"
+          },
+          {
+            "name": "deaths_female",
+            "type": "number"
+          },
+          {
+            "name": "deaths_total",
+            "type": "number"
+          },
+          {
+            "name": "nat_increase_male",
+            "type": "number"
+          },
+          {
+            "name": "nat_increase_female",
+            "type": "number"
+          },
+          {
+            "name": "nat_increase_total",
+            "type": "number"
+          },
+          {
+            "name": "marriage_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "birth_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "death_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "nat_increase_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "sex_ratio_live_m_per1000f",
+            "type": "number"
+          },
+          {
+            "name": "sex_ratio_still_m_per1000f",
+            "type": "number"
+          },
+          {
+            "name": "sex_ratio_deaths_m_per1000f",
+            "type": "number"
+          },
+          {
+            "name": "stillbirth_rate_male_per1000",
+            "type": "number"
+          },
+          {
+            "name": "stillbirth_rate_female_per1000",
+            "type": "number"
+          },
+          {
+            "name": "stillbirth_rate_total_per1000",
+            "type": "number"
+          },
+          {
+            "name": "flag_war_registration_scope",
+            "type": "number"
+          },
+          {
+            "name": "urban_pop_mid",
+            "type": "number"
+          },
+          {
+            "name": "urban_birth_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "urban_death_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "urban_nat_increase_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "rural_pop_mid",
+            "type": "number"
+          },
+          {
+            "name": "rural_birth_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "rural_death_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "rural_nat_increase_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "legit_rate_under1y_per1000",
+            "type": "number"
+          },
+          {
+            "name": "illegit_rate_under1y_per1000",
+            "type": "number"
+          },
+          {
+            "name": "total_infant_deaths_under1y",
+            "type": "number"
+          },
+          {
+            "name": "total_infant_mortality_per1000",
+            "type": "number"
+          },
+          {
+            "name": "illegit_birth_share_pct",
+            "type": "number"
+          },
+          {
+            "name": "urban_infant_mortality_per1000",
+            "type": "number"
+          },
+          {
+            "name": "rural_infant_mortality_per1000",
+            "type": "number"
+          },
+          {
+            "name": "suicides_male",
+            "type": "number"
+          },
+          {
+            "name": "suicides_female",
+            "type": "number"
+          },
+          {
+            "name": "suicides_total",
+            "type": "number"
+          },
+          {
+            "name": "attempts_male",
+            "type": "number"
+          },
+          {
+            "name": "attempts_female",
+            "type": "number"
+          },
+          {
+            "name": "attempts_total",
+            "type": "number"
+          },
+          {
+            "name": "suic_and_att_male",
+            "type": "number"
+          },
+          {
+            "name": "suic_and_att_female",
+            "type": "number"
+          },
+          {
+            "name": "suic_and_att_total",
+            "type": "number"
+          },
+          {
+            "name": "suic_att_rate_male_per1M",
+            "type": "number"
+          },
+          {
+            "name": "suic_att_rate_female_per1M",
+            "type": "number"
+          },
+          {
+            "name": "suic_att_rate_total_per1M",
+            "type": "number"
+          },
+          {
+            "name": "flag_attempts_reporting_shift_1926",
+            "type": "number"
+          },
+          {
+            "name": "urban_pop_share_pct",
+            "type": "number"
+          },
+          {
+            "name": "completed_suicide_rate_per1M",
+            "type": "number"
+          },
+          {
+            "name": "wage_worker_leva",
+            "type": "number"
+          },
+          {
+            "name": "wage_mason_leva",
+            "type": "number"
+          },
+          {
+            "name": "wage_worker_idx1929_calc",
+            "type": "number"
+          },
+          {
+            "name": "wage_mason_idx1929_printed",
+            "type": "number"
+          },
+          {
+            "name": "skill_premium_mason_to_worker",
+            "type": "number"
+          },
+          {
+            "name": "flag_currency_regime",
+            "type": "number"
+          },
+          {
+            "name": "col_food_1929",
+            "type": "number"
+          },
+          {
+            "name": "col_total_1908_12",
+            "type": "number"
+          },
+          {
+            "name": "col_total_1914",
+            "type": "number"
+          },
+          {
+            "name": "col_total_1929",
+            "type": "number"
+          },
+          {
+            "name": "real_wage_worker_idx1929",
+            "type": "number"
+          },
+          {
+            "name": "real_wage_mason_idx1929",
+            "type": "number"
+          },
+          {
+            "name": "wheat_primary_kgha",
+            "type": "number"
+          },
+          {
+            "name": "maize_kgha",
+            "type": "number"
+          },
+          {
+            "name": "oats_kgha",
+            "type": "number"
+          },
+          {
+            "name": "tobacco_kgha",
+            "type": "number"
+          },
+          {
+            "name": "sugar_beet_kgha",
+            "type": "number"
+          },
+          {
+            "name": "sunflower_kgha",
+            "type": "number"
+          },
+          {
+            "name": "salt_kg_pc",
+            "type": "number"
+          },
+          {
+            "name": "tobacco_kg_pc",
+            "type": "number"
+          },
+          {
+            "name": "sugar_kg_pc",
+            "type": "number"
+          },
+          {
+            "name": "wine_L_pc",
+            "type": "number"
+          },
+          {
+            "name": "rakia_L_pc",
+            "type": "number"
+          },
+          {
+            "name": "beer_L_pc",
+            "type": "number"
+          },
+          {
+            "name": "wheat_rye_kg_pc",
+            "type": "number"
+          },
+          {
+            "name": "maize_kg_pc",
+            "type": "number"
+          },
+          {
+            "name": "crime_office_conv",
+            "type": "number"
+          },
+          {
+            "name": "crime_persons_conv",
+            "type": "number"
+          },
+          {
+            "name": "crime_property_conv",
+            "type": "number"
+          },
+          {
+            "name": "crime_state_conv",
+            "type": "number"
+          },
+          {
+            "name": "crime_total_conv",
+            "type": "number"
+          },
+          {
+            "name": "crime_office_conv_per100k",
+            "type": "number"
+          },
+          {
+            "name": "crime_persons_conv_per100k",
+            "type": "number"
+          },
+          {
+            "name": "crime_property_conv_per100k",
+            "type": "number"
+          },
+          {
+            "name": "crime_state_conv_per100k",
+            "type": "number"
+          },
+          {
+            "name": "crime_total_conv_per100k",
+            "type": "number"
+          },
+          {
+            "name": "crime_total_perp",
+            "type": "number"
+          },
+          {
+            "name": "crime_total_perp_per100k",
+            "type": "number"
+          },
+          {
+            "name": "flag_right_censored_perp",
+            "type": "number"
+          },
+          {
+            "name": "flag_post_1934_special_laws",
+            "type": "number"
+          },
+          {
+            "name": "edu_schools_total",
+            "type": "number"
+          },
+          {
+            "name": "edu_students_total",
+            "type": "number"
+          },
+          {
+            "name": "edu_teachers_total",
+            "type": "number"
+          },
+          {
+            "name": "edu_university_students",
+            "type": "number"
+          },
+          {
+            "name": "edu_students_per_teacher",
+            "type": "number"
+          },
+          {
+            "name": "election_turnout_total_pct",
+            "type": "number"
+          },
+          {
+            "name": "election_turnout_urban_pct",
+            "type": "number"
+          },
+          {
+            "name": "election_turnout_rural_pct",
+            "type": "number"
+          },
+          {
+            "name": "election_electors_total",
+            "type": "number"
+          },
+          {
+            "name": "divorces_urban",
+            "type": "number"
+          },
+          {
+            "name": "divorces_rural",
+            "type": "number"
+          },
+          {
+            "name": "divorces_total",
+            "type": "number"
+          },
+          {
+            "name": "divorces_urban_per1000mar",
+            "type": "number"
+          },
+          {
+            "name": "divorces_rural_per1000mar",
+            "type": "number"
+          },
+          {
+            "name": "divorces_total_per1000mar",
+            "type": "number"
+          },
+          {
+            "name": "labor_strikes_n",
+            "type": "number"
+          },
+          {
+            "name": "labor_strike_estab_n",
+            "type": "number"
+          },
+          {
+            "name": "labor_strike_days_cal",
+            "type": "number"
+          },
+          {
+            "name": "labor_strikers_n",
+            "type": "number"
+          },
+          {
+            "name": "labor_strikes_full_succ",
+            "type": "number"
+          },
+          {
+            "name": "labor_strikes_part_succ",
+            "type": "number"
+          },
+          {
+            "name": "labor_strikes_failure",
+            "type": "number"
+          },
+          {
+            "name": "mig_emigrants_m",
+            "type": "number"
+          },
+          {
+            "name": "mig_emigrants_f",
+            "type": "number"
+          },
+          {
+            "name": "mig_emigrants_total",
+            "type": "number"
+          },
+          {
+            "name": "mig_immigrants_m",
+            "type": "number"
+          },
+          {
+            "name": "mig_immigrants_f",
+            "type": "number"
+          },
+          {
+            "name": "mig_immigrants_total",
+            "type": "number"
+          },
+          {
+            "name": "mig_net_balance",
+            "type": "number"
+          },
+          {
+            "name": "uni_sofia_enr_m",
+            "type": "number"
+          },
+          {
+            "name": "uni_sofia_enr_f",
+            "type": "number"
+          },
+          {
+            "name": "uni_sofia_enr_total",
+            "type": "number"
+          },
+          {
+            "name": "uni_sofia_grad_m",
+            "type": "number"
+          },
+          {
+            "name": "uni_sofia_grad_f",
+            "type": "number"
+          },
+          {
+            "name": "uni_sofia_grad_total",
+            "type": "number"
+          },
+          {
+            "name": "uni_sofia_female_pct",
+            "type": "number"
+          },
+          {
+            "name": "cult_newspapers_n",
+            "type": "number"
+          },
+          {
+            "name": "cult_magazines_n",
+            "type": "number"
+          },
+          {
+            "name": "cult_periodicals_total",
+            "type": "number"
+          },
+          {
+            "name": "cult_books_bg_orig",
+            "type": "number"
+          },
+          {
+            "name": "cult_books_bg_trans",
+            "type": "number"
+          },
+          {
+            "name": "cult_books_foreign",
+            "type": "number"
+          },
+          {
+            "name": "cult_books_total",
+            "type": "number"
+          },
+          {
+            "name": "cult_books_sociology",
+            "type": "number"
+          },
+          {
+            "name": "cult_theater_attendance",
+            "type": "number"
+          },
+          {
+            "name": "cult_theater_perfs",
+            "type": "number"
+          },
+          {
+            "name": "cult_theater_rev_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "cult_cinemas_n",
+            "type": "number"
+          },
+          {
+            "name": "cult_cinema_films_n",
+            "type": "number"
+          },
+          {
+            "name": "census_urban_pct",
+            "type": "number"
+          },
+          {
+            "name": "census_literacy_pct_total",
+            "type": "number"
+          },
+          {
+            "name": "census_literacy_pct_female",
+            "type": "number"
+          },
+          {
+            "name": "census_orthodox_pct",
+            "type": "number"
+          },
+          {
+            "name": "census_bulgarian_pct",
+            "type": "number"
+          },
+          {
+            "name": "health_doctors_n",
+            "type": "number"
+          },
+          {
+            "name": "health_dentists_n",
+            "type": "number"
+          },
+          {
+            "name": "health_feldshers_n",
+            "type": "number"
+          },
+          {
+            "name": "health_midwives_n",
+            "type": "number"
+          },
+          {
+            "name": "health_tb_beds_n",
+            "type": "number"
+          },
+          {
+            "name": "health_contag_cases",
+            "type": "number"
+          },
+          {
+            "name": "health_contag_deaths",
+            "type": "number"
+          },
+          {
+            "name": "infra_rail_km",
+            "type": "number"
+          },
+          {
+            "name": "infra_post_stations",
+            "type": "number"
+          },
+          {
+            "name": "infra_letters_1000",
+            "type": "number"
+          },
+          {
+            "name": "infra_tel_subscribers",
+            "type": "number"
+          },
+          {
+            "name": "infra_telegrams_1000",
+            "type": "number"
+          },
+          {
+            "name": "infra_radio_rev_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "infra_radio_subs_n",
+            "type": "number"
+          },
+          {
+            "name": "trade_imports_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "trade_exports_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "trade_imports_1000chf",
+            "type": "number"
+          },
+          {
+            "name": "trade_exports_1000chf",
+            "type": "number"
+          },
+          {
+            "name": "trade_balance_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "trade_exp_per_100_imp",
+            "type": "number"
+          },
+          {
+            "name": "trade_germany_imp_pct",
+            "type": "number"
+          },
+          {
+            "name": "trade_germany_exp_pct",
+            "type": "number"
+          },
+          {
+            "name": "budget_exp_total_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "budget_exp_war_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "budget_exp_edu_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "budget_exp_debt_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "budget_exp_interior_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "budget_war_pct_reg",
+            "type": "number"
+          },
+          {
+            "name": "budget_edu_pct_reg",
+            "type": "number"
+          },
+          {
+            "name": "coop_total_n",
+            "type": "number"
+          },
+          {
+            "name": "coop_members_total",
+            "type": "number"
+          },
+          {
+            "name": "fin_protested_bills_n",
+            "type": "number"
+          },
+          {
+            "name": "fin_protested_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "fin_bankruptcies_n",
+            "type": "number"
+          },
+          {
+            "name": "accidents_work_n",
+            "type": "number"
+          },
+          {
+            "name": "accidents_work_fatal",
+            "type": "number"
+          },
+          {
+            "name": "trade_imports_chf_pc",
+            "type": "number"
+          },
+          {
+            "name": "trade_exports_chf_pc",
+            "type": "number"
+          },
+          {
+            "name": "trade_total_chf_pc",
+            "type": "number"
+          },
+          {
+            "name": "trade_balance_1000chf",
+            "type": "number"
+          },
+          {
+            "name": "budget_war_to_edu_ratio",
+            "type": "number"
+          },
+          {
+            "name": "health_doctors_per_10k",
+            "type": "number"
+          },
+          {
+            "name": "health_dentists_per_10k",
+            "type": "number"
+          },
+          {
+            "name": "health_midwives_per_10k",
+            "type": "number"
+          },
+          {
+            "name": "health_tb_beds_per_100k",
+            "type": "number"
+          },
+          {
+            "name": "infra_rail_km_per_1000km2",
+            "type": "number"
+          },
+          {
+            "name": "infra_rail_km_per_100k_pop",
+            "type": "number"
+          },
+          {
+            "name": "infra_tel_per_10k_pop",
+            "type": "number"
+          },
+          {
+            "name": "infra_letters_pc",
+            "type": "number"
+          },
+          {
+            "name": "infra_radio_per_10k_pop",
+            "type": "number"
+          },
+          {
+            "name": "coop_members_pct_pop",
+            "type": "number"
+          },
+          {
+            "name": "edu_students_per_1000_pop",
+            "type": "number"
+          },
+          {
+            "name": "uni_sofia_grad_female_pct",
+            "type": "number"
+          },
+          {
+            "name": "urban_to_rural_birth_ratio",
+            "type": "number"
+          },
+          {
+            "name": "urban_to_rural_imr_ratio",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "culture_01_periodicals_press_1938_1941",
+      "path": "01_national_time_series/tables/culture_01_periodicals_press_1938_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 18271,
+      "rows": 164,
+      "hash": "sha256:4ea9511247a634fc916027b24a3e7087f228f25fc6fe64575e54a2111ffe8c80",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "dimension",
+            "type": "string"
+          },
+          {
+            "name": "category_code",
+            "type": "string"
+          },
+          {
+            "name": "category_bg",
+            "type": "string"
+          },
+          {
+            "name": "category_en",
+            "type": "string"
+          },
+          {
+            "name": "newspapers",
+            "type": "integer"
+          },
+          {
+            "name": "magazines",
+            "type": "integer"
+          },
+          {
+            "name": "total",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "culture_02_books_1939_1941",
+      "path": "01_national_time_series/tables/culture_02_books_1939_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 7103,
+      "rows": 48,
+      "hash": "sha256:fe4bbfede7476a63c01639b325e983a59c61b055fee2c748a317ae4b0d747e6d",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "subject_code",
+            "type": "string"
+          },
+          {
+            "name": "is_subcategory",
+            "type": "integer"
+          },
+          {
+            "name": "subject_bg",
+            "type": "string"
+          },
+          {
+            "name": "subject_en",
+            "type": "string"
+          },
+          {
+            "name": "bg_original",
+            "type": "integer"
+          },
+          {
+            "name": "bg_trans_en",
+            "type": "integer"
+          },
+          {
+            "name": "bg_trans_gr",
+            "type": "integer"
+          },
+          {
+            "name": "bg_trans_it",
+            "type": "integer"
+          },
+          {
+            "name": "bg_trans_la",
+            "type": "integer"
+          },
+          {
+            "name": "bg_trans_de",
+            "type": "integer"
+          },
+          {
+            "name": "bg_trans_ru",
+            "type": "integer"
+          },
+          {
+            "name": "bg_trans_sr",
+            "type": "integer"
+          },
+          {
+            "name": "bg_trans_fr",
+            "type": "integer"
+          },
+          {
+            "name": "bg_trans_other",
+            "type": "integer"
+          },
+          {
+            "name": "bg_trans_total",
+            "type": "integer"
+          },
+          {
+            "name": "bg_total",
+            "type": "integer"
+          },
+          {
+            "name": "fl_en",
+            "type": "integer"
+          },
+          {
+            "name": "fl_am",
+            "type": "integer"
+          },
+          {
+            "name": "fl_it",
+            "type": "integer"
+          },
+          {
+            "name": "fl_de",
+            "type": "integer"
+          },
+          {
+            "name": "fl_ru",
+            "type": "integer"
+          },
+          {
+            "name": "fl_fr",
+            "type": "integer"
+          },
+          {
+            "name": "fl_tr",
+            "type": "integer"
+          },
+          {
+            "name": "fl_other",
+            "type": "integer"
+          },
+          {
+            "name": "fl_total",
+            "type": "integer"
+          },
+          {
+            "name": "bilingual",
+            "type": "integer"
+          },
+          {
+            "name": "grand_total",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "culture_03_theaters_1937_1942",
+      "path": "01_national_time_series/tables/culture_03_theaters_1937_1942.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 3842,
+      "rows": 33,
+      "hash": "sha256:fe4089e4558a4388ea06b303250ed605a9babfa2f7c21f935cfe75b25a527a0f",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "type": "string"
+          },
+          {
+            "name": "year_end",
+            "type": "integer"
+          },
+          {
+            "name": "ownership",
+            "type": "string"
+          },
+          {
+            "name": "theater_type",
+            "type": "string"
+          },
+          {
+            "name": "theaters_n",
+            "type": "integer"
+          },
+          {
+            "name": "seats",
+            "type": "number"
+          },
+          {
+            "name": "attendance",
+            "type": "integer"
+          },
+          {
+            "name": "perf_matinee",
+            "type": "integer"
+          },
+          {
+            "name": "perf_evening",
+            "type": "integer"
+          },
+          {
+            "name": "perf_total",
+            "type": "integer"
+          },
+          {
+            "name": "new_plays_bg",
+            "type": "integer"
+          },
+          {
+            "name": "new_plays_trans",
+            "type": "integer"
+          },
+          {
+            "name": "new_plays_total",
+            "type": "integer"
+          },
+          {
+            "name": "staff_art_m",
+            "type": "integer"
+          },
+          {
+            "name": "staff_art_f",
+            "type": "integer"
+          },
+          {
+            "name": "staff_adm_m",
+            "type": "integer"
+          },
+          {
+            "name": "staff_adm_f",
+            "type": "integer"
+          },
+          {
+            "name": "staff_tech_m",
+            "type": "integer"
+          },
+          {
+            "name": "staff_tech_f",
+            "type": "integer"
+          },
+          {
+            "name": "staff_low_m",
+            "type": "integer"
+          },
+          {
+            "name": "staff_low_f",
+            "type": "integer"
+          },
+          {
+            "name": "revenue_1000_lv",
+            "type": "integer"
+          },
+          {
+            "name": "avg_rev_per_perf_1000_lv",
+            "type": "integer"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "demography_01_population_1881_1942",
+      "path": "01_national_time_series/tables/demography_01_population_1881_1942.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 8561,
+      "rows": 62,
+      "hash": "sha256:a85d7eade07a4f8da419c9f080d2d61a1d39b672aca20f49fca13c3596548cd8",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "is_census_start",
+            "type": "integer"
+          },
+          {
+            "name": "area_km2",
+            "type": "number"
+          },
+          {
+            "name": "pop_start_male",
+            "type": "integer"
+          },
+          {
+            "name": "pop_start_female",
+            "type": "integer"
+          },
+          {
+            "name": "pop_start_total",
+            "type": "integer"
+          },
+          {
+            "name": "pop_mid_male",
+            "type": "number"
+          },
+          {
+            "name": "pop_mid_female",
+            "type": "number"
+          },
+          {
+            "name": "pop_mid_total",
+            "type": "number"
+          },
+          {
+            "name": "density_start_per_km2",
+            "type": "number"
+          },
+          {
+            "name": "territory_regime",
+            "type": "string"
+          },
+          {
+            "name": "territory_code",
+            "type": "integer"
+          },
+          {
+            "name": "flag_calendar_1916",
+            "type": "integer"
+          },
+          {
+            "name": "flag_war_period",
+            "type": "integer"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "demography_02_vital_stats_national_1890_1941",
+      "path": "01_national_time_series/tables/demography_02_vital_stats_national_1890_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 10507,
+      "rows": 45,
+      "hash": "sha256:98daffe4367a622c216e2c45e9dbaf05c075c760e36e310f1f57efd6fa029f8b",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "pop_mid_vital_scope",
+            "type": "integer"
+          },
+          {
+            "name": "marriages",
+            "type": "integer"
+          },
+          {
+            "name": "live_births_male",
+            "type": "integer"
+          },
+          {
+            "name": "live_births_female",
+            "type": "integer"
+          },
+          {
+            "name": "live_births_total",
+            "type": "integer"
+          },
+          {
+            "name": "stillbirths_male",
+            "type": "integer"
+          },
+          {
+            "name": "stillbirths_female",
+            "type": "integer"
+          },
+          {
+            "name": "stillbirths_total",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_male",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_female",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_total",
+            "type": "integer"
+          },
+          {
+            "name": "nat_increase_male",
+            "type": "integer"
+          },
+          {
+            "name": "nat_increase_female",
+            "type": "integer"
+          },
+          {
+            "name": "nat_increase_total",
+            "type": "integer"
+          },
+          {
+            "name": "marriage_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "birth_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "death_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "nat_increase_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "sex_ratio_live_m_per1000f",
+            "type": "integer"
+          },
+          {
+            "name": "sex_ratio_still_m_per1000f",
+            "type": "integer"
+          },
+          {
+            "name": "sex_ratio_deaths_m_per1000f",
+            "type": "integer"
+          },
+          {
+            "name": "stillbirth_rate_male_per1000",
+            "type": "number"
+          },
+          {
+            "name": "stillbirth_rate_female_per1000",
+            "type": "number"
+          },
+          {
+            "name": "stillbirth_rate_total_per1000",
+            "type": "number"
+          },
+          {
+            "name": "territory_regime",
+            "type": "string"
+          },
+          {
+            "name": "flag_calendar_1916",
+            "type": "integer"
+          },
+          {
+            "name": "flag_war_registration_scope",
+            "type": "integer"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "demography_03_vital_stats_urban_rural_1913_1941",
+      "path": "01_national_time_series/tables/demography_03_vital_stats_urban_rural_1913_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 5488,
+      "rows": 58,
+      "hash": "sha256:a2fa68181da09d79205236a0edba81885f33454650a1720c29dc9085b54cbc2a",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "area_type",
+            "type": "string"
+          },
+          {
+            "name": "pop_mid",
+            "type": "integer"
+          },
+          {
+            "name": "marriages",
+            "type": "integer"
+          },
+          {
+            "name": "live_births",
+            "type": "integer"
+          },
+          {
+            "name": "deaths",
+            "type": "integer"
+          },
+          {
+            "name": "nat_increase",
+            "type": "integer"
+          },
+          {
+            "name": "marriage_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "birth_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "death_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "nat_increase_rate_per1000",
+            "type": "number"
+          },
+          {
+            "name": "area_type_code",
+            "type": "integer"
+          },
+          {
+            "name": "flag_calendar_1916",
+            "type": "integer"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "demography_04_infant_mortality_1912_1941",
+      "path": "01_national_time_series/tables/demography_04_infant_mortality_1912_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 6985,
+      "rows": 60,
+      "hash": "sha256:6faa162d2c524ac1491ebe860811bc27240618daabf4b0b213b34163cf74c4f9",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "area_type",
+            "type": "string"
+          },
+          {
+            "name": "legit_live_births",
+            "type": "integer"
+          },
+          {
+            "name": "legit_deaths_under1m",
+            "type": "integer"
+          },
+          {
+            "name": "legit_deaths_1m_to_1y",
+            "type": "integer"
+          },
+          {
+            "name": "legit_deaths_under1y",
+            "type": "integer"
+          },
+          {
+            "name": "legit_rate_under1m_per1000",
+            "type": "number"
+          },
+          {
+            "name": "legit_rate_1m_to_1y_per1000surv",
+            "type": "number"
+          },
+          {
+            "name": "legit_rate_under1y_per1000",
+            "type": "number"
+          },
+          {
+            "name": "illegit_live_births",
+            "type": "integer"
+          },
+          {
+            "name": "illegit_deaths_under1y",
+            "type": "integer"
+          },
+          {
+            "name": "illegit_rate_under1y_per1000",
+            "type": "number"
+          },
+          {
+            "name": "total_live_births",
+            "type": "integer"
+          },
+          {
+            "name": "total_infant_deaths_under1y",
+            "type": "integer"
+          },
+          {
+            "name": "total_infant_mortality_per1000",
+            "type": "number"
+          },
+          {
+            "name": "illegit_birth_share_pct",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "demography_05_suicides_1900_1941",
+      "path": "01_national_time_series/tables/demography_05_suicides_1900_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 3349,
+      "rows": 36,
+      "hash": "sha256:61c45bbadc66fc43bd190ed7e8355fddb2902044160214604af1202e13e7e863",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "suicides_male",
+            "type": "number"
+          },
+          {
+            "name": "suicides_female",
+            "type": "number"
+          },
+          {
+            "name": "suicides_total",
+            "type": "integer"
+          },
+          {
+            "name": "attempts_male",
+            "type": "number"
+          },
+          {
+            "name": "attempts_female",
+            "type": "number"
+          },
+          {
+            "name": "attempts_total",
+            "type": "integer"
+          },
+          {
+            "name": "suic_and_att_male",
+            "type": "number"
+          },
+          {
+            "name": "suic_and_att_female",
+            "type": "number"
+          },
+          {
+            "name": "suic_and_att_total",
+            "type": "integer"
+          },
+          {
+            "name": "suic_att_rate_male_per1M",
+            "type": "number"
+          },
+          {
+            "name": "suic_att_rate_female_per1M",
+            "type": "number"
+          },
+          {
+            "name": "suic_att_rate_total_per1M",
+            "type": "number"
+          },
+          {
+            "name": "flag_attempts_reporting_shift_1926",
+            "type": "integer"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "demography_06_divorces_orthodox_1926_1941",
+      "path": "01_national_time_series/tables/demography_06_divorces_orthodox_1926_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 1931,
+      "rows": 16,
+      "hash": "sha256:01c11915ee6b89d62b19cbd32b766a020869a365b13806365c9502c085f819cc",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "divorces_urban",
+            "type": "integer"
+          },
+          {
+            "name": "divorces_rural",
+            "type": "integer"
+          },
+          {
+            "name": "divorces_total",
+            "type": "integer"
+          },
+          {
+            "name": "divorces_urban_per1000mar",
+            "type": "number"
+          },
+          {
+            "name": "divorces_rural_per1000mar",
+            "type": "number"
+          },
+          {
+            "name": "divorces_total_per1000mar",
+            "type": "number"
+          },
+          {
+            "name": "scope_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "demography_07_external_migration_1931_1941",
+      "path": "01_national_time_series/tables/demography_07_external_migration_1931_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 58441,
+      "rows": 456,
+      "hash": "sha256:daa9139be123c75d0272d8c8580777c90c9236d6b2140d5994ec6f8976d5a9c8",
+      "schema": {
+        "fields": [
+          {
+            "name": "flow_type",
+            "type": "string"
+          },
+          {
+            "name": "period_type",
+            "type": "string"
+          },
+          {
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "name": "destination_origin",
+            "type": "string"
+          },
+          {
+            "name": "destination_origin_bg",
+            "type": "string"
+          },
+          {
+            "name": "destination_origin_en",
+            "type": "string"
+          },
+          {
+            "name": "male",
+            "type": "integer"
+          },
+          {
+            "name": "female",
+            "type": "integer"
+          },
+          {
+            "name": "total",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "economy_01_wages_1895_1941",
+      "path": "01_national_time_series/tables/economy_01_wages_1895_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 3116,
+      "rows": 47,
+      "hash": "sha256:261dd77cbe7803647529ac3596a6ca9ef4a6dd763b720ea53c3973a962ca6dc9",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "wage_worker_leva",
+            "type": "number"
+          },
+          {
+            "name": "wage_mason_leva",
+            "type": "number"
+          },
+          {
+            "name": "wage_worker_idx1929_printed",
+            "type": "number"
+          },
+          {
+            "name": "wage_mason_idx1929_printed",
+            "type": "number"
+          },
+          {
+            "name": "wage_worker_idx1929_calc",
+            "type": "number"
+          },
+          {
+            "name": "skill_premium_mason_to_worker",
+            "type": "number"
+          },
+          {
+            "name": "flag_currency_regime",
+            "type": "integer"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "economy_02_cost_of_living_1929_1941",
+      "path": "01_national_time_series/tables/economy_02_cost_of_living_1929_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 1965,
+      "rows": 13,
+      "hash": "sha256:9145241cb85ae91bfafd2f45d4cb9c5720d7f0b4acac04dbdafc65fa297267a0",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "col_food_1908_12",
+            "type": "integer"
+          },
+          {
+            "name": "col_heat_1908_12",
+            "type": "integer"
+          },
+          {
+            "name": "col_cloth_1908_12",
+            "type": "integer"
+          },
+          {
+            "name": "col_rent_1908_12",
+            "type": "integer"
+          },
+          {
+            "name": "col_misc_1908_12",
+            "type": "integer"
+          },
+          {
+            "name": "col_total_1908_12",
+            "type": "integer"
+          },
+          {
+            "name": "col_food_1914",
+            "type": "integer"
+          },
+          {
+            "name": "col_heat_1914",
+            "type": "integer"
+          },
+          {
+            "name": "col_cloth_1914",
+            "type": "integer"
+          },
+          {
+            "name": "col_rent_1914",
+            "type": "integer"
+          },
+          {
+            "name": "col_misc_1914",
+            "type": "integer"
+          },
+          {
+            "name": "col_total_1914",
+            "type": "integer"
+          },
+          {
+            "name": "col_food_1929",
+            "type": "number"
+          },
+          {
+            "name": "col_heat_1929",
+            "type": "number"
+          },
+          {
+            "name": "col_cloth_1929",
+            "type": "number"
+          },
+          {
+            "name": "col_rent_1929",
+            "type": "number"
+          },
+          {
+            "name": "col_misc_1929",
+            "type": "number"
+          },
+          {
+            "name": "col_total_1929",
+            "type": "number"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "economy_03_crop_yields_1896_1940",
+      "path": "01_national_time_series/tables/economy_03_crop_yields_1896_1940.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 5436,
+      "rows": 41,
+      "hash": "sha256:5fda423268ff5141de868e29a656d476e0caf9b81187e402e102699b76b4be33",
+      "schema": {
+        "fields": [
+          {
+            "name": "ag_year",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "wheat_winter_kgha",
+            "type": "number"
+          },
+          {
+            "name": "wheat_spring_kgha",
+            "type": "number"
+          },
+          {
+            "name": "wheat_combined_kgha",
+            "type": "number"
+          },
+          {
+            "name": "rye_winter_kgha",
+            "type": "number"
+          },
+          {
+            "name": "rye_spring_kgha",
+            "type": "number"
+          },
+          {
+            "name": "rye_combined_kgha",
+            "type": "number"
+          },
+          {
+            "name": "maslin_winter_kgha",
+            "type": "number"
+          },
+          {
+            "name": "maslin_spring_kgha",
+            "type": "number"
+          },
+          {
+            "name": "maslin_combined_kgha",
+            "type": "number"
+          },
+          {
+            "name": "barley_winter_kgha",
+            "type": "number"
+          },
+          {
+            "name": "barley_spring_kgha",
+            "type": "number"
+          },
+          {
+            "name": "barley_combined_kgha",
+            "type": "number"
+          },
+          {
+            "name": "oats_kgha",
+            "type": "integer"
+          },
+          {
+            "name": "millet_kgha",
+            "type": "integer"
+          },
+          {
+            "name": "maize_kgha",
+            "type": "integer"
+          },
+          {
+            "name": "rice_kgha",
+            "type": "integer"
+          },
+          {
+            "name": "tobacco_kgha",
+            "type": "integer"
+          },
+          {
+            "name": "sugar_beet_kgha",
+            "type": "number"
+          },
+          {
+            "name": "sunflower_kgha",
+            "type": "number"
+          },
+          {
+            "name": "rapeseed_kgha",
+            "type": "integer"
+          },
+          {
+            "name": "cotton_seed_kgha",
+            "type": "number"
+          },
+          {
+            "name": "cotton_fiber_kgha",
+            "type": "integer"
+          },
+          {
+            "name": "wheat_primary_kgha",
+            "type": "integer"
+          },
+          {
+            "name": "flag_rice_paddy_from_1935",
+            "type": "integer"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "economy_04_consumption_1911_1940",
+      "path": "01_national_time_series/tables/economy_04_consumption_1911_1940.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 7313,
+      "rows": 25,
+      "hash": "sha256:a0a0a365bfba35fa2936abd349db9b985e56438090a49c46e0507c05d16f9265",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "salt_t_prod",
+            "type": "integer"
+          },
+          {
+            "name": "salt_t_imp",
+            "type": "integer"
+          },
+          {
+            "name": "salt_t_exp",
+            "type": "integer"
+          },
+          {
+            "name": "salt_t_cons",
+            "type": "integer"
+          },
+          {
+            "name": "tobacco_t_prod",
+            "type": "integer"
+          },
+          {
+            "name": "tobacco_t_imp",
+            "type": "integer"
+          },
+          {
+            "name": "tobacco_t_exp",
+            "type": "integer"
+          },
+          {
+            "name": "tobacco_t_cons",
+            "type": "integer"
+          },
+          {
+            "name": "wine_hl_prod",
+            "type": "integer"
+          },
+          {
+            "name": "wine_hl_imp",
+            "type": "integer"
+          },
+          {
+            "name": "wine_hl_exp",
+            "type": "integer"
+          },
+          {
+            "name": "wine_hl_cons",
+            "type": "integer"
+          },
+          {
+            "name": "rakia_hl_prod",
+            "type": "integer"
+          },
+          {
+            "name": "rakia_hl_imp",
+            "type": "integer"
+          },
+          {
+            "name": "rakia_hl_exp",
+            "type": "integer"
+          },
+          {
+            "name": "rakia_hl_cons",
+            "type": "integer"
+          },
+          {
+            "name": "wheat_rye_t_prod",
+            "type": "integer"
+          },
+          {
+            "name": "wheat_rye_t_imp",
+            "type": "integer"
+          },
+          {
+            "name": "wheat_rye_t_exp",
+            "type": "integer"
+          },
+          {
+            "name": "wheat_rye_t_cons",
+            "type": "integer"
+          },
+          {
+            "name": "maize_t_prod",
+            "type": "integer"
+          },
+          {
+            "name": "maize_t_imp",
+            "type": "integer"
+          },
+          {
+            "name": "maize_t_exp",
+            "type": "integer"
+          },
+          {
+            "name": "maize_t_cons",
+            "type": "integer"
+          },
+          {
+            "name": "beer_hl_prod",
+            "type": "integer"
+          },
+          {
+            "name": "beer_hl_local_fact",
+            "type": "integer"
+          },
+          {
+            "name": "beer_hl_imp",
+            "type": "integer"
+          },
+          {
+            "name": "beer_hl_cons",
+            "type": "integer"
+          },
+          {
+            "name": "spirit_hl_prod",
+            "type": "integer"
+          },
+          {
+            "name": "spirit_hl_local_fact",
+            "type": "integer"
+          },
+          {
+            "name": "spirit_hl_imp",
+            "type": "integer"
+          },
+          {
+            "name": "spirit_hl_cons",
+            "type": "integer"
+          },
+          {
+            "name": "sugar_t_prod",
+            "type": "integer"
+          },
+          {
+            "name": "sugar_t_local_fact",
+            "type": "integer"
+          },
+          {
+            "name": "sugar_t_imp",
+            "type": "integer"
+          },
+          {
+            "name": "sugar_t_cons",
+            "type": "integer"
+          },
+          {
+            "name": "pop_mid_total",
+            "type": "integer"
+          },
+          {
+            "name": "salt_kg_pc",
+            "type": "number"
+          },
+          {
+            "name": "tobacco_kg_pc",
+            "type": "number"
+          },
+          {
+            "name": "sugar_kg_pc",
+            "type": "number"
+          },
+          {
+            "name": "wine_L_pc",
+            "type": "number"
+          },
+          {
+            "name": "rakia_L_pc",
+            "type": "number"
+          },
+          {
+            "name": "beer_L_pc",
+            "type": "number"
+          },
+          {
+            "name": "wheat_rye_kg_pc",
+            "type": "number"
+          },
+          {
+            "name": "maize_kg_pc",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "economy_05_state_budget_1914_1941",
+      "path": "01_national_time_series/tables/economy_05_state_budget_1914_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 18460,
+      "rows": 112,
+      "hash": "sha256:27eedc6134a8655c15b4c4e73e6f4e6e82ae6f4e2f3bd2a356420eb733a9a22f",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "budget_section",
+            "type": "string"
+          },
+          {
+            "name": "ministry_code",
+            "type": "string"
+          },
+          {
+            "name": "ministry_bg",
+            "type": "string"
+          },
+          {
+            "name": "ministry_en",
+            "type": "string"
+          },
+          {
+            "name": "paid_1000_lv",
+            "type": "integer"
+          },
+          {
+            "name": "pct_of_regular",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "economy_06_foreign_trade_1891_1941",
+      "path": "01_national_time_series/tables/economy_06_foreign_trade_1891_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 5525,
+      "rows": 51,
+      "hash": "sha256:7fb6cd199035149430d02205ad66573026a478c3617b5949cfd442c16c37d50c",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "imports_tonnes",
+            "type": "integer"
+          },
+          {
+            "name": "imports_1000_lv",
+            "type": "integer"
+          },
+          {
+            "name": "imports_1000_chf",
+            "type": "integer"
+          },
+          {
+            "name": "exports_tonnes",
+            "type": "integer"
+          },
+          {
+            "name": "exports_1000_lv",
+            "type": "integer"
+          },
+          {
+            "name": "exports_1000_chf",
+            "type": "integer"
+          },
+          {
+            "name": "total_trade_1000_lv",
+            "type": "integer"
+          },
+          {
+            "name": "trade_balance_1000_lv",
+            "type": "integer"
+          },
+          {
+            "name": "exports_per_100_imports",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "economy_06b_foreign_trade_partners_1937_1941",
+      "path": "01_national_time_series/tables/economy_06b_foreign_trade_partners_1937_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 6141,
+      "rows": 70,
+      "hash": "sha256:13c19a655cc53c04bbd216751b0a195c0fc16311f8f83c94fff2af1edae2858a",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "partner_code",
+            "type": "string"
+          },
+          {
+            "name": "partner_bg",
+            "type": "string"
+          },
+          {
+            "name": "partner_en",
+            "type": "string"
+          },
+          {
+            "name": "imports_1000_lv",
+            "type": "integer"
+          },
+          {
+            "name": "imports_pct",
+            "type": "number"
+          },
+          {
+            "name": "exports_1000_lv",
+            "type": "integer"
+          },
+          {
+            "name": "exports_pct",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "economy_07_cooperatives_1938_1941",
+      "path": "01_national_time_series/tables/economy_07_cooperatives_1938_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 4127,
+      "rows": 28,
+      "hash": "sha256:d8aef1aa34146ad8ddef22476e5525576da76e4513077846212dbcfb6f9058a2",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "group_code",
+            "type": "string"
+          },
+          {
+            "name": "group_bg",
+            "type": "string"
+          },
+          {
+            "name": "group_en",
+            "type": "string"
+          },
+          {
+            "name": "cooperatives_n",
+            "type": "integer"
+          },
+          {
+            "name": "members_n",
+            "type": "integer"
+          },
+          {
+            "name": "flag_preliminary",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "economy_08_bankruptcies_protests_1927_1941",
+      "path": "01_national_time_series/tables/economy_08_bankruptcies_protests_1927_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 837,
+      "rows": 15,
+      "hash": "sha256:e13bf0aa93c918fe488fa11be689b1cdd821653ed5c5b43e659a84026766c725",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "protested_bills_n",
+            "type": "integer"
+          },
+          {
+            "name": "protested_bills_1000_lv",
+            "type": "integer"
+          },
+          {
+            "name": "bankruptcies_declared",
+            "type": "number"
+          },
+          {
+            "name": "bankruptcies_concluded",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "education_01_schools_1931_1942",
+      "path": "01_national_time_series/tables/education_01_schools_1931_1942.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 3167,
+      "rows": 33,
+      "hash": "sha256:fd0530f1340b4dacdee3209ca8791f77cec5f1adaa3af505c2506ea6cd98368b",
+      "schema": {
+        "fields": [
+          {
+            "name": "school_year",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "metric",
+            "type": "string"
+          },
+          {
+            "name": "kindergarten",
+            "type": "integer"
+          },
+          {
+            "name": "primary",
+            "type": "integer"
+          },
+          {
+            "name": "progymnasium",
+            "type": "integer"
+          },
+          {
+            "name": "gymnasium",
+            "type": "integer"
+          },
+          {
+            "name": "special",
+            "type": "integer"
+          },
+          {
+            "name": "vocational",
+            "type": "integer"
+          },
+          {
+            "name": "semi_higher",
+            "type": "integer"
+          },
+          {
+            "name": "higher",
+            "type": "integer"
+          },
+          {
+            "name": "special_needs",
+            "type": "integer"
+          },
+          {
+            "name": "total",
+            "type": "integer"
+          },
+          {
+            "name": "flag_preliminary_1941_42",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "education_01b_schools_historical_1911_1931",
+      "path": "01_national_time_series/tables/education_01b_schools_historical_1911_1931.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 2538,
+      "rows": 12,
+      "hash": "sha256:e3bbbbe45ea7dc0f499c13afc148488fae8308d000872527545251d864742838",
+      "schema": {
+        "fields": [
+          {
+            "name": "school_year",
+            "type": "string"
+          },
+          {
+            "name": "year_end",
+            "type": "integer"
+          },
+          {
+            "name": "schools_kindergarten",
+            "type": "integer"
+          },
+          {
+            "name": "schools_primary",
+            "type": "integer"
+          },
+          {
+            "name": "schools_progymnasia",
+            "type": "integer"
+          },
+          {
+            "name": "schools_gymnasia",
+            "type": "integer"
+          },
+          {
+            "name": "schools_special",
+            "type": "integer"
+          },
+          {
+            "name": "schools_vocational",
+            "type": "integer"
+          },
+          {
+            "name": "schools_semi_higher",
+            "type": "integer"
+          },
+          {
+            "name": "schools_higher",
+            "type": "integer"
+          },
+          {
+            "name": "schools_abnormal",
+            "type": "integer"
+          },
+          {
+            "name": "schools_total",
+            "type": "integer"
+          },
+          {
+            "name": "teachers_kindergarten",
+            "type": "integer"
+          },
+          {
+            "name": "teachers_primary",
+            "type": "integer"
+          },
+          {
+            "name": "teachers_progymnasia",
+            "type": "integer"
+          },
+          {
+            "name": "teachers_gymnasia",
+            "type": "integer"
+          },
+          {
+            "name": "teachers_special",
+            "type": "integer"
+          },
+          {
+            "name": "teachers_vocational",
+            "type": "integer"
+          },
+          {
+            "name": "teachers_semi_higher",
+            "type": "integer"
+          },
+          {
+            "name": "teachers_higher",
+            "type": "integer"
+          },
+          {
+            "name": "teachers_abnormal",
+            "type": "integer"
+          },
+          {
+            "name": "teachers_total",
+            "type": "integer"
+          },
+          {
+            "name": "students_kindergarten",
+            "type": "integer"
+          },
+          {
+            "name": "students_primary",
+            "type": "integer"
+          },
+          {
+            "name": "students_progymnasia",
+            "type": "integer"
+          },
+          {
+            "name": "students_gymnasia",
+            "type": "integer"
+          },
+          {
+            "name": "students_special",
+            "type": "integer"
+          },
+          {
+            "name": "students_vocational",
+            "type": "integer"
+          },
+          {
+            "name": "students_semi_higher",
+            "type": "integer"
+          },
+          {
+            "name": "students_higher",
+            "type": "integer"
+          },
+          {
+            "name": "students_abnormal",
+            "type": "integer"
+          },
+          {
+            "name": "students_total",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "education_02_sofia_university_1931_1942",
+      "path": "01_national_time_series/tables/education_02_sofia_university_1931_1942.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 16980,
+      "rows": 132,
+      "hash": "sha256:0326490df912fa32a48fa6c4e5167b6a0c63969e46198e10d8b37c88ff115186",
+      "schema": {
+        "fields": [
+          {
+            "name": "academic_year",
+            "type": "string"
+          },
+          {
+            "name": "year_end",
+            "type": "integer"
+          },
+          {
+            "name": "section",
+            "type": "string"
+          },
+          {
+            "name": "category_code",
+            "type": "string"
+          },
+          {
+            "name": "category_bg",
+            "type": "string"
+          },
+          {
+            "name": "category_en",
+            "type": "string"
+          },
+          {
+            "name": "enrolled_male",
+            "type": "number"
+          },
+          {
+            "name": "enrolled_female",
+            "type": "number"
+          },
+          {
+            "name": "enrolled_total",
+            "type": "integer"
+          },
+          {
+            "name": "graduated_male",
+            "type": "number"
+          },
+          {
+            "name": "graduated_female",
+            "type": "number"
+          },
+          {
+            "name": "graduated_total",
+            "type": "number"
+          },
+          {
+            "name": "flag_preliminary",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "health_01_public_health_1936_1941",
+      "path": "01_national_time_series/tables/health_01_public_health_1936_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 1563,
+      "rows": 6,
+      "hash": "sha256:39a12cc2ac65788c816e85ace929dae969b1016980538e28ff4a6a8194cc6d27",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "doctors_state",
+            "type": "integer"
+          },
+          {
+            "name": "doctors_municipal",
+            "type": "integer"
+          },
+          {
+            "name": "doctors_private",
+            "type": "integer"
+          },
+          {
+            "name": "doctors_total",
+            "type": "integer"
+          },
+          {
+            "name": "dentists_total",
+            "type": "integer"
+          },
+          {
+            "name": "feldshers_state",
+            "type": "integer"
+          },
+          {
+            "name": "feldshers_municipal",
+            "type": "integer"
+          },
+          {
+            "name": "feldshers_private",
+            "type": "integer"
+          },
+          {
+            "name": "feldshers_total",
+            "type": "integer"
+          },
+          {
+            "name": "midwives_state",
+            "type": "integer"
+          },
+          {
+            "name": "midwives_municipal",
+            "type": "integer"
+          },
+          {
+            "name": "midwives_private",
+            "type": "integer"
+          },
+          {
+            "name": "midwives_total",
+            "type": "integer"
+          },
+          {
+            "name": "tb_beds_total",
+            "type": "number"
+          },
+          {
+            "name": "cases_typhus",
+            "type": "integer"
+          },
+          {
+            "name": "cases_typhoid",
+            "type": "integer"
+          },
+          {
+            "name": "cases_diphtheria",
+            "type": "integer"
+          },
+          {
+            "name": "cases_scarlet_fever",
+            "type": "integer"
+          },
+          {
+            "name": "cases_dysentery",
+            "type": "integer"
+          },
+          {
+            "name": "cases_measles",
+            "type": "integer"
+          },
+          {
+            "name": "cases_whooping_cough",
+            "type": "integer"
+          },
+          {
+            "name": "cases_anthrax",
+            "type": "integer"
+          },
+          {
+            "name": "cases_8_contagious_total",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_typhus",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_typhoid",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_diphtheria",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_scarlet_fever",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_dysentery",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_measles",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_whooping_cough",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_anthrax",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_8_contagious_total",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "infra_01_transport_comms_1888_1941",
+      "path": "01_national_time_series/tables/infra_01_transport_comms_1888_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 2490,
+      "rows": 18,
+      "hash": "sha256:32bb13da9068068d569a1676f6c84a615b4494bbff890ee5619459fa0c621c28",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "rail_std_total_km",
+            "type": "number"
+          },
+          {
+            "name": "rail_std_state_km",
+            "type": "number"
+          },
+          {
+            "name": "rail_std_private_km",
+            "type": "number"
+          },
+          {
+            "name": "rail_narrow_km",
+            "type": "number"
+          },
+          {
+            "name": "post_stations",
+            "type": "number"
+          },
+          {
+            "name": "post_boxes",
+            "type": "number"
+          },
+          {
+            "name": "post_routes_km",
+            "type": "number"
+          },
+          {
+            "name": "post_dom_letters_1000",
+            "type": "number"
+          },
+          {
+            "name": "post_dom_newspapers_1000",
+            "type": "number"
+          },
+          {
+            "name": "tel_stations",
+            "type": "number"
+          },
+          {
+            "name": "tel_subscribers",
+            "type": "number"
+          },
+          {
+            "name": "tel_wire_km",
+            "type": "number"
+          },
+          {
+            "name": "tel_local_calls_1000",
+            "type": "number"
+          },
+          {
+            "name": "tg_stations",
+            "type": "number"
+          },
+          {
+            "name": "tg_dom_sent_1000",
+            "type": "number"
+          },
+          {
+            "name": "tg_intl_sent_1000",
+            "type": "number"
+          },
+          {
+            "name": "tg_intl_rec_1000",
+            "type": "number"
+          },
+          {
+            "name": "radio_revenue_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "radio_subscribers_end",
+            "type": "number"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "justice_01_crime_1921_1941",
+      "path": "01_national_time_series/tables/justice_01_crime_1921_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 12155,
+      "rows": 105,
+      "hash": "sha256:8e2aac0cdb61aa97d79e8f278838e7a5fecfa0bec646c8b0e72bca208e342a1e",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "crime_group",
+            "type": "string"
+          },
+          {
+            "name": "crimes_by_perp_year",
+            "type": "integer"
+          },
+          {
+            "name": "crimes_by_conv_year",
+            "type": "integer"
+          },
+          {
+            "name": "lag0_same_yr",
+            "type": "integer"
+          },
+          {
+            "name": "lag1_yr",
+            "type": "integer"
+          },
+          {
+            "name": "lag2_yr",
+            "type": "integer"
+          },
+          {
+            "name": "lag3_yr",
+            "type": "number"
+          },
+          {
+            "name": "lag4_yr",
+            "type": "number"
+          },
+          {
+            "name": "lag5_yr",
+            "type": "number"
+          },
+          {
+            "name": "lag6_yr",
+            "type": "number"
+          },
+          {
+            "name": "lag7_yr",
+            "type": "number"
+          },
+          {
+            "name": "lag8_yr",
+            "type": "number"
+          },
+          {
+            "name": "lag_other_yrs",
+            "type": "integer"
+          },
+          {
+            "name": "attempts",
+            "type": "integer"
+          },
+          {
+            "name": "pop_mid_total",
+            "type": "integer"
+          },
+          {
+            "name": "conv_rate_per100k",
+            "type": "number"
+          },
+          {
+            "name": "perp_rate_per100k",
+            "type": "number"
+          },
+          {
+            "name": "flag_right_censored_perp",
+            "type": "integer"
+          },
+          {
+            "name": "flag_post_1934_special_laws",
+            "type": "integer"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "justice_02_prisons_1941",
+      "path": "01_national_time_series/tables/justice_02_prisons_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 2696,
+      "rows": 24,
+      "hash": "sha256:7da5b45270c494b1da73d414a24a767f5b8d282150049b0d249d6f51809f05a6",
+      "schema": {
+        "fields": [
+          {
+            "name": "snapshot_date",
+            "type": "string"
+          },
+          {
+            "name": "prison_code",
+            "type": "string"
+          },
+          {
+            "name": "prison_bg",
+            "type": "string"
+          },
+          {
+            "name": "prison_en",
+            "type": "string"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "remand_total",
+            "type": "integer"
+          },
+          {
+            "name": "convicted_hard_labor",
+            "type": "integer"
+          },
+          {
+            "name": "convicted_reclusion",
+            "type": "integer"
+          },
+          {
+            "name": "convicted_imprisonment",
+            "type": "integer"
+          },
+          {
+            "name": "convicted_male",
+            "type": "integer"
+          },
+          {
+            "name": "convicted_female",
+            "type": "integer"
+          },
+          {
+            "name": "convicted_total",
+            "type": "integer"
+          },
+          {
+            "name": "all_male_adult",
+            "type": "integer"
+          },
+          {
+            "name": "all_male_minor",
+            "type": "integer"
+          },
+          {
+            "name": "all_female_adult",
+            "type": "integer"
+          },
+          {
+            "name": "all_female_minor",
+            "type": "integer"
+          },
+          {
+            "name": "grand_total",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "labor_01_strikes_1922_1936",
+      "path": "01_national_time_series/tables/labor_01_strikes_1922_1936.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 3288,
+      "rows": 15,
+      "hash": "sha256:bb25a2f9836e3ce61df636284a90d602b5ff5454fd6dc080dff13d4bd7b6cc2f",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "strikes_declared",
+            "type": "integer"
+          },
+          {
+            "name": "establishments_affected",
+            "type": "integer"
+          },
+          {
+            "name": "strike_days_calendar",
+            "type": "number"
+          },
+          {
+            "name": "strike_days_work",
+            "type": "number"
+          },
+          {
+            "name": "workers_in_estab",
+            "type": "integer"
+          },
+          {
+            "name": "strikers_total",
+            "type": "integer"
+          },
+          {
+            "name": "non_strikers_stopped",
+            "type": "number"
+          },
+          {
+            "name": "full_success_strikes",
+            "type": "integer"
+          },
+          {
+            "name": "full_success_estab",
+            "type": "integer"
+          },
+          {
+            "name": "full_success_strikers_start",
+            "type": "integer"
+          },
+          {
+            "name": "full_success_strikers_end",
+            "type": "number"
+          },
+          {
+            "name": "full_success_lost_days",
+            "type": "number"
+          },
+          {
+            "name": "full_success_lost_lv",
+            "type": "number"
+          },
+          {
+            "name": "partial_success_strikes",
+            "type": "integer"
+          },
+          {
+            "name": "partial_success_estab",
+            "type": "number"
+          },
+          {
+            "name": "partial_success_strikers_start",
+            "type": "integer"
+          },
+          {
+            "name": "partial_success_strikers_end",
+            "type": "number"
+          },
+          {
+            "name": "partial_success_lost_days",
+            "type": "number"
+          },
+          {
+            "name": "partial_success_lost_lv",
+            "type": "number"
+          },
+          {
+            "name": "failure_strikes",
+            "type": "integer"
+          },
+          {
+            "name": "failure_estab",
+            "type": "integer"
+          },
+          {
+            "name": "failure_strikers_start",
+            "type": "integer"
+          },
+          {
+            "name": "failure_strikers_end",
+            "type": "number"
+          },
+          {
+            "name": "failure_lost_days",
+            "type": "number"
+          },
+          {
+            "name": "failure_lost_lv",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "labor_02_work_accidents_1937_1941",
+      "path": "01_national_time_series/tables/labor_02_work_accidents_1937_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 932,
+      "rows": 9,
+      "hash": "sha256:15dd87418efd8ab4a361f3742a019557b796a9cfca2fd16c67bad24ce9e82591",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "includes_state_railways",
+            "type": "integer"
+          },
+          {
+            "name": "accidents_total",
+            "type": "integer"
+          },
+          {
+            "name": "nature_death",
+            "type": "integer"
+          },
+          {
+            "name": "nature_severe_injury",
+            "type": "integer"
+          },
+          {
+            "name": "nature_light_injury",
+            "type": "integer"
+          },
+          {
+            "name": "nature_illness",
+            "type": "integer"
+          },
+          {
+            "name": "lost_work_days",
+            "type": "integer"
+          },
+          {
+            "name": "lost_wages_lv",
+            "type": "integer"
+          },
+          {
+            "name": "outcome_death",
+            "type": "integer"
+          },
+          {
+            "name": "outcome_full_incapacity",
+            "type": "integer"
+          },
+          {
+            "name": "outcome_partial_incapacity",
+            "type": "integer"
+          },
+          {
+            "name": "outcome_full_recovery",
+            "type": "integer"
+          },
+          {
+            "name": "outcome_unspecified",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "politics_01_elections_1903_1940",
+      "path": "01_national_time_series/tables/politics_01_elections_1903_1940.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 2569,
+      "rows": 15,
+      "hash": "sha256:2a8f0206557b757932724aac502a1cc24870377543b6c962c873e4751a61b210",
+      "schema": {
+        "fields": [
+          {
+            "name": "election_date",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "assembly",
+            "type": "string"
+          },
+          {
+            "name": "deputies",
+            "type": "integer"
+          },
+          {
+            "name": "voters_urban",
+            "type": "integer"
+          },
+          {
+            "name": "voters_rural",
+            "type": "integer"
+          },
+          {
+            "name": "voters_total",
+            "type": "integer"
+          },
+          {
+            "name": "electors_urban",
+            "type": "integer"
+          },
+          {
+            "name": "electors_rural",
+            "type": "integer"
+          },
+          {
+            "name": "electors_total",
+            "type": "integer"
+          },
+          {
+            "name": "sections",
+            "type": "integer"
+          },
+          {
+            "name": "pop_urban",
+            "type": "integer"
+          },
+          {
+            "name": "pop_rural",
+            "type": "integer"
+          },
+          {
+            "name": "pop_total",
+            "type": "integer"
+          },
+          {
+            "name": "electors_per_deputy",
+            "type": "integer"
+          },
+          {
+            "name": "turnout_urban_pct",
+            "type": "number"
+          },
+          {
+            "name": "turnout_rural_pct",
+            "type": "number"
+          },
+          {
+            "name": "turnout_total_pct",
+            "type": "number"
+          },
+          {
+            "name": "pop_per_section",
+            "type": "integer"
+          },
+          {
+            "name": "electors_per_section",
+            "type": "integer"
+          },
+          {
+            "name": "flag_women_suffrage_partial",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "census_01_literacy_1910_1934",
+      "path": "02_structural_crosstabs_surveys/census_01_literacy_1910_1934.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 3490,
+      "rows": 60,
+      "hash": "sha256:add0a772a7086a8f8bd42f681e6e7f203526b2ca0eb932dd4ff84e3bea259cc1",
+      "schema": {
+        "fields": [
+          {
+            "name": "census_year",
+            "type": "integer"
+          },
+          {
+            "name": "age_scope",
+            "type": "string"
+          },
+          {
+            "name": "residence",
+            "type": "string"
+          },
+          {
+            "name": "literacy_status",
+            "type": "string"
+          },
+          {
+            "name": "sex",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "census_01b_literacy_by_nationality_1910_1926",
+      "path": "02_structural_crosstabs_surveys/census_01b_literacy_by_nationality_1910_1926.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 8331,
+      "rows": 33,
+      "hash": "sha256:66980a9bed2b4b74e5d4d67eb2907872588cad3a5ae3dbc18925773edd67f94e",
+      "schema": {
+        "fields": [
+          {
+            "name": "census_year",
+            "type": "integer"
+          },
+          {
+            "name": "nationality_code",
+            "type": "string"
+          },
+          {
+            "name": "nationality_bg",
+            "type": "string"
+          },
+          {
+            "name": "nationality_en",
+            "type": "string"
+          },
+          {
+            "name": "literate_urban_total",
+            "type": "integer"
+          },
+          {
+            "name": "literate_urban_male",
+            "type": "integer"
+          },
+          {
+            "name": "literate_urban_female",
+            "type": "integer"
+          },
+          {
+            "name": "literate_rural_total",
+            "type": "integer"
+          },
+          {
+            "name": "literate_rural_male",
+            "type": "integer"
+          },
+          {
+            "name": "literate_rural_female",
+            "type": "integer"
+          },
+          {
+            "name": "literate_total",
+            "type": "integer"
+          },
+          {
+            "name": "literate_male",
+            "type": "integer"
+          },
+          {
+            "name": "literate_female",
+            "type": "integer"
+          },
+          {
+            "name": "pct_literate_urban_male",
+            "type": "number"
+          },
+          {
+            "name": "pct_literate_urban_female",
+            "type": "number"
+          },
+          {
+            "name": "pct_literate_urban_total",
+            "type": "number"
+          },
+          {
+            "name": "pct_literate_rural_male",
+            "type": "number"
+          },
+          {
+            "name": "pct_literate_rural_female",
+            "type": "number"
+          },
+          {
+            "name": "pct_literate_rural_total",
+            "type": "number"
+          },
+          {
+            "name": "pct_literate_male",
+            "type": "number"
+          },
+          {
+            "name": "pct_literate_female",
+            "type": "number"
+          },
+          {
+            "name": "pct_literate_total",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "census_02_ethnicity_religion_1887_1926",
+      "path": "02_structural_crosstabs_surveys/census_02_ethnicity_religion_1887_1926.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 12444,
+      "rows": 100,
+      "hash": "sha256:aaf279dab658ba1a21e1d1b130c9340fe7f4569ad1dfb06692b61005efd5cdb0",
+      "schema": {
+        "fields": [
+          {
+            "name": "census_year",
+            "type": "integer"
+          },
+          {
+            "name": "classification",
+            "type": "string"
+          },
+          {
+            "name": "category_code",
+            "type": "string"
+          },
+          {
+            "name": "category_bg",
+            "type": "string"
+          },
+          {
+            "name": "category_en",
+            "type": "string"
+          },
+          {
+            "name": "urban",
+            "type": "number"
+          },
+          {
+            "name": "rural",
+            "type": "number"
+          },
+          {
+            "name": "male",
+            "type": "integer"
+          },
+          {
+            "name": "female",
+            "type": "integer"
+          },
+          {
+            "name": "total",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "census_03_age_urbanization_1880_1934",
+      "path": "02_structural_crosstabs_surveys/census_03_age_urbanization_1880_1934.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 8205,
+      "rows": 90,
+      "hash": "sha256:d9cbf8f1572da3efa8fc0ad34468a7193d569d563fcd6b7aa6de6095cbc3ea9c",
+      "schema": {
+        "fields": [
+          {
+            "name": "census_year",
+            "type": "integer"
+          },
+          {
+            "name": "section",
+            "type": "string"
+          },
+          {
+            "name": "category_code",
+            "type": "string"
+          },
+          {
+            "name": "scope_note",
+            "type": "string"
+          },
+          {
+            "name": "urban_male",
+            "type": "number"
+          },
+          {
+            "name": "urban_female",
+            "type": "number"
+          },
+          {
+            "name": "urban_total",
+            "type": "number"
+          },
+          {
+            "name": "rural_male",
+            "type": "number"
+          },
+          {
+            "name": "rural_female",
+            "type": "number"
+          },
+          {
+            "name": "rural_total",
+            "type": "number"
+          },
+          {
+            "name": "male_total",
+            "type": "integer"
+          },
+          {
+            "name": "female_total",
+            "type": "integer"
+          },
+          {
+            "name": "grand_total",
+            "type": "integer"
+          },
+          {
+            "name": "urban_pct",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "culture_01_radio_subscribers_class_1941",
+      "path": "02_structural_crosstabs_surveys/culture_01_radio_subscribers_class_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 10549,
+      "rows": 108,
+      "hash": "sha256:c1db11c9e6e89b08ff53ec4a310a6d7361cfc2b66581e663d3e9f365c92e4a1c",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "city_code",
+            "type": "string"
+          },
+          {
+            "name": "city_bg",
+            "type": "string"
+          },
+          {
+            "name": "city_en",
+            "type": "string"
+          },
+          {
+            "name": "social_class",
+            "type": "string"
+          },
+          {
+            "name": "social_class_bg",
+            "type": "string"
+          },
+          {
+            "name": "social_class_en",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "demography_01_suicides_cause_residence_1941",
+      "path": "02_structural_crosstabs_surveys/demography_01_suicides_cause_residence_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 10295,
+      "rows": 156,
+      "hash": "sha256:dc06cdbbf7f5c9aeedae8aa8ad21a7022fbf8c11ae0b6b8bfdfd2bc6348113e1",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "residence",
+            "type": "string"
+          },
+          {
+            "name": "outcome",
+            "type": "string"
+          },
+          {
+            "name": "sex",
+            "type": "string"
+          },
+          {
+            "name": "cause",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "demography_02_suicides_cause_marital_1941",
+      "path": "02_structural_crosstabs_surveys/demography_02_suicides_cause_marital_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 13427,
+      "rows": 208,
+      "hash": "sha256:85fc2fd1266e495e24156b3ac2129e669d681e53d3531c8e425656e6fc0325bf",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "outcome",
+            "type": "string"
+          },
+          {
+            "name": "sex",
+            "type": "string"
+          },
+          {
+            "name": "cause",
+            "type": "string"
+          },
+          {
+            "name": "marital_status",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "economy_01_land_inequality_farms_1934",
+      "path": "02_structural_crosstabs_surveys/economy_01_land_inequality_farms_1934.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 3848,
+      "rows": 32,
+      "hash": "sha256:c1af1b219b1a9142749e04e5e14a556b009232d3145747ebe950ab28509728cf",
+      "schema": {
+        "fields": [
+          {
+            "name": "census_year",
+            "type": "integer"
+          },
+          {
+            "name": "residence",
+            "type": "string"
+          },
+          {
+            "name": "size_bracket",
+            "type": "string"
+          },
+          {
+            "name": "size_bg",
+            "type": "string"
+          },
+          {
+            "name": "size_en",
+            "type": "string"
+          },
+          {
+            "name": "farms_n",
+            "type": "integer"
+          },
+          {
+            "name": "parcels_n",
+            "type": "integer"
+          },
+          {
+            "name": "avg_parcels_per_farm",
+            "type": "number"
+          },
+          {
+            "name": "total_area_dca",
+            "type": "number"
+          },
+          {
+            "name": "cultivated_area_dca",
+            "type": "number"
+          },
+          {
+            "name": "avg_area_dca_per_farm",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "households_01_size_by_class_1934",
+      "path": "02_structural_crosstabs_surveys/households_01_size_by_class_1934.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 24863,
+      "rows": 451,
+      "hash": "sha256:5f40b2983c087c2883bda84288f458d5120e0f5c63291ee70b61d2ce69759513",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "sector",
+            "type": "string"
+          },
+          {
+            "name": "class_position",
+            "type": "string"
+          },
+          {
+            "name": "hh_size",
+            "type": "string"
+          },
+          {
+            "name": "hh_size_code",
+            "type": "integer"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "households_02_children_by_class_1934",
+      "path": "02_structural_crosstabs_surveys/households_02_children_by_class_1934.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 15468,
+      "rows": 287,
+      "hash": "sha256:a25538a3dce64ebab9348f071d1f727c1df777b39968426451e9aaf04b883c81",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "sector",
+            "type": "string"
+          },
+          {
+            "name": "class_position",
+            "type": "string"
+          },
+          {
+            "name": "children_under14",
+            "type": "string"
+          },
+          {
+            "name": "children_code",
+            "type": "integer"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "households_03_budgets_by_class_1927_1928",
+      "path": "02_structural_crosstabs_surveys/households_03_budgets_by_class_1927_1928.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 339868,
+      "rows": 1056,
+      "hash": "sha256:f64e4bef5ba7efe30f187c99586342416e5b74f244aed9ac566a3d67e4a243ae",
+      "schema": {
+        "fields": [
+          {
+            "name": "survey_period",
+            "type": "string"
+          },
+          {
+            "name": "social_group",
+            "type": "string"
+          },
+          {
+            "name": "social_group_bg",
+            "type": "string"
+          },
+          {
+            "name": "social_group_en",
+            "type": "string"
+          },
+          {
+            "name": "income_bracket",
+            "type": "string"
+          },
+          {
+            "name": "income_bracket_bg",
+            "type": "string"
+          },
+          {
+            "name": "income_bracket_en",
+            "type": "string"
+          },
+          {
+            "name": "n_households",
+            "type": "integer"
+          },
+          {
+            "name": "budget_side",
+            "type": "string"
+          },
+          {
+            "name": "item_type",
+            "type": "string"
+          },
+          {
+            "name": "item_code",
+            "type": "string"
+          },
+          {
+            "name": "item_label_bg",
+            "type": "string"
+          },
+          {
+            "name": "item_label_en",
+            "type": "string"
+          },
+          {
+            "name": "avg_per_household_lv",
+            "type": "integer"
+          },
+          {
+            "name": "pct_of_total_calc",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "housing_01_buildings_1910_1934",
+      "path": "02_structural_crosstabs_surveys/housing_01_buildings_1910_1934.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 12236,
+      "rows": 72,
+      "hash": "sha256:ed762c084af3805c0ccd1ec95b86537e66098415a5639b2bc59ebfcc16650965",
+      "schema": {
+        "fields": [
+          {
+            "name": "census_year",
+            "type": "integer"
+          },
+          {
+            "name": "usage_group",
+            "type": "string"
+          },
+          {
+            "name": "building_type",
+            "type": "string"
+          },
+          {
+            "name": "type_bg",
+            "type": "string"
+          },
+          {
+            "name": "type_en",
+            "type": "string"
+          },
+          {
+            "name": "residence",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "justice_01_convicted_occupation_1941",
+      "path": "02_structural_crosstabs_surveys/justice_01_convicted_occupation_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 13948,
+      "rows": 180,
+      "hash": "sha256:73ebc6a5854d41ce7ba9a73030074bf59c6b0ad52bece3cb4d2ed70015109ee3",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "sex",
+            "type": "string"
+          },
+          {
+            "name": "law_type",
+            "type": "string"
+          },
+          {
+            "name": "crime_group",
+            "type": "string"
+          },
+          {
+            "name": "occupation",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "justice_02_convicted_nationality_1941",
+      "path": "02_structural_crosstabs_surveys/justice_02_convicted_nationality_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 6075,
+      "rows": 96,
+      "hash": "sha256:f3ec4846ae5a2b3e1df58ecd5a53c2a82bbe88d1d78a04307949d7fc6d73dfc1",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "sex",
+            "type": "string"
+          },
+          {
+            "name": "law_type",
+            "type": "string"
+          },
+          {
+            "name": "crime_group",
+            "type": "string"
+          },
+          {
+            "name": "nationality",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "justice_03_convicted_recidivism_1941",
+      "path": "02_structural_crosstabs_surveys/justice_03_convicted_recidivism_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 924,
+      "rows": 12,
+      "hash": "sha256:27df6a5243e9f2048ce4ee8c9c31b06e1989644267b2d7b8803ece6445ae3f02",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "sex",
+            "type": "string"
+          },
+          {
+            "name": "law_type",
+            "type": "string"
+          },
+          {
+            "name": "crime_group",
+            "type": "string"
+          },
+          {
+            "name": "total_convicted",
+            "type": "integer"
+          },
+          {
+            "name": "general_crime_convicted",
+            "type": "integer"
+          },
+          {
+            "name": "recidivists",
+            "type": "integer"
+          },
+          {
+            "name": "recidivism_pct",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "labor_01_artisans_census_1936",
+      "path": "02_structural_crosstabs_surveys/labor_01_artisans_census_1936.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 2695,
+      "rows": 26,
+      "hash": "sha256:955b3c1fa97f82b8bf4ecbb1e7b4b298818429f42bfd9df0f6087bfd315172f3",
+      "schema": {
+        "fields": [
+          {
+            "name": "census_date",
+            "type": "string"
+          },
+          {
+            "name": "dimension",
+            "type": "string"
+          },
+          {
+            "name": "category_code",
+            "type": "string"
+          },
+          {
+            "name": "category_bg",
+            "type": "string"
+          },
+          {
+            "name": "category_en",
+            "type": "string"
+          },
+          {
+            "name": "sex",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "labor_02_private_employees_1936",
+      "path": "02_structural_crosstabs_surveys/labor_02_private_employees_1936.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 27115,
+      "rows": 140,
+      "hash": "sha256:bc23d7bc5294f157136cfece690e608206f54a2f2ed8c6ed8bcda6d4b3a65c1f",
+      "schema": {
+        "fields": [
+          {
+            "name": "census_date",
+            "type": "string"
+          },
+          {
+            "name": "role_code",
+            "type": "string"
+          },
+          {
+            "name": "role_bg",
+            "type": "string"
+          },
+          {
+            "name": "role_en",
+            "type": "string"
+          },
+          {
+            "name": "education_code",
+            "type": "string"
+          },
+          {
+            "name": "education_bg",
+            "type": "string"
+          },
+          {
+            "name": "education_en",
+            "type": "string"
+          },
+          {
+            "name": "sex",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "politics_01_parliament_elite_1939_1940",
+      "path": "02_structural_crosstabs_surveys/politics_01_parliament_elite_1939_1940.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 25617,
+      "rows": 364,
+      "hash": "sha256:aa8e5d73e6dd8a8866cd2909b192a7e07f416c3e8e1b200099258c37ebbf8137",
+      "schema": {
+        "fields": [
+          {
+            "name": "election_year",
+            "type": "string"
+          },
+          {
+            "name": "dimension",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "politics_02_parliament_elites_1899_1931",
+      "path": "02_structural_crosstabs_surveys/politics_02_parliament_elites_1899_1931.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 60044,
+      "rows": 882,
+      "hash": "sha256:c4ab37d76dc2b94d419a3c583c474520c07ab7faf0599a8670c9ee56b7eee12f",
+      "schema": {
+        "fields": [
+          {
+            "name": "assembly",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "dimension",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "name": "assembly_total",
+            "type": "integer"
+          },
+          {
+            "name": "share_pct",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "politics_03_parliament_elites_harmonized_1899_1940",
+      "path": "02_structural_crosstabs_surveys/politics_03_parliament_elites_harmonized_1899_1940.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 1170,
+      "rows": 16,
+      "hash": "sha256:1480e04ffbabdeebee20daa587840e3809c469ca089b86d25d8a2cbb3abb86ec",
+      "schema": {
+        "fields": [
+          {
+            "name": "assembly",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "deputies_total",
+            "type": "integer"
+          },
+          {
+            "name": "farmers_n",
+            "type": "integer"
+          },
+          {
+            "name": "farmers_pct",
+            "type": "number"
+          },
+          {
+            "name": "lawyers_n",
+            "type": "integer"
+          },
+          {
+            "name": "lawyers_pct",
+            "type": "number"
+          },
+          {
+            "name": "university_completed_n",
+            "type": "integer"
+          },
+          {
+            "name": "university_completed_pct",
+            "type": "number"
+          },
+          {
+            "name": "primary_only_n",
+            "type": "integer"
+          },
+          {
+            "name": "primary_only_pct",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "culture_01_chitalishta_by_region_1939_1941",
+      "path": "03_subnational_regions/culture_01_chitalishta_by_region_1939_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 4336,
+      "rows": 28,
+      "hash": "sha256:f5927bb8d36c1916e157f91a03acfb96b08b79bd5a64b9003be3342b607dec13",
+      "schema": {
+        "fields": [
+          {
+            "name": "admin_system",
+            "type": "string"
+          },
+          {
+            "name": "ethnicity_type",
+            "type": "string"
+          },
+          {
+            "name": "region_code",
+            "type": "string"
+          },
+          {
+            "name": "region_bg",
+            "type": "string"
+          },
+          {
+            "name": "region_en",
+            "type": "string"
+          },
+          {
+            "name": "residence",
+            "type": "string"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "founded_pre1870",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1871_1880",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1881_1890",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1891_1900",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1901_1905",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1906_1910",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1911_1915",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1916_1920",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1921_1925",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1926_1930",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1931_1935",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1936_1940",
+            "type": "integer"
+          },
+          {
+            "name": "founded_1941",
+            "type": "integer"
+          },
+          {
+            "name": "founded_total",
+            "type": "integer"
+          },
+          {
+            "name": "active_1939",
+            "type": "integer"
+          },
+          {
+            "name": "active_1940",
+            "type": "integer"
+          },
+          {
+            "name": "active_1941",
+            "type": "integer"
+          },
+          {
+            "name": "stagnant_1939",
+            "type": "integer"
+          },
+          {
+            "name": "stagnant_1940",
+            "type": "integer"
+          },
+          {
+            "name": "stagnant_1941",
+            "type": "integer"
+          },
+          {
+            "name": "ceased_1939",
+            "type": "integer"
+          },
+          {
+            "name": "ceased_1940",
+            "type": "integer"
+          },
+          {
+            "name": "ceased_1941",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "culture_02_cinemas_by_region_1939_1941",
+      "path": "03_subnational_regions/culture_02_cinemas_by_region_1939_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 3050,
+      "rows": 21,
+      "hash": "sha256:fba858500d2690953f44c4ce065b2a918cf8a1f18ba4d2df0f0b00fef1356523",
+      "schema": {
+        "fields": [
+          {
+            "name": "admin_system",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "residence",
+            "type": "string"
+          },
+          {
+            "name": "region_code",
+            "type": "string"
+          },
+          {
+            "name": "region_bg",
+            "type": "string"
+          },
+          {
+            "name": "region_en",
+            "type": "string"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "own_private",
+            "type": "integer"
+          },
+          {
+            "name": "own_chitalishte",
+            "type": "integer"
+          },
+          {
+            "name": "own_society",
+            "type": "integer"
+          },
+          {
+            "name": "own_state_muni",
+            "type": "integer"
+          },
+          {
+            "name": "cinemas_total",
+            "type": "integer"
+          },
+          {
+            "name": "days_le100",
+            "type": "integer"
+          },
+          {
+            "name": "days_101_200",
+            "type": "integer"
+          },
+          {
+            "name": "days_201_300",
+            "type": "integer"
+          },
+          {
+            "name": "days_301_365",
+            "type": "integer"
+          },
+          {
+            "name": "total_work_days",
+            "type": "integer"
+          },
+          {
+            "name": "films_silent",
+            "type": "integer"
+          },
+          {
+            "name": "films_sound",
+            "type": "integer"
+          },
+          {
+            "name": "films_total",
+            "type": "integer"
+          },
+          {
+            "name": "film_length_1000m",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "oblasti_01_vital_stats_harmonized_1909_1941",
+      "path": "03_subnational_regions/oblasti_01_vital_stats_harmonized_1909_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 3377,
+      "rows": 22,
+      "hash": "sha256:6aade62d98d7513457af3b158c7c687b8e07c229d6cceab7b0dfd8aca84acc76",
+      "schema": {
+        "fields": [
+          {
+            "name": "admin_system",
+            "type": "string"
+          },
+          {
+            "name": "region_code",
+            "type": "string"
+          },
+          {
+            "name": "region_bg",
+            "type": "string"
+          },
+          {
+            "name": "region_en",
+            "type": "string"
+          },
+          {
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "name": "period_midyear",
+            "type": "integer"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "marriages_urban",
+            "type": "integer"
+          },
+          {
+            "name": "marriages_rural",
+            "type": "integer"
+          },
+          {
+            "name": "marriages_total",
+            "type": "integer"
+          },
+          {
+            "name": "births_total",
+            "type": "integer"
+          },
+          {
+            "name": "birth_rate_per_1000",
+            "type": "number"
+          },
+          {
+            "name": "deaths_male",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_female",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_total",
+            "type": "integer"
+          },
+          {
+            "name": "death_rate_per_1000",
+            "type": "number"
+          },
+          {
+            "name": "natural_increase",
+            "type": "integer"
+          },
+          {
+            "name": "natural_increase_rate_calc",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "oblasti_02_health_elections_crime_1939_1941",
+      "path": "03_subnational_regions/oblasti_02_health_elections_crime_1939_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 2465,
+      "rows": 8,
+      "hash": "sha256:0f381578ffc2c7ba853336ca3b8a20c78c400c244a22286ce734f5644d8fb462",
+      "schema": {
+        "fields": [
+          {
+            "name": "admin_system",
+            "type": "string"
+          },
+          {
+            "name": "region_code",
+            "type": "string"
+          },
+          {
+            "name": "region_bg",
+            "type": "string"
+          },
+          {
+            "name": "region_en",
+            "type": "string"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "towns_1934",
+            "type": "number"
+          },
+          {
+            "name": "villages_1934",
+            "type": "number"
+          },
+          {
+            "name": "doctors_1941",
+            "type": "number"
+          },
+          {
+            "name": "dentists_1941",
+            "type": "number"
+          },
+          {
+            "name": "feldshers_1941",
+            "type": "number"
+          },
+          {
+            "name": "midwives_1941",
+            "type": "number"
+          },
+          {
+            "name": "elec_1940_candidates",
+            "type": "number"
+          },
+          {
+            "name": "elec_1940_elected",
+            "type": "number"
+          },
+          {
+            "name": "elec_1940_voters",
+            "type": "number"
+          },
+          {
+            "name": "elec_1940_electorate",
+            "type": "number"
+          },
+          {
+            "name": "elec_1940_turnout_pct",
+            "type": "number"
+          },
+          {
+            "name": "crimes_1941",
+            "type": "integer"
+          },
+          {
+            "name": "convicted_1941",
+            "type": "integer"
+          },
+          {
+            "name": "crimes_avg_1937_1940",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "oblasti_03_population_taxes_divorces_1926_1941",
+      "path": "03_subnational_regions/oblasti_03_population_taxes_divorces_1926_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 5051,
+      "rows": 8,
+      "hash": "sha256:0fef8d0943a061b4efbc9aaa598820e6525f14d6b545f247e73a812773005f00",
+      "schema": {
+        "fields": [
+          {
+            "name": "admin_system",
+            "type": "string"
+          },
+          {
+            "name": "region_code",
+            "type": "string"
+          },
+          {
+            "name": "region_bg",
+            "type": "string"
+          },
+          {
+            "name": "region_en",
+            "type": "string"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "area_km2",
+            "type": "number"
+          },
+          {
+            "name": "localities_1934",
+            "type": "number"
+          },
+          {
+            "name": "pop_1934_male",
+            "type": "number"
+          },
+          {
+            "name": "pop_1934_female",
+            "type": "number"
+          },
+          {
+            "name": "pop_1934_total",
+            "type": "number"
+          },
+          {
+            "name": "pop_1926_total",
+            "type": "number"
+          },
+          {
+            "name": "density_1934_per_km2",
+            "type": "number"
+          },
+          {
+            "name": "density_1926_per_km2",
+            "type": "number"
+          },
+          {
+            "name": "pop_growth_1926_1934_pct",
+            "type": "number"
+          },
+          {
+            "name": "doctors_1941",
+            "type": "number"
+          },
+          {
+            "name": "dentists_1941",
+            "type": "number"
+          },
+          {
+            "name": "feldshers_1941",
+            "type": "number"
+          },
+          {
+            "name": "midwives_1941",
+            "type": "number"
+          },
+          {
+            "name": "med_stations_doctor_1941",
+            "type": "integer"
+          },
+          {
+            "name": "med_stations_feldsher_1941",
+            "type": "integer"
+          },
+          {
+            "name": "pharmacies_total_1941",
+            "type": "integer"
+          },
+          {
+            "name": "drogueries_1941",
+            "type": "integer"
+          },
+          {
+            "name": "divorces_1925_28_avg",
+            "type": "number"
+          },
+          {
+            "name": "divorces_1933_36_avg",
+            "type": "number"
+          },
+          {
+            "name": "divorces_1941",
+            "type": "integer"
+          },
+          {
+            "name": "divorces_1933_36_per_100k",
+            "type": "number"
+          },
+          {
+            "name": "divorces_1933_36_per_1000mar",
+            "type": "number"
+          },
+          {
+            "name": "turnover_tax_1940_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "turnover_tax_1941_1000lv",
+            "type": "number"
+          },
+          {
+            "name": "patente_artisans_n_1940",
+            "type": "number"
+          },
+          {
+            "name": "patente_libprof_n_1940",
+            "type": "number"
+          },
+          {
+            "name": "elec_1940_turnout_pct",
+            "type": "number"
+          },
+          {
+            "name": "crimes_1941",
+            "type": "integer"
+          },
+          {
+            "name": "convicted_1941",
+            "type": "integer"
+          },
+          {
+            "name": "chitalishta_active_1940",
+            "type": "integer"
+          },
+          {
+            "name": "chitalishta_active_1941",
+            "type": "integer"
+          },
+          {
+            "name": "cinemas_1941",
+            "type": "integer"
+          },
+          {
+            "name": "doctors_per_10k_pop",
+            "type": "number"
+          },
+          {
+            "name": "dentists_per_10k_pop",
+            "type": "number"
+          },
+          {
+            "name": "pharmacies_per_100k_pop",
+            "type": "number"
+          },
+          {
+            "name": "turnover_tax_1940_lv_pc",
+            "type": "number"
+          },
+          {
+            "name": "libprof_per_10k_pop_1940",
+            "type": "number"
+          },
+          {
+            "name": "crimes_1941_per_100k_pop",
+            "type": "number"
+          },
+          {
+            "name": "chitalishta_1940_per_100k_pop",
+            "type": "number"
+          },
+          {
+            "name": "cinemas_1941_per_100k_pop",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "oblasti_04_taxes_panel_1937_1941",
+      "path": "03_subnational_regions/oblasti_04_taxes_panel_1937_1941.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 6027,
+      "rows": 41,
+      "hash": "sha256:b245052628a482325703e14edd004a561bd4762f40b53d3a403996b15770b03a",
+      "schema": {
+        "fields": [
+          {
+            "name": "admin_system",
+            "type": "string"
+          },
+          {
+            "name": "region_code",
+            "type": "string"
+          },
+          {
+            "name": "region_bg",
+            "type": "string"
+          },
+          {
+            "name": "region_en",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "is_subregion_city",
+            "type": "integer"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "turnover_general_taxpayers",
+            "type": "integer"
+          },
+          {
+            "name": "turnover_general_1000lv",
+            "type": "integer"
+          },
+          {
+            "name": "turnover_special_taxpayers",
+            "type": "integer"
+          },
+          {
+            "name": "turnover_special_1000lv",
+            "type": "integer"
+          },
+          {
+            "name": "turnover_total_taxpayers",
+            "type": "integer"
+          },
+          {
+            "name": "turnover_total_1000lv",
+            "type": "integer"
+          },
+          {
+            "name": "patente_artisans_taxpayers",
+            "type": "integer"
+          },
+          {
+            "name": "patente_artisans_1000lv",
+            "type": "integer"
+          },
+          {
+            "name": "patente_libprof_taxpayers",
+            "type": "integer"
+          },
+          {
+            "name": "patente_libprof_1000lv",
+            "type": "integer"
+          },
+          {
+            "name": "turnover_lv_per_capita_1934pop",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "okruzi_01_population_density_1920_1926",
+      "path": "03_subnational_regions/okruzi_01_population_density_1920_1926.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 2038,
+      "rows": 16,
+      "hash": "sha256:03c13080648db43c416a2919f0d1a18214c3d39c4ee1285abac9d1156d93ffc1",
+      "schema": {
+        "fields": [
+          {
+            "name": "admin_system",
+            "type": "string"
+          },
+          {
+            "name": "region_code",
+            "type": "string"
+          },
+          {
+            "name": "region_bg",
+            "type": "string"
+          },
+          {
+            "name": "region_en",
+            "type": "string"
+          },
+          {
+            "name": "area_km2",
+            "type": "number"
+          },
+          {
+            "name": "pop_1926_male",
+            "type": "integer"
+          },
+          {
+            "name": "pop_1926_female",
+            "type": "integer"
+          },
+          {
+            "name": "pop_1926_total",
+            "type": "integer"
+          },
+          {
+            "name": "pop_1920_total",
+            "type": "integer"
+          },
+          {
+            "name": "density_1926_per_km2",
+            "type": "number"
+          },
+          {
+            "name": "density_1920_per_km2",
+            "type": "number"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "okruzi_02_vital_stats_1909_1928",
+      "path": "03_subnational_regions/okruzi_02_vital_stats_1909_1928.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 6617,
+      "rows": 43,
+      "hash": "sha256:1e1824d59a1855540e8cea8b7e21a8e28efecdc4b58e9973b8e566eb2bfab250",
+      "schema": {
+        "fields": [
+          {
+            "name": "admin_system",
+            "type": "string"
+          },
+          {
+            "name": "region_code",
+            "type": "string"
+          },
+          {
+            "name": "region_bg",
+            "type": "string"
+          },
+          {
+            "name": "region_en",
+            "type": "string"
+          },
+          {
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "name": "period_midyear",
+            "type": "integer"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "marriages_urban_avg",
+            "type": "integer"
+          },
+          {
+            "name": "marriages_rural_avg",
+            "type": "integer"
+          },
+          {
+            "name": "marriages_total_avg",
+            "type": "integer"
+          },
+          {
+            "name": "births_total_avg",
+            "type": "integer"
+          },
+          {
+            "name": "birth_rate_per_1000",
+            "type": "number"
+          },
+          {
+            "name": "deaths_male_avg",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_female_avg",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_total_avg",
+            "type": "integer"
+          },
+          {
+            "name": "death_rate_per_1000",
+            "type": "number"
+          },
+          {
+            "name": "natural_increase_avg",
+            "type": "integer"
+          },
+          {
+            "name": "natural_increase_rate_calc",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "okruzi_03_socioeconomic_profile_1926_1930",
+      "path": "03_subnational_regions/okruzi_03_socioeconomic_profile_1926_1930.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 8670,
+      "rows": 16,
+      "hash": "sha256:518436a9d0ae70880055a3266a56c875be8129a92a1a17dc1a00c74a68d30982",
+      "schema": {
+        "fields": [
+          {
+            "name": "admin_system",
+            "type": "string"
+          },
+          {
+            "name": "region_code",
+            "type": "string"
+          },
+          {
+            "name": "region_bg",
+            "type": "string"
+          },
+          {
+            "name": "region_en",
+            "type": "string"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "area_km2",
+            "type": "number"
+          },
+          {
+            "name": "pop_1920_total",
+            "type": "integer"
+          },
+          {
+            "name": "pop_1926_total",
+            "type": "integer"
+          },
+          {
+            "name": "density_1926_per_km2",
+            "type": "number"
+          },
+          {
+            "name": "pop_growth_1920_1926_pct",
+            "type": "number"
+          },
+          {
+            "name": "orthodox_pop_1926_urban",
+            "type": "integer"
+          },
+          {
+            "name": "orthodox_pop_1926_rural",
+            "type": "integer"
+          },
+          {
+            "name": "orthodox_pop_1926_total",
+            "type": "integer"
+          },
+          {
+            "name": "orthodox_share_of_pop_pct",
+            "type": "number"
+          },
+          {
+            "name": "orthodox_urban_pct_1926",
+            "type": "number"
+          },
+          {
+            "name": "birth_rate_1925_28",
+            "type": "number"
+          },
+          {
+            "name": "death_rate_1925_28",
+            "type": "number"
+          },
+          {
+            "name": "nat_increase_rate_1925_28",
+            "type": "number"
+          },
+          {
+            "name": "divorces_1925_28_avg",
+            "type": "integer"
+          },
+          {
+            "name": "divorces_1929",
+            "type": "integer"
+          },
+          {
+            "name": "divorces_1925_28_per_100k",
+            "type": "number"
+          },
+          {
+            "name": "divorces_1925_28_per_1000mar",
+            "type": "number"
+          },
+          {
+            "name": "farms_1926_n",
+            "type": "integer"
+          },
+          {
+            "name": "farms_area_1926_dca",
+            "type": "number"
+          },
+          {
+            "name": "avg_farm_size_1926_dca",
+            "type": "number"
+          },
+          {
+            "name": "agr_workers_1926_total",
+            "type": "integer"
+          },
+          {
+            "name": "agr_workers_pct_pop_1926",
+            "type": "number"
+          },
+          {
+            "name": "encouraged_factories_1930",
+            "type": "number"
+          },
+          {
+            "name": "factories_per_100k_pop",
+            "type": "number"
+          },
+          {
+            "name": "dept_rev_reg_1929_30_lv",
+            "type": "integer"
+          },
+          {
+            "name": "dept_rev_total_1929_30_lv",
+            "type": "integer"
+          },
+          {
+            "name": "dept_exp_total_1929_30_lv",
+            "type": "integer"
+          },
+          {
+            "name": "dept_rev_lv_per_capita",
+            "type": "number"
+          },
+          {
+            "name": "chitalishta_active_1928",
+            "type": "integer"
+          },
+          {
+            "name": "chitalishta_members_1928",
+            "type": "integer"
+          },
+          {
+            "name": "chitalishta_active_1929",
+            "type": "integer"
+          },
+          {
+            "name": "chitalishta_members_1929",
+            "type": "integer"
+          },
+          {
+            "name": "chitalishta_members_per_1000_1929",
+            "type": "number"
+          },
+          {
+            "name": "crimes_1911",
+            "type": "number"
+          },
+          {
+            "name": "crimes_1927",
+            "type": "integer"
+          },
+          {
+            "name": "crimes_1928",
+            "type": "integer"
+          },
+          {
+            "name": "convicted_1928",
+            "type": "integer"
+          },
+          {
+            "name": "crimes_1928_per_100k_pop",
+            "type": "number"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "region_crosswalk_okruzi_to_oblasti",
+      "path": "03_subnational_regions/region_crosswalk_okruzi_to_oblasti.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 4826,
+      "rows": 19,
+      "hash": "sha256:10a844e3d5ead326a2018c270f8d2abe6dfadf43517c6568b7e45ce8cf4fa992",
+      "schema": {
+        "fields": [
+          {
+            "name": "okrug_code_pre1934",
+            "type": "string"
+          },
+          {
+            "name": "okrug_bg",
+            "type": "string"
+          },
+          {
+            "name": "okrug_en",
+            "type": "string"
+          },
+          {
+            "name": "oblast_code_1934_1940",
+            "type": "string"
+          },
+          {
+            "name": "oblast_bg_note",
+            "type": "string"
+          },
+          {
+            "name": "oblast_en_note",
+            "type": "string"
+          },
+          {
+            "name": "oblast_code_1941_1942",
+            "type": "string"
+          },
+          {
+            "name": "mapping_type",
+            "type": "string"
+          },
+          {
+            "name": "flag_includes_wwii_territories",
+            "type": "integer"
+          },
+          {
+            "name": "harmonization_note",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "intl_01_vital_stats_41_countries_1935_1939",
+      "path": "04_international_context/intl_01_vital_stats_41_countries_1935_1939.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 25957,
+      "rows": 123,
+      "hash": "sha256:ad0b241b48091f4e68efb494ca7b89596225213f2f4c2b362ec4c7f3c09830a2",
+      "schema": {
+        "fields": [
+          {
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "name": "country_code_iso3",
+            "type": "string"
+          },
+          {
+            "name": "country_bg",
+            "type": "string"
+          },
+          {
+            "name": "country_en",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "pop_midyear",
+            "type": "integer"
+          },
+          {
+            "name": "marriages",
+            "type": "number"
+          },
+          {
+            "name": "marriage_rate_per_1000",
+            "type": "number"
+          },
+          {
+            "name": "divorces",
+            "type": "number"
+          },
+          {
+            "name": "divorce_rate_per_1000",
+            "type": "number"
+          },
+          {
+            "name": "live_births",
+            "type": "integer"
+          },
+          {
+            "name": "birth_rate_per_1000",
+            "type": "number"
+          },
+          {
+            "name": "illegitimate_births",
+            "type": "number"
+          },
+          {
+            "name": "illegitimate_pct_births",
+            "type": "number"
+          },
+          {
+            "name": "deaths",
+            "type": "integer"
+          },
+          {
+            "name": "death_rate_per_1000",
+            "type": "number"
+          },
+          {
+            "name": "infant_deaths_under_1",
+            "type": "number"
+          },
+          {
+            "name": "infant_mort_per_100_births",
+            "type": "number"
+          },
+          {
+            "name": "natural_increase",
+            "type": "integer"
+          },
+          {
+            "name": "natural_increase_per_1000",
+            "type": "number"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "data_tier",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "intl_02_life_expectancy_29_countries_1870_1937",
+      "path": "04_international_context/intl_02_life_expectancy_29_countries_1870_1937.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 10484,
+      "rows": 66,
+      "hash": "sha256:e219dbadb480d11df01664a59ebd2fd577e0d9e8966f4f2587a544c272ae4727",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code_iso3",
+            "type": "string"
+          },
+          {
+            "name": "country_bg",
+            "type": "string"
+          },
+          {
+            "name": "country_en",
+            "type": "string"
+          },
+          {
+            "name": "era_slot",
+            "type": "string"
+          },
+          {
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "name": "period_midyear",
+            "type": "integer"
+          },
+          {
+            "name": "life_exp_male",
+            "type": "number"
+          },
+          {
+            "name": "life_exp_female",
+            "type": "number"
+          },
+          {
+            "name": "life_exp_both_approx",
+            "type": "number"
+          },
+          {
+            "name": "data_tier",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "intl_03_active_pop_sectors_1910_1934",
+      "path": "04_international_context/intl_03_active_pop_sectors_1910_1934.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 10081,
+      "rows": 57,
+      "hash": "sha256:8d9328a41fef4fabd27159b157372ad5fee8abfefeeba63141a5a502c7ef6c14",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code_iso3",
+            "type": "string"
+          },
+          {
+            "name": "country_bg",
+            "type": "string"
+          },
+          {
+            "name": "country_en",
+            "type": "string"
+          },
+          {
+            "name": "census_year",
+            "type": "integer"
+          },
+          {
+            "name": "agriculture_1000",
+            "type": "number"
+          },
+          {
+            "name": "industry_1000",
+            "type": "number"
+          },
+          {
+            "name": "commerce_1000",
+            "type": "number"
+          },
+          {
+            "name": "army_1000",
+            "type": "number"
+          },
+          {
+            "name": "public_services_1000",
+            "type": "number"
+          },
+          {
+            "name": "domestic_1000",
+            "type": "number"
+          },
+          {
+            "name": "pct_agriculture",
+            "type": "number"
+          },
+          {
+            "name": "pct_industry",
+            "type": "number"
+          },
+          {
+            "name": "pct_commerce",
+            "type": "number"
+          },
+          {
+            "name": "pct_army",
+            "type": "number"
+          },
+          {
+            "name": "pct_public_services",
+            "type": "number"
+          },
+          {
+            "name": "pct_domestic",
+            "type": "number"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          },
+          {
+            "name": "data_tier",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "intl_04_radios_motor_vehicles_1936_1938",
+      "path": "04_international_context/intl_04_radios_motor_vehicles_1936_1938.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8-sig",
+      "bytes": 9408,
+      "rows": 45,
+      "hash": "sha256:21f7ac285041e8beb99df2d0d4f460a1c64357f3bcc2a8a1d209c91eab754b4f",
+      "schema": {
+        "fields": [
+          {
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "name": "country_code_iso3",
+            "type": "string"
+          },
+          {
+            "name": "country_bg",
+            "type": "string"
+          },
+          {
+            "name": "country_en",
+            "type": "string"
+          },
+          {
+            "name": "radios_1936",
+            "type": "number"
+          },
+          {
+            "name": "radios_1937",
+            "type": "number"
+          },
+          {
+            "name": "radios_1938",
+            "type": "number"
+          },
+          {
+            "name": "radios_per_1000_pop",
+            "type": "number"
+          },
+          {
+            "name": "automobiles_1937",
+            "type": "number"
+          },
+          {
+            "name": "trucks_1937",
+            "type": "number"
+          },
+          {
+            "name": "vehicles_total_1937",
+            "type": "number"
+          },
+          {
+            "name": "inhabitants_per_vehicle_1937",
+            "type": "number"
+          },
+          {
+            "name": "automobiles_1938",
+            "type": "number"
+          },
+          {
+            "name": "trucks_1938",
+            "type": "number"
+          },
+          {
+            "name": "vehicles_total_1938",
+            "type": "number"
+          },
+          {
+            "name": "inhabitants_per_vehicle_1938",
+            "type": "number"
+          },
+          {
+            "name": "vehicles_per_1000_pop_1938",
+            "type": "number"
+          },
+          {
+            "name": "motorcycles_1938",
+            "type": "number"
+          },
+          {
+            "name": "data_tier",
+            "type": "string"
+          },
+          {
+            "name": "source_ref",
+            "type": "string"
+          },
+          {
+            "name": "source_note",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

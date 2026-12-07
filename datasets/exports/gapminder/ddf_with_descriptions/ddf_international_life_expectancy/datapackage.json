@@ -1,0 +1,253 @@
+{
+  "name": "ddf_international_life_expectancy",
+  "title": "International Life Expectancy Convergence: 29 Countries (1870-1937)",
+  "description": "Gapminder Tools Offline DDF package with full indicator descriptions and NSI archival provenance.",
+  "author": "General Directorate of Statistics of the Kingdom of Bulgaria (Digitized Archive)",
+  "license": "CC-BY-4.0",
+  "language": {
+    "id": "en",
+    "name": "English"
+  },
+  "created": "2026-12-02",
+  "version": "7.0.0",
+  "resources": [
+    {
+      "name": "ddf--concepts",
+      "path": "ddf--concepts.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "concept"
+          },
+          {
+            "name": "concept_type"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "name_short"
+          },
+          {
+            "name": "description"
+          },
+          {
+            "name": "source_url"
+          },
+          {
+            "name": "indicator_url"
+          },
+          {
+            "name": "domain"
+          },
+          {
+            "name": "color"
+          }
+        ],
+        "primaryKey": [
+          "concept"
+        ]
+      }
+    },
+    {
+      "name": "ddf--entities--geo",
+      "path": "ddf--entities--geo.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "name"
+          }
+        ],
+        "primaryKey": [
+          "geo"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--life_exp_both_approx--by--geo--time",
+      "path": "ddf--datapoints--life_exp_both_approx--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "life_exp_both_approx"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--life_exp_male--by--geo--time",
+      "path": "ddf--datapoints--life_exp_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "life_exp_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--life_exp_female--by--geo--time",
+      "path": "ddf--datapoints--life_exp_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "life_exp_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    }
+  ],
+  "ddfSchema": {
+    "concepts": [
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "concept_type",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "name",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "name_short",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "description",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "source_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "indicator_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "domain",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "color",
+        "resources": [
+          "ddf--concepts"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "primaryKey": [
+          "geo"
+        ],
+        "value": "name",
+        "resources": [
+          "ddf--entities--geo"
+        ]
+      }
+    ],
+    "datapoints": [
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "life_exp_both_approx",
+        "resources": [
+          "ddf--datapoints--life_exp_both_approx--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "life_exp_male",
+        "resources": [
+          "ddf--datapoints--life_exp_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "life_exp_female",
+        "resources": [
+          "ddf--datapoints--life_exp_female--by--geo--time"
+        ]
+      }
+    ],
+    "synonyms": []
+  }
+}

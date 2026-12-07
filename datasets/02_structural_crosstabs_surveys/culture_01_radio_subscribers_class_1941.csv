@@ -1,0 +1,109 @@
+﻿year,city_code,city_bg,city_en,social_class,social_class_bg,social_class_en,count,source_ref
+1941,sofia,София,Sofia,civil_servants,Чиновници,Civil servants,12274,1942_G34_p504
+1941,sofia,София,Sofia,merchants,Търговци,Merchants,6418,1942_G34_p504
+1941,sofia,София,Sofia,artisans,Занаятчии,Artisans,2757,1942_G34_p504
+1941,sofia,София,Sofia,farmers,Земеделци,Farmers,134,1942_G34_p504
+1941,sofia,София,Sofia,public_venues,Обществени заведения,Public venues,4606,1942_G34_p504
+1941,sofia,София,Sofia,other,Други,Other,8269,1942_G34_p504
+1941,plovdiv,Пловдив,Plovdiv,civil_servants,Чиновници,Civil servants,1757,1942_G34_p504
+1941,plovdiv,Пловдив,Plovdiv,merchants,Търговци,Merchants,1612,1942_G34_p504
+1941,plovdiv,Пловдив,Plovdiv,artisans,Занаятчии,Artisans,1208,1942_G34_p504
+1941,plovdiv,Пловдив,Plovdiv,farmers,Земеделци,Farmers,124,1942_G34_p504
+1941,plovdiv,Пловдив,Plovdiv,public_venues,Обществени заведения,Public venues,64,1942_G34_p504
+1941,plovdiv,Пловдив,Plovdiv,other,Други,Other,1244,1942_G34_p504
+1941,varna,Варна,Varna,civil_servants,Чиновници,Civil servants,1817,1942_G34_p504
+1941,varna,Варна,Varna,merchants,Търговци,Merchants,1131,1942_G34_p504
+1941,varna,Варна,Varna,artisans,Занаятчии,Artisans,626,1942_G34_p504
+1941,varna,Варна,Varna,farmers,Земеделци,Farmers,139,1942_G34_p504
+1941,varna,Варна,Varna,public_venues,Обществени заведения,Public venues,225,1942_G34_p504
+1941,varna,Варна,Varna,other,Други,Other,432,1942_G34_p504
+1941,ruse,Русе,Ruse,civil_servants,Чиновници,Civil servants,788,1942_G34_p504
+1941,ruse,Русе,Ruse,merchants,Търговци,Merchants,369,1942_G34_p504
+1941,ruse,Русе,Ruse,artisans,Занаятчии,Artisans,319,1942_G34_p504
+1941,ruse,Русе,Ruse,farmers,Земеделци,Farmers,26,1942_G34_p504
+1941,ruse,Русе,Ruse,public_venues,Обществени заведения,Public venues,9,1942_G34_p504
+1941,ruse,Русе,Ruse,other,Други,Other,953,1942_G34_p504
+1941,burgas,Бургас,Burgas,civil_servants,Чиновници,Civil servants,724,1942_G34_p504
+1941,burgas,Бургас,Burgas,merchants,Търговци,Merchants,399,1942_G34_p504
+1941,burgas,Бургас,Burgas,artisans,Занаятчии,Artisans,252,1942_G34_p504
+1941,burgas,Бургас,Burgas,farmers,Земеделци,Farmers,41,1942_G34_p504
+1941,burgas,Бургас,Burgas,public_venues,Обществени заведения,Public venues,113,1942_G34_p504
+1941,burgas,Бургас,Burgas,other,Други,Other,885,1942_G34_p504
+1941,pleven,Плевен,Pleven,civil_servants,Чиновници,Civil servants,809,1942_G34_p504
+1941,pleven,Плевен,Pleven,merchants,Търговци,Merchants,495,1942_G34_p504
+1941,pleven,Плевен,Pleven,artisans,Занаятчии,Artisans,398,1942_G34_p504
+1941,pleven,Плевен,Pleven,farmers,Земеделци,Farmers,64,1942_G34_p504
+1941,pleven,Плевен,Pleven,public_venues,Обществени заведения,Public venues,33,1942_G34_p504
+1941,pleven,Плевен,Pleven,other,Други,Other,463,1942_G34_p504
+1941,sliven,Сливен,Sliven,civil_servants,Чиновници,Civil servants,527,1942_G34_p504
+1941,sliven,Сливен,Sliven,merchants,Търговци,Merchants,223,1942_G34_p504
+1941,sliven,Сливен,Sliven,artisans,Занаятчии,Artisans,194,1942_G34_p504
+1941,sliven,Сливен,Sliven,farmers,Земеделци,Farmers,23,1942_G34_p504
+1941,sliven,Сливен,Sliven,public_venues,Обществени заведения,Public venues,39,1942_G34_p504
+1941,sliven,Сливен,Sliven,other,Други,Other,392,1942_G34_p504
+1941,stara_zagora,Стара Загора,Stara Zagora,civil_servants,Чиновници,Civil servants,685,1942_G34_p504
+1941,stara_zagora,Стара Загора,Stara Zagora,merchants,Търговци,Merchants,267,1942_G34_p504
+1941,stara_zagora,Стара Загора,Stara Zagora,artisans,Занаятчии,Artisans,281,1942_G34_p504
+1941,stara_zagora,Стара Загора,Stara Zagora,farmers,Земеделци,Farmers,32,1942_G34_p504
+1941,stara_zagora,Стара Загора,Stara Zagora,public_venues,Обществени заведения,Public venues,22,1942_G34_p504
+1941,stara_zagora,Стара Загора,Stara Zagora,other,Други,Other,442,1942_G34_p504
+1941,haskovo,Хасково,Haskovo,civil_servants,Чиновници,Civil servants,328,1942_G34_p504
+1941,haskovo,Хасково,Haskovo,merchants,Търговци,Merchants,194,1942_G34_p504
+1941,haskovo,Хасково,Haskovo,artisans,Занаятчии,Artisans,240,1942_G34_p504
+1941,haskovo,Хасково,Haskovo,farmers,Земеделци,Farmers,21,1942_G34_p504
+1941,haskovo,Хасково,Haskovo,public_venues,Обществени заведения,Public venues,29,1942_G34_p504
+1941,haskovo,Хасково,Haskovo,other,Други,Other,249,1942_G34_p504
+1941,shumen,Шумен,Shumen,civil_servants,Чиновници,Civil servants,494,1942_G34_p504
+1941,shumen,Шумен,Shumen,merchants,Търговци,Merchants,252,1942_G34_p504
+1941,shumen,Шумен,Shumen,artisans,Занаятчии,Artisans,138,1942_G34_p504
+1941,shumen,Шумен,Shumen,farmers,Земеделци,Farmers,23,1942_G34_p504
+1941,shumen,Шумен,Shumen,public_venues,Обществени заведения,Public venues,48,1942_G34_p504
+1941,shumen,Шумен,Shumen,other,Други,Other,274,1942_G34_p504
+1941,vidin,Видин,Vidin,civil_servants,Чиновници,Civil servants,345,1942_G34_p504
+1941,vidin,Видин,Vidin,merchants,Търговци,Merchants,250,1942_G34_p504
+1941,vidin,Видин,Vidin,artisans,Занаятчии,Artisans,134,1942_G34_p504
+1941,vidin,Видин,Vidin,farmers,Земеделци,Farmers,108,1942_G34_p504
+1941,vidin,Видин,Vidin,public_venues,Обществени заведения,Public venues,121,1942_G34_p504
+1941,vidin,Видин,Vidin,other,Други,Other,161,1942_G34_p504
+1941,kyustendil,Кюстендил,Kyustendil,civil_servants,Чиновници,Civil servants,268,1942_G34_p504
+1941,kyustendil,Кюстендил,Kyustendil,merchants,Търговци,Merchants,131,1942_G34_p504
+1941,kyustendil,Кюстендил,Kyustendil,artisans,Занаятчии,Artisans,183,1942_G34_p504
+1941,kyustendil,Кюстендил,Kyustendil,farmers,Земеделци,Farmers,21,1942_G34_p504
+1941,kyustendil,Кюстендил,Kyustendil,public_venues,Обществени заведения,Public venues,45,1942_G34_p504
+1941,kyustendil,Кюстендил,Kyustendil,other,Други,Other,138,1942_G34_p504
+1941,vratsa,Враца,Vratsa,civil_servants,Чиновници,Civil servants,374,1942_G34_p504
+1941,vratsa,Враца,Vratsa,merchants,Търговци,Merchants,125,1942_G34_p504
+1941,vratsa,Враца,Vratsa,artisans,Занаятчии,Artisans,61,1942_G34_p504
+1941,vratsa,Враца,Vratsa,farmers,Земеделци,Farmers,10,1942_G34_p504
+1941,vratsa,Враца,Vratsa,public_venues,Обществени заведения,Public venues,10,1942_G34_p504
+1941,vratsa,Враца,Vratsa,other,Други,Other,90,1942_G34_p504
+1941,lom,Лом,Lom,civil_servants,Чиновници,Civil servants,274,1942_G34_p504
+1941,lom,Лом,Lom,merchants,Търговци,Merchants,153,1942_G34_p504
+1941,lom,Лом,Lom,artisans,Занаятчии,Artisans,117,1942_G34_p504
+1941,lom,Лом,Lom,farmers,Земеделци,Farmers,66,1942_G34_p504
+1941,lom,Лом,Lom,public_venues,Обществени заведения,Public venues,82,1942_G34_p504
+1941,lom,Лом,Lom,other,Други,Other,121,1942_G34_p504
+1941,tarnovo,Търново,Veliko Tarnovo,civil_servants,Чиновници,Civil servants,513,1942_G34_p504
+1941,tarnovo,Търново,Veliko Tarnovo,merchants,Търговци,Merchants,177,1942_G34_p504
+1941,tarnovo,Търново,Veliko Tarnovo,artisans,Занаятчии,Artisans,212,1942_G34_p504
+1941,tarnovo,Търново,Veliko Tarnovo,farmers,Земеделци,Farmers,18,1942_G34_p504
+1941,tarnovo,Търново,Veliko Tarnovo,public_venues,Обществени заведения,Public venues,107,1942_G34_p504
+1941,tarnovo,Търново,Veliko Tarnovo,other,Други,Other,15,1942_G34_p504
+1941,gabrovo,Габрово,Gabrovo,civil_servants,Чиновници,Civil servants,345,1942_G34_p504
+1941,gabrovo,Габрово,Gabrovo,merchants,Търговци,Merchants,292,1942_G34_p504
+1941,gabrovo,Габрово,Gabrovo,artisans,Занаятчии,Artisans,669,1942_G34_p504
+1941,gabrovo,Габрово,Gabrovo,farmers,Земеделци,Farmers,3,1942_G34_p504
+1941,gabrovo,Габрово,Gabrovo,public_venues,Обществени заведения,Public venues,28,1942_G34_p504
+1941,gabrovo,Габрово,Gabrovo,other,Други,Other,259,1942_G34_p504
+1941,lovech,Ловеч,Lovech,civil_servants,Чиновници,Civil servants,353,1942_G34_p504
+1941,lovech,Ловеч,Lovech,merchants,Търговци,Merchants,199,1942_G34_p504
+1941,lovech,Ловеч,Lovech,artisans,Занаятчии,Artisans,135,1942_G34_p504
+1941,lovech,Ловеч,Lovech,farmers,Земеделци,Farmers,33,1942_G34_p504
+1941,lovech,Ловеч,Lovech,public_venues,Обществени заведения,Public venues,35,1942_G34_p504
+1941,lovech,Ловеч,Lovech,other,Други,Other,97,1942_G34_p504
+1941,other_towns_villages,Други градове и села,Other towns and villages,civil_servants,Чиновници,Civil servants,15931,1942_G34_p504
+1941,other_towns_villages,Други градове и села,Other towns and villages,merchants,Търговци,Merchants,9959,1942_G34_p504
+1941,other_towns_villages,Други градове и села,Other towns and villages,artisans,Занаятчии,Artisans,6167,1942_G34_p504
+1941,other_towns_villages,Други градове и села,Other towns and villages,farmers,Земеделци,Farmers,5017,1942_G34_p504
+1941,other_towns_villages,Други градове и села,Other towns and villages,public_venues,Обществени заведения,Public venues,3133,1942_G34_p504
+1941,other_towns_villages,Други градове и села,Other towns and villages,other,Други,Other,4888,1942_G34_p504

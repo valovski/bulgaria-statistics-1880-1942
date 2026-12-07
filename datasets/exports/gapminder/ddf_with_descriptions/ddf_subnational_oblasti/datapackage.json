@@ -1,0 +1,749 @@
+{
+  "name": "ddf_subnational_oblasti",
+  "title": "Subnational Bulgaria: 7/8 Oblasti Complete Demographic, Health, Wealth & Culture Dataset (1909-1941)",
+  "description": "Gapminder Tools Offline DDF package with full indicator descriptions and NSI archival provenance.",
+  "author": "General Directorate of Statistics of the Kingdom of Bulgaria (Digitized Archive)",
+  "license": "CC-BY-4.0",
+  "language": {
+    "id": "en",
+    "name": "English"
+  },
+  "created": "2026-12-02",
+  "version": "7.0.0",
+  "resources": [
+    {
+      "name": "ddf--concepts",
+      "path": "ddf--concepts.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "concept"
+          },
+          {
+            "name": "concept_type"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "name_short"
+          },
+          {
+            "name": "description"
+          },
+          {
+            "name": "source_url"
+          },
+          {
+            "name": "indicator_url"
+          },
+          {
+            "name": "domain"
+          },
+          {
+            "name": "color"
+          }
+        ],
+        "primaryKey": [
+          "concept"
+        ]
+      }
+    },
+    {
+      "name": "ddf--entities--geo",
+      "path": "ddf--entities--geo.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "name"
+          }
+        ],
+        "primaryKey": [
+          "geo"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_census_ref--by--geo--time",
+      "path": "ddf--datapoints--pop_census_ref--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_census_ref"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--density_1934_per_km2--by--geo--time",
+      "path": "ddf--datapoints--density_1934_per_km2--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "density_1934_per_km2"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_growth_1926_1934_pct--by--geo--time",
+      "path": "ddf--datapoints--pop_growth_1926_1934_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_growth_1926_1934_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--birth_rate_per_1000--by--geo--time",
+      "path": "ddf--datapoints--birth_rate_per_1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "birth_rate_per_1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--death_rate_per_1000--by--geo--time",
+      "path": "ddf--datapoints--death_rate_per_1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "death_rate_per_1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--natural_increase_rate_calc--by--geo--time",
+      "path": "ddf--datapoints--natural_increase_rate_calc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "natural_increase_rate_calc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--turnover_tax_1940_lv_pc--by--geo--time",
+      "path": "ddf--datapoints--turnover_tax_1940_lv_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "turnover_tax_1940_lv_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--doctors_per_10k_pop--by--geo--time",
+      "path": "ddf--datapoints--doctors_per_10k_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "doctors_per_10k_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--dentists_per_10k_pop--by--geo--time",
+      "path": "ddf--datapoints--dentists_per_10k_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "dentists_per_10k_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pharmacies_per_100k_pop--by--geo--time",
+      "path": "ddf--datapoints--pharmacies_per_100k_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pharmacies_per_100k_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--libprof_per_10k_pop_1940--by--geo--time",
+      "path": "ddf--datapoints--libprof_per_10k_pop_1940--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "libprof_per_10k_pop_1940"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--chitalishta_1940_per_100k_pop--by--geo--time",
+      "path": "ddf--datapoints--chitalishta_1940_per_100k_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "chitalishta_1940_per_100k_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cinemas_1941_per_100k_pop--by--geo--time",
+      "path": "ddf--datapoints--cinemas_1941_per_100k_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cinemas_1941_per_100k_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--divorces_1933_36_per_1000mar--by--geo--time",
+      "path": "ddf--datapoints--divorces_1933_36_per_1000mar--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "divorces_1933_36_per_1000mar"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--elec_1940_turnout_pct--by--geo--time",
+      "path": "ddf--datapoints--elec_1940_turnout_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "elec_1940_turnout_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crimes_1941_per_100k_pop--by--geo--time",
+      "path": "ddf--datapoints--crimes_1941_per_100k_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crimes_1941_per_100k_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--births_total--by--geo--time",
+      "path": "ddf--datapoints--births_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "births_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--deaths_total--by--geo--time",
+      "path": "ddf--datapoints--deaths_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "deaths_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--divorces_period--by--geo--time",
+      "path": "ddf--datapoints--divorces_period--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "divorces_period"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    }
+  ],
+  "ddfSchema": {
+    "concepts": [
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "concept_type",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "name",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "name_short",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "description",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "source_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "indicator_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "domain",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "color",
+        "resources": [
+          "ddf--concepts"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "primaryKey": [
+          "geo"
+        ],
+        "value": "name",
+        "resources": [
+          "ddf--entities--geo"
+        ]
+      }
+    ],
+    "datapoints": [
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_census_ref",
+        "resources": [
+          "ddf--datapoints--pop_census_ref--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "density_1934_per_km2",
+        "resources": [
+          "ddf--datapoints--density_1934_per_km2--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_growth_1926_1934_pct",
+        "resources": [
+          "ddf--datapoints--pop_growth_1926_1934_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "birth_rate_per_1000",
+        "resources": [
+          "ddf--datapoints--birth_rate_per_1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "death_rate_per_1000",
+        "resources": [
+          "ddf--datapoints--death_rate_per_1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "natural_increase_rate_calc",
+        "resources": [
+          "ddf--datapoints--natural_increase_rate_calc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "turnover_tax_1940_lv_pc",
+        "resources": [
+          "ddf--datapoints--turnover_tax_1940_lv_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "doctors_per_10k_pop",
+        "resources": [
+          "ddf--datapoints--doctors_per_10k_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "dentists_per_10k_pop",
+        "resources": [
+          "ddf--datapoints--dentists_per_10k_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pharmacies_per_100k_pop",
+        "resources": [
+          "ddf--datapoints--pharmacies_per_100k_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "libprof_per_10k_pop_1940",
+        "resources": [
+          "ddf--datapoints--libprof_per_10k_pop_1940--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "chitalishta_1940_per_100k_pop",
+        "resources": [
+          "ddf--datapoints--chitalishta_1940_per_100k_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cinemas_1941_per_100k_pop",
+        "resources": [
+          "ddf--datapoints--cinemas_1941_per_100k_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "divorces_1933_36_per_1000mar",
+        "resources": [
+          "ddf--datapoints--divorces_1933_36_per_1000mar--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "elec_1940_turnout_pct",
+        "resources": [
+          "ddf--datapoints--elec_1940_turnout_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crimes_1941_per_100k_pop",
+        "resources": [
+          "ddf--datapoints--crimes_1941_per_100k_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "births_total",
+        "resources": [
+          "ddf--datapoints--births_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "deaths_total",
+        "resources": [
+          "ddf--datapoints--deaths_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "divorces_period",
+        "resources": [
+          "ddf--datapoints--divorces_period--by--geo--time"
+        ]
+      }
+    ],
+    "synonyms": []
+  }
+}

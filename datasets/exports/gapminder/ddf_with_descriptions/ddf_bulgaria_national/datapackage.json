@@ -1,0 +1,6546 @@
+{
+  "name": "ddf_bulgaria_national",
+  "title": "Kingdom of Bulgaria National Time Series (1881-1942, 207 Indicators)",
+  "description": "Gapminder Tools Offline DDF package with full indicator descriptions and NSI archival provenance.",
+  "author": "General Directorate of Statistics of the Kingdom of Bulgaria (Digitized Archive)",
+  "license": "CC-BY-4.0",
+  "language": {
+    "id": "en",
+    "name": "English"
+  },
+  "created": "2026-12-02",
+  "version": "7.0.0",
+  "resources": [
+    {
+      "name": "ddf--concepts",
+      "path": "ddf--concepts.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "concept"
+          },
+          {
+            "name": "concept_type"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "name_short"
+          },
+          {
+            "name": "description"
+          },
+          {
+            "name": "source_url"
+          },
+          {
+            "name": "indicator_url"
+          },
+          {
+            "name": "domain"
+          },
+          {
+            "name": "color"
+          }
+        ],
+        "primaryKey": [
+          "concept"
+        ]
+      }
+    },
+    {
+      "name": "ddf--entities--geo",
+      "path": "ddf--entities--geo.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "name"
+          }
+        ],
+        "primaryKey": [
+          "geo"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--area_km2--by--geo--time",
+      "path": "ddf--datapoints--area_km2--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "area_km2"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_start_male--by--geo--time",
+      "path": "ddf--datapoints--pop_start_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_start_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_start_female--by--geo--time",
+      "path": "ddf--datapoints--pop_start_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_start_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_start_total--by--geo--time",
+      "path": "ddf--datapoints--pop_start_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_start_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_mid_male--by--geo--time",
+      "path": "ddf--datapoints--pop_mid_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_mid_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_mid_female--by--geo--time",
+      "path": "ddf--datapoints--pop_mid_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_mid_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_mid_total--by--geo--time",
+      "path": "ddf--datapoints--pop_mid_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_mid_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--density_start_per_km2--by--geo--time",
+      "path": "ddf--datapoints--density_start_per_km2--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "density_start_per_km2"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_mid_vital_scope--by--geo--time",
+      "path": "ddf--datapoints--pop_mid_vital_scope--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_mid_vital_scope"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--marriages--by--geo--time",
+      "path": "ddf--datapoints--marriages--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "marriages"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--live_births_male--by--geo--time",
+      "path": "ddf--datapoints--live_births_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "live_births_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--live_births_female--by--geo--time",
+      "path": "ddf--datapoints--live_births_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "live_births_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--live_births_total--by--geo--time",
+      "path": "ddf--datapoints--live_births_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "live_births_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--stillbirths_male--by--geo--time",
+      "path": "ddf--datapoints--stillbirths_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "stillbirths_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--stillbirths_female--by--geo--time",
+      "path": "ddf--datapoints--stillbirths_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "stillbirths_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--stillbirths_total--by--geo--time",
+      "path": "ddf--datapoints--stillbirths_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "stillbirths_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--deaths_male--by--geo--time",
+      "path": "ddf--datapoints--deaths_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "deaths_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--deaths_female--by--geo--time",
+      "path": "ddf--datapoints--deaths_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "deaths_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--deaths_total--by--geo--time",
+      "path": "ddf--datapoints--deaths_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "deaths_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--nat_increase_male--by--geo--time",
+      "path": "ddf--datapoints--nat_increase_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "nat_increase_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--nat_increase_female--by--geo--time",
+      "path": "ddf--datapoints--nat_increase_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "nat_increase_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--nat_increase_total--by--geo--time",
+      "path": "ddf--datapoints--nat_increase_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "nat_increase_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--marriage_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--marriage_rate_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "marriage_rate_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--birth_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--birth_rate_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "birth_rate_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--death_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--death_rate_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "death_rate_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--nat_increase_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--nat_increase_rate_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "nat_increase_rate_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--sex_ratio_live_m_per1000f--by--geo--time",
+      "path": "ddf--datapoints--sex_ratio_live_m_per1000f--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "sex_ratio_live_m_per1000f"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--sex_ratio_still_m_per1000f--by--geo--time",
+      "path": "ddf--datapoints--sex_ratio_still_m_per1000f--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "sex_ratio_still_m_per1000f"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--sex_ratio_deaths_m_per1000f--by--geo--time",
+      "path": "ddf--datapoints--sex_ratio_deaths_m_per1000f--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "sex_ratio_deaths_m_per1000f"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--stillbirth_rate_male_per1000--by--geo--time",
+      "path": "ddf--datapoints--stillbirth_rate_male_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "stillbirth_rate_male_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--stillbirth_rate_female_per1000--by--geo--time",
+      "path": "ddf--datapoints--stillbirth_rate_female_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "stillbirth_rate_female_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--stillbirth_rate_total_per1000--by--geo--time",
+      "path": "ddf--datapoints--stillbirth_rate_total_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "stillbirth_rate_total_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--urban_pop_mid--by--geo--time",
+      "path": "ddf--datapoints--urban_pop_mid--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "urban_pop_mid"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--urban_birth_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--urban_birth_rate_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "urban_birth_rate_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--urban_death_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--urban_death_rate_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "urban_death_rate_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--urban_nat_increase_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--urban_nat_increase_rate_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "urban_nat_increase_rate_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--rural_pop_mid--by--geo--time",
+      "path": "ddf--datapoints--rural_pop_mid--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "rural_pop_mid"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--rural_birth_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--rural_birth_rate_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "rural_birth_rate_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--rural_death_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--rural_death_rate_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "rural_death_rate_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--rural_nat_increase_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--rural_nat_increase_rate_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "rural_nat_increase_rate_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--legit_rate_under1y_per1000--by--geo--time",
+      "path": "ddf--datapoints--legit_rate_under1y_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "legit_rate_under1y_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--illegit_rate_under1y_per1000--by--geo--time",
+      "path": "ddf--datapoints--illegit_rate_under1y_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "illegit_rate_under1y_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--total_infant_deaths_under1y--by--geo--time",
+      "path": "ddf--datapoints--total_infant_deaths_under1y--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "total_infant_deaths_under1y"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--total_infant_mortality_per1000--by--geo--time",
+      "path": "ddf--datapoints--total_infant_mortality_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "total_infant_mortality_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--illegit_birth_share_pct--by--geo--time",
+      "path": "ddf--datapoints--illegit_birth_share_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "illegit_birth_share_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--urban_infant_mortality_per1000--by--geo--time",
+      "path": "ddf--datapoints--urban_infant_mortality_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "urban_infant_mortality_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--rural_infant_mortality_per1000--by--geo--time",
+      "path": "ddf--datapoints--rural_infant_mortality_per1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "rural_infant_mortality_per1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--suicides_male--by--geo--time",
+      "path": "ddf--datapoints--suicides_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "suicides_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--suicides_female--by--geo--time",
+      "path": "ddf--datapoints--suicides_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "suicides_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--suicides_total--by--geo--time",
+      "path": "ddf--datapoints--suicides_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "suicides_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--attempts_male--by--geo--time",
+      "path": "ddf--datapoints--attempts_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "attempts_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--attempts_female--by--geo--time",
+      "path": "ddf--datapoints--attempts_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "attempts_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--attempts_total--by--geo--time",
+      "path": "ddf--datapoints--attempts_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "attempts_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--suic_and_att_male--by--geo--time",
+      "path": "ddf--datapoints--suic_and_att_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "suic_and_att_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--suic_and_att_female--by--geo--time",
+      "path": "ddf--datapoints--suic_and_att_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "suic_and_att_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--suic_and_att_total--by--geo--time",
+      "path": "ddf--datapoints--suic_and_att_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "suic_and_att_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--suic_att_rate_male_per1M--by--geo--time",
+      "path": "ddf--datapoints--suic_att_rate_male_per1M--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "suic_att_rate_male_per1M"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--suic_att_rate_female_per1M--by--geo--time",
+      "path": "ddf--datapoints--suic_att_rate_female_per1M--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "suic_att_rate_female_per1M"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--suic_att_rate_total_per1M--by--geo--time",
+      "path": "ddf--datapoints--suic_att_rate_total_per1M--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "suic_att_rate_total_per1M"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--urban_pop_share_pct--by--geo--time",
+      "path": "ddf--datapoints--urban_pop_share_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "urban_pop_share_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--completed_suicide_rate_per1M--by--geo--time",
+      "path": "ddf--datapoints--completed_suicide_rate_per1M--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "completed_suicide_rate_per1M"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--wage_worker_leva--by--geo--time",
+      "path": "ddf--datapoints--wage_worker_leva--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "wage_worker_leva"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--wage_mason_leva--by--geo--time",
+      "path": "ddf--datapoints--wage_mason_leva--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "wage_mason_leva"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--wage_worker_idx1929_calc--by--geo--time",
+      "path": "ddf--datapoints--wage_worker_idx1929_calc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "wage_worker_idx1929_calc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--wage_mason_idx1929_printed--by--geo--time",
+      "path": "ddf--datapoints--wage_mason_idx1929_printed--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "wage_mason_idx1929_printed"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--skill_premium_mason_to_worker--by--geo--time",
+      "path": "ddf--datapoints--skill_premium_mason_to_worker--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "skill_premium_mason_to_worker"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--col_food_1929--by--geo--time",
+      "path": "ddf--datapoints--col_food_1929--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "col_food_1929"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--col_total_1908_12--by--geo--time",
+      "path": "ddf--datapoints--col_total_1908_12--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "col_total_1908_12"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--col_total_1914--by--geo--time",
+      "path": "ddf--datapoints--col_total_1914--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "col_total_1914"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--col_total_1929--by--geo--time",
+      "path": "ddf--datapoints--col_total_1929--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "col_total_1929"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--real_wage_worker_idx1929--by--geo--time",
+      "path": "ddf--datapoints--real_wage_worker_idx1929--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "real_wage_worker_idx1929"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--real_wage_mason_idx1929--by--geo--time",
+      "path": "ddf--datapoints--real_wage_mason_idx1929--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "real_wage_mason_idx1929"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--wheat_primary_kgha--by--geo--time",
+      "path": "ddf--datapoints--wheat_primary_kgha--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "wheat_primary_kgha"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--maize_kgha--by--geo--time",
+      "path": "ddf--datapoints--maize_kgha--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "maize_kgha"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--oats_kgha--by--geo--time",
+      "path": "ddf--datapoints--oats_kgha--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "oats_kgha"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--tobacco_kgha--by--geo--time",
+      "path": "ddf--datapoints--tobacco_kgha--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "tobacco_kgha"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--sugar_beet_kgha--by--geo--time",
+      "path": "ddf--datapoints--sugar_beet_kgha--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "sugar_beet_kgha"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--sunflower_kgha--by--geo--time",
+      "path": "ddf--datapoints--sunflower_kgha--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "sunflower_kgha"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--salt_kg_pc--by--geo--time",
+      "path": "ddf--datapoints--salt_kg_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "salt_kg_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--tobacco_kg_pc--by--geo--time",
+      "path": "ddf--datapoints--tobacco_kg_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "tobacco_kg_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--sugar_kg_pc--by--geo--time",
+      "path": "ddf--datapoints--sugar_kg_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "sugar_kg_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--wine_L_pc--by--geo--time",
+      "path": "ddf--datapoints--wine_L_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "wine_L_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--rakia_L_pc--by--geo--time",
+      "path": "ddf--datapoints--rakia_L_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "rakia_L_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--beer_L_pc--by--geo--time",
+      "path": "ddf--datapoints--beer_L_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "beer_L_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--wheat_rye_kg_pc--by--geo--time",
+      "path": "ddf--datapoints--wheat_rye_kg_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "wheat_rye_kg_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--maize_kg_pc--by--geo--time",
+      "path": "ddf--datapoints--maize_kg_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "maize_kg_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_office_conv--by--geo--time",
+      "path": "ddf--datapoints--crime_office_conv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_office_conv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_persons_conv--by--geo--time",
+      "path": "ddf--datapoints--crime_persons_conv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_persons_conv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_property_conv--by--geo--time",
+      "path": "ddf--datapoints--crime_property_conv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_property_conv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_state_conv--by--geo--time",
+      "path": "ddf--datapoints--crime_state_conv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_state_conv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_total_conv--by--geo--time",
+      "path": "ddf--datapoints--crime_total_conv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_total_conv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_office_conv_per100k--by--geo--time",
+      "path": "ddf--datapoints--crime_office_conv_per100k--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_office_conv_per100k"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_persons_conv_per100k--by--geo--time",
+      "path": "ddf--datapoints--crime_persons_conv_per100k--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_persons_conv_per100k"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_property_conv_per100k--by--geo--time",
+      "path": "ddf--datapoints--crime_property_conv_per100k--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_property_conv_per100k"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_state_conv_per100k--by--geo--time",
+      "path": "ddf--datapoints--crime_state_conv_per100k--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_state_conv_per100k"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_total_conv_per100k--by--geo--time",
+      "path": "ddf--datapoints--crime_total_conv_per100k--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_total_conv_per100k"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_total_perp--by--geo--time",
+      "path": "ddf--datapoints--crime_total_perp--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_total_perp"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--crime_total_perp_per100k--by--geo--time",
+      "path": "ddf--datapoints--crime_total_perp_per100k--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "crime_total_perp_per100k"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--edu_schools_total--by--geo--time",
+      "path": "ddf--datapoints--edu_schools_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "edu_schools_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--edu_students_total--by--geo--time",
+      "path": "ddf--datapoints--edu_students_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "edu_students_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--edu_teachers_total--by--geo--time",
+      "path": "ddf--datapoints--edu_teachers_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "edu_teachers_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--edu_university_students--by--geo--time",
+      "path": "ddf--datapoints--edu_university_students--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "edu_university_students"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--edu_students_per_teacher--by--geo--time",
+      "path": "ddf--datapoints--edu_students_per_teacher--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "edu_students_per_teacher"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--election_turnout_total_pct--by--geo--time",
+      "path": "ddf--datapoints--election_turnout_total_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "election_turnout_total_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--election_turnout_urban_pct--by--geo--time",
+      "path": "ddf--datapoints--election_turnout_urban_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "election_turnout_urban_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--election_turnout_rural_pct--by--geo--time",
+      "path": "ddf--datapoints--election_turnout_rural_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "election_turnout_rural_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--election_electors_total--by--geo--time",
+      "path": "ddf--datapoints--election_electors_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "election_electors_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--divorces_urban--by--geo--time",
+      "path": "ddf--datapoints--divorces_urban--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "divorces_urban"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--divorces_rural--by--geo--time",
+      "path": "ddf--datapoints--divorces_rural--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "divorces_rural"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--divorces_total--by--geo--time",
+      "path": "ddf--datapoints--divorces_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "divorces_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--divorces_urban_per1000mar--by--geo--time",
+      "path": "ddf--datapoints--divorces_urban_per1000mar--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "divorces_urban_per1000mar"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--divorces_rural_per1000mar--by--geo--time",
+      "path": "ddf--datapoints--divorces_rural_per1000mar--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "divorces_rural_per1000mar"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--divorces_total_per1000mar--by--geo--time",
+      "path": "ddf--datapoints--divorces_total_per1000mar--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "divorces_total_per1000mar"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--labor_strikes_n--by--geo--time",
+      "path": "ddf--datapoints--labor_strikes_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "labor_strikes_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--labor_strike_estab_n--by--geo--time",
+      "path": "ddf--datapoints--labor_strike_estab_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "labor_strike_estab_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--labor_strike_days_cal--by--geo--time",
+      "path": "ddf--datapoints--labor_strike_days_cal--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "labor_strike_days_cal"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--labor_strikers_n--by--geo--time",
+      "path": "ddf--datapoints--labor_strikers_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "labor_strikers_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--labor_strikes_full_succ--by--geo--time",
+      "path": "ddf--datapoints--labor_strikes_full_succ--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "labor_strikes_full_succ"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--labor_strikes_part_succ--by--geo--time",
+      "path": "ddf--datapoints--labor_strikes_part_succ--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "labor_strikes_part_succ"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--labor_strikes_failure--by--geo--time",
+      "path": "ddf--datapoints--labor_strikes_failure--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "labor_strikes_failure"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--mig_emigrants_m--by--geo--time",
+      "path": "ddf--datapoints--mig_emigrants_m--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "mig_emigrants_m"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--mig_emigrants_f--by--geo--time",
+      "path": "ddf--datapoints--mig_emigrants_f--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "mig_emigrants_f"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--mig_emigrants_total--by--geo--time",
+      "path": "ddf--datapoints--mig_emigrants_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "mig_emigrants_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--mig_immigrants_m--by--geo--time",
+      "path": "ddf--datapoints--mig_immigrants_m--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "mig_immigrants_m"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--mig_immigrants_f--by--geo--time",
+      "path": "ddf--datapoints--mig_immigrants_f--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "mig_immigrants_f"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--mig_immigrants_total--by--geo--time",
+      "path": "ddf--datapoints--mig_immigrants_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "mig_immigrants_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--mig_net_balance--by--geo--time",
+      "path": "ddf--datapoints--mig_net_balance--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "mig_net_balance"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--uni_sofia_enr_m--by--geo--time",
+      "path": "ddf--datapoints--uni_sofia_enr_m--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "uni_sofia_enr_m"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--uni_sofia_enr_f--by--geo--time",
+      "path": "ddf--datapoints--uni_sofia_enr_f--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "uni_sofia_enr_f"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--uni_sofia_enr_total--by--geo--time",
+      "path": "ddf--datapoints--uni_sofia_enr_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "uni_sofia_enr_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--uni_sofia_grad_m--by--geo--time",
+      "path": "ddf--datapoints--uni_sofia_grad_m--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "uni_sofia_grad_m"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--uni_sofia_grad_f--by--geo--time",
+      "path": "ddf--datapoints--uni_sofia_grad_f--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "uni_sofia_grad_f"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--uni_sofia_grad_total--by--geo--time",
+      "path": "ddf--datapoints--uni_sofia_grad_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "uni_sofia_grad_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--uni_sofia_female_pct--by--geo--time",
+      "path": "ddf--datapoints--uni_sofia_female_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "uni_sofia_female_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_newspapers_n--by--geo--time",
+      "path": "ddf--datapoints--cult_newspapers_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_newspapers_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_magazines_n--by--geo--time",
+      "path": "ddf--datapoints--cult_magazines_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_magazines_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_periodicals_total--by--geo--time",
+      "path": "ddf--datapoints--cult_periodicals_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_periodicals_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_books_bg_orig--by--geo--time",
+      "path": "ddf--datapoints--cult_books_bg_orig--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_books_bg_orig"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_books_bg_trans--by--geo--time",
+      "path": "ddf--datapoints--cult_books_bg_trans--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_books_bg_trans"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_books_foreign--by--geo--time",
+      "path": "ddf--datapoints--cult_books_foreign--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_books_foreign"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_books_total--by--geo--time",
+      "path": "ddf--datapoints--cult_books_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_books_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_books_sociology--by--geo--time",
+      "path": "ddf--datapoints--cult_books_sociology--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_books_sociology"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_theater_attendance--by--geo--time",
+      "path": "ddf--datapoints--cult_theater_attendance--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_theater_attendance"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_theater_perfs--by--geo--time",
+      "path": "ddf--datapoints--cult_theater_perfs--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_theater_perfs"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_theater_rev_1000lv--by--geo--time",
+      "path": "ddf--datapoints--cult_theater_rev_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_theater_rev_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_cinemas_n--by--geo--time",
+      "path": "ddf--datapoints--cult_cinemas_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_cinemas_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cult_cinema_films_n--by--geo--time",
+      "path": "ddf--datapoints--cult_cinema_films_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cult_cinema_films_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--census_urban_pct--by--geo--time",
+      "path": "ddf--datapoints--census_urban_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "census_urban_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--census_literacy_pct_total--by--geo--time",
+      "path": "ddf--datapoints--census_literacy_pct_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "census_literacy_pct_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--census_literacy_pct_female--by--geo--time",
+      "path": "ddf--datapoints--census_literacy_pct_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "census_literacy_pct_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--census_orthodox_pct--by--geo--time",
+      "path": "ddf--datapoints--census_orthodox_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "census_orthodox_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--census_bulgarian_pct--by--geo--time",
+      "path": "ddf--datapoints--census_bulgarian_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "census_bulgarian_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_doctors_n--by--geo--time",
+      "path": "ddf--datapoints--health_doctors_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_doctors_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_dentists_n--by--geo--time",
+      "path": "ddf--datapoints--health_dentists_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_dentists_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_feldshers_n--by--geo--time",
+      "path": "ddf--datapoints--health_feldshers_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_feldshers_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_midwives_n--by--geo--time",
+      "path": "ddf--datapoints--health_midwives_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_midwives_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_tb_beds_n--by--geo--time",
+      "path": "ddf--datapoints--health_tb_beds_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_tb_beds_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_contag_cases--by--geo--time",
+      "path": "ddf--datapoints--health_contag_cases--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_contag_cases"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_contag_deaths--by--geo--time",
+      "path": "ddf--datapoints--health_contag_deaths--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_contag_deaths"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_rail_km--by--geo--time",
+      "path": "ddf--datapoints--infra_rail_km--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_rail_km"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_post_stations--by--geo--time",
+      "path": "ddf--datapoints--infra_post_stations--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_post_stations"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_letters_1000--by--geo--time",
+      "path": "ddf--datapoints--infra_letters_1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_letters_1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_tel_subscribers--by--geo--time",
+      "path": "ddf--datapoints--infra_tel_subscribers--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_tel_subscribers"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_telegrams_1000--by--geo--time",
+      "path": "ddf--datapoints--infra_telegrams_1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_telegrams_1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_radio_rev_1000lv--by--geo--time",
+      "path": "ddf--datapoints--infra_radio_rev_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_radio_rev_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_radio_subs_n--by--geo--time",
+      "path": "ddf--datapoints--infra_radio_subs_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_radio_subs_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_imports_1000lv--by--geo--time",
+      "path": "ddf--datapoints--trade_imports_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_imports_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_exports_1000lv--by--geo--time",
+      "path": "ddf--datapoints--trade_exports_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_exports_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_imports_1000chf--by--geo--time",
+      "path": "ddf--datapoints--trade_imports_1000chf--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_imports_1000chf"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_exports_1000chf--by--geo--time",
+      "path": "ddf--datapoints--trade_exports_1000chf--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_exports_1000chf"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_balance_1000lv--by--geo--time",
+      "path": "ddf--datapoints--trade_balance_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_balance_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_exp_per_100_imp--by--geo--time",
+      "path": "ddf--datapoints--trade_exp_per_100_imp--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_exp_per_100_imp"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_germany_imp_pct--by--geo--time",
+      "path": "ddf--datapoints--trade_germany_imp_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_germany_imp_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_germany_exp_pct--by--geo--time",
+      "path": "ddf--datapoints--trade_germany_exp_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_germany_exp_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--budget_exp_total_1000lv--by--geo--time",
+      "path": "ddf--datapoints--budget_exp_total_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "budget_exp_total_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--budget_exp_war_1000lv--by--geo--time",
+      "path": "ddf--datapoints--budget_exp_war_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "budget_exp_war_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--budget_exp_edu_1000lv--by--geo--time",
+      "path": "ddf--datapoints--budget_exp_edu_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "budget_exp_edu_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--budget_exp_debt_1000lv--by--geo--time",
+      "path": "ddf--datapoints--budget_exp_debt_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "budget_exp_debt_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--budget_exp_interior_1000lv--by--geo--time",
+      "path": "ddf--datapoints--budget_exp_interior_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "budget_exp_interior_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--budget_war_pct_reg--by--geo--time",
+      "path": "ddf--datapoints--budget_war_pct_reg--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "budget_war_pct_reg"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--budget_edu_pct_reg--by--geo--time",
+      "path": "ddf--datapoints--budget_edu_pct_reg--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "budget_edu_pct_reg"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--coop_total_n--by--geo--time",
+      "path": "ddf--datapoints--coop_total_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "coop_total_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--coop_members_total--by--geo--time",
+      "path": "ddf--datapoints--coop_members_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "coop_members_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--fin_protested_bills_n--by--geo--time",
+      "path": "ddf--datapoints--fin_protested_bills_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "fin_protested_bills_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--fin_protested_1000lv--by--geo--time",
+      "path": "ddf--datapoints--fin_protested_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "fin_protested_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--fin_bankruptcies_n--by--geo--time",
+      "path": "ddf--datapoints--fin_bankruptcies_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "fin_bankruptcies_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--accidents_work_n--by--geo--time",
+      "path": "ddf--datapoints--accidents_work_n--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "accidents_work_n"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--accidents_work_fatal--by--geo--time",
+      "path": "ddf--datapoints--accidents_work_fatal--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "accidents_work_fatal"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_imports_chf_pc--by--geo--time",
+      "path": "ddf--datapoints--trade_imports_chf_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_imports_chf_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_exports_chf_pc--by--geo--time",
+      "path": "ddf--datapoints--trade_exports_chf_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_exports_chf_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_total_chf_pc--by--geo--time",
+      "path": "ddf--datapoints--trade_total_chf_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_total_chf_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--trade_balance_1000chf--by--geo--time",
+      "path": "ddf--datapoints--trade_balance_1000chf--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "trade_balance_1000chf"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--budget_war_to_edu_ratio--by--geo--time",
+      "path": "ddf--datapoints--budget_war_to_edu_ratio--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "budget_war_to_edu_ratio"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_doctors_per_10k--by--geo--time",
+      "path": "ddf--datapoints--health_doctors_per_10k--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_doctors_per_10k"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_dentists_per_10k--by--geo--time",
+      "path": "ddf--datapoints--health_dentists_per_10k--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_dentists_per_10k"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_midwives_per_10k--by--geo--time",
+      "path": "ddf--datapoints--health_midwives_per_10k--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_midwives_per_10k"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--health_tb_beds_per_100k--by--geo--time",
+      "path": "ddf--datapoints--health_tb_beds_per_100k--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "health_tb_beds_per_100k"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_rail_km_per_1000km2--by--geo--time",
+      "path": "ddf--datapoints--infra_rail_km_per_1000km2--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_rail_km_per_1000km2"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_rail_km_per_100k_pop--by--geo--time",
+      "path": "ddf--datapoints--infra_rail_km_per_100k_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_rail_km_per_100k_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_tel_per_10k_pop--by--geo--time",
+      "path": "ddf--datapoints--infra_tel_per_10k_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_tel_per_10k_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infra_letters_pc--by--geo--time",
+      "path": "ddf--datapoints--infra_letters_pc--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infra_letters_pc"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--coop_members_pct_pop--by--geo--time",
+      "path": "ddf--datapoints--coop_members_pct_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "coop_members_pct_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--edu_students_per_1000_pop--by--geo--time",
+      "path": "ddf--datapoints--edu_students_per_1000_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "edu_students_per_1000_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--uni_sofia_grad_female_pct--by--geo--time",
+      "path": "ddf--datapoints--uni_sofia_grad_female_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "uni_sofia_grad_female_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--urban_to_rural_birth_ratio--by--geo--time",
+      "path": "ddf--datapoints--urban_to_rural_birth_ratio--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "urban_to_rural_birth_ratio"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--urban_to_rural_imr_ratio--by--geo--time",
+      "path": "ddf--datapoints--urban_to_rural_imr_ratio--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "urban_to_rural_imr_ratio"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    }
+  ],
+  "ddfSchema": {
+    "concepts": [
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "concept_type",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "name",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "name_short",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "description",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "source_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "indicator_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "domain",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "color",
+        "resources": [
+          "ddf--concepts"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "primaryKey": [
+          "geo"
+        ],
+        "value": "name",
+        "resources": [
+          "ddf--entities--geo"
+        ]
+      }
+    ],
+    "datapoints": [
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "area_km2",
+        "resources": [
+          "ddf--datapoints--area_km2--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_start_male",
+        "resources": [
+          "ddf--datapoints--pop_start_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_start_female",
+        "resources": [
+          "ddf--datapoints--pop_start_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_start_total",
+        "resources": [
+          "ddf--datapoints--pop_start_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_mid_male",
+        "resources": [
+          "ddf--datapoints--pop_mid_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_mid_female",
+        "resources": [
+          "ddf--datapoints--pop_mid_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_mid_total",
+        "resources": [
+          "ddf--datapoints--pop_mid_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "density_start_per_km2",
+        "resources": [
+          "ddf--datapoints--density_start_per_km2--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_mid_vital_scope",
+        "resources": [
+          "ddf--datapoints--pop_mid_vital_scope--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "marriages",
+        "resources": [
+          "ddf--datapoints--marriages--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "live_births_male",
+        "resources": [
+          "ddf--datapoints--live_births_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "live_births_female",
+        "resources": [
+          "ddf--datapoints--live_births_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "live_births_total",
+        "resources": [
+          "ddf--datapoints--live_births_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "stillbirths_male",
+        "resources": [
+          "ddf--datapoints--stillbirths_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "stillbirths_female",
+        "resources": [
+          "ddf--datapoints--stillbirths_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "stillbirths_total",
+        "resources": [
+          "ddf--datapoints--stillbirths_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "deaths_male",
+        "resources": [
+          "ddf--datapoints--deaths_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "deaths_female",
+        "resources": [
+          "ddf--datapoints--deaths_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "deaths_total",
+        "resources": [
+          "ddf--datapoints--deaths_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "nat_increase_male",
+        "resources": [
+          "ddf--datapoints--nat_increase_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "nat_increase_female",
+        "resources": [
+          "ddf--datapoints--nat_increase_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "nat_increase_total",
+        "resources": [
+          "ddf--datapoints--nat_increase_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "marriage_rate_per1000",
+        "resources": [
+          "ddf--datapoints--marriage_rate_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "birth_rate_per1000",
+        "resources": [
+          "ddf--datapoints--birth_rate_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "death_rate_per1000",
+        "resources": [
+          "ddf--datapoints--death_rate_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "nat_increase_rate_per1000",
+        "resources": [
+          "ddf--datapoints--nat_increase_rate_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "sex_ratio_live_m_per1000f",
+        "resources": [
+          "ddf--datapoints--sex_ratio_live_m_per1000f--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "sex_ratio_still_m_per1000f",
+        "resources": [
+          "ddf--datapoints--sex_ratio_still_m_per1000f--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "sex_ratio_deaths_m_per1000f",
+        "resources": [
+          "ddf--datapoints--sex_ratio_deaths_m_per1000f--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "stillbirth_rate_male_per1000",
+        "resources": [
+          "ddf--datapoints--stillbirth_rate_male_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "stillbirth_rate_female_per1000",
+        "resources": [
+          "ddf--datapoints--stillbirth_rate_female_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "stillbirth_rate_total_per1000",
+        "resources": [
+          "ddf--datapoints--stillbirth_rate_total_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "urban_pop_mid",
+        "resources": [
+          "ddf--datapoints--urban_pop_mid--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "urban_birth_rate_per1000",
+        "resources": [
+          "ddf--datapoints--urban_birth_rate_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "urban_death_rate_per1000",
+        "resources": [
+          "ddf--datapoints--urban_death_rate_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "urban_nat_increase_rate_per1000",
+        "resources": [
+          "ddf--datapoints--urban_nat_increase_rate_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "rural_pop_mid",
+        "resources": [
+          "ddf--datapoints--rural_pop_mid--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "rural_birth_rate_per1000",
+        "resources": [
+          "ddf--datapoints--rural_birth_rate_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "rural_death_rate_per1000",
+        "resources": [
+          "ddf--datapoints--rural_death_rate_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "rural_nat_increase_rate_per1000",
+        "resources": [
+          "ddf--datapoints--rural_nat_increase_rate_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "legit_rate_under1y_per1000",
+        "resources": [
+          "ddf--datapoints--legit_rate_under1y_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "illegit_rate_under1y_per1000",
+        "resources": [
+          "ddf--datapoints--illegit_rate_under1y_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "total_infant_deaths_under1y",
+        "resources": [
+          "ddf--datapoints--total_infant_deaths_under1y--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "total_infant_mortality_per1000",
+        "resources": [
+          "ddf--datapoints--total_infant_mortality_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "illegit_birth_share_pct",
+        "resources": [
+          "ddf--datapoints--illegit_birth_share_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "urban_infant_mortality_per1000",
+        "resources": [
+          "ddf--datapoints--urban_infant_mortality_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "rural_infant_mortality_per1000",
+        "resources": [
+          "ddf--datapoints--rural_infant_mortality_per1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "suicides_male",
+        "resources": [
+          "ddf--datapoints--suicides_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "suicides_female",
+        "resources": [
+          "ddf--datapoints--suicides_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "suicides_total",
+        "resources": [
+          "ddf--datapoints--suicides_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "attempts_male",
+        "resources": [
+          "ddf--datapoints--attempts_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "attempts_female",
+        "resources": [
+          "ddf--datapoints--attempts_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "attempts_total",
+        "resources": [
+          "ddf--datapoints--attempts_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "suic_and_att_male",
+        "resources": [
+          "ddf--datapoints--suic_and_att_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "suic_and_att_female",
+        "resources": [
+          "ddf--datapoints--suic_and_att_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "suic_and_att_total",
+        "resources": [
+          "ddf--datapoints--suic_and_att_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "suic_att_rate_male_per1M",
+        "resources": [
+          "ddf--datapoints--suic_att_rate_male_per1M--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "suic_att_rate_female_per1M",
+        "resources": [
+          "ddf--datapoints--suic_att_rate_female_per1M--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "suic_att_rate_total_per1M",
+        "resources": [
+          "ddf--datapoints--suic_att_rate_total_per1M--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "urban_pop_share_pct",
+        "resources": [
+          "ddf--datapoints--urban_pop_share_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "completed_suicide_rate_per1M",
+        "resources": [
+          "ddf--datapoints--completed_suicide_rate_per1M--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "wage_worker_leva",
+        "resources": [
+          "ddf--datapoints--wage_worker_leva--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "wage_mason_leva",
+        "resources": [
+          "ddf--datapoints--wage_mason_leva--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "wage_worker_idx1929_calc",
+        "resources": [
+          "ddf--datapoints--wage_worker_idx1929_calc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "wage_mason_idx1929_printed",
+        "resources": [
+          "ddf--datapoints--wage_mason_idx1929_printed--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "skill_premium_mason_to_worker",
+        "resources": [
+          "ddf--datapoints--skill_premium_mason_to_worker--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "col_food_1929",
+        "resources": [
+          "ddf--datapoints--col_food_1929--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "col_total_1908_12",
+        "resources": [
+          "ddf--datapoints--col_total_1908_12--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "col_total_1914",
+        "resources": [
+          "ddf--datapoints--col_total_1914--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "col_total_1929",
+        "resources": [
+          "ddf--datapoints--col_total_1929--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "real_wage_worker_idx1929",
+        "resources": [
+          "ddf--datapoints--real_wage_worker_idx1929--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "real_wage_mason_idx1929",
+        "resources": [
+          "ddf--datapoints--real_wage_mason_idx1929--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "wheat_primary_kgha",
+        "resources": [
+          "ddf--datapoints--wheat_primary_kgha--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "maize_kgha",
+        "resources": [
+          "ddf--datapoints--maize_kgha--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "oats_kgha",
+        "resources": [
+          "ddf--datapoints--oats_kgha--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "tobacco_kgha",
+        "resources": [
+          "ddf--datapoints--tobacco_kgha--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "sugar_beet_kgha",
+        "resources": [
+          "ddf--datapoints--sugar_beet_kgha--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "sunflower_kgha",
+        "resources": [
+          "ddf--datapoints--sunflower_kgha--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "salt_kg_pc",
+        "resources": [
+          "ddf--datapoints--salt_kg_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "tobacco_kg_pc",
+        "resources": [
+          "ddf--datapoints--tobacco_kg_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "sugar_kg_pc",
+        "resources": [
+          "ddf--datapoints--sugar_kg_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "wine_L_pc",
+        "resources": [
+          "ddf--datapoints--wine_L_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "rakia_L_pc",
+        "resources": [
+          "ddf--datapoints--rakia_L_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "beer_L_pc",
+        "resources": [
+          "ddf--datapoints--beer_L_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "wheat_rye_kg_pc",
+        "resources": [
+          "ddf--datapoints--wheat_rye_kg_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "maize_kg_pc",
+        "resources": [
+          "ddf--datapoints--maize_kg_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_office_conv",
+        "resources": [
+          "ddf--datapoints--crime_office_conv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_persons_conv",
+        "resources": [
+          "ddf--datapoints--crime_persons_conv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_property_conv",
+        "resources": [
+          "ddf--datapoints--crime_property_conv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_state_conv",
+        "resources": [
+          "ddf--datapoints--crime_state_conv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_total_conv",
+        "resources": [
+          "ddf--datapoints--crime_total_conv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_office_conv_per100k",
+        "resources": [
+          "ddf--datapoints--crime_office_conv_per100k--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_persons_conv_per100k",
+        "resources": [
+          "ddf--datapoints--crime_persons_conv_per100k--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_property_conv_per100k",
+        "resources": [
+          "ddf--datapoints--crime_property_conv_per100k--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_state_conv_per100k",
+        "resources": [
+          "ddf--datapoints--crime_state_conv_per100k--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_total_conv_per100k",
+        "resources": [
+          "ddf--datapoints--crime_total_conv_per100k--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_total_perp",
+        "resources": [
+          "ddf--datapoints--crime_total_perp--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "crime_total_perp_per100k",
+        "resources": [
+          "ddf--datapoints--crime_total_perp_per100k--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "edu_schools_total",
+        "resources": [
+          "ddf--datapoints--edu_schools_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "edu_students_total",
+        "resources": [
+          "ddf--datapoints--edu_students_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "edu_teachers_total",
+        "resources": [
+          "ddf--datapoints--edu_teachers_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "edu_university_students",
+        "resources": [
+          "ddf--datapoints--edu_university_students--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "edu_students_per_teacher",
+        "resources": [
+          "ddf--datapoints--edu_students_per_teacher--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "election_turnout_total_pct",
+        "resources": [
+          "ddf--datapoints--election_turnout_total_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "election_turnout_urban_pct",
+        "resources": [
+          "ddf--datapoints--election_turnout_urban_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "election_turnout_rural_pct",
+        "resources": [
+          "ddf--datapoints--election_turnout_rural_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "election_electors_total",
+        "resources": [
+          "ddf--datapoints--election_electors_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "divorces_urban",
+        "resources": [
+          "ddf--datapoints--divorces_urban--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "divorces_rural",
+        "resources": [
+          "ddf--datapoints--divorces_rural--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "divorces_total",
+        "resources": [
+          "ddf--datapoints--divorces_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "divorces_urban_per1000mar",
+        "resources": [
+          "ddf--datapoints--divorces_urban_per1000mar--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "divorces_rural_per1000mar",
+        "resources": [
+          "ddf--datapoints--divorces_rural_per1000mar--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "divorces_total_per1000mar",
+        "resources": [
+          "ddf--datapoints--divorces_total_per1000mar--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "labor_strikes_n",
+        "resources": [
+          "ddf--datapoints--labor_strikes_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "labor_strike_estab_n",
+        "resources": [
+          "ddf--datapoints--labor_strike_estab_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "labor_strike_days_cal",
+        "resources": [
+          "ddf--datapoints--labor_strike_days_cal--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "labor_strikers_n",
+        "resources": [
+          "ddf--datapoints--labor_strikers_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "labor_strikes_full_succ",
+        "resources": [
+          "ddf--datapoints--labor_strikes_full_succ--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "labor_strikes_part_succ",
+        "resources": [
+          "ddf--datapoints--labor_strikes_part_succ--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "labor_strikes_failure",
+        "resources": [
+          "ddf--datapoints--labor_strikes_failure--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "mig_emigrants_m",
+        "resources": [
+          "ddf--datapoints--mig_emigrants_m--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "mig_emigrants_f",
+        "resources": [
+          "ddf--datapoints--mig_emigrants_f--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "mig_emigrants_total",
+        "resources": [
+          "ddf--datapoints--mig_emigrants_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "mig_immigrants_m",
+        "resources": [
+          "ddf--datapoints--mig_immigrants_m--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "mig_immigrants_f",
+        "resources": [
+          "ddf--datapoints--mig_immigrants_f--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "mig_immigrants_total",
+        "resources": [
+          "ddf--datapoints--mig_immigrants_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "mig_net_balance",
+        "resources": [
+          "ddf--datapoints--mig_net_balance--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "uni_sofia_enr_m",
+        "resources": [
+          "ddf--datapoints--uni_sofia_enr_m--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "uni_sofia_enr_f",
+        "resources": [
+          "ddf--datapoints--uni_sofia_enr_f--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "uni_sofia_enr_total",
+        "resources": [
+          "ddf--datapoints--uni_sofia_enr_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "uni_sofia_grad_m",
+        "resources": [
+          "ddf--datapoints--uni_sofia_grad_m--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "uni_sofia_grad_f",
+        "resources": [
+          "ddf--datapoints--uni_sofia_grad_f--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "uni_sofia_grad_total",
+        "resources": [
+          "ddf--datapoints--uni_sofia_grad_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "uni_sofia_female_pct",
+        "resources": [
+          "ddf--datapoints--uni_sofia_female_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_newspapers_n",
+        "resources": [
+          "ddf--datapoints--cult_newspapers_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_magazines_n",
+        "resources": [
+          "ddf--datapoints--cult_magazines_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_periodicals_total",
+        "resources": [
+          "ddf--datapoints--cult_periodicals_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_books_bg_orig",
+        "resources": [
+          "ddf--datapoints--cult_books_bg_orig--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_books_bg_trans",
+        "resources": [
+          "ddf--datapoints--cult_books_bg_trans--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_books_foreign",
+        "resources": [
+          "ddf--datapoints--cult_books_foreign--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_books_total",
+        "resources": [
+          "ddf--datapoints--cult_books_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_books_sociology",
+        "resources": [
+          "ddf--datapoints--cult_books_sociology--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_theater_attendance",
+        "resources": [
+          "ddf--datapoints--cult_theater_attendance--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_theater_perfs",
+        "resources": [
+          "ddf--datapoints--cult_theater_perfs--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_theater_rev_1000lv",
+        "resources": [
+          "ddf--datapoints--cult_theater_rev_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_cinemas_n",
+        "resources": [
+          "ddf--datapoints--cult_cinemas_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cult_cinema_films_n",
+        "resources": [
+          "ddf--datapoints--cult_cinema_films_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "census_urban_pct",
+        "resources": [
+          "ddf--datapoints--census_urban_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "census_literacy_pct_total",
+        "resources": [
+          "ddf--datapoints--census_literacy_pct_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "census_literacy_pct_female",
+        "resources": [
+          "ddf--datapoints--census_literacy_pct_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "census_orthodox_pct",
+        "resources": [
+          "ddf--datapoints--census_orthodox_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "census_bulgarian_pct",
+        "resources": [
+          "ddf--datapoints--census_bulgarian_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_doctors_n",
+        "resources": [
+          "ddf--datapoints--health_doctors_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_dentists_n",
+        "resources": [
+          "ddf--datapoints--health_dentists_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_feldshers_n",
+        "resources": [
+          "ddf--datapoints--health_feldshers_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_midwives_n",
+        "resources": [
+          "ddf--datapoints--health_midwives_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_tb_beds_n",
+        "resources": [
+          "ddf--datapoints--health_tb_beds_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_contag_cases",
+        "resources": [
+          "ddf--datapoints--health_contag_cases--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_contag_deaths",
+        "resources": [
+          "ddf--datapoints--health_contag_deaths--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_rail_km",
+        "resources": [
+          "ddf--datapoints--infra_rail_km--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_post_stations",
+        "resources": [
+          "ddf--datapoints--infra_post_stations--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_letters_1000",
+        "resources": [
+          "ddf--datapoints--infra_letters_1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_tel_subscribers",
+        "resources": [
+          "ddf--datapoints--infra_tel_subscribers--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_telegrams_1000",
+        "resources": [
+          "ddf--datapoints--infra_telegrams_1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_radio_rev_1000lv",
+        "resources": [
+          "ddf--datapoints--infra_radio_rev_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_radio_subs_n",
+        "resources": [
+          "ddf--datapoints--infra_radio_subs_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_imports_1000lv",
+        "resources": [
+          "ddf--datapoints--trade_imports_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_exports_1000lv",
+        "resources": [
+          "ddf--datapoints--trade_exports_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_imports_1000chf",
+        "resources": [
+          "ddf--datapoints--trade_imports_1000chf--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_exports_1000chf",
+        "resources": [
+          "ddf--datapoints--trade_exports_1000chf--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_balance_1000lv",
+        "resources": [
+          "ddf--datapoints--trade_balance_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_exp_per_100_imp",
+        "resources": [
+          "ddf--datapoints--trade_exp_per_100_imp--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_germany_imp_pct",
+        "resources": [
+          "ddf--datapoints--trade_germany_imp_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_germany_exp_pct",
+        "resources": [
+          "ddf--datapoints--trade_germany_exp_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "budget_exp_total_1000lv",
+        "resources": [
+          "ddf--datapoints--budget_exp_total_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "budget_exp_war_1000lv",
+        "resources": [
+          "ddf--datapoints--budget_exp_war_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "budget_exp_edu_1000lv",
+        "resources": [
+          "ddf--datapoints--budget_exp_edu_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "budget_exp_debt_1000lv",
+        "resources": [
+          "ddf--datapoints--budget_exp_debt_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "budget_exp_interior_1000lv",
+        "resources": [
+          "ddf--datapoints--budget_exp_interior_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "budget_war_pct_reg",
+        "resources": [
+          "ddf--datapoints--budget_war_pct_reg--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "budget_edu_pct_reg",
+        "resources": [
+          "ddf--datapoints--budget_edu_pct_reg--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "coop_total_n",
+        "resources": [
+          "ddf--datapoints--coop_total_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "coop_members_total",
+        "resources": [
+          "ddf--datapoints--coop_members_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "fin_protested_bills_n",
+        "resources": [
+          "ddf--datapoints--fin_protested_bills_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "fin_protested_1000lv",
+        "resources": [
+          "ddf--datapoints--fin_protested_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "fin_bankruptcies_n",
+        "resources": [
+          "ddf--datapoints--fin_bankruptcies_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "accidents_work_n",
+        "resources": [
+          "ddf--datapoints--accidents_work_n--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "accidents_work_fatal",
+        "resources": [
+          "ddf--datapoints--accidents_work_fatal--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_imports_chf_pc",
+        "resources": [
+          "ddf--datapoints--trade_imports_chf_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_exports_chf_pc",
+        "resources": [
+          "ddf--datapoints--trade_exports_chf_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_total_chf_pc",
+        "resources": [
+          "ddf--datapoints--trade_total_chf_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "trade_balance_1000chf",
+        "resources": [
+          "ddf--datapoints--trade_balance_1000chf--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "budget_war_to_edu_ratio",
+        "resources": [
+          "ddf--datapoints--budget_war_to_edu_ratio--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_doctors_per_10k",
+        "resources": [
+          "ddf--datapoints--health_doctors_per_10k--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_dentists_per_10k",
+        "resources": [
+          "ddf--datapoints--health_dentists_per_10k--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_midwives_per_10k",
+        "resources": [
+          "ddf--datapoints--health_midwives_per_10k--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "health_tb_beds_per_100k",
+        "resources": [
+          "ddf--datapoints--health_tb_beds_per_100k--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_rail_km_per_1000km2",
+        "resources": [
+          "ddf--datapoints--infra_rail_km_per_1000km2--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_rail_km_per_100k_pop",
+        "resources": [
+          "ddf--datapoints--infra_rail_km_per_100k_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_tel_per_10k_pop",
+        "resources": [
+          "ddf--datapoints--infra_tel_per_10k_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infra_letters_pc",
+        "resources": [
+          "ddf--datapoints--infra_letters_pc--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "coop_members_pct_pop",
+        "resources": [
+          "ddf--datapoints--coop_members_pct_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "edu_students_per_1000_pop",
+        "resources": [
+          "ddf--datapoints--edu_students_per_1000_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "uni_sofia_grad_female_pct",
+        "resources": [
+          "ddf--datapoints--uni_sofia_grad_female_pct--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "urban_to_rural_birth_ratio",
+        "resources": [
+          "ddf--datapoints--urban_to_rural_birth_ratio--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "urban_to_rural_imr_ratio",
+        "resources": [
+          "ddf--datapoints--urban_to_rural_imr_ratio--by--geo--time"
+        ]
+      }
+    ],
+    "synonyms": []
+  }
+}

@@ -1,0 +1,12 @@
+# Exclude original NSI archival PDFs (not redistributed; see catalog.csv for NSI provenance URLs)
+raw_archive/
+*.pdf
+
+# Exclude local release archives & temporary files
+*.zip
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

@@ -1,0 +1,532 @@
+{
+  "name": "ddf_subnational_oblasti_annual_1937_1941",
+  "title": "Subnational Bulgaria: Oblasti 5-Year Annual Economic & Cultural Panel (1937-1941)",
+  "description": "Gapminder Tools Offline DDF package with full indicator descriptions and NSI archival provenance.",
+  "author": "General Directorate of Statistics of the Kingdom of Bulgaria (Digitized Archive)",
+  "license": "CC-BY-4.0",
+  "language": {
+    "id": "en",
+    "name": "English"
+  },
+  "created": "2026-12-02",
+  "version": "7.0.0",
+  "resources": [
+    {
+      "name": "ddf--concepts",
+      "path": "ddf--concepts.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "concept"
+          },
+          {
+            "name": "concept_type"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "name_short"
+          },
+          {
+            "name": "description"
+          },
+          {
+            "name": "source_url"
+          },
+          {
+            "name": "indicator_url"
+          },
+          {
+            "name": "domain"
+          },
+          {
+            "name": "color"
+          }
+        ],
+        "primaryKey": [
+          "concept"
+        ]
+      }
+    },
+    {
+      "name": "ddf--entities--geo",
+      "path": "ddf--entities--geo.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "name"
+          }
+        ],
+        "primaryKey": [
+          "geo"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_1934_total--by--geo--time",
+      "path": "ddf--datapoints--pop_1934_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_1934_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--turnover_total_1000lv--by--geo--time",
+      "path": "ddf--datapoints--turnover_total_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "turnover_total_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--turnover_lv_per_capita_1934pop--by--geo--time",
+      "path": "ddf--datapoints--turnover_lv_per_capita_1934pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "turnover_lv_per_capita_1934pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--turnover_total_taxpayers--by--geo--time",
+      "path": "ddf--datapoints--turnover_total_taxpayers--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "turnover_total_taxpayers"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--patente_artisans_taxpayers--by--geo--time",
+      "path": "ddf--datapoints--patente_artisans_taxpayers--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "patente_artisans_taxpayers"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--patente_artisans_1000lv--by--geo--time",
+      "path": "ddf--datapoints--patente_artisans_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "patente_artisans_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--patente_libprof_taxpayers--by--geo--time",
+      "path": "ddf--datapoints--patente_libprof_taxpayers--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "patente_libprof_taxpayers"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--patente_libprof_1000lv--by--geo--time",
+      "path": "ddf--datapoints--patente_libprof_1000lv--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "patente_libprof_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--chitalishta_active--by--geo--time",
+      "path": "ddf--datapoints--chitalishta_active--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "chitalishta_active"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--cinemas_total--by--geo--time",
+      "path": "ddf--datapoints--cinemas_total--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "cinemas_total"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--doctors_per_10k_pop--by--geo--time",
+      "path": "ddf--datapoints--doctors_per_10k_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "doctors_per_10k_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--elec_1940_turnout_pct--by--geo--time",
+      "path": "ddf--datapoints--elec_1940_turnout_pct--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "elec_1940_turnout_pct"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    }
+  ],
+  "ddfSchema": {
+    "concepts": [
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "concept_type",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "name",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "name_short",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "description",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "source_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "indicator_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "domain",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "color",
+        "resources": [
+          "ddf--concepts"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "primaryKey": [
+          "geo"
+        ],
+        "value": "name",
+        "resources": [
+          "ddf--entities--geo"
+        ]
+      }
+    ],
+    "datapoints": [
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_1934_total",
+        "resources": [
+          "ddf--datapoints--pop_1934_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "turnover_total_1000lv",
+        "resources": [
+          "ddf--datapoints--turnover_total_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "turnover_lv_per_capita_1934pop",
+        "resources": [
+          "ddf--datapoints--turnover_lv_per_capita_1934pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "turnover_total_taxpayers",
+        "resources": [
+          "ddf--datapoints--turnover_total_taxpayers--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "patente_artisans_taxpayers",
+        "resources": [
+          "ddf--datapoints--patente_artisans_taxpayers--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "patente_artisans_1000lv",
+        "resources": [
+          "ddf--datapoints--patente_artisans_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "patente_libprof_taxpayers",
+        "resources": [
+          "ddf--datapoints--patente_libprof_taxpayers--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "patente_libprof_1000lv",
+        "resources": [
+          "ddf--datapoints--patente_libprof_1000lv--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "chitalishta_active",
+        "resources": [
+          "ddf--datapoints--chitalishta_active--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "cinemas_total",
+        "resources": [
+          "ddf--datapoints--cinemas_total--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "doctors_per_10k_pop",
+        "resources": [
+          "ddf--datapoints--doctors_per_10k_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "elec_1940_turnout_pct",
+        "resources": [
+          "ddf--datapoints--elec_1940_turnout_pct--by--geo--time"
+        ]
+      }
+    ],
+    "synonyms": []
+  }
+}

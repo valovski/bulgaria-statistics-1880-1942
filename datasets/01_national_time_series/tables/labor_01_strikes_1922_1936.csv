@@ -1,0 +1,16 @@
+﻿year,strikes_declared,establishments_affected,strike_days_calendar,strike_days_work,workers_in_estab,strikers_total,non_strikers_stopped,full_success_strikes,full_success_estab,full_success_strikers_start,full_success_strikers_end,full_success_lost_days,full_success_lost_lv,partial_success_strikes,partial_success_estab,partial_success_strikers_start,partial_success_strikers_end,partial_success_lost_days,partial_success_lost_lv,failure_strikes,failure_estab,failure_strikers_start,failure_strikers_end,failure_lost_days,failure_lost_lv,source_ref,source_note
+1922,190,190,3504.0,,16609,15361,,27,27,1164,,,,100,100,13018,,,,63,63,972,,,,1931_G23_p252-253,"Total lost wages across all 190 estabs (fn.20): 297,229 days / 11,420,692 lv"
+1923,59,59,720.0,,4073,2640,,14,14,181,,,,15,15,1100,,,,30,30,1231,,,,1931_G23_p252-253,"Total lost wages across all 59 estabs (fn.19): 22,601 days / 1,223,855 lv"
+1924,0,0,0.0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0,1931_G23_p252_fn18,Footnote 18 explicitly states: No strikes occurred in 1924
+1925,3,7,19.0,,126,83,,0,0,0,,0,0,2,,50,49,213,6545,0,0,0,0,0.0,0,1931_G23_p252-253,Outcome/estab incomplete for 1 strike in 1925
+1926,3,2,16.5,,416,372,,0,0,0,,0,0,0,0,0,0,0,0,3,2,372,370,1806.0,119530,1931_G23_p252-253,Work days not tabulated in 1926
+1927,23,38,337.0,276.0,2919,2708,32,2,2,58,,192,9000,4,6,45,,271,10550,17,30,2605,,56733.0,2519626,1931_G23_p252-253,Strikers at end of strike not tabulated in 1927
+1928,21,21,114.0,95.0,493,414,22,5,5,54,,515,43675,4,4,127,,1054,58080,12,12,233,,813.0,9550,1931_G23_p252-253,Strikers at end of strike not tabulated in 1928
+1929,36,121,404.0,330.0,22339,20168,311,4,4,133,133,593,57280,13,84,18994,14216,375660,21210618,19,26,468,430,1983.0,137300,1935_G27_p180-181,Fn.3: Missing data for 7 establishments from 2 general strikes
+1930,15,15,78.5,67.5,3995,1588,12,5,5,142,142,537,56879,2,2,663,290,1210,47884,6,6,648,624,798.0,47169,1935_G27_p180-181,Fn.10: Outcome of 2 strikes unknown (5+2+6=13 of 15)
+1931,34,58,367.0,315.0,9003,6891,1060,9,17,203,202,1127,50649,15,18,2098,1119,6742,415564,9,23,3985,3064,66225.0,3637910,1942_G34_p436-437,Fn.2: 1 general strike mixed outcome across establishments (9+15+9=33 vs 34)
+1932,19,21,446.0,352.0,1449,1214,199,2,2,23,30,104,5120,8,9,842,829,6919,315428,8,10,349,355,4126.0,217747,1942_G34_p436-437,Fn.2: 1 general strike mixed outcome across establishments (2+8+8=18 vs 19)
+1933,85,102,608.0,524.5,4245,3395,30,17,29,479,477,1223,55890,17,17,1093,1093,12712,685420,50,56,1994,1912,12197.5,675133,1942_G34_p436-437,Fn.2: 1 general strike mixed outcome (17+17+50=84 vs 85); printed outcome strikers sum=3566 vs printed total 3395 in original 1935/1942 print
+1934,48,69,558.5,470.5,7467,5942,86,14,18,795,776,3554,152969,9,26,3617,3645,32230,1273073,23,24,1520,1441,11332.0,662366,1942_G34_p436-437,Fn.2-3: 1 general strike mixed outcome (14+9+23=46 vs 48; 18+26+24=68 vs 69)
+1935,2,2,8.0,7.0,480,252,228,2,2,252,252,864,31480,0,0,0,0,0,0,0,0,0,0,0.0,0,1942_G34_p436-437,All 2 strikes ended in full success
+1936,9,52,148.5,124.0,10879,9651,1228,5,5,1193,1193,10093,335245,2,45,8072,8282,27007,1198495,2,2,386,200,1044.0,33000,1942_G34_p436-437,Note p.436: Directorate of Labour recorded NO labor conflicts after 1936 (1937-1941 = 0)

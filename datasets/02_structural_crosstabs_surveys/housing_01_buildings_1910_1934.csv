@@ -1,0 +1,73 @@
+﻿census_year,usage_group,building_type,type_bg,type_en,residence,count,source_ref
+1910,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,urban,117656,1942_G34_p456
+1910,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,rural,356327,1942_G34_p456
+1920,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,urban,147246,1942_G34_p456
+1920,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,rural,466109,1942_G34_p456
+1926,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,urban,182063,1942_G34_p456
+1926,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,rural,533847,1942_G34_p456
+1934,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,urban,211255,1942_G34_p456
+1934,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,rural,573608,1942_G34_p456
+1910,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",urban,1629,1942_G34_p456
+1910,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",rural,768,1942_G34_p456
+1920,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",urban,1716,1942_G34_p456
+1920,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",rural,1037,1942_G34_p456
+1926,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",urban,1590,1942_G34_p456
+1926,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",rural,1083,1942_G34_p456
+1934,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",urban,2327,1942_G34_p456
+1934,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",rural,2299,1942_G34_p456
+1910,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,urban,2956,1942_G34_p456
+1910,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,rural,10101,1942_G34_p456
+1920,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,urban,3678,1942_G34_p456
+1920,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,rural,13450,1942_G34_p456
+1926,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,urban,3818,1942_G34_p456
+1926,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,rural,15286,1942_G34_p456
+1934,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,urban,5905,1942_G34_p456
+1934,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,rural,16459,1942_G34_p456
+1910,mixed_dwelling_other,industrial_commercial_mixed,Промишлени и търговски сгради (смесени),Industrial & commercial (mixed),urban,15646,1942_G34_p456
+1910,mixed_dwelling_other,industrial_commercial_mixed,Промишлени и търговски сгради (смесени),Industrial & commercial (mixed),rural,24822,1942_G34_p456
+1920,mixed_dwelling_other,industrial_commercial_mixed,Промишлени и търговски сгради (смесени),Industrial & commercial (mixed),urban,13586,1942_G34_p456
+1920,mixed_dwelling_other,industrial_commercial_mixed,Промишлени и търговски сгради (смесени),Industrial & commercial (mixed),rural,19236,1942_G34_p456
+1926,mixed_dwelling_other,industrial_commercial_mixed,Промишлени и търговски сгради (смесени),Industrial & commercial (mixed),urban,17747,1942_G34_p456
+1926,mixed_dwelling_other,industrial_commercial_mixed,Промишлени и търговски сгради (смесени),Industrial & commercial (mixed),rural,28452,1942_G34_p456
+1934,mixed_dwelling_other,industrial_commercial_mixed,Промишлени и търговски сгради (смесени),Industrial & commercial (mixed),urban,21955,1942_G34_p456
+1934,mixed_dwelling_other,industrial_commercial_mixed,Промишлени и търговски сгради (смесени),Industrial & commercial (mixed),rural,32252,1942_G34_p456
+1910,mixed_dwelling_other,agricultural_mixed,Селскостопански сгради (смесени),Agricultural buildings (mixed),urban,21352,1942_G34_p456
+1910,mixed_dwelling_other,agricultural_mixed,Селскостопански сгради (смесени),Agricultural buildings (mixed),rural,205677,1942_G34_p456
+1920,mixed_dwelling_other,agricultural_mixed,Селскостопански сгради (смесени),Agricultural buildings (mixed),urban,10019,1942_G34_p456
+1920,mixed_dwelling_other,agricultural_mixed,Селскостопански сгради (смесени),Agricultural buildings (mixed),rural,177332,1942_G34_p456
+1926,mixed_dwelling_other,agricultural_mixed,Селскостопански сгради (смесени),Agricultural buildings (mixed),urban,12823,1942_G34_p456
+1926,mixed_dwelling_other,agricultural_mixed,Селскостопански сгради (смесени),Agricultural buildings (mixed),rural,222554,1942_G34_p456
+1934,mixed_dwelling_other,agricultural_mixed,Селскостопански сгради (смесени),Agricultural buildings (mixed),urban,17307,1942_G34_p456
+1934,mixed_dwelling_other,agricultural_mixed,Селскостопански сгради (смесени),Agricultural buildings (mixed),rural,310645,1942_G34_p456
+1910,mixed_dwelling_other,other_mixed,Други и смесени,Other mixed buildings,urban,436,1942_G34_p456
+1910,mixed_dwelling_other,other_mixed,Други и смесени,Other mixed buildings,rural,972,1942_G34_p456
+1920,mixed_dwelling_other,other_mixed,Други и смесени,Other mixed buildings,urban,1537,1942_G34_p456
+1920,mixed_dwelling_other,other_mixed,Други и смесени,Other mixed buildings,rural,5260,1942_G34_p456
+1926,mixed_dwelling_other,other_mixed,Други и смесени,Other mixed buildings,urban,3200,1942_G34_p456
+1926,mixed_dwelling_other,other_mixed,Други и смесени,Other mixed buildings,rural,6279,1942_G34_p456
+1934,mixed_dwelling_other,other_mixed,Други и смесени,Other mixed buildings,urban,1274,1942_G34_p456
+1934,mixed_dwelling_other,other_mixed,Други и смесени,Other mixed buildings,rural,6199,1942_G34_p456
+1910,non_dwelling_only,industrial_commercial_only,Промишлени и търговски сгради (нежилищни),Industrial & commercial (non-residential),urban,17814,1942_G34_p456
+1910,non_dwelling_only,industrial_commercial_only,Промишлени и търговски сгради (нежилищни),Industrial & commercial (non-residential),rural,21596,1942_G34_p456
+1920,non_dwelling_only,industrial_commercial_only,Промишлени и търговски сгради (нежилищни),Industrial & commercial (non-residential),urban,20116,1942_G34_p456
+1920,non_dwelling_only,industrial_commercial_only,Промишлени и търговски сгради (нежилищни),Industrial & commercial (non-residential),rural,25741,1942_G34_p456
+1926,non_dwelling_only,industrial_commercial_only,Промишлени и търговски сгради (нежилищни),Industrial & commercial (non-residential),urban,22118,1942_G34_p456
+1926,non_dwelling_only,industrial_commercial_only,Промишлени и търговски сгради (нежилищни),Industrial & commercial (non-residential),rural,32332,1942_G34_p456
+1934,non_dwelling_only,industrial_commercial_only,Промишлени и търговски сгради (нежилищни),Industrial & commercial (non-residential),urban,25256,1942_G34_p456
+1934,non_dwelling_only,industrial_commercial_only,Промишлени и търговски сгради (нежилищни),Industrial & commercial (non-residential),rural,32135,1942_G34_p456
+1910,non_dwelling_only,agricultural_only,Селскостопански сгради (нежилищни),Agricultural buildings (non-residential),urban,21905,1942_G34_p456
+1910,non_dwelling_only,agricultural_only,Селскостопански сгради (нежилищни),Agricultural buildings (non-residential),rural,383991,1942_G34_p456
+1920,non_dwelling_only,agricultural_only,Селскостопански сгради (нежилищни),Agricultural buildings (non-residential),urban,27386,1942_G34_p456
+1920,non_dwelling_only,agricultural_only,Селскостопански сгради (нежилищни),Agricultural buildings (non-residential),rural,416621,1942_G34_p456
+1926,non_dwelling_only,agricultural_only,Селскостопански сгради (нежилищни),Agricultural buildings (non-residential),urban,30962,1942_G34_p456
+1926,non_dwelling_only,agricultural_only,Селскостопански сгради (нежилищни),Agricultural buildings (non-residential),rural,507518,1942_G34_p456
+1934,non_dwelling_only,agricultural_only,Селскостопански сгради (нежилищни),Agricultural buildings (non-residential),urban,39388,1942_G34_p456
+1934,non_dwelling_only,agricultural_only,Селскостопански сгради (нежилищни),Agricultural buildings (non-residential),rural,684113,1942_G34_p456
+1910,non_dwelling_only,other_non_dwelling,Други и смесени (нежилищни),Other non-residential,urban,9874,1942_G34_p456
+1910,non_dwelling_only,other_non_dwelling,Други и смесени (нежилищни),Other non-residential,rural,33850,1942_G34_p456
+1920,non_dwelling_only,other_non_dwelling,Други и смесени (нежилищни),Other non-residential,urban,6763,1942_G34_p456
+1920,non_dwelling_only,other_non_dwelling,Други и смесени (нежилищни),Other non-residential,rural,28062,1942_G34_p456
+1926,non_dwelling_only,other_non_dwelling,Други и смесени (нежилищни),Other non-residential,urban,11077,1942_G34_p456
+1926,non_dwelling_only,other_non_dwelling,Други и смесени (нежилищни),Other non-residential,rural,41339,1942_G34_p456
+1934,non_dwelling_only,other_non_dwelling,Други и смесени (нежилищни),Other non-residential,urban,20816,1942_G34_p456
+1934,non_dwelling_only,other_non_dwelling,Други и смесени (нежилищни),Other non-residential,rural,39929,1942_G34_p456

@@ -1,0 +1,91 @@
+﻿census_year,section,category_code,scope_note,urban_male,urban_female,urban_total,rural_male,rural_female,rural_total,male_total,female_total,grand_total,urban_pct,source_ref
+1880,urbanization,urban_rural_summary,Northern Bulgaria (Principality only),179490,156612,336102,848313,823504,1671817,1027803,980116,2007919,16.7,1942_G34_p20
+1884,urbanization,urban_rural_summary,Eastern Rumelia only,112280,111825,224105,364182,354393,718575,476462,466218,942680,23.8,1942_G34_p20
+1887,urbanization,urban_rural_summary,Unified Principality of Bulgaria,307310,286237,593547,1298079,1262749,2560828,1605389,1548986,3154375,18.8,1942_G34_p20
+1892,urbanization,urban_rural_summary,Unified Principality of Bulgaria,341109,311219,652328,1349517,1308868,2658385,1690626,1620087,3310713,19.7,1942_G34_p20
+1900,urbanization,urban_rural_summary,Unified Principality of Bulgaria,384041,358394,742435,1525526,1476322,3001848,1909567,1834716,3744283,19.8,1942_G34_p20
+1905,urbanization,urban_rural_summary,Unified Principality of Bulgaria,409992,379697,789689,1647100,1598786,3245886,2057092,1978483,4035575,19.6,1942_G34_p20
+1910,urbanization,urban_rural_summary,Kingdom of Bulgaria (pre-Balkan Wars),428668,400854,829522,1778017,1729974,3507991,2206685,2130828,4337513,19.1,1942_G34_p20
+1920,urbanization,urban_rural_summary,Kingdom of Bulgaria (post-Neuilly),496635,469740,966375,1924149,1956447,3880596,2420784,2426187,4846971,19.9,1942_G34_p20
+1926,urbanization,urban_rural_summary,Kingdom of Bulgaria (post-Neuilly),574961,555170,1130131,2168064,2180546,4348610,2743025,2735716,5478741,20.6,1942_G34_p20
+1934,urbanization,urban_rural_summary,Kingdom of Bulgaria (post-Neuilly),660914,641637,1302551,2392979,2382409,4775388,3053893,3024046,6077939,21.4,1942_G34_p20
+1910,age_pyramid,00_04,5-year age group,,,,,,,314205,306483,620688,,1942_G34_p42
+1920,age_pyramid,00_04,5-year age group,,,,,,,253638,242275,495913,,1942_G34_p42
+1926,age_pyramid,00_04,5-year age group,,,,,,,397433,384980,782413,,1942_G34_p42
+1934,age_pyramid,00_04,5-year age group,,,,,,,364065,350005,714070,,1942_G34_p42
+1910,age_pyramid,05_09,5-year age group,,,,,,,293878,287696,581574,,1942_G34_p42
+1920,age_pyramid,05_09,5-year age group,,,,,,,315205,303370,618575,,1942_G34_p42
+1926,age_pyramid,05_09,5-year age group,,,,,,,289580,277960,567540,,1942_G34_p42
+1934,age_pyramid,05_09,5-year age group,,,,,,,367486,352689,720175,,1942_G34_p42
+1910,age_pyramid,10_14,5-year age group,,,,,,,266702,255249,521951,,1942_G34_p42
+1920,age_pyramid,10_14,5-year age group,,,,,,,329825,311792,641617,,1942_G34_p42
+1926,age_pyramid,10_14,5-year age group,,,,,,,290145,274357,564502,,1942_G34_p42
+1934,age_pyramid,10_14,5-year age group,,,,,,,369677,355020,724697,,1942_G34_p42
+1910,age_pyramid,15_19,5-year age group,,,,,,,210958,211507,422465,,1942_G34_p42
+1920,age_pyramid,15_19,5-year age group,,,,,,,270365,268420,538785,,1942_G34_p42
+1926,age_pyramid,15_19,5-year age group,,,,,,,306442,297139,603581,,1942_G34_p42
+1934,age_pyramid,15_19,5-year age group,,,,,,,224540,217998,442538,,1942_G34_p42
+1910,age_pyramid,20_24,5-year age group,,,,,,,181970,185468,367438,,1942_G34_p42
+1920,age_pyramid,20_24,5-year age group,,,,,,,212741,221490,434231,,1942_G34_p42
+1926,age_pyramid,20_24,5-year age group,,,,,,,263359,265363,528722,,1942_G34_p42
+1934,age_pyramid,20_24,5-year age group,,,,,,,289875,282687,572562,,1942_G34_p42
+1910,age_pyramid,25_29,5-year age group,,,,,,,176480,173278,349758,,1942_G34_p42
+1920,age_pyramid,25_29,5-year age group,,,,,,,165414,178045,343459,,1942_G34_p42
+1926,age_pyramid,25_29,5-year age group,,,,,,,220986,224784,445770,,1942_G34_p42
+1934,age_pyramid,25_29,5-year age group,,,,,,,271678,265450,537128,,1942_G34_p42
+1910,age_pyramid,30_34,5-year age group,,,,,,,127521,122561,250082,,1942_G34_p42
+1920,age_pyramid,30_34,5-year age group,,,,,,,137978,162810,300788,,1942_G34_p42
+1926,age_pyramid,30_34,5-year age group,,,,,,,169047,175065,344112,,1942_G34_p42
+1934,age_pyramid,30_34,5-year age group,,,,,,,235559,231970,467529,,1942_G34_p42
+1910,age_pyramid,35_39,5-year age group,,,,,,,118772,106566,225338,,1942_G34_p42
+1920,age_pyramid,35_39,5-year age group,,,,,,,151347,159788,311135,,1942_G34_p42
+1926,age_pyramid,35_39,5-year age group,,,,,,,143467,162082,305549,,1942_G34_p42
+1934,age_pyramid,35_39,5-year age group,,,,,,,189876,192275,382151,,1942_G34_p42
+1910,age_pyramid,40_44,5-year age group,,,,,,,94243,91589,185832,,1942_G34_p42
+1920,age_pyramid,40_44,5-year age group,,,,,,,108062,117199,225261,,1942_G34_p42
+1926,age_pyramid,40_44,5-year age group,,,,,,,143575,154604,298179,,1942_G34_p42
+1934,age_pyramid,40_44,5-year age group,,,,,,,143683,154068,297751,,1942_G34_p42
+1910,age_pyramid,45_49,5-year age group,,,,,,,84657,77722,162379,,1942_G34_p42
+1920,age_pyramid,45_49,5-year age group,,,,,,,95265,96207,191472,,1942_G34_p42
+1926,age_pyramid,45_49,5-year age group,,,,,,,113328,118196,231524,,1942_G34_p42
+1934,age_pyramid,45_49,5-year age group,,,,,,,137004,153990,290994,,1942_G34_p42
+1910,age_pyramid,50_54,5-year age group,,,,,,,65927,78781,144708,,1942_G34_p42
+1920,age_pyramid,50_54,5-year age group,,,,,,,87084,91587,178671,,1942_G34_p42
+1926,age_pyramid,50_54,5-year age group,,,,,,,83740,96674,180414,,1942_G34_p42
+1934,age_pyramid,50_54,5-year age group,,,,,,,128659,134781,263440,,1942_G34_p42
+1910,age_pyramid,55_59,5-year age group,,,,,,,79764,64293,144057,,1942_G34_p42
+1920,age_pyramid,55_59,5-year age group,,,,,,,82962,70586,153548,,1942_G34_p42
+1926,age_pyramid,55_59,5-year age group,,,,,,,96959,84804,181763,,1942_G34_p42
+1934,age_pyramid,55_59,5-year age group,,,,,,,93790,96780,190570,,1942_G34_p42
+1910,age_pyramid,60_64,5-year age group,,,,,,,68252,63916,132168,,1942_G34_p42
+1920,age_pyramid,60_64,5-year age group,,,,,,,66826,70434,137260,,1942_G34_p42
+1926,age_pyramid,60_64,5-year age group,,,,,,,75734,73118,148852,,1942_G34_p42
+1934,age_pyramid,60_64,5-year age group,,,,,,,76348,79816,156164,,1942_G34_p42
+1910,age_pyramid,65_69,5-year age group,,,,,,,46197,36551,82748,,1942_G34_p42
+1920,age_pyramid,65_69,5-year age group,,,,,,,51228,44579,95807,,1942_G34_p42
+1926,age_pyramid,65_69,5-year age group,,,,,,,55749,53580,109329,,1942_G34_p42
+1934,age_pyramid,65_69,5-year age group,,,,,,,62859,58683,121542,,1942_G34_p42
+1910,age_pyramid,70_74,5-year age group,,,,,,,37470,33479,70949,,1942_G34_p42
+1920,age_pyramid,70_74,5-year age group,,,,,,,40985,40612,81597,,1942_G34_p42
+1926,age_pyramid,70_74,5-year age group,,,,,,,40755,41994,82749,,1942_G34_p42
+1934,age_pyramid,70_74,5-year age group,,,,,,,46457,46131,92588,,1942_G34_p42
+1910,age_pyramid,75_79,5-year age group,,,,,,,16648,13177,29825,,1942_G34_p42
+1920,age_pyramid,75_79,5-year age group,,,,,,,21091,17983,39074,,1942_G34_p42
+1926,age_pyramid,75_79,5-year age group,,,,,,,25033,22745,47778,,1942_G34_p42
+1934,age_pyramid,75_79,5-year age group,,,,,,,25059,24306,49365,,1942_G34_p42
+1910,age_pyramid,80_84,5-year age group,,,,,,,13474,13003,26477,,1942_G34_p42
+1920,age_pyramid,80_84,5-year age group,,,,,,,16575,16609,33184,,1942_G34_p42
+1926,age_pyramid,80_84,5-year age group,,,,,,,15060,15932,30992,,1942_G34_p42
+1934,age_pyramid,80_84,5-year age group,,,,,,,15304,15734,31038,,1942_G34_p42
+1910,age_pyramid,85_89,5-year age group,,,,,,,4295,3724,8019,,1942_G34_p42
+1920,age_pyramid,85_89,5-year age group,,,,,,,6448,4993,11441,,1942_G34_p42
+1926,age_pyramid,85_89,5-year age group,,,,,,,7550,6938,14488,,1942_G34_p42
+1934,age_pyramid,85_89,5-year age group,,,,,,,6461,5989,12450,,1942_G34_p42
+1910,age_pyramid,90_plus,5-year age group,,,,,,,5078,5624,10702,,1942_G34_p42
+1920,age_pyramid,90_plus,5-year age group,,,,,,,6494,6533,13027,,1942_G34_p42
+1926,age_pyramid,90_plus,5-year age group,,,,,,,5031,5360,10391,,1942_G34_p42
+1934,age_pyramid,90_plus,5-year age group,,,,,,,4819,5166,9985,,1942_G34_p42
+1910,age_pyramid,unspecified,5-year age group,,,,,,,194,161,355,,1942_G34_p42
+1920,age_pyramid,unspecified,5-year age group,,,,,,,1251,875,2126,,1942_G34_p42
+1926,age_pyramid,unspecified,5-year age group,,,,,,,52,41,93,,1942_G34_p42
+1934,age_pyramid,unspecified,5-year age group,,,,,,,694,508,1202,,1942_G34_p42

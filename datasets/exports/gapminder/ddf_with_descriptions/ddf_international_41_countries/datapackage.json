@@ -1,0 +1,668 @@
+{
+  "name": "ddf_international_41_countries",
+  "title": "International Modernization & Demographic Benchmark: 41 Countries (1935-1939, League of Nations)",
+  "description": "Gapminder Tools Offline DDF package with full indicator descriptions and NSI archival provenance.",
+  "author": "General Directorate of Statistics of the Kingdom of Bulgaria (Digitized Archive)",
+  "license": "CC-BY-4.0",
+  "language": {
+    "id": "en",
+    "name": "English"
+  },
+  "created": "2026-12-02",
+  "version": "7.0.0",
+  "resources": [
+    {
+      "name": "ddf--concepts",
+      "path": "ddf--concepts.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "concept"
+          },
+          {
+            "name": "concept_type"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "name_short"
+          },
+          {
+            "name": "description"
+          },
+          {
+            "name": "source_url"
+          },
+          {
+            "name": "indicator_url"
+          },
+          {
+            "name": "domain"
+          },
+          {
+            "name": "color"
+          }
+        ],
+        "primaryKey": [
+          "concept"
+        ]
+      }
+    },
+    {
+      "name": "ddf--entities--geo",
+      "path": "ddf--entities--geo.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "world_region"
+          }
+        ],
+        "primaryKey": [
+          "geo"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pop_midyear--by--geo--time",
+      "path": "ddf--datapoints--pop_midyear--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pop_midyear"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--birth_rate_per_1000--by--geo--time",
+      "path": "ddf--datapoints--birth_rate_per_1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "birth_rate_per_1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--death_rate_per_1000--by--geo--time",
+      "path": "ddf--datapoints--death_rate_per_1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "death_rate_per_1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--natural_increase_per_1000--by--geo--time",
+      "path": "ddf--datapoints--natural_increase_per_1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "natural_increase_per_1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--infant_mort_per_100_births--by--geo--time",
+      "path": "ddf--datapoints--infant_mort_per_100_births--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "infant_mort_per_100_births"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--marriage_rate_per_1000--by--geo--time",
+      "path": "ddf--datapoints--marriage_rate_per_1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "marriage_rate_per_1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--divorce_rate_per_1000--by--geo--time",
+      "path": "ddf--datapoints--divorce_rate_per_1000--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "divorce_rate_per_1000"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--illegitimate_pct_births--by--geo--time",
+      "path": "ddf--datapoints--illegitimate_pct_births--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "illegitimate_pct_births"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--life_exp_both_approx--by--geo--time",
+      "path": "ddf--datapoints--life_exp_both_approx--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "life_exp_both_approx"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--life_exp_male--by--geo--time",
+      "path": "ddf--datapoints--life_exp_male--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "life_exp_male"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--life_exp_female--by--geo--time",
+      "path": "ddf--datapoints--life_exp_female--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "life_exp_female"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pct_agriculture--by--geo--time",
+      "path": "ddf--datapoints--pct_agriculture--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pct_agriculture"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pct_industry--by--geo--time",
+      "path": "ddf--datapoints--pct_industry--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pct_industry"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--pct_commerce--by--geo--time",
+      "path": "ddf--datapoints--pct_commerce--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "pct_commerce"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--radios_per_1000_pop--by--geo--time",
+      "path": "ddf--datapoints--radios_per_1000_pop--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "radios_per_1000_pop"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    },
+    {
+      "name": "ddf--datapoints--vehicles_per_1000_pop_1938--by--geo--time",
+      "path": "ddf--datapoints--vehicles_per_1000_pop_1938--by--geo--time.csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "geo"
+          },
+          {
+            "name": "time"
+          },
+          {
+            "name": "vehicles_per_1000_pop_1938"
+          }
+        ],
+        "primaryKey": [
+          "geo",
+          "time"
+        ]
+      }
+    }
+  ],
+  "ddfSchema": {
+    "concepts": [
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "concept_type",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "name",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "name_short",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "description",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "source_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "indicator_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "domain",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": [
+          "concept"
+        ],
+        "value": "color",
+        "resources": [
+          "ddf--concepts"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "primaryKey": [
+          "geo"
+        ],
+        "value": "name",
+        "resources": [
+          "ddf--entities--geo"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo"
+        ],
+        "value": "world_region",
+        "resources": [
+          "ddf--entities--geo"
+        ]
+      }
+    ],
+    "datapoints": [
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pop_midyear",
+        "resources": [
+          "ddf--datapoints--pop_midyear--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "birth_rate_per_1000",
+        "resources": [
+          "ddf--datapoints--birth_rate_per_1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "death_rate_per_1000",
+        "resources": [
+          "ddf--datapoints--death_rate_per_1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "natural_increase_per_1000",
+        "resources": [
+          "ddf--datapoints--natural_increase_per_1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "infant_mort_per_100_births",
+        "resources": [
+          "ddf--datapoints--infant_mort_per_100_births--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "marriage_rate_per_1000",
+        "resources": [
+          "ddf--datapoints--marriage_rate_per_1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "divorce_rate_per_1000",
+        "resources": [
+          "ddf--datapoints--divorce_rate_per_1000--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "illegitimate_pct_births",
+        "resources": [
+          "ddf--datapoints--illegitimate_pct_births--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "life_exp_both_approx",
+        "resources": [
+          "ddf--datapoints--life_exp_both_approx--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "life_exp_male",
+        "resources": [
+          "ddf--datapoints--life_exp_male--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "life_exp_female",
+        "resources": [
+          "ddf--datapoints--life_exp_female--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pct_agriculture",
+        "resources": [
+          "ddf--datapoints--pct_agriculture--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pct_industry",
+        "resources": [
+          "ddf--datapoints--pct_industry--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "pct_commerce",
+        "resources": [
+          "ddf--datapoints--pct_commerce--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "radios_per_1000_pop",
+        "resources": [
+          "ddf--datapoints--radios_per_1000_pop--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "geo",
+          "time"
+        ],
+        "value": "vehicles_per_1000_pop_1938",
+        "resources": [
+          "ddf--datapoints--vehicles_per_1000_pop_1938--by--geo--time"
+        ]
+      }
+    ],
+    "synonyms": []
+  }
+}

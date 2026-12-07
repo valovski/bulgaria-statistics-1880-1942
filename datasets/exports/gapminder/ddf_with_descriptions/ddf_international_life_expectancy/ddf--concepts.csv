@@ -1,0 +1,13 @@
+concept,concept_type,name,name_short,description,source_url,indicator_url,domain,color
+geo,entity_domain,Geographic Entity,Region,Country or subnational administrative unit.,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+time,time,Year,Year,Calendar year or representative midpoint year of historical period (YYYY).,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+name,string,Name,Name,Display name of the country or administrative region.,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+name_short,string,Short Name,Short Name,Short display label.,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+description,string,Description,Description,"Full indicator definition, archival source, and methodological notes.",https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+source_url,string,Source URL,Source URL,Official NSI Digital Library provenance link.,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+indicator_url,string,Indicator URL,Indicator URL,Official NSI Digital Library provenance link.,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+domain,string,Domain,Domain,Entity domain reference.,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+color,string,Color,Color,Color palette specification.,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+life_exp_both_approx,measure,Life Expectancy at Birth - Both Sexes Avg (years),Life Expectancy at Birth - Both Sexes Avg (years),"Approximate life expectancy at birth across 3 eras (1870s, 1900s, 1930s; time = midpoint year). GSB 1941 p.835.",https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+life_exp_male,measure,Life Expectancy at Birth - Male (years),Life Expectancy at Birth - Male (years),"Male life expectancy at birth (years, 1870-1937). GSB 1941 p.835.",https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
+life_exp_female,measure,Life Expectancy at Birth - Female (years),Life Expectancy at Birth - Female (years),"Female life expectancy at birth (years, 1870-1937). GSB 1941 p.835.",https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,

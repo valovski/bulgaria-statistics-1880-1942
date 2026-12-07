@@ -1,0 +1,42 @@
+geo,name,world_region
+arg,Argentina,Americas
+aus,Australia,Oceania
+aut,Austria,Europe
+bel,Belgium,Europe
+bgr,Bulgaria,Europe
+can,Canada,Americas
+che,Switzerland,Europe
+chl,Chile,Americas
+csk,Czechoslovakia,Europe
+deu,Germany,Europe
+dnk,Denmark (excl. Faroe Islands),Europe
+egy,Egypt,Africa
+esp,Spain,Europe
+est,Estonia,Europe
+fin,Finland,Europe
+fra,France,Europe
+gbr_ew,England and Wales,Europe
+gbr_nir,Northern Ireland,Europe
+gbr_sct,Scotland,Europe
+grc,Greece,Europe
+hun,Hungary,Europe
+ind_bri,British India,Asia
+irl,Irish Free State / Ireland,Europe
+isl,Iceland,Europe
+ita,Italy,Europe
+jpn,Japan (proper),Asia
+ltu,Lithuania,Europe
+lux,Luxembourg,Europe
+lva,Latvia,Europe
+nld,Netherlands,Europe
+nor,Norway,Europe
+nzl,New Zealand,Oceania
+pol,Poland,Europe
+prt,Portugal,Europe
+rou,Romania,Europe
+sun_eur,USSR (European part),Europe
+swe,Sweden,Europe
+ury,Uruguay,Americas
+usa,United States,Americas
+yug,Yugoslavia,Europe
+zaf_w,Union of South Africa (White pop.),Africa

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this dataset collection in academic research, please cite it using the metadata below."
+title: "Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)"
+version: "7.1.0"
+date-released: "2026-12-03"
+doi: "10.5281/zenodo.24783495"
+url: "https://doi.org/10.5281/zenodo.24783495"
+license: CC-BY-4.0
+keywords:
+  - Bulgaria
+  - Kingdom of Bulgaria
+  - Balkans
+  - Southeastern Europe
+  - 1880-1942
+  - Interwar Period
+  - Historical Statistics
+  - Economic History
+  - Demography
+  - Statistical Yearbooks
+  - Census Data
+  - History
+  - Regional Data
+  - Open Research Data
+authors:
+  - family-names: "Valovski"
+    given-names: "Vladimir"
+    affiliation: 'Sofia University "St. Kliment Ohridski"'
+    orcid: "https://orcid.org/0009-0000-6215-0707"
+references:
+  - type: book
+    title: "Annuaire statistique du Royaume de Bulgarie / Статистически годишник на Българското царство (1909–1942, Vols. I–XXXIV)"
+    authors:
+      - name: "General Directorate of Statistics of the Kingdom of Bulgaria (Главна дирекция на статистиката)"
+    publisher:
+      name: "State Printing House, Sofia"
+    url: "https://statlib.nsi.bg/bg"
