@@ -1,4 +1,4 @@
-# Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)
+# Statistical yearbooks of the Kingdom of Bulgaria (1880–1942): Regional, national and international datasets
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24783495.svg)](https://doi.org/10.5281/zenodo.24783495)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
