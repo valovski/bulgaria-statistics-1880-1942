@@ -1,6 +1,6 @@
-# Methodology, Epistemology & Quality Assurance (`METHODOLOGY_EN.md`, v7.1.0)
+# Methodology, Epistemology & Quality Assurance (`METHODOLOGY_EN.md`, v7.2.0)
 
-This document summarizes the archival provenance, digitization protocol, quality-assurance pipeline, and methodological and epistemological considerations for the **Historical Statistical Datasets of the Kingdom of Bulgaria (1880–1942)** (`64` canonical CSV tables). For the complete chronological research log in Bulgarian, see `../МЕТОДОЛОГИЯ.md`.
+This document summarizes the archival provenance, digitization protocol, quality-assurance pipeline, and methodological and epistemological considerations for the **Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)** (`64` canonical CSV tables). For the explicit volume/domain selection & exclusion registry and 218-variable lineage table, see [`PROVENANCE_AND_EXCLUSIONS.md`](PROVENANCE_AND_EXCLUSIONS.md) and [`master_panel_provenance.csv`](master_panel_provenance.csv); for the complete chronological research log in Bulgarian, see `../МЕТОДОЛОГИЯ.md`.
 
 ---
 
@@ -19,7 +19,7 @@ All numerical tables originate from the official 23-volume corpus of the *Statis
 ## 2. Four-Stage Verification Pipeline (0% Raw OCR for Numbers)
 Embedded OCR fails systematically on pre-1945 Bulgarian orthography (`ѣ`, `ѫ`, `ъ`) and dense numerical grids. Accordingly, **zero numerical values in `datasets/` were extracted via OCR**. Every table passed four stages:
 1. **High-Resolution Visual Transcription:** Primary PDF pages were rendered at 240–360 DPI and visually transcribed using an AI-assisted vision workflow (disclosed transparently in accordance with COPE / ICMJE / *Nature* 2024–2025 scientific transparency guidelines). *(French-column OCR from the bilingual `Table des matières` was used exclusively for the non-numerical root finding aid `../archive_toc_inventory.csv`, reducing unclassified `"Other"` entries from 34.1% to 2.6%.)*
-2. **Deterministic Mathematical Verification (`verify_all.py`):** Every canonical CSV is validated by a zero-dependency Python 3 script executing **`2,287` independent arithmetic, horizontal/vertical sum, cross-table, and denominator-hygiene checks** (`0` errors).
+2. **Deterministic Mathematical Verification (`verify_all.py`):** Every canonical CSV and the 218-variable provenance table is validated by a zero-dependency Python 3 script executing **`2,508` independent arithmetic, horizontal/vertical sum, cross-table, denominator-hygiene, and provenance checks** (`0` errors).
 3. **350–360 DPI Targeted Zoom Resolution:** Every discrepancy flagged by checksums was re-inspected on high-resolution crops. Confirmed transcription slips were corrected; confirmed printer errors in the original GSB books were preserved faithfully (see Section 4).
 4. **Manual Verification by the Curator (`audit/audit_01..07.html`):** All tables are paired with 7 offline, self-contained HTML verification files displaying embedded page scans alongside extracted data grids; all **`55 / 55` verification blocks (`100%`)** have been manually verified by the curator against the original scans.
 

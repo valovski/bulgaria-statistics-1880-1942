@@ -9,7 +9,7 @@ on:
 
 jobs:
   verify:
-    name: Deterministic Verification (2,287 checks)
+    name: Deterministic Verification (2,508 checks)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run zero-dependency verify_all.py (2,287 checks)
+      - name: Run zero-dependency verify_all.py (2,508 checks)
         run: python datasets/verify_all.py
 
       - name: Validate Frictionless datapackage.json, Gapminder DDF schemas & export inventory

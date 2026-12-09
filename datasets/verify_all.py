@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-Unified Zero-Dependency Mathematical Verification Suite (v6.0.0)
-Kingdom of Bulgaria Statistical Yearbooks Archive (1881-1942)
+Unified Zero-Dependency Mathematical Verification Suite (v7.2.0)
+Kingdom of Bulgaria Statistical Yearbooks Archive (1880-1942)
 
 Runs with Python 3 standard library only (no pandas/numpy required).
-Verifies ALL 57 canonical CSV files across all 4 analytical layers:
-  01_national_time_series/       (Master Panel + 28 source tables)
-  02_structural_crosstabs_surveys/ (19 sociological crosstabs & census tables)
-  03_subnational_regions/        (7 regional tables incl. IPUMS crosswalk)
-  04_international_context/      (2 League of Nations benchmark tables)
+Verifies ALL 64 canonical CSV files across all 4 analytical layers + Master Panel provenance registry:
+  01_national_time_series/         (Master Panel 62x218 + 29 source tables)
+  02_structural_crosstabs_surveys/ (20 sociological crosstabs & census tables)
+  03_subnational_regions/          (10 regional tables incl. IPUMS crosswalk)
+  04_international_context/        (4 League of Nations benchmark tables)
+  master_panel_provenance.csv      (218-variable source & gap registry)
 """
 import csv
 import os
@@ -497,8 +498,21 @@ for r in litn:
 for yr, exp_t in [("1910", 1453410), ("1920", 2154945), ("1926", 2622093)]:
     ok() if sum(to_int(r["literate_total"]) for r in litn if r["census_year"] == yr) == exp_t else fail(f"litn vert {yr}")
 
+# 8. Provenance & Exclusion Registry Parity (v7.2.0)
+prov_rows = load_csv("master_panel_provenance.csv")
+mp_cols = list(mp_rows[0].keys())
+ok() if len(prov_rows) == len(mp_cols) == 218 else fail(f"provenance rows={len(prov_rows)} vs mp cols={len(mp_cols)}")
+ok() if os.path.exists(os.path.join(ROOT, "PROVENANCE_AND_EXCLUSIONS.md")) else fail("missing PROVENANCE_AND_EXCLUSIONS.md")
+for idx_p, pr in enumerate(prov_rows):
+    cname = pr["variable_name"]
+    actual_n = sum(1 for r in mp_rows if r.get(cname, "") != "")
+    if cname == mp_cols[idx_p] and to_int(pr["n_non_missing"]) == actual_n and pr["source_csv"] != "" and pr["source_volume_pages"] != "":
+        ok()
+    else:
+        fail(f"provenance mismatch on #{idx_p+1} {cname} (n={pr['n_non_missing']} vs {actual_n})")
+
 print("\n" + "="*72)
-print(f"UNIFIED v7.1.0 VERIFICATION COMPLETE: {checks} independent checks executed.")
+print(f"UNIFIED v7.2.0 VERIFICATION COMPLETE: {checks} independent checks executed.")
 print(f"  Documented original primary-source print quirks : {len(quirks)}")
 print(f"  Verification ERRORS                             : {len(errors)}")
 print("="*72)

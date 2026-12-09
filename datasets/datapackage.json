@@ -1,10 +1,10 @@
 {
   "profile": "tabular-data-package",
-  "id": "https://doi.org/10.5281/zenodo.24783495",
+  "id": "https://doi.org/10.5281/zenodo.24783494",
   "name": "kingdom-of-bulgaria-statistical-yearbooks-1881-1942",
-  "title": "Complete Historical National, Structural, Subnational (Okruzi & Oblasti), and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)",
-  "version": "7.1.0",
-  "created": "2026-12-03",
+  "title": "Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)",
+  "version": "7.2.0",
+  "created": "2026-12-09",
   "contributors": [
     {
       "title": "Vladimir Valovski",
