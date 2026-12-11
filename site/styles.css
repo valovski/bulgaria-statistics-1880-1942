@@ -206,7 +206,7 @@ code {
 
 .toolbar-row-1 {
   display: grid;
-  grid-template-columns: 205px 1fr 1fr 82px 82px;
+  grid-template-columns: 1fr 1fr 84px 84px;
   gap: 10px 12px;
   align-items: end;
 }

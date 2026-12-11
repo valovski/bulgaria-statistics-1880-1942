@@ -16,6 +16,7 @@ import {
   PRINT_QUIRKS,
   LAYER02_RULES,
   ANALYTICAL_VIEWS,
+  getVarScale,
   getMasterVarWarnings,
   getTableWarnings,
   resolveWarning
@@ -241,7 +242,6 @@ function applyTranslations() {
     btn.classList.toggle("active", btn.dataset.lang === STATE.lang);
   });
 
-  populateDomainSelect();
   populateVarSelects(true);
   populateCrosstabTableSelect(true);
   renderTimeSeries();
@@ -274,42 +274,41 @@ function updateStaticDatasetLinks() {
 }
 
 /* --------------------------------------------------------------------------
-   TAB 1: TIME SERIES EXPLORER (LAYER 01 · 218 VARIABLES)
+   TAB 1: TIME SERIES EXPLORER (LAYER 01 · 218 VARIABLES WITH OPTGROUPS)
    -------------------------------------------------------------------------- */
-function populateDomainSelect() {
-  const sel = document.getElementById("ts-domain");
-  const cur = sel.value || "all";
-  let html = `<option value="all">${esc(t("allDomains"))}</option>`;
-  for (const [k, labels] of Object.entries(DOMAIN_LABELS)) {
-    html += `<option value="${esc(k)}">${esc(labels[STATE.lang] || labels.en)}</option>`;
-  }
-  sel.innerHTML = html;
-  sel.value = cur;
-}
-
 function populateVarSelects(preserve = false) {
-  const domain = document.getElementById("ts-domain").value || "all";
   const sel1 = document.getElementById("ts-var1");
   const sel2 = document.getElementById("ts-var2");
   const prev1 = preserve ? sel1.value : (sel1.value || "birth_rate_per1000");
   const prev2 = preserve ? sel2.value : (sel2.value || "death_rate_per1000");
 
   const numericCols = STATE.masterCols.filter(c => c !== "year" && c !== "territory_regime");
-  const filtered = domain === "all" ? numericCols : numericCols.filter(c => getVarDomain(c) === domain);
+  const byDomain = {};
+  for (const k of Object.keys(DOMAIN_LABELS)) byDomain[k] = [];
+  for (const c of numericCols) {
+    const d = getVarDomain(c);
+    if (!byDomain[d]) byDomain[d] = [];
+    byDomain[d].push(c);
+  }
 
-  const buildOpts = (cols, includeNone) => {
+  const buildGroupedOpts = includeNone => {
     let out = includeNone ? `<option value="">${esc(t("noneOption"))}</option>` : "";
-    for (const c of cols) {
-      out += `<option value="${esc(c)}">${esc(getVarLabel(c, STATE.lang))} [${esc(c)}]</option>`;
+    for (const [dKey, cols] of Object.entries(byDomain)) {
+      if (!cols.length) continue;
+      const dLbl = (DOMAIN_LABELS[dKey] && (DOMAIN_LABELS[dKey][STATE.lang] || DOMAIN_LABELS[dKey].en)) || dKey;
+      out += `<optgroup label="${esc(dLbl)}">`;
+      for (const c of cols) {
+        out += `<option value="${esc(c)}">${esc(getVarLabel(c, STATE.lang))} [${esc(c)}]</option>`;
+      }
+      out += `</optgroup>`;
     }
     return out;
   };
 
-  sel1.innerHTML = buildOpts(filtered, false);
-  sel2.innerHTML = buildOpts(numericCols, true);
+  sel1.innerHTML = buildGroupedOpts(false);
+  sel2.innerHTML = buildGroupedOpts(true);
 
-  if (filtered.includes(prev1)) sel1.value = prev1;
-  else if (filtered.length) sel1.value = filtered[0];
+  sel1.value = numericCols.includes(prev1) ? prev1 : numericCols[0];
   sel2.value = numericCols.includes(prev2) ? prev2 : "";
 }
 
@@ -454,7 +453,20 @@ function renderTimeSeries() {
   renderWarnings(document.getElementById("ts-warnings"), wKeys);
 
   const vars = [var1, ...(var2 ? [var2] : [])];
-  document.getElementById("ts-provenance").innerHTML = vars.map(v => renderProvenanceCard(v)).join("");
+  const brief = vars.map(v => {
+    const p = STATE.provenanceMap[v];
+    return p ? `${v}: ${p.source_volume_pages} (${p.year_min}–${p.year_max}, n=${p.n_non_missing})` : v;
+  }).join("  |  ");
+  document.getElementById("ts-provenance").innerHTML = `
+    <details class="notes-details">
+      <summary class="notes-summary">
+        <span>${esc(t("toggleProvenance"))}</span>
+        <span class="mono-meta">${esc(brief)}</span>
+      </summary>
+      <div class="notes-body">
+        <div class="provenance-grid">${vars.map(v => renderProvenanceCard(v)).join("")}</div>
+      </div>
+    </details>`;
 }
 
 function renderProvenanceCard(varName) {
@@ -1086,7 +1098,7 @@ async function renderCompareTab() {
   }
 }
 
-function buildSimpleTable(rows, cols) {
+function buildSimpleTable(rows, cols, collapsible = true) {
   if (!rows.length) return "";
   const head = cols.map(c => `<th>${esc(c)}</th>`).join("");
   const body = rows.map(r => `<tr>${cols.map(c => {
@@ -1094,7 +1106,15 @@ function buildSimpleTable(rows, cols) {
     const isNum = n !== null && !["year","census_year","period","is_subregion_city"].includes(c);
     return `<td class="${isNum ? "num" : ""}">${esc(isNum ? fmtNum(n, 2) : (r[c] ?? ""))}</td>`;
   }).join("")}</tr>`).join("");
-  return `<table class="data-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  const tbl = `<table class="data-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  if (!collapsible) return tbl;
+  return `
+    <details class="notes-details">
+      <summary class="notes-summary">
+        <span>${esc(t("toggleTableData"))} (${rows.length} ${esc(t("rowsWord"))})</span>
+      </summary>
+      <div class="notes-body" style="padding:0; overflow-x:auto;">${tbl}</div>
+    </details>`;
 }
 
 /* --------------------------------------------------------------------------
@@ -1119,8 +1139,6 @@ function renderSelectedViews() {
       const v = ANALYTICAL_VIEWS.find(x => x.id === btn.dataset.viewId);
       if (!v) return;
       if (v.tab === "explorer") {
-        document.getElementById("ts-domain").value = "all";
-        populateVarSelects(false);
         document.getElementById("ts-var1").value = v.var1;
         document.getElementById("ts-var2").value = v.var2 || "";
         document.getElementById("ts-start").value = v.start;
@@ -1184,7 +1202,7 @@ async function initCrosstabTable(preserveSelections = false) {
       ...getTableWarnings(path)
     ];
     renderWarnings(document.getElementById("xt-warnings"), wKeys, true);
-    document.getElementById("xt-output").innerHTML = buildSimpleTable(rows.slice(0, 80), cols);
+    document.getElementById("xt-output").innerHTML = buildSimpleTable(rows.slice(0, 80), cols, false);
     return;
   }
 
@@ -1253,13 +1271,28 @@ async function renderCrosstabOutput() {
     cells[`${rk}|||${ck}`] = (cells[`${rk}|||${ck}`] || 0) + w;
   }
 
-  const sortNatural = (a, b) => {
-    const na = parseFloat(a), nb = parseFloat(b);
-    if (!isNaN(na) && !isNaN(nb) && String(na) === a.replace("+", "") && String(nb) === b.replace("+", "")) return na - nb;
-    return a.localeCompare(b);
+  const rowScaleInfo = getVarScale(rowDim, path, sliceVal);
+  const colScaleInfo = getVarScale(colDim, path, sliceVal);
+  const isSameDim = rowDim === colDim;
+
+  const sortByScale = (keys, scaleInfo) => {
+    if (scaleInfo.order && scaleInfo.order.length) {
+      const idxMap = new Map(scaleInfo.order.map((v, i) => [v, i]));
+      return [...keys].sort((a, b) => {
+        const ia = idxMap.has(a) ? idxMap.get(a) : 9999;
+        const ib = idxMap.has(b) ? idxMap.get(b) : 9999;
+        if (ia !== ib) return ia - ib;
+        return a.localeCompare(b);
+      });
+    }
+    return [...keys].sort((a, b) => {
+      const na = parseFloat(a), nb = parseFloat(b);
+      if (!isNaN(na) && !isNaN(nb) && String(na) === a.replace("+", "") && String(nb) === b.replace("+", "")) return na - nb;
+      return a.localeCompare(b);
+    });
   };
-  let rowKeys = [...rowKeysSet].sort(sortNatural);
-  let colKeys = [...colKeysSet].sort(sortNatural);
+  let rowKeys = sortByScale(rowKeysSet, rowScaleInfo);
+  let colKeys = sortByScale(colKeysSet, colScaleInfo);
 
   const rowSums = {}, colSums = {};
   let grandTotal = 0;
@@ -1285,13 +1318,52 @@ async function renderCrosstabOutput() {
       if (exp > 0) chiSq += ((obs - exp) ** 2) / exp;
     }
   }
-  const df = Math.max(0, (rowKeys.length - 1) * (colKeys.length - 1));
+  const df = isSameDim ? 0 : Math.max(0, (rowKeys.length - 1) * (colKeys.length - 1));
   const pVal = df > 0 ? chiSqPValue(chiSq, df) : NaN;
   const minDim = Math.min(rowKeys.length - 1, colKeys.length - 1);
-  const cramerV = (grandTotal > 0 && minDim > 0) ? Math.sqrt(chiSq / (grandTotal * minDim)) : NaN;
+  const is2x2 = rowKeys.length === 2 && colKeys.length === 2;
+  const cramerV = (!isSameDim && grandTotal > 0 && minDim > 0) ? Math.sqrt(chiSq / (grandTotal * minDim)) : NaN;
   const sparsePct = totalCells > 0 ? (sparseCount / totalCells) * 100 : 0;
 
+  // Ordinal × Ordinal concordant (C) & discordant (D) weighted pairs for Gamma & Kendall's tau-b
+  const bothOrdinal = !isSameDim && rowScaleInfo.scale === "ordinal" && colScaleInfo.scale === "ordinal";
+  const oneOrdinal = !isSameDim && !bothOrdinal && (rowScaleInfo.scale === "ordinal" || colScaleInfo.scale === "ordinal");
+  let gammaVal = NaN, tauBVal = NaN;
+  if (bothOrdinal) {
+    const oRows = rowKeys.filter(rk => !(rowScaleInfo.exclude || []).includes(rk));
+    const oCols = colKeys.filter(ck => !(colScaleInfo.exclude || []).includes(ck));
+    let C = 0, D = 0, oN = 0;
+    const oRS = oRows.map(rk => oCols.reduce((s, ck) => s + (cells[`${rk}|||${ck}`] || 0), 0));
+    const oCS = oCols.map(ck => oRows.reduce((s, rk) => s + (cells[`${rk}|||${ck}`] || 0), 0));
+    oN = oRS.reduce((a, b) => a + b, 0);
+    for (let i = 0; i < oRows.length; i++) {
+      for (let j = 0; j < oCols.length; j++) {
+        const nij = cells[`${oRows[i]}|||${oCols[j]}`] || 0;
+        if (!nij) continue;
+        for (let k = i + 1; k < oRows.length; k++) {
+          for (let l = 0; l < oCols.length; l++) {
+            const nkl = cells[`${oRows[k]}|||${oCols[l]}`] || 0;
+            if (!nkl) continue;
+            if (l > j) C += nij * nkl;
+            else if (l < j) D += nij * nkl;
+          }
+        }
+      }
+    }
+    if (C + D > 0) gammaVal = (C - D) / (C + D);
+    const notTiedX = (oN * oN - oRS.reduce((s, x) => s + x * x, 0)) / 2;
+    const notTiedY = (oN * oN - oCS.reduce((s, x) => s + x * x, 0)) / 2;
+    if (notTiedX > 0 && notTiedY > 0) tauBVal = (C - D) / Math.sqrt(notTiedX * notTiedY);
+  }
+
+  const rScaleLbl = rowScaleInfo.scale === "ordinal" ? t("scaleOrdinal") : t("scaleNominal");
+  const cScaleLbl = colScaleInfo.scale === "ordinal" ? t("scaleOrdinal") : t("scaleNominal");
+  const scalePairTxt = `${rScaleLbl} × ${cScaleLbl}${is2x2 ? " (2×2)" : ""}`;
+
   const wList = [];
+  if (isSameDim) wList.push({ level: "warn", text: t("xtSameDimWarn") });
+  if (oneOrdinal) wList.push({ level: "info", text: t("scaleNomOrdNote") });
+  if (bothOrdinal) wList.push({ level: "info", text: t("scaleOrdOrdNote") });
   if (rule.sliceNote) wList.push({ level: "info", text: rule.sliceNote[STATE.lang] || rule.sliceNote.en });
   if (rule.yearCol && yearVal === "__ALL__") wList.push({ level: "warn", text: t("xtPooledWarn") });
   if (df > 0 && sparsePct > 20) wList.push({ level: "warn", text: `${t("xtSparseWarn")} (${sparseCount}/${totalCells} = ${sparsePct.toFixed(1)}%)` });
@@ -1301,12 +1373,21 @@ async function renderCrosstabOutput() {
   const statsEl = document.getElementById("xt-stats");
   statsEl.classList.remove("hidden");
   const pFmt = Number.isFinite(pVal) ? (pVal < 0.0001 ? "< 0.0001" : pVal.toFixed(4)) : "—";
+  const assocBox = is2x2
+    ? `<div class="stat-box"><div class="s-val">${Number.isFinite(cramerV) ? esc(cramerV.toFixed(4)) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipPhi"))}" title="${esc(t("tipPhi"))}">Phi (|φ|)</div></div>`
+    : `<div class="stat-box"><div class="s-val">${Number.isFinite(cramerV) ? esc(cramerV.toFixed(4)) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipCramerV"))}" title="${esc(t("tipCramerV"))}">${esc(t("xtCramerV"))}</div></div>`;
+  const ordinalBoxes = bothOrdinal
+    ? `<div class="stat-box"><div class="s-val">${Number.isFinite(gammaVal) ? esc(gammaVal.toFixed(4)) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipGamma"))}" title="${esc(t("tipGamma"))}">Gamma (γ)</div></div>
+       <div class="stat-box"><div class="s-val">${Number.isFinite(tauBVal) ? esc(tauBVal.toFixed(4)) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipTauB"))}" title="${esc(t("tipTauB"))}">Kendall's τ_b</div></div>`
+    : "";
+
   statsEl.innerHTML = `
+    <div class="stat-box"><div class="s-val" style="font-size:0.9rem;">${esc(scalePairTxt)}</div><div class="s-lbl">${esc(t("scaleBadgePrefix"))}</div></div>
     <div class="stat-box"><div class="s-val">${esc(fmtNum(grandTotal, 0))}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipWeightedN"))}" title="${esc(t("tipWeightedN"))}">${esc(t("xtTotalN"))}</div></div>
-    <div class="stat-box"><div class="s-val">${df > 0 ? esc(fmtNum(chiSq, 2)) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipChiSq"))}" title="${esc(t("tipChiSq"))}">${esc(t("xtChiSq"))}</div></div>
-    <div class="stat-box"><div class="s-val">${df > 0 ? esc(df) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipDf"))}" title="${esc(t("tipDf"))}">${esc(t("xtDf"))}</div></div>
+    <div class="stat-box"><div class="s-val">${df > 0 ? esc(fmtNum(chiSq, 2)) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipChiSq"))}" title="${esc(t("tipChiSq"))}">${esc(t("xtChiSq"))} (df=${df})</div></div>
     <div class="stat-box"><div class="s-val">${esc(pFmt)}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipPval"))}" title="${esc(t("tipPval"))}">${esc(t("xtPval"))}</div></div>
-    <div class="stat-box"><div class="s-val">${Number.isFinite(cramerV) ? esc(cramerV.toFixed(4)) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipCramerV"))}" title="${esc(t("tipCramerV"))}">${esc(t("xtCramerV"))}</div></div>`;
+    ${assocBox}
+    ${ordinalBoxes}`;
 
   let html = `<table class="data-table"><thead><tr><th>${esc(getCatLabel(rowDim, STATE.lang))} \\ ${esc(getCatLabel(colDim, STATE.lang))}</th>`;
   for (const ck of colKeys) html += `<th class="num">${esc(getCatLabel(ck, STATE.lang))}</th>`;
@@ -1342,12 +1423,13 @@ async function renderCrosstabOutput() {
     filters.push(`${rule.yearCol} = ${/^\d+$/.test(yearVal) ? yearVal : `'${yearVal}'`}`);
   }
   const filterBlock = filters.length ? `TEMPORARY.\nSELECT IF (${filters.join(" AND ")}).\n` : "";
+  const spssStats = bothOrdinal ? "CHISQ PHI GAMMA BTAU" : "CHISQ PHI";
   document.getElementById("xt-spss-code").textContent =
-    `* Equivalent IBM SPSS Statistics Syntax (v7.2.0).\n` +
+    `* Equivalent IBM SPSS Statistics Syntax (v7.2.0 · ${scalePairTxt}).\n` +
     `GET FILE='datasets/exports/spss/${rule.spssFile}'.\n` +
     `WEIGHT BY ${rule.spssWeightCol}.\n` +
     filterBlock +
-    `CROSSTABS\n  /TABLES=${rowDim} BY ${colDim}\n  /FORMAT=AVALUE TABLES\n  /STATISTICS=CHISQ PHI\n  /CELLS=COUNT ROW COLUMN EXPECTED.\nWEIGHT OFF.`;
+    `CROSSTABS\n  /TABLES=${rowDim} BY ${colDim}\n  /FORMAT=AVALUE TABLES\n  /STATISTICS=${spssStats}\n  /CELLS=COUNT ROW COLUMN EXPECTED.\nWEIGHT OFF.`;
   document.getElementById("xt-spss-box").classList.remove("hidden");
 }
 
@@ -1523,7 +1605,6 @@ function wireEvents() {
   document.querySelectorAll(".nav-tab").forEach(btn => { btn.onclick = () => switchTab(btn.dataset.tab); });
   document.querySelectorAll(".subtab").forEach(btn => { btn.onclick = () => { STATE.subComp = btn.dataset.sub; renderCompareTab(); }; });
 
-  document.getElementById("ts-domain").onchange = () => { populateVarSelects(true); renderTimeSeries(); };
   ["ts-var1","ts-var2","ts-start","ts-end","ov-territories","ov-wars","ov-calendar","ov-currency"].forEach(id => {
     document.getElementById(id).onchange = () => renderTimeSeries();
   });
@@ -1551,7 +1632,7 @@ function wireEvents() {
   ["xt-slice","xt-year","xt-row","xt-col","xt-disp"].forEach(id => {
     document.getElementById(id).onchange = () => renderCrosstabOutput();
   });
-  document.getElementById("btn-copy-spss").onclick = e => copyText(document.getElementById("xt-spss-code").textContent, e.target);
+  document.getElementById("btn-copy-spss").onclick = e => { e.preventDefault(); e.stopPropagation(); copyText(document.getElementById("xt-spss-code").textContent, e.target); };
 
   document.getElementById("cat-layer").onchange = () => renderCatalogTable();
   document.getElementById("cat-search").oninput = () => renderCatalogTable();
@@ -1576,7 +1657,6 @@ async function boot() {
     STATE.masterCols = master.cols;
     for (const r of prov.rows) STATE.provenanceMap[r.variable_name] = r;
 
-    populateDomainSelect();
     populateVarSelects(false);
     populateCrosstabTableSelect(false);
     applyUrlParams();

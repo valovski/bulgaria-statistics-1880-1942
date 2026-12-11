@@ -501,6 +501,76 @@ export const LAYER02_RULES = {
   }
 };
 
+/* Explicit measurement scales & canonical ordering for Layer 02 variables (Stevens / Agresti) */
+export const VAR_SCALES = {
+  // Ordinal variables with explicit rank order (excluding missing/unspecified codes from ordinal pairs)
+  hh_size: { scale: "ordinal", order: ["1","2","3","4","5","6","7","8","9","10","11+"], exclude: [] },
+  children_under14: { scale: "ordinal", order: ["0","1","2","3","4","5","6+"], exclude: [] },
+  education_en: {
+    scale: "ordinal",
+    order: ["Illiterate","Primary incomplete","Primary complete","Secondary incomplete","Secondary complete","Higher incomplete","Higher complete"],
+    exclude: ["Unspecified"]
+  },
+  census_year: { scale: "ordinal", order: ["1880","1884","1887","1892","1900","1905","1910","1920","1926","1934"], exclude: [] },
+  year: { scale: "ordinal", order: null, exclude: [] }, // numeric chronological
+  assembly: { scale: "ordinal", order: ["X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI","XXII","XXIII","XXIV","XXV"], exclude: [] },
+  // Nominal variables (all other categorical Layer 02 variables default to nominal)
+  residence: { scale: "nominal" },
+  literacy_status: { scale: "nominal" },
+  sex: { scale: "nominal" },
+  class_position: { scale: "nominal" },
+  sector: { scale: "nominal" },
+  city_en: { scale: "nominal" },
+  social_class_en: { scale: "nominal" },
+  cause: { scale: "nominal" },
+  marital_status: { scale: "nominal" },
+  usage_group: { scale: "nominal" },
+  type_en: { scale: "nominal" },
+  occupation: { scale: "nominal" },
+  crime_group: { scale: "nominal" },
+  law_type: { scale: "nominal" },
+  nationality: { scale: "nominal" },
+  role_en: { scale: "nominal" },
+  category_en: { scale: "nominal" },
+  category: { scale: "nominal" },
+  status: { scale: "nominal" },
+  region: { scale: "nominal" },
+  category_code: { scale: "nominal" }
+};
+
+export function getVarScale(varName, tablePath = "", sliceVal = "") {
+  if (varName === "category_code" && tablePath.includes("census_03_age_urbanization")) {
+    if (sliceVal === "age_pyramid") {
+      return {
+        scale: "ordinal",
+        order: ["00_04","05_09","10_14","15_19","20_24","25_29","30_34","35_39","40_44","45_49","50_54","55_59","60_64","65_69","70_74","75_79","80_84","85_89","90_plus"],
+        exclude: ["unspecified"]
+      };
+    }
+    return { scale: "nominal" };
+  }
+  if (varName === "category_en" && tablePath.includes("labor_01_artisans_census_1936") && sliceVal === "education") {
+    return {
+      scale: "ordinal",
+      order: ["Illiterate","Primary incomplete","Primary complete","Secondary incomplete","Secondary complete","Higher incomplete","Higher complete"],
+      exclude: ["Unspecified"]
+    };
+  }
+  if (varName === "category" && tablePath.includes("politics_01_parliament_elite_1939_1940")) {
+    if (sliceVal === "age") {
+      return { scale: "ordinal", order: ["30-34","35-39","40-44","45-49","50-54","55-59","60-64","65-69","70+"], exclude: [] };
+    }
+    if (sliceVal === "education") {
+      return {
+        scale: "ordinal",
+        order: ["primary_completed","progymnasium_incomplete","progymnasium_completed","secondary_incomplete","secondary_completed","semi_higher_completed","university_incomplete","university_completed"],
+        exclude: []
+      };
+    }
+  }
+  return VAR_SCALES[varName] || { scale: "nominal" };
+}
+
 /* Strictly neutral, academic curated views (zero editorializing) */
 export const ANALYTICAL_VIEWS = [
   {

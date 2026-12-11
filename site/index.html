@@ -16,15 +16,12 @@
   <header class="site-header">
     <div class="container header-top">
       <div class="brand">
-        <div class="title-row">
-          <h1 data-i18n="siteTitle">Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)</h1>
-        </div>
+        <h1 data-i18n="siteTitle">Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)</h1>
         <div class="meta-row">
           <span class="pill pill-accent">v7.2.0</span>
           <a class="pill pill-doi" href="https://doi.org/10.5281/zenodo.24783494" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24783494</a>
           <a class="pill pill-ghost" href="https://github.com/valovski/bulgaria-statistics-1880-1942" target="_blank" rel="noopener">GitHub</a>
           <span class="pill pill-green" data-i18n="badgeLicense">CC BY 4.0</span>
-          <span class="meta-summary" data-i18n="kpiSummary"></span>
         </div>
       </div>
       <div class="lang-switcher" role="group" aria-label="Language switcher">
@@ -55,10 +52,6 @@
     <section id="tab-explorer" class="tab-panel active">
       <div class="toolbar-card">
         <div class="toolbar-row-1">
-          <div class="field field-domain">
-            <label for="ts-domain" data-i18n="lblDomainFilter">Domain</label>
-            <select id="ts-domain"></select>
-          </div>
           <div class="field field-grow">
             <label for="ts-var1" data-i18n="lblPrimaryVar">Primary Indicator (Y1)</label>
             <select id="ts-var1"></select>
@@ -107,7 +100,7 @@
       </div>
 
       <div id="ts-warnings" class="notes-drawer"></div>
-      <div id="ts-provenance" class="provenance-grid"></div>
+      <div id="ts-provenance" class="notes-drawer"></div>
     </section>
 
     <!-- ================================================================
@@ -129,7 +122,7 @@
       </div>
 
       <div id="comp-warnings" class="notes-drawer"></div>
-      <div id="comp-summary" class="table-wrap"></div>
+      <div id="comp-summary" class="notes-drawer"></div>
     </section>
 
     <!-- ================================================================
@@ -184,13 +177,15 @@
       <div id="xt-stats" class="stats-strip hidden"></div>
       <div id="xt-warnings" class="notes-drawer"></div>
       <div id="xt-output" class="table-wrap"></div>
-      <div id="xt-spss-box" class="code-card hidden">
-        <div class="code-head">
-          <strong data-i18n="xtSpssTitle">Equivalent IBM SPSS Syntax</strong>
-          <button id="btn-copy-spss" class="btn btn-secondary btn-sm" data-i18n="btnCopySpss">Copy Syntax</button>
+      <details id="xt-spss-box" class="notes-details hidden" style="margin-bottom:16px;">
+        <summary class="notes-summary">
+          <span data-i18n="toggleSpssSyntax">Show equivalent IBM SPSS syntax</span>
+          <button id="btn-copy-spss" type="button" class="btn btn-secondary btn-sm" data-i18n="btnCopySpss">Copy Syntax</button>
+        </summary>
+        <div class="notes-body">
+          <pre id="xt-spss-code"></pre>
         </div>
-        <pre id="xt-spss-code"></pre>
-      </div>
+      </details>
     </section>
 
     <!-- ================================================================

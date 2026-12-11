@@ -26,6 +26,18 @@ export const UI_STRINGS = {
     tipDf: "Degrees of freedom: (non-empty rows − 1) × (non-empty columns − 1).",
     tipPval: "Exact asymptotic p-value computed from the upper incomplete gamma distribution.",
     tipCramerV: "Effect size measuring association strength from 0 (no association) to 1 (complete association).",
+    tipPhi: "Phi coefficient (φ) for 2×2 nominal tables: √(χ²/N), ranges from 0 to 1 (identical to Cramér's V in 2×2).",
+    tipGamma: "Goodman–Kruskal Gamma (γ) for Ordinal × Ordinal tables: (C − D) / (C + D), ranges from −1 to +1 (ignores ties).",
+    tipTauB: "Kendall's τ_b for Ordinal × Ordinal tables: (C − D) / √((P − Tx)(P − Ty)), adjusts for tied ranks (−1 to +1).",
+    scaleNominal: "Nominal",
+    scaleOrdinal: "Ordinal",
+    scaleBadgePrefix: "Measurement scale:",
+    scaleNomOrdNote: "Nominal × Ordinal table: Cramér's V is valid but ignores category ordering (treats both as nominal).",
+    scaleOrdOrdNote: "Ordinal × Ordinal table: Goodman–Kruskal γ and Kendall's τ_b incorporate the rank ordering (excluding 'Unspecified' cells if present).",
+    xtSameDimWarn: "Select two different variables for Row and Column to test association.",
+    toggleTableData: "Show underlying data table",
+    toggleProvenance: "Show full variable provenance & gap documentation",
+    toggleSpssSyntax: "Show equivalent IBM SPSS syntax",
 
     // Time Series Explorer
     tsTitle: "National Time Series Explorer (1881–1942)",
@@ -100,7 +112,7 @@ export const UI_STRINGS = {
 
     // Weighted Crosstabs
     xtTitle: "Weighted Contingency Tables (Layer 02 · SPSS WEIGHT BY)",
-    xtDesc: "Enforces frequency weighting (WEIGHT BY), mandatory slice guards (preventing double-counting), and census-year filtering, with live Pearson χ², p-value, Cramér's V, and reproducible SPSS syntax.",
+    xtDesc: "Enforces frequency weighting (WEIGHT BY), mandatory slice guards (preventing double-counting), and scale-aware association measures (|φ|, Cramér's V, γ, τ_b) with reproducible SPSS syntax.",
     lblXtTable: "Layer 02 Dataset",
     lblXtRow: "Row Variable",
     lblXtCol: "Column Variable",
@@ -193,6 +205,18 @@ export const UI_STRINGS = {
     tipDf: "Степени на свобода: (непразни редове − 1) × (непразни колони − 1).",
     tipPval: "Точна асимптотична p-стойност, изчислена чрез горната непълна гама-функция.",
     tipCramerV: "Мярка за сила на връзката от 0 (липса на връзка) до 1 (пълна зависимост).",
+    tipPhi: "Коефициент Фи (φ) за 2×2 номинални таблици: √(χ²/N), в граници от 0 до 1 (равен на V на Крамер при 2×2).",
+    tipGamma: "Гама на Гудман–Крускал (γ) за Ординална × Ординална таблица: (C − D)/(C + D), от −1 до +1 (игнорира съвпаденията).",
+    tipTauB: "Тау-b на Кендал (τ_b) за Ординална × Ординална таблица: отчита ранговата подредба и съвпаденията (от −1 до +1).",
+    scaleNominal: "Номинален",
+    scaleOrdinal: "Ординален",
+    scaleBadgePrefix: "Скала на признаците:",
+    scaleNomOrdNote: "Таблица Номинален × Ординален: V на Крамер е валиден, но третира и двата признака като номинални (без да отчита подредбата).",
+    scaleOrdOrdNote: "Таблица Ординален × Ординален: Гама (γ) и Тау-b на Кендал отчитат ранговата подредба (без категории „Непоказано“, ако има).",
+    xtSameDimWarn: "Изберете два различни признака за редове и колони, за да изчислите връзка.",
+    toggleTableData: "Покажи таблицата с данни",
+    toggleProvenance: "Покажи пълния произход и документация на променливата",
+    toggleSpssSyntax: "Покажи еквивалентен IBM SPSS синтаксис",
 
     tsTitle: "Национални времеви редове (1881–1942)",
     tsDesc: "Всички 218 годишни променливи от bulgaria_master_panel_1881_1942.csv с произход и формули на живо от master_panel_provenance.csv.",
@@ -263,7 +287,7 @@ export const UI_STRINGS = {
     btnOpenView: "Отвори графиката",
 
     xtTitle: "Претеглени кростаблици (Слой 02 · SPSS WEIGHT BY)",
-    xtDesc: "Прилага автоматично претегляне по честоти (WEIGHT BY), задължителни филтри за срезове (срещу двойно броене) и филтър по година, с изчисление на χ², p-стойност, V на Крамер и готов SPSS синтаксис.",
+    xtDesc: "Прилага автоматично претегляне по честоти (WEIGHT BY), задължителни филтри за срезове и съобразени със скалата коефициенти (|φ|, V на Крамер, γ, τ_b) с готов SPSS синтаксис.",
     lblXtTable: "Таблица от Слой 02",
     lblXtRow: "Редове",
     lblXtCol: "Колони",
@@ -354,6 +378,18 @@ export const UI_STRINGS = {
     tipDf: "Freiheitsgrade: (nicht-leere Zeilen − 1) × (nicht-leere Spalten − 1).",
     tipPval: "Exakter asymptotischer p-Wert aus der oberen unvollständigen Gammafunktion.",
     tipCramerV: "Effektstärke der Zusammenhangsintensität zwischen 0 (kein Zusammenhang) und 1 (vollständige Abhängigkeit).",
+    tipPhi: "Phi-Koeffizient (φ) für 2×2-Nominaltabellen: √(χ²/N), Wertebereich 0 bis 1 (bei 2×2 identisch mit Cramérs V).",
+    tipGamma: "Goodman-Kruskal-Gamma (γ) für Ordinal × Ordinal: (C − D)/(C + D), Wertebereich −1 bis +1 (ignoriert Bindungen).",
+    tipTauB: "Kendalls τ_b für Ordinal × Ordinal: berücksichtigt Rangordnung und Bindungen (Wertebereich −1 bis +1).",
+    scaleNominal: "Nominal",
+    scaleOrdinal: "Ordinal",
+    scaleBadgePrefix: "Skalenniveau:",
+    scaleNomOrdNote: "Nominal × Ordinal: Cramérs V ist zulässig, ignoriert jedoch die Rangfolge (behandelt beide Variablen als nominal).",
+    scaleOrdOrdNote: "Ordinal × Ordinal: Goodman-Kruskal γ und Kendalls τ_b nutzen die Rangordnung (ohne Kategorie 'Unbekannt').",
+    xtSameDimWarn: "Wählen Sie zwei unterschiedliche Variablen für Zeilen und Spalten.",
+    toggleTableData: "Zugrunde liegende Datentabelle anzeigen",
+    toggleProvenance: "Vollständige Variablen-Provenienz & Lückendokumentation anzeigen",
+    toggleSpssSyntax: "Äquivalente IBM-SPSS-Syntax anzeigen",
 
     tsTitle: "Nationale Zeitreihen (1881–1942)",
     tsDesc: "Alle 218 jährlichen Variablen aus bulgaria_master_panel_1881_1942.csv mit direkter Provenienz aus master_panel_provenance.csv.",
@@ -424,7 +460,7 @@ export const UI_STRINGS = {
     btnOpenView: "Interaktiv öffnen",
 
     xtTitle: "Gewichtete Kreuztabellen (Schicht 02 · SPSS WEIGHT BY)",
-    xtDesc: "Erzwingt Fallzahlgewichtung (WEIGHT BY), obligatorische Teilmengen-Filter gegen Doppelzählungen sowie Jahresfilter mit Pearson-χ², p-Wert, Cramérs V und reproduzierbarer SPSS-Syntax.",
+    xtDesc: "Erzwingt Fallzahlgewichtung (WEIGHT BY), obligatorische Teilmengen-Filter und skalengerechte Zusammenhangsmaße (|φ|, Cramérs V, γ, τ_b) mit reproduzierbarer SPSS-Syntax.",
     lblXtTable: "Datensatz aus Schicht 02",
     lblXtRow: "Zeilen",
     lblXtCol: "Spalten",
@@ -664,7 +700,11 @@ export function getCompareLabel(key, lang) {
 
 export function getCatLabel(key, lang) {
   const e = CATEGORY_LABELS[key];
-  return e ? (e[lang] || e.en) : key;
+  if (e) return e[lang] || e.en;
+  if (key === "90_plus") return "90+";
+  const m = /^(\d{2})_(\d{2})$/.exec(key);
+  if (m) return `${Number(m[1])}–${Number(m[2])}`;
+  return key;
 }
 
 export function getVarDomain(v) {
