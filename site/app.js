@@ -1,10 +1,17 @@
 /* ==========================================================================
-   Interactive Research Explorer — Main Application Module
-   Kingdom of Bulgaria Statistical Yearbooks Archive (1880-1942, v7.2.0)
-   Reads canonical CSVs & datapackage.json live (zero data duplication).
+   Interactive Research Explorer — Redesigned Application Module (v7.2.0)
+   Kingdom of Bulgaria Statistical Yearbooks Archive (1880-1942)
+   Trilingual (EN / BG / DE) · Above-the-fold charts · Rich hover tooltips
    ========================================================================== */
 
-import { UI_STRINGS, DOMAIN_LABELS, getVarDomain, getVarLabel } from "./i18n.js";
+import {
+  UI_STRINGS,
+  DOMAIN_LABELS,
+  getVarDomain,
+  getVarLabel,
+  getCompareLabel,
+  getCatLabel
+} from "./i18n.js";
 import {
   PRINT_QUIRKS,
   LAYER02_RULES,
@@ -24,7 +31,6 @@ const STATE = {
   masterCols: [],
   provenanceMap: {},
   csvCache: {},
-  // Catalog preview state
   previewPath: null,
   previewRows: [],
   previewCols: [],
@@ -32,11 +38,12 @@ const STATE = {
   previewSortAsc: true,
   previewPage: 0,
   previewQuery: "",
-  // Compare sub-view overrides
   compOverrides: {}
 };
 
 const PAGE_SIZE = 40;
+const PLOT_FONT = { family: "Inter, -apple-system, BlinkMacSystemFont, sans-serif", size: 12, color: "#161e29" };
+const HOVER_STYLE = { bgcolor: "#161e29", bordercolor: "#161e29", font: { family: "Inter, sans-serif", size: 12, color: "#f6f8fa" } };
 
 /* --------------------------------------------------------------------------
    Utilities
@@ -62,9 +69,12 @@ function toNum(v) {
 
 function fmtNum(n, digits = 2) {
   if (n === null || n === undefined || !Number.isFinite(n)) return "NA";
-  const locale = STATE.lang === "de" ? "de-DE" : STATE.lang === "bg" ? "bg-BG" : "en-US";
-  if (Number.isInteger(n)) return n.toLocaleString(locale);
-  return n.toLocaleString(locale, { maximumFractionDigits: digits });
+  const sep = STATE.lang === "en" ? "," : STATE.lang === "de" ? "." : " ";
+  const dec = STATE.lang === "en" ? "." : ",";
+  const fixed = Number.isInteger(n) ? String(n) : n.toFixed(digits).replace(/\.?0+$/, "");
+  const [intPart, fracPart] = fixed.split(".");
+  const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  return fracPart !== undefined ? `${grouped}${dec}${fracPart}` : grouped;
 }
 
 function formatBytes(bytes) {
@@ -86,42 +96,56 @@ async function detectDatasetBase() {
         STATE.datapackage = await res.json();
         return;
       }
-    } catch (_) {
-      // try next base
-    }
+    } catch (_) {}
   }
-  throw new Error("Unable to locate datasets/datapackage.json. Serve via HTTP (e.g., python -m http.server) or GitHub Pages.");
+  throw new Error("Unable to locate datasets/datapackage.json. Serve via HTTP or GitHub Pages.");
 }
 
 async function loadCsv(relPath) {
   if (STATE.csvCache[relPath]) return STATE.csvCache[relPath];
-  const url = `${STATE.datasetBase}/${relPath}`;
-  const res = await fetch(url);
+  const res = await fetch(`${STATE.datasetBase}/${relPath}`);
   if (!res.ok) throw new Error(`HTTP ${res.status} loading ${relPath}`);
   const text = await res.text();
-  const parsed = window.Papa.parse(text.replace(/^\uFEFF/, ""), {
-    header: true,
-    skipEmptyLines: true
-  });
+  const parsed = window.Papa.parse(text.replace(/^\uFEFF/, ""), { header: true, skipEmptyLines: true });
   const result = { rows: parsed.data, cols: parsed.meta.fields || [] };
   STATE.csvCache[relPath] = result;
   return result;
 }
 
-function renderWarnings(containerEl, warningKeys) {
+/* Compact Collapsible Methodological Notes Drawer */
+function renderWarnings(containerEl, warningKeys, forceOpen = false) {
   if (!warningKeys || !warningKeys.length) {
     containerEl.innerHTML = "";
     return;
   }
-  const html = warningKeys
-    .map(k => {
-      if (typeof k === "object" && k.text) return k;
-      return resolveWarning(k, STATE.lang);
-    })
-    .filter(Boolean)
-    .map(w => `<div class="warn-item warn-${esc(w.level)}">${esc(w.text)}</div>`)
-    .join("");
-  containerEl.innerHTML = html;
+  const items = warningKeys
+    .map(k => (typeof k === "object" && k.text) ? k : resolveWarning(k, STATE.lang))
+    .filter(Boolean);
+  if (!items.length) {
+    containerEl.innerHTML = "";
+    return;
+  }
+
+  const warnCount = items.filter(i => i.level === "warn").length;
+  const quirkCount = items.filter(i => i.level === "quirk").length;
+  const infoCount = items.filter(i => i.level === "info").length;
+  const isOpen = forceOpen || warnCount > 0 || quirkCount > 0;
+  const borderClass = warnCount > 0 ? "has-critical" : (quirkCount > 0 ? "has-quirk" : "");
+
+  const chips = [];
+  if (warnCount) chips.push(`<span class="note-chip chip-warn">⚠ ${warnCount}</span>`);
+  if (quirkCount) chips.push(`<span class="note-chip chip-quirk">◆ ${quirkCount} [QUIRK]</span>`);
+  if (infoCount) chips.push(`<span class="note-chip chip-info">ℹ ${infoCount}</span>`);
+
+  const body = items.map(w => `<div class="warn-item warn-${esc(w.level)}">${esc(w.text)}</div>`).join("");
+  containerEl.innerHTML = `
+    <details class="notes-details ${borderClass}" ${isOpen ? "open" : ""}>
+      <summary class="notes-summary">
+        <span>${esc(t("notesBarLabel"))} (${items.length})</span>
+        <span class="notes-chips">${chips.join("")}</span>
+      </summary>
+      <div class="notes-body">${body}</div>
+    </details>`;
 }
 
 function copyText(text, btnEl) {
@@ -143,7 +167,7 @@ function downloadCsvFile(filename, cols, rows) {
 }
 
 /* --------------------------------------------------------------------------
-   Exact Chi-Square p-value (Regularized Upper Incomplete Gamma Q(a, x))
+   Exact Chi-Square p-value (Regularized Upper Incomplete Gamma)
    -------------------------------------------------------------------------- */
 function logGamma(z) {
   const g = 7;
@@ -196,7 +220,7 @@ function chiSqPValue(chiSq, df) {
 }
 
 /* --------------------------------------------------------------------------
-   Language & Navigation
+   Language, Tooltips & Navigation
    -------------------------------------------------------------------------- */
 function applyTranslations() {
   document.documentElement.lang = STATE.lang;
@@ -208,20 +232,25 @@ function applyTranslations() {
     const key = el.getAttribute("data-i18n-placeholder");
     if (UI_STRINGS[STATE.lang][key]) el.placeholder = UI_STRINGS[STATE.lang][key];
   });
+  document.querySelectorAll("[data-tip-key]").forEach(el => {
+    const txt = t(el.getAttribute("data-tip-key"));
+    el.setAttribute("data-tip", txt);
+    el.setAttribute("title", txt);
+  });
   document.querySelectorAll(".lang-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.lang === STATE.lang);
   });
 
-  // Re-render dynamic language-dependent sections
   populateDomainSelect();
   populateVarSelects(true);
+  populateCrosstabTableSelect(true);
   renderTimeSeries();
   renderSelectedViews();
   renderMethodsLists();
   renderCatalogTable();
   if (STATE.previewPath) renderCatalogPreview();
   if (STATE.tab === "compare") renderCompareTab();
-  if (STATE.tab === "crosstabs") renderCrosstabOutput();
+  if (STATE.tab === "crosstabs") initCrosstabTable(true);
 }
 
 function switchTab(tabName) {
@@ -234,7 +263,7 @@ function switchTab(tabName) {
   });
   if (tabName === "explorer") renderTimeSeries();
   if (tabName === "compare") renderCompareTab();
-  if (tabName === "crosstabs") initCrosstabTable();
+  if (tabName === "crosstabs") initCrosstabTable(false);
 }
 
 function updateStaticDatasetLinks() {
@@ -281,7 +310,6 @@ function populateVarSelects(preserve = false) {
 
   if (filtered.includes(prev1)) sel1.value = prev1;
   else if (filtered.length) sel1.value = filtered[0];
-
   sel2.value = numericCols.includes(prev2) ? prev2 : "";
 }
 
@@ -298,49 +326,59 @@ function renderTimeSeries() {
   });
 
   const years = rows.map(r => Number(r.year));
-  const y1Vals = rows.map(r => toNum(r[var1]));
+  const lbl1 = getVarLabel(var1, STATE.lang);
+  const ctxLines = rows.map(r => {
+    const parts = [`${t("hoverTerritory")}: ${r.territory_regime} (${r.area_km2} km²)`];
+    if (r.flag_war_period === "1") parts.push(`⚠ ${t("hoverWar")}`);
+    if (r.flag_calendar_1916 === "1") parts.push(`◆ ${t("hoverCal1916")}`);
+    return parts.join("<br>");
+  });
+
   const traces = [
     {
       x: years,
-      y: y1Vals,
+      y: rows.map(r => toNum(r[var1])),
+      customdata: ctxLines,
       type: "scatter",
       mode: "lines+markers",
-      name: getVarLabel(var1, STATE.lang),
-      line: { color: "#1d4e78", width: 2.3 },
-      marker: { size: 5.5 },
+      name: lbl1,
+      line: { color: "#173f63", width: 2.5 },
+      marker: { size: 5.5, color: "#173f63" },
       connectgaps: false,
-      hovertemplate: "<b>%{x}</b><br>" + esc(var1) + ": %{y}<extra></extra>"
+      hovertemplate: `<b>${esc(lbl1)}</b>: %{y}<br><span style="color:#b8c7d9">%{customdata}</span><extra></extra>`
     }
   ];
 
   const layout = {
-    margin: { t: 44, r: var2 ? 68 : 26, b: 48, l: 64 },
+    font: PLOT_FONT,
+    hoverlabel: HOVER_STYLE,
+    margin: { t: 46, r: var2 ? 68 : 26, b: 44, l: 64 },
     paper_bgcolor: "#ffffff",
     plot_bgcolor: "#fcfbf8",
     hovermode: "x unified",
-    legend: { orientation: "h", y: 1.13, x: 0 },
-    xaxis: { title: t("lblYearStart").split(" ")[0] === "Start" ? "Year" : (STATE.lang === "bg" ? "Година" : "Jahr"), gridcolor: "#ece9e1", dtick: 5 },
-    yaxis: { title: getVarLabel(var1, STATE.lang), gridcolor: "#ece9e1", automargin: true },
+    legend: { orientation: "h", y: 1.13, x: 0, font: { size: 12 } },
+    xaxis: { title: t("axisYear"), gridcolor: "#edeae2", dtick: 5, zeroline: false },
+    yaxis: { title: lbl1, gridcolor: "#edeae2", automargin: true, zeroline: false },
     shapes: [],
     annotations: []
   };
 
   if (var2) {
-    const y2Vals = rows.map(r => toNum(r[var2]));
+    const lbl2 = getVarLabel(var2, STATE.lang);
     traces.push({
       x: years,
-      y: y2Vals,
+      y: rows.map(r => toNum(r[var2])),
       yaxis: "y2",
       type: "scatter",
       mode: "lines+markers",
-      name: getVarLabel(var2, STATE.lang),
-      line: { color: "#b55228", width: 2.2, dash: "dot" },
-      marker: { size: 5, symbol: "square" },
+      name: lbl2,
+      line: { color: "#b84a27", width: 2.3, dash: "dot" },
+      marker: { size: 5, symbol: "square", color: "#b84a27" },
       connectgaps: false,
-      hovertemplate: "<b>%{x}</b><br>" + esc(var2) + ": %{y}<extra></extra>"
+      hovertemplate: `<b>${esc(lbl2)}</b>: %{y}<extra></extra>`
     });
     layout.yaxis2 = {
-      title: getVarLabel(var2, STATE.lang),
+      title: lbl2,
       overlaying: "y",
       side: "right",
       showgrid: false,
@@ -348,16 +386,14 @@ function renderTimeSeries() {
     };
   }
 
-  // Historical overlays
   if (document.getElementById("ov-wars").checked) {
-    const warBands = [[1912, 1913], [1915, 1918], [1941, 1942]];
-    for (const [a, b] of warBands) {
+    for (const [a, b] of [[1912, 1913], [1915, 1918], [1941, 1942]]) {
       if (b >= yStart && a <= yEnd) {
         layout.shapes.push({
           type: "rect", xref: "x", yref: "paper",
           x0: Math.max(a - 0.4, yStart), x1: Math.min(b + 0.4, yEnd),
           y0: 0, y1: 1,
-          fillcolor: "rgba(181, 82, 40, 0.10)",
+          fillcolor: "rgba(184, 74, 39, 0.09)",
           line: { width: 0 }
         });
       }
@@ -365,24 +401,22 @@ function renderTimeSeries() {
   }
 
   if (document.getElementById("ov-territories").checked) {
-    const shifts = [
-      [1886, "96.3k km²"],
-      [1914, "111.8k km²"],
-      [1916, "114.4k km²"],
-      [1920, "103.1k km²"],
-      [1941, "110.8k km²"]
+    const tShifts = [
+      [1886, "96.3k km²", 1.0, "center"],
+      [1914, "111.8k km²", 1.0, "right"],
+      [1916, "114.4k km²", 0.93, "left"],
+      [1920, "103.1k km²", 1.0, "left"],
+      [1941, "110.8k km²", 1.0, "center"]
     ];
-    for (const [yr, lbl] of shifts) {
+    for (const [yr, lbl, yPos, xAnc] of tShifts) {
       if (yr >= yStart && yr <= yEnd) {
         layout.shapes.push({
-          type: "line", xref: "x", yref: "paper",
-          x0: yr, x1: yr, y0: 0, y1: 1,
-          line: { color: "rgba(29, 78, 120, 0.35)", width: 1, dash: "dash" }
+          type: "line", xref: "x", yref: "paper", x0: yr, x1: yr, y0: 0, y1: 1,
+          line: { color: "rgba(23, 63, 99, 0.28)", width: 1, dash: "dash" }
         });
         layout.annotations.push({
-          x: yr, y: 1.0, xref: "x", yref: "paper",
-          text: lbl, showarrow: false, yanchor: "bottom",
-          font: { size: 10, color: "#526071" }
+          x: yr, y: yPos, xref: "x", yref: "paper", text: lbl, showarrow: false,
+          xanchor: xAnc, yanchor: "bottom", font: { size: 9.5, color: "#556272" }
         });
       }
     }
@@ -390,29 +424,25 @@ function renderTimeSeries() {
 
   if (document.getElementById("ov-calendar").checked && 1916 >= yStart && 1916 <= yEnd) {
     layout.shapes.push({
-      type: "line", xref: "x", yref: "paper",
-      x0: 1916, x1: 1916, y0: 0, y1: 1,
-      line: { color: "#7a4c9e", width: 1.5, dash: "dot" }
+      type: "line", xref: "x", yref: "paper", x0: 1916, x1: 1916, y0: 0, y1: 1,
+      line: { color: "#7d4da2", width: 1.5, dash: "dot" }
     });
     layout.annotations.push({
-      x: 1916, y: 0.03, xref: "x", yref: "paper",
-      text: "1916 (352d)", showarrow: false,
-      font: { size: 10.5, color: "#7a4c9e" }
+      x: 1916, y: 0.03, xref: "x", yref: "paper", text: "1916 (352d)", showarrow: false,
+      font: { size: 10.5, color: "#7d4da2" }
     });
   }
 
   if (document.getElementById("ov-currency").checked) {
-    for (const [yr, lbl] of [[1916, "Lev Inflation"], [1924, "Stabilized Lev"]]) {
+    for (const [yr, lbl] of [[1916, "Inflation"], [1924, "Stabilized Lev"]]) {
       if (yr >= yStart && yr <= yEnd) {
         layout.shapes.push({
-          type: "line", xref: "x", yref: "paper",
-          x0: yr, x1: yr, y0: 0, y1: 1,
-          line: { color: "#b57c14", width: 1.3, dash: "dashdot" }
+          type: "line", xref: "x", yref: "paper", x0: yr, x1: yr, y0: 0, y1: 1,
+          line: { color: "#c27d1a", width: 1.3, dash: "dashdot" }
         });
         layout.annotations.push({
-          x: yr, y: 0.92, xref: "x", yref: "paper",
-          text: lbl, showarrow: false,
-          font: { size: 10, color: "#8c5c08" }
+          x: yr, y: 0.93, xref: "x", yref: "paper", text: lbl, showarrow: false,
+          font: { size: 10, color: "#8c570b" }
         });
       }
     }
@@ -420,14 +450,11 @@ function renderTimeSeries() {
 
   window.Plotly.react("ts-chart", traces, layout, { responsive: true, displaylogo: false });
 
-  // Active warnings combining var1 + var2
   const wKeys = [...new Set([...getMasterVarWarnings(var1), ...(var2 ? getMasterVarWarnings(var2) : [])])];
   renderWarnings(document.getElementById("ts-warnings"), wKeys);
 
-  // Provenance cards
-  const provEl = document.getElementById("ts-provenance");
   const vars = [var1, ...(var2 ? [var2] : [])];
-  provEl.innerHTML = vars.map(v => renderProvenanceCard(v)).join("");
+  document.getElementById("ts-provenance").innerHTML = vars.map(v => renderProvenanceCard(v)).join("");
 }
 
 function renderProvenanceCard(varName) {
@@ -435,7 +462,7 @@ function renderProvenanceCard(varName) {
   if (!p) return "";
   return `
     <div class="prov-card">
-      <h4>${esc(getVarLabel(varName, STATE.lang))} <code>${esc(varName)}</code></h4>
+      <h4><span>${esc(getVarLabel(varName, STATE.lang))}</span> <code>${esc(varName)}</code></h4>
       <dl class="prov-dl">
         <dt>${esc(t("provSourceType"))}</dt><dd><code>${esc(p.source_type)}</code></dd>
         <dt>${esc(t("provSourceCsv"))}</dt><dd><code>${esc(p.source_csv)}</code></dd>
@@ -445,12 +472,11 @@ function renderProvenanceCard(varName) {
         <dt>${esc(t("provGapReason"))}</dt><dd>${esc(p.gap_reason)}</dd>
         <dt>${esc(t("provDerivation"))}</dt><dd>${esc(p.derivation_or_notes)}</dd>
       </dl>
-    </div>
-  `;
+    </div>`;
 }
 
 /* --------------------------------------------------------------------------
-   TAB 2: REGIONAL & INTERNATIONAL COMPARISONS
+   TAB 2: REGIONAL, STRUCTURAL & INTERNATIONAL COMPARISONS
    -------------------------------------------------------------------------- */
 async function renderCompareTab() {
   const sub = STATE.subComp;
@@ -459,18 +485,18 @@ async function renderCompareTab() {
   const warnEl = document.getElementById("comp-warnings");
   const sumEl = document.getElementById("comp-summary");
 
+  /* ---- 2A. INTERNATIONAL CONTEXT (LAYER 04) ---- */
   if (sub === "intl") {
     const datasets = [
-      { id: "intl_01", path: "04_international_context/intl_01_vital_stats_41_countries_1935_1939.csv", label: "41 Countries · Vital Statistics (1935–1939)", xDef: "birth_rate_per_1000", yDef: "infant_mort_per_100_births", yearCol: "year", numCols: ["birth_rate_per_1000","death_rate_per_1000","natural_increase_per_1000","marriage_rate_per_1000","divorce_rate_per_1000","infant_mort_per_100_births","illegitimate_pct_births"] },
-      { id: "intl_03", path: "04_international_context/intl_03_active_pop_sectors_1910_1934.csv", label: "31 Countries · Economic Sectors (1910–1934)", xDef: "pct_agriculture", yDef: "pct_industry", yearCol: null, numCols: ["pct_agriculture","pct_industry","pct_commerce","pct_public_services","pct_domestic","pct_army"] },
-      { id: "intl_04", path: "04_international_context/intl_04_radios_motor_vehicles_1936_1938.csv", label: "45 Countries · Radios & Motor Vehicles (1936–1938)", xDef: "radios_per_1000_pop", yDef: "vehicles_per_1000_pop_1938", yearCol: null, numCols: ["radios_per_1000_pop","vehicles_per_1000_pop_1938","radios_1938","vehicles_total_1938","motorcycles_1938"] },
-      { id: "intl_02", path: "04_international_context/intl_02_life_expectancy_29_countries_1870_1937.csv", label: "29 Countries · Life Expectancy (1870–1937)", xDef: "life_exp_male", yDef: "life_exp_female", yearCol: "era_slot", numCols: ["life_exp_male","life_exp_female","life_exp_both_approx"] }
+      { id: "intl_01", lblKey: "ds_intl_01", path: "04_international_context/intl_01_vital_stats_41_countries_1935_1939.csv", xDef: "birth_rate_per_1000", yDef: "infant_mort_per_100_births", yearCol: "year", numCols: ["birth_rate_per_1000","death_rate_per_1000","natural_increase_per_1000","marriage_rate_per_1000","divorce_rate_per_1000","infant_mort_per_100_births","illegitimate_pct_births"] },
+      { id: "intl_03", lblKey: "ds_intl_03", path: "04_international_context/intl_03_active_pop_sectors_1910_1934.csv", xDef: "pct_agriculture", yDef: "pct_industry", yearCol: null, numCols: ["pct_agriculture","pct_industry","pct_commerce","pct_public_services","pct_domestic","pct_army"] },
+      { id: "intl_04", lblKey: "ds_intl_04", path: "04_international_context/intl_04_radios_motor_vehicles_1936_1938.csv", xDef: "radios_per_1000_pop", yDef: "vehicles_per_1000_pop_1938", yearCol: null, numCols: ["radios_per_1000_pop","vehicles_per_1000_pop_1938","radios_1938","vehicles_total_1938","motorcycles_1938"] },
+      { id: "intl_02", lblKey: "ds_intl_02", path: "04_international_context/intl_02_life_expectancy_29_countries_1870_1937.csv", xDef: "life_exp_male", yDef: "life_exp_female", yearCol: "era_slot", numCols: ["life_exp_male","life_exp_female","life_exp_both_approx"] }
     ];
-    const curDsId = STATE.compOverrides.intlDs || "intl_01";
-    const ds = datasets.find(d => d.id === curDsId) || datasets[0];
+    const ds = datasets.find(d => d.id === (STATE.compOverrides.intlDs || "intl_01")) || datasets[0];
     const { rows } = await loadCsv(ds.path);
 
-    let years = ds.yearCol ? [...new Set(rows.map(r => r[ds.yearCol]).filter(Boolean))].sort() : [];
+    const years = ds.yearCol ? [...new Set(rows.map(r => r[ds.yearCol]).filter(Boolean))].sort() : [];
     const curYr = STATE.compOverrides.intlYr && years.includes(STATE.compOverrides.intlYr) ? STATE.compOverrides.intlYr : (years[years.length - 1] || "");
     const curMode = STATE.compOverrides.intlMode || "scatter";
     const curX = STATE.compOverrides.intlX && ds.numCols.includes(STATE.compOverrides.intlX) ? STATE.compOverrides.intlX : ds.xDef;
@@ -480,21 +506,21 @@ async function renderCompareTab() {
       <div class="control-grid">
         <div class="field field-wide">
           <label>${esc(t("lblDataset"))}</label>
-          <select id="c-intl-ds">${datasets.map(d => `<option value="${d.id}" ${d.id === ds.id ? "selected" : ""}>${esc(d.label)}</option>`).join("")}</select>
+          <select id="c-intl-ds">${datasets.map(d => `<option value="${d.id}" ${d.id===ds.id?"selected":""}>${esc(getCompareLabel(d.lblKey, STATE.lang))}</option>`).join("")}</select>
         </div>
         <div class="field">
           <label>${esc(t("lblChartMode"))}</label>
           <select id="c-intl-mode">
-            <option value="scatter" ${curMode === "scatter" ? "selected" : ""}>${esc(t("modeScatter"))}</option>
-            <option value="bar" ${curMode === "bar" ? "selected" : ""}>${esc(t("modeBar"))}</option>
+            <option value="scatter" ${curMode==="scatter"?"selected":""}>${esc(t("modeScatter"))}</option>
+            <option value="bar" ${curMode==="bar"?"selected":""}>${esc(t("modeBar"))}</option>
           </select>
         </div>
-        ${ds.yearCol ? `<div class="field"><label>${esc(t("lblYearPeriod"))}</label><select id="c-intl-yr">${years.map(y => `<option value="${esc(y)}" ${y === curYr ? "selected" : ""}>${esc(y)}</option>`).join("")}</select></div>` : ""}
+        ${ds.yearCol ? `<div class="field"><label>${esc(t("lblYearPeriod"))}</label><select id="c-intl-yr">${years.map(y => `<option value="${esc(y)}" ${y===curYr?"selected":""}>${esc(y)}</option>`).join("")}</select></div>` : ""}
         <div class="field">
           <label>${esc(t("lblXAxis"))}</label>
-          <select id="c-intl-x">${ds.numCols.map(c => `<option value="${c}" ${c === curX ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+          <select id="c-intl-x">${ds.numCols.map(c => `<option value="${c}" ${c===curX?"selected":""}>${esc(getCompareLabel(c, STATE.lang))}</option>`).join("")}</select>
         </div>
-        ${curMode === "scatter" ? `<div class="field"><label>${esc(t("lblYAxis"))}</label><select id="c-intl-y">${ds.numCols.map(c => `<option value="${c}" ${c === curY ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>` : ""}
+        ${curMode === "scatter" ? `<div class="field"><label>${esc(t("lblYAxis"))}</label><select id="c-intl-y">${ds.numCols.map(c => `<option value="${c}" ${c===curY?"selected":""}>${esc(getCompareLabel(c, STATE.lang))}</option>`).join("")}</select></div>` : ""}
       </div>`;
 
     document.getElementById("c-intl-ds").onchange = e => { STATE.compOverrides = { intlDs: e.target.value }; renderCompareTab(); };
@@ -505,7 +531,6 @@ async function renderCompareTab() {
 
     renderWarnings(warnEl, getTableWarnings(ds.path));
 
-    // Keep latest census per country for intl_03 if multiple rows exist
     let filtered = ds.yearCol ? rows.filter(r => r[ds.yearCol] === curYr) : rows;
     if (ds.id === "intl_03") {
       const latest = new Map();
@@ -514,49 +539,127 @@ async function renderCompareTab() {
     }
 
     const nameKey = STATE.lang === "bg" ? "country_bg" : "country_en";
+    const lblX = getCompareLabel(curX, STATE.lang);
+    const lblY = getCompareLabel(curY, STATE.lang);
+
     if (curMode === "scatter") {
       const pts = filtered.filter(r => toNum(r[curX]) !== null && toNum(r[curY]) !== null);
       const others = pts.filter(r => r.country_code_iso3 !== "BGR");
       const bgr = pts.filter(r => r.country_code_iso3 === "BGR");
+      const mkHover = arr => arr.map(r => `<b>${r[nameKey] || r.country_en}</b> (${r.country_code_iso3})<br>${lblX}: ${r[curX]}<br>${lblY}: ${r[curY]}<br><span style="color:#b8c7d9">${r.source_ref || ""}</span>`);
       window.Plotly.react("comp-chart", [
         {
           x: others.map(r => toNum(r[curX])), y: others.map(r => toNum(r[curY])),
           text: others.map(r => r[nameKey] || r.country_en),
+          hovertext: mkHover(others), hoverinfo: "text",
           mode: "markers+text", type: "scatter", textposition: "top center",
-          textfont: { size: 10, color: "#4a5565" },
-          marker: { size: 9, color: "#5e85a8", line: { color: "#fff", width: 1 } },
-          name: "Other countries"
+          textfont: { size: 10, color: "#4a5665" },
+          marker: { size: 9.5, color: "#4d7ca3", line: { color: "#fff", width: 1 } },
+          name: t("otherCountries")
         },
         {
           x: bgr.map(r => toNum(r[curX])), y: bgr.map(r => toNum(r[curY])),
           text: bgr.map(r => r[nameKey] || r.country_en),
+          hovertext: mkHover(bgr), hoverinfo: "text",
           mode: "markers+text", type: "scatter", textposition: "top center",
-          textfont: { size: 12, color: "#a6361c" },
-          marker: { size: 13, color: "#b55228", symbol: "diamond", line: { color: "#fff", width: 1.5 } },
-          name: "Bulgaria (BGR)"
+          textfont: { size: 12, color: "#9e3819" },
+          marker: { size: 13.5, color: "#b84a27", symbol: "diamond", line: { color: "#fff", width: 1.5 } },
+          name: t("bulgariaLabel")
         }
       ], {
-        margin: { t: 36, r: 24, b: 56, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
-        xaxis: { title: curX, gridcolor: "#ece9e1" }, yaxis: { title: curY, gridcolor: "#ece9e1" },
-        legend: { orientation: "h", y: 1.12 }
+        font: PLOT_FONT, hoverlabel: HOVER_STYLE,
+        margin: { t: 38, r: 24, b: 54, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+        xaxis: { title: lblX, gridcolor: "#edeae2" }, yaxis: { title: lblY, gridcolor: "#edeae2" },
+        legend: { orientation: "h", y: 1.11 }
       }, { responsive: true, displaylogo: false });
     } else {
       const pts = filtered.filter(r => toNum(r[curX]) !== null).sort((a, b) => toNum(b[curX]) - toNum(a[curX]));
       window.Plotly.react("comp-chart", [{
         x: pts.map(r => r[nameKey] || r.country_en),
         y: pts.map(r => toNum(r[curX])),
+        hovertext: pts.map(r => `<b>${r[nameKey] || r.country_en}</b> (${r.country_code_iso3})<br>${lblX}: ${r[curX]}<br><span style="color:#b8c7d9">${r.source_ref || ""}</span>`),
+        hoverinfo: "text",
         type: "bar",
-        marker: { color: pts.map(r => r.country_code_iso3 === "BGR" ? "#b55228" : "#3a6d99") }
+        marker: { color: pts.map(r => r.country_code_iso3 === "BGR" ? "#b84a27" : "#3a6d99") }
       }], {
-        margin: { t: 30, r: 20, b: 110, l: 60 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
-        xaxis: { tickangle: -45 }, yaxis: { title: curX, gridcolor: "#ece9e1" }
+        font: PLOT_FONT, hoverlabel: HOVER_STYLE,
+        margin: { t: 24, r: 20, b: 110, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+        xaxis: { tickangle: -45 }, yaxis: { title: lblX, gridcolor: "#edeae2" }
       }, { responsive: true, displaylogo: false });
     }
     sumEl.innerHTML = buildSimpleTable(filtered.slice(0, 50), ["country_code_iso3", nameKey, ...(ds.yearCol ? [ds.yearCol] : []), curX, ...(curMode === "scatter" ? [curY] : []), "source_ref"]);
     return;
   }
 
+  /* ---- 2B. POST-1934 OBLASTI (PROFILE + VITAL RATES 1909-1941) ---- */
   if (sub === "oblasti") {
+    const obDs = STATE.compOverrides.obDs || "profile";
+    if (obDs === "vital") {
+      const path = "03_subnational_regions/oblasti_01_vital_stats_harmonized_1909_1941.csv";
+      const { rows } = await loadCsv(path);
+      const periods = [...new Set(rows.map(r => r.period))];
+      const curPer = STATE.compOverrides.obPer || "__TREND__";
+      const numCols = ["birth_rate_per_1000","death_rate_per_1000","natural_increase_rate_calc"];
+      const curY = STATE.compOverrides.obVitY || "birth_rate_per_1000";
+      ctrl.innerHTML = `
+        <div class="control-grid">
+          <div class="field field-wide">
+            <label>${esc(t("lblDataset"))}</label>
+            <select id="c-ob-ds">
+              <option value="profile">${esc(getCompareLabel("ds_ob_profile", STATE.lang))}</option>
+              <option value="vital" selected>${esc(getCompareLabel("ds_ob_vital", STATE.lang))}</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>${esc(t("lblYearPeriod"))}</label>
+            <select id="c-ob-per">
+              <option value="__TREND__" ${curPer==="__TREND__"?"selected":""}>${esc(t("modeTrend"))}</option>
+              ${periods.map(p => `<option value="${esc(p)}" ${p===curPer?"selected":""}>${esc(p)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label>${esc(t("lblYAxis"))}</label>
+            <select id="c-ob-vy">${numCols.map(c => `<option value="${c}" ${c===curY?"selected":""}>${esc(getCompareLabel(c, STATE.lang))}</option>`).join("")}</select>
+          </div>
+        </div>`;
+      document.getElementById("c-ob-ds").onchange = e => { STATE.compOverrides.obDs = e.target.value; renderCompareTab(); };
+      document.getElementById("c-ob-per").onchange = e => { STATE.compOverrides.obPer = e.target.value; renderCompareTab(); };
+      document.getElementById("c-ob-vy").onchange = e => { STATE.compOverrides.obVitY = e.target.value; renderCompareTab(); };
+
+      renderWarnings(warnEl, getTableWarnings(path));
+      const nameKey = STATE.lang === "bg" ? "region_bg" : "region_en";
+      const lblY = getCompareLabel(curY, STATE.lang);
+      if (curPer === "__TREND__") {
+        const regs = [...new Set(rows.map(r => r.region_code))];
+        const traces = regs.map(rc => {
+          const sr = rows.filter(r => r.region_code === rc).sort((a, b) => Number(a.period_midyear) - Number(b.period_midyear));
+          return {
+            x: sr.map(r => r.period), y: sr.map(r => toNum(r[curY])),
+            mode: "lines+markers", type: "scatter", name: sr[0][nameKey],
+            hovertemplate: `<b>${esc(sr[0][nameKey])}</b> (%{x})<br>${esc(lblY)}: %{y}<extra></extra>`
+          };
+        });
+        window.Plotly.react("comp-chart", traces, {
+          font: PLOT_FONT, hoverlabel: HOVER_STYLE,
+          margin: { t: 36, r: 24, b: 48, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+          yaxis: { title: lblY, gridcolor: "#edeae2" }, legend: { orientation: "h", y: 1.15 }
+        }, { responsive: true, displaylogo: false });
+      } else {
+        const valid = rows.filter(r => r.period === curPer && toNum(r[curY]) !== null).sort((a, b) => toNum(b[curY]) - toNum(a[curY]));
+        window.Plotly.react("comp-chart", [{
+          x: valid.map(r => r[nameKey]), y: valid.map(r => toNum(r[curY])), type: "bar",
+          marker: { color: "#173f63" },
+          hovertemplate: `<b>%{x}</b> (${esc(curPer)})<br>${esc(lblY)}: %{y}<extra></extra>`
+        }], {
+          font: PLOT_FONT, hoverlabel: HOVER_STYLE,
+          margin: { t: 24, r: 20, b: 80, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+          yaxis: { title: lblY, gridcolor: "#edeae2" }
+        }, { responsive: true, displaylogo: false });
+      }
+      sumEl.innerHTML = buildSimpleTable(rows, ["admin_system","period","region_code",nameKey,"birth_rate_per_1000","death_rate_per_1000","natural_increase_rate_calc","source_ref"]);
+      return;
+    }
+
     const path = "03_subnational_regions/oblasti_03_population_taxes_divorces_1926_1941.csv";
     const { rows } = await loadCsv(path);
     const numCols = ["turnover_tax_1940_lv_pc","doctors_per_10k_pop","dentists_per_10k_pop","pharmacies_per_100k_pop","libprof_per_10k_pop_1940","crimes_1941_per_100k_pop","chitalishta_1940_per_100k_pop","cinemas_1941_per_100k_pop","density_1934_per_km2","pop_growth_1926_1934_pct","elec_1940_turnout_pct","divorces_1933_36_per_1000mar","pop_1934_total"];
@@ -565,33 +668,46 @@ async function renderCompareTab() {
     const curMode = STATE.compOverrides.obMode || "bar";
     ctrl.innerHTML = `
       <div class="control-grid">
+        <div class="field field-wide">
+          <label>${esc(t("lblDataset"))}</label>
+          <select id="c-ob-ds">
+            <option value="profile" selected>${esc(getCompareLabel("ds_ob_profile", STATE.lang))}</option>
+            <option value="vital">${esc(getCompareLabel("ds_ob_vital", STATE.lang))}</option>
+          </select>
+        </div>
         <div class="field"><label>${esc(t("lblChartMode"))}</label><select id="c-ob-mode"><option value="bar" ${curMode==="bar"?"selected":""}>${esc(t("modeBar"))}</option><option value="scatter" ${curMode==="scatter"?"selected":""}>${esc(t("modeScatter"))}</option></select></div>
-        <div class="field field-wide"><label>${esc(t("lblYAxis"))}</label><select id="c-ob-y">${numCols.map(c => `<option value="${c}" ${c===curY?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
-        ${curMode === "scatter" ? `<div class="field field-wide"><label>${esc(t("lblXAxis"))}</label><select id="c-ob-x">${numCols.map(c => `<option value="${c}" ${c===curX?"selected":""}>${esc(c)}</option>`).join("")}</select></div>` : ""}
+        <div class="field field-wide"><label>${esc(t("lblYAxis"))}</label><select id="c-ob-y">${numCols.map(c => `<option value="${c}" ${c===curY?"selected":""}>${esc(getCompareLabel(c, STATE.lang))}</option>`).join("")}</select></div>
+        ${curMode === "scatter" ? `<div class="field field-wide"><label>${esc(t("lblXAxis"))}</label><select id="c-ob-x">${numCols.map(c => `<option value="${c}" ${c===curX?"selected":""}>${esc(getCompareLabel(c, STATE.lang))}</option>`).join("")}</select></div>` : ""}
       </div>`;
+    document.getElementById("c-ob-ds").onchange = e => { STATE.compOverrides.obDs = e.target.value; renderCompareTab(); };
     document.getElementById("c-ob-mode").onchange = e => { STATE.compOverrides.obMode = e.target.value; renderCompareTab(); };
     document.getElementById("c-ob-y").onchange = e => { STATE.compOverrides.obY = e.target.value; renderCompareTab(); };
     if (curMode === "scatter") document.getElementById("c-ob-x").onchange = e => { STATE.compOverrides.obX = e.target.value; renderCompareTab(); };
 
     renderWarnings(warnEl, getTableWarnings(path));
     const nameKey = STATE.lang === "bg" ? "region_bg" : "region_en";
+    const lblX = getCompareLabel(curX, STATE.lang), lblY = getCompareLabel(curY, STATE.lang);
     if (curMode === "bar") {
       const valid = rows.filter(r => toNum(r[curY]) !== null).sort((a, b) => toNum(b[curY]) - toNum(a[curY]));
       window.Plotly.react("comp-chart", [{
         x: valid.map(r => r[nameKey]), y: valid.map(r => toNum(r[curY])), type: "bar",
-        marker: { color: "#1d4e78" }
-      }], { margin: { t: 30, r: 20, b: 80, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8", yaxis: { title: curY, gridcolor: "#ece9e1" } }, { responsive: true, displaylogo: false });
+        marker: { color: "#173f63" },
+        hovertext: valid.map(r => `<b>${r[nameKey]}</b> (${r.region_code})<br>${lblY}: ${r[curY]}<br>1934 Pop: ${fmtNum(toNum(r.pop_1934_total), 0)}`),
+        hoverinfo: "text"
+      }], { font: PLOT_FONT, hoverlabel: HOVER_STYLE, margin: { t: 24, r: 20, b: 80, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8", yaxis: { title: lblY, gridcolor: "#edeae2" } }, { responsive: true, displaylogo: false });
     } else {
       const valid = rows.filter(r => toNum(r[curX]) !== null && toNum(r[curY]) !== null);
       window.Plotly.react("comp-chart", [{
         x: valid.map(r => toNum(r[curX])), y: valid.map(r => toNum(r[curY])), text: valid.map(r => r[nameKey]),
-        mode: "markers+text", textposition: "top center", type: "scatter", marker: { size: 12, color: "#1d4e78" }
-      }], { margin: { t: 30, r: 24, b: 56, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8", xaxis: { title: curX, gridcolor: "#ece9e1" }, yaxis: { title: curY, gridcolor: "#ece9e1" } }, { responsive: true, displaylogo: false });
+        hovertext: valid.map(r => `<b>${r[nameKey]}</b><br>${lblX}: ${r[curX]}<br>${lblY}: ${r[curY]}<br>1934 Pop: ${fmtNum(toNum(r.pop_1934_total), 0)}`),
+        hoverinfo: "text", mode: "markers+text", textposition: "top center", type: "scatter", marker: { size: 12, color: "#173f63" }
+      }], { font: PLOT_FONT, hoverlabel: HOVER_STYLE, margin: { t: 28, r: 24, b: 54, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8", xaxis: { title: lblX, gridcolor: "#edeae2" }, yaxis: { title: lblY, gridcolor: "#edeae2" } }, { responsive: true, displaylogo: false });
     }
     sumEl.innerHTML = buildSimpleTable(rows, ["admin_system","region_code",nameKey,"pop_1934_total","turnover_tax_1940_lv_pc","doctors_per_10k_pop","crimes_1941_per_100k_pop","elec_1940_turnout_pct"]);
     return;
   }
 
+  /* ---- 2C. OBLASTI TAX PANEL (1937-1941) ---- */
   if (sub === "oblasti_tax") {
     const path = "03_subnational_regions/oblasti_04_taxes_panel_1937_1941.csv";
     const { rows } = await loadCsv(path);
@@ -599,31 +715,69 @@ async function renderCompareTab() {
     const curY = STATE.compOverrides.taxY || "turnover_total_1000lv";
     ctrl.innerHTML = `
       <div class="control-grid">
-        <div class="field field-wide"><label>${esc(t("lblYAxis"))}</label><select id="c-tax-y">${numCols.map(c => `<option value="${c}" ${c===curY?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
+        <div class="field field-wide"><label>${esc(t("lblYAxis"))}</label><select id="c-tax-y">${numCols.map(c => `<option value="${c}" ${c===curY?"selected":""}>${esc(getCompareLabel(c, STATE.lang))}</option>`).join("")}</select></div>
       </div>`;
     document.getElementById("c-tax-y").onchange = e => { STATE.compOverrides.taxY = e.target.value; renderCompareTab(); };
     renderWarnings(warnEl, getTableWarnings(path));
     const nameKey = STATE.lang === "bg" ? "region_bg" : "region_en";
+    const lblY = getCompareLabel(curY, STATE.lang);
     const regions = [...new Set(rows.filter(r => r.is_subregion_city === "0").map(r => r.region_code))];
     const traces = regions.map(rc => {
-      const subRows = rows.filter(r => r.region_code === rc && r.is_subregion_city === "0").sort((a, b) => Number(a.year) - Number(b.year));
+      const sr = rows.filter(r => r.region_code === rc && r.is_subregion_city === "0").sort((a, b) => Number(a.year) - Number(b.year));
       return {
-        x: subRows.map(r => Number(r.year)),
-        y: subRows.map(r => toNum(r[curY])),
-        mode: "lines+markers",
-        type: "scatter",
-        name: subRows[0][nameKey]
+        x: sr.map(r => Number(r.year)), y: sr.map(r => toNum(r[curY])),
+        mode: "lines+markers", type: "scatter", name: sr[0][nameKey],
+        hovertemplate: `<b>${esc(sr[0][nameKey])}</b> (%{x})<br>${esc(lblY)}: %{y}<extra></extra>`
       };
     });
     window.Plotly.react("comp-chart", traces, {
-      margin: { t: 34, r: 24, b: 48, l: 70 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
-      xaxis: { dtick: 1 }, yaxis: { title: curY, gridcolor: "#ece9e1" }, legend: { orientation: "h", y: 1.15 }
+      font: PLOT_FONT, hoverlabel: HOVER_STYLE, hovermode: "x unified",
+      margin: { t: 36, r: 24, b: 44, l: 70 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+      xaxis: { title: t("axisYear"), dtick: 1, gridcolor: "#edeae2" }, yaxis: { title: lblY, gridcolor: "#edeae2" },
+      legend: { orientation: "h", y: 1.15 }
     }, { responsive: true, displaylogo: false });
     sumEl.innerHTML = buildSimpleTable(rows, ["year","region_code",nameKey,"is_subregion_city","turnover_total_1000lv","turnover_lv_per_capita_1934pop","patente_artisans_1000lv","patente_libprof_1000lv"]);
     return;
   }
 
+  /* ---- 2D. PRE-1934 OKRUZI (PROFILE + VITAL RATES 1909-1928) ---- */
   if (sub === "okruzi") {
+    const okDs = STATE.compOverrides.okDs || "profile";
+    if (okDs === "vital") {
+      const path = "03_subnational_regions/okruzi_02_vital_stats_1909_1928.csv";
+      const { rows } = await loadCsv(path);
+      const periods = [...new Set(rows.map(r => r.period))];
+      const curPer = STATE.compOverrides.okPer || periods[periods.length - 1];
+      const numCols = ["birth_rate_per_1000","death_rate_per_1000","natural_increase_rate_calc"];
+      const curY = STATE.compOverrides.okVitY || "birth_rate_per_1000";
+      ctrl.innerHTML = `
+        <div class="control-grid">
+          <div class="field field-wide">
+            <label>${esc(t("lblDataset"))}</label>
+            <select id="c-ok-ds">
+              <option value="profile">${esc(getCompareLabel("ds_ok_profile", STATE.lang))}</option>
+              <option value="vital" selected>${esc(getCompareLabel("ds_ok_vital", STATE.lang))}</option>
+            </select>
+          </div>
+          <div class="field"><label>${esc(t("lblYearPeriod"))}</label><select id="c-ok-per">${periods.map(p => `<option value="${esc(p)}" ${p===curPer?"selected":""}>${esc(p)}</option>`).join("")}</select></div>
+          <div class="field field-wide"><label>${esc(t("lblYAxis"))}</label><select id="c-ok-vy">${numCols.map(c => `<option value="${c}" ${c===curY?"selected":""}>${esc(getCompareLabel(c, STATE.lang))}</option>`).join("")}</select></div>
+        </div>`;
+      document.getElementById("c-ok-ds").onchange = e => { STATE.compOverrides.okDs = e.target.value; renderCompareTab(); };
+      document.getElementById("c-ok-per").onchange = e => { STATE.compOverrides.okPer = e.target.value; renderCompareTab(); };
+      document.getElementById("c-ok-vy").onchange = e => { STATE.compOverrides.okVitY = e.target.value; renderCompareTab(); };
+      renderWarnings(warnEl, getTableWarnings(path));
+      const nameKey = STATE.lang === "bg" ? "region_bg" : "region_en";
+      const lblY = getCompareLabel(curY, STATE.lang);
+      const valid = rows.filter(r => r.period === curPer && toNum(r[curY]) !== null).sort((a, b) => toNum(b[curY]) - toNum(a[curY]));
+      window.Plotly.react("comp-chart", [{
+        x: valid.map(r => r[nameKey]), y: valid.map(r => toNum(r[curY])), type: "bar",
+        marker: { color: "#246860" },
+        hovertemplate: `<b>%{x}</b> (${esc(curPer)})<br>${esc(lblY)}: %{y}<extra></extra>`
+      }], { font: PLOT_FONT, hoverlabel: HOVER_STYLE, margin: { t: 24, r: 20, b: 100, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8", xaxis: { tickangle: -35 }, yaxis: { title: lblY, gridcolor: "#edeae2" } }, { responsive: true, displaylogo: false });
+      sumEl.innerHTML = buildSimpleTable(valid, ["admin_system","period","region_code",nameKey,"birth_rate_per_1000","death_rate_per_1000","natural_increase_rate_calc","source_ref"]);
+      return;
+    }
+
     const path = "03_subnational_regions/okruzi_03_socioeconomic_profile_1926_1930.csv";
     const { rows } = await loadCsv(path);
     const numCols = ["density_1926_per_km2","pop_growth_1920_1926_pct","orthodox_urban_pct_1926","birth_rate_1925_28","death_rate_1925_28","avg_farm_size_1926_dca","agr_workers_pct_pop_1926","factories_per_100k_pop","dept_rev_lv_per_capita","chitalishta_members_per_1000_1929","crimes_1928_per_100k_pop","divorces_1925_28_per_1000mar"];
@@ -632,68 +786,241 @@ async function renderCompareTab() {
     const curMode = STATE.compOverrides.okMode || "bar";
     ctrl.innerHTML = `
       <div class="control-grid">
+        <div class="field field-wide">
+          <label>${esc(t("lblDataset"))}</label>
+          <select id="c-ok-ds">
+            <option value="profile" selected>${esc(getCompareLabel("ds_ok_profile", STATE.lang))}</option>
+            <option value="vital">${esc(getCompareLabel("ds_ok_vital", STATE.lang))}</option>
+          </select>
+        </div>
         <div class="field"><label>${esc(t("lblChartMode"))}</label><select id="c-ok-mode"><option value="bar" ${curMode==="bar"?"selected":""}>${esc(t("modeBar"))}</option><option value="scatter" ${curMode==="scatter"?"selected":""}>${esc(t("modeScatter"))}</option></select></div>
-        <div class="field field-wide"><label>${esc(t("lblYAxis"))}</label><select id="c-ok-y">${numCols.map(c => `<option value="${c}" ${c===curY?"selected":""}>${esc(c)}</option>`).join("")}</select></div>
-        ${curMode === "scatter" ? `<div class="field field-wide"><label>${esc(t("lblXAxis"))}</label><select id="c-ok-x">${numCols.map(c => `<option value="${c}" ${c===curX?"selected":""}>${esc(c)}</option>`).join("")}</select></div>` : ""}
+        <div class="field field-wide"><label>${esc(t("lblYAxis"))}</label><select id="c-ok-y">${numCols.map(c => `<option value="${c}" ${c===curY?"selected":""}>${esc(getCompareLabel(c, STATE.lang))}</option>`).join("")}</select></div>
+        ${curMode === "scatter" ? `<div class="field field-wide"><label>${esc(t("lblXAxis"))}</label><select id="c-ok-x">${numCols.map(c => `<option value="${c}" ${c===curX?"selected":""}>${esc(getCompareLabel(c, STATE.lang))}</option>`).join("")}</select></div>` : ""}
       </div>`;
+    document.getElementById("c-ok-ds").onchange = e => { STATE.compOverrides.okDs = e.target.value; renderCompareTab(); };
     document.getElementById("c-ok-mode").onchange = e => { STATE.compOverrides.okMode = e.target.value; renderCompareTab(); };
     document.getElementById("c-ok-y").onchange = e => { STATE.compOverrides.okY = e.target.value; renderCompareTab(); };
     if (curMode === "scatter") document.getElementById("c-ok-x").onchange = e => { STATE.compOverrides.okX = e.target.value; renderCompareTab(); };
 
     renderWarnings(warnEl, getTableWarnings(path));
     const nameKey = STATE.lang === "bg" ? "region_bg" : "region_en";
+    const lblX = getCompareLabel(curX, STATE.lang), lblY = getCompareLabel(curY, STATE.lang);
     if (curMode === "bar") {
       const valid = rows.filter(r => toNum(r[curY]) !== null).sort((a, b) => toNum(b[curY]) - toNum(a[curY]));
       window.Plotly.react("comp-chart", [{
-        x: valid.map(r => r[nameKey]), y: valid.map(r => toNum(r[curY])), type: "bar", marker: { color: "#2b6b64" }
-      }], { margin: { t: 30, r: 20, b: 100, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8", xaxis: { tickangle: -35 }, yaxis: { title: curY, gridcolor: "#ece9e1" } }, { responsive: true, displaylogo: false });
+        x: valid.map(r => r[nameKey]), y: valid.map(r => toNum(r[curY])), type: "bar", marker: { color: "#246860" },
+        hovertext: valid.map(r => `<b>${r[nameKey]}</b> (${r.region_code})<br>${lblY}: ${r[curY]}<br>1926 Pop: ${fmtNum(toNum(r.pop_1926_total), 0)}`),
+        hoverinfo: "text"
+      }], { font: PLOT_FONT, hoverlabel: HOVER_STYLE, margin: { t: 24, r: 20, b: 100, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8", xaxis: { tickangle: -35 }, yaxis: { title: lblY, gridcolor: "#edeae2" } }, { responsive: true, displaylogo: false });
     } else {
       const valid = rows.filter(r => toNum(r[curX]) !== null && toNum(r[curY]) !== null);
       window.Plotly.react("comp-chart", [{
         x: valid.map(r => toNum(r[curX])), y: valid.map(r => toNum(r[curY])), text: valid.map(r => r[nameKey]),
-        mode: "markers+text", textposition: "top center", type: "scatter", marker: { size: 11, color: "#2b6b64" }
-      }], { margin: { t: 30, r: 24, b: 56, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8", xaxis: { title: curX, gridcolor: "#ece9e1" }, yaxis: { title: curY, gridcolor: "#ece9e1" } }, { responsive: true, displaylogo: false });
+        hovertext: valid.map(r => `<b>${r[nameKey]}</b><br>${lblX}: ${r[curX]}<br>${lblY}: ${r[curY]}<br>1926 Pop: ${fmtNum(toNum(r.pop_1926_total), 0)}`),
+        hoverinfo: "text", mode: "markers+text", textposition: "top center", type: "scatter", marker: { size: 11, color: "#246860" }
+      }], { font: PLOT_FONT, hoverlabel: HOVER_STYLE, margin: { t: 28, r: 24, b: 54, l: 64 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8", xaxis: { title: lblX, gridcolor: "#edeae2" }, yaxis: { title: lblY, gridcolor: "#edeae2" } }, { responsive: true, displaylogo: false });
     }
     sumEl.innerHTML = buildSimpleTable(rows, ["admin_system","region_code",nameKey,"pop_1926_total","orthodox_urban_pct_1926","avg_farm_size_1926_dca","factories_per_100k_pop","dept_rev_lv_per_capita","crimes_1928_per_100k_pop"]);
     return;
   }
 
+  /* ---- 2E. STRUCTURAL DISTRIBUTIONS & CENSUSES (WITH FULL YEAR SELECTORS!) ---- */
   if (sub === "struct") {
     const structKey = STATE.compOverrides.structKey || "literacy_nat";
-    ctrl.innerHTML = `
-      <div class="control-grid">
-        <div class="field field-wide">
-          <label>${esc(t("lblDataset"))}</label>
-          <select id="c-st-key">
-            <option value="literacy_nat" ${structKey==="literacy_nat"?"selected":""}>Literacy by 11 Nationalities &amp; Sex (1910–1926)</option>
-            <option value="land_lorenz" ${structKey==="land_lorenz"?"selected":""}>1934 Land Distribution &amp; Lorenz Curve (N = 884,869; Gini = 0.4587)</option>
-            <option value="parliament" ${structKey==="parliament"?"selected":""}>Harmonized Parliamentary Composition (1899–1940, 16 Assemblies)</option>
-          </select>
-        </div>
-      </div>`;
-    document.getElementById("c-st-key").onchange = e => { STATE.compOverrides.structKey = e.target.value; renderCompareTab(); };
+    const structOpts = [
+      ["literacy_nat", "ds_struct_lit_nat"],
+      ["literacy_ur", "ds_struct_lit_ur"],
+      ["eth_rel", "ds_struct_eth_rel"],
+      ["land_lorenz", "ds_struct_land"],
+      ["parliament", "ds_struct_parl"]
+    ];
 
     if (structKey === "literacy_nat") {
       const path = "02_structural_crosstabs_surveys/census_01b_literacy_by_nationality_1910_1926.csv";
       const { rows } = await loadCsv(path);
+      const curYr = STATE.compOverrides.litNatYr || "1926";
+      const curScope = STATE.compOverrides.litNatScope || "total"; // total | urban | rural
+      ctrl.innerHTML = `
+        <div class="control-grid">
+          <div class="field field-wide">
+            <label>${esc(t("lblDataset"))}</label>
+            <select id="c-st-key">${structOpts.map(([k, lk]) => `<option value="${k}" ${k===structKey?"selected":""}>${esc(getCompareLabel(lk, STATE.lang))}</option>`).join("")}</select>
+          </div>
+          <div class="field">
+            <label>${esc(t("lblYearPeriod"))}</label>
+            <select id="c-ln-yr">
+              <option value="__TREND__" ${curYr==="__TREND__"?"selected":""}>${esc(t("allYearsTrend"))}</option>
+              <option value="1910" ${curYr==="1910"?"selected":""}>1910</option>
+              <option value="1920" ${curYr==="1920"?"selected":""}>1920</option>
+              <option value="1926" ${curYr==="1926"?"selected":""}>1926</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>${esc(t("lblScope"))}</label>
+            <select id="c-ln-scope">
+              <option value="total" ${curScope==="total"?"selected":""}>${esc(t("scopeTotal"))}</option>
+              <option value="urban" ${curScope==="urban"?"selected":""}>${esc(t("scopeUrban"))}</option>
+              <option value="rural" ${curScope==="rural"?"selected":""}>${esc(t("scopeRural"))}</option>
+            </select>
+          </div>
+        </div>`;
+      document.getElementById("c-st-key").onchange = e => { STATE.compOverrides.structKey = e.target.value; renderCompareTab(); };
+      document.getElementById("c-ln-yr").onchange = e => { STATE.compOverrides.litNatYr = e.target.value; renderCompareTab(); };
+      document.getElementById("c-ln-scope").onchange = e => { STATE.compOverrides.litNatScope = e.target.value; renderCompareTab(); };
+
       renderWarnings(warnEl, getTableWarnings(path));
-      const r26 = rows.filter(r => r.census_year === "1926").sort((a, b) => toNum(b.pct_literate_total) - toNum(a.pct_literate_total));
       const nk = STATE.lang === "bg" ? "nationality_bg" : "nationality_en";
-      window.Plotly.react("comp-chart", [
-        { x: r26.map(r => r[nk]), y: r26.map(r => toNum(r.pct_literate_male)), name: "Male (%)", type: "bar", marker: { color: "#1d4e78" } },
-        { x: r26.map(r => r[nk]), y: r26.map(r => toNum(r.pct_literate_total)), name: "Total (%)", type: "bar", marker: { color: "#608db5" } },
-        { x: r26.map(r => r[nk]), y: r26.map(r => toNum(r.pct_literate_female)), name: "Female (%)", type: "bar", marker: { color: "#b55228" } }
-      ], {
-        barmode: "group", margin: { t: 34, r: 20, b: 100, l: 56 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
-        xaxis: { tickangle: -30 }, yaxis: { title: "Literacy (%)", range: [0, 100], gridcolor: "#ece9e1" },
-        legend: { orientation: "h", y: 1.12 }
+      const pfx = curScope === "urban" ? "pct_literate_urban_" : (curScope === "rural" ? "pct_literate_rural_" : "pct_literate_");
+      const colTot = `${pfx}total`, colM = `${pfx}male`, colF = `${pfx}female`;
+
+      if (curYr === "__TREND__") {
+        const nats = [...new Set(rows.map(r => r.nationality_code))];
+        const traces = nats.map(nc => {
+          const sr = rows.filter(r => r.nationality_code === nc).sort((a, b) => Number(a.census_year) - Number(b.census_year));
+          const lbl = sr[0][nk];
+          return {
+            x: sr.map(r => r.census_year),
+            y: sr.map(r => toNum(r[colTot])),
+            mode: "lines+markers",
+            type: "scatter",
+            name: lbl,
+            hovertemplate: `<b>${esc(lbl)}</b> (%{x})<br>${esc(t("lblTotalPct"))}: %{y}%<extra></extra>`
+          };
+        });
+        window.Plotly.react("comp-chart", traces, {
+          font: PLOT_FONT, hoverlabel: HOVER_STYLE, hovermode: "x unified",
+          margin: { t: 36, r: 20, b: 48, l: 58 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+          xaxis: { title: t("axisYear"), tickmode: "array", tickvals: [1910, 1920, 1926], gridcolor: "#edeae2" },
+          yaxis: { title: `${t("lblTotalPct")}`, range: [0, 100], gridcolor: "#edeae2" },
+          legend: { orientation: "h", y: 1.18 }
+        }, { responsive: true, displaylogo: false });
+        sumEl.innerHTML = buildSimpleTable(rows, ["census_year", nk, "literate_total", colM, colF, colTot, "source_ref"]);
+      } else {
+        const yrRows = rows.filter(r => r.census_year === curYr).sort((a, b) => (toNum(b[colTot]) || 0) - (toNum(a[colTot]) || 0));
+        window.Plotly.react("comp-chart", [
+          { x: yrRows.map(r => r[nk]), y: yrRows.map(r => toNum(r[colM])), name: t("lblMale"), type: "bar", marker: { color: "#173f63" }, hovertemplate: `<b>%{x}</b> (${curYr})<br>${esc(t("lblMale"))}: %{y}%<extra></extra>` },
+          { x: yrRows.map(r => r[nk]), y: yrRows.map(r => toNum(r[colTot])), name: t("lblTotalPct"), type: "bar", marker: { color: "#5e8db5" }, hovertemplate: `<b>%{x}</b> (${curYr})<br>${esc(t("lblTotalPct"))}: %{y}%<extra></extra>` },
+          { x: yrRows.map(r => r[nk]), y: yrRows.map(r => toNum(r[colF])), name: t("lblFemale"), type: "bar", marker: { color: "#b84a27" }, hovertemplate: `<b>%{x}</b> (${curYr})<br>${esc(t("lblFemale"))}: %{y}%<extra></extra>` }
+        ], {
+          font: PLOT_FONT, hoverlabel: HOVER_STYLE,
+          barmode: "group", margin: { t: 34, r: 20, b: 96, l: 56 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+          xaxis: { tickangle: -28 }, yaxis: { title: `${curYr} · ${t("lblTotalPct")}`, range: [0, 100], gridcolor: "#edeae2" },
+          legend: { orientation: "h", y: 1.12 }
+        }, { responsive: true, displaylogo: false });
+        sumEl.innerHTML = buildSimpleTable(yrRows, ["census_year", nk, "literate_total", colM, colF, colTot, "source_ref"]);
+      }
+      return;
+    }
+
+    if (structKey === "literacy_ur") {
+      const path = "02_structural_crosstabs_surveys/census_01_literacy_1910_1934.csv";
+      const { rows } = await loadCsv(path);
+      const curScope = STATE.compOverrides.litUrScope || "all_ages";
+      ctrl.innerHTML = `
+        <div class="control-grid">
+          <div class="field field-wide">
+            <label>${esc(t("lblDataset"))}</label>
+            <select id="c-st-key">${structOpts.map(([k, lk]) => `<option value="${k}" ${k===structKey?"selected":""}>${esc(getCompareLabel(lk, STATE.lang))}</option>`).join("")}</select>
+          </div>
+          <div class="field">
+            <label>${esc(t("lblScope"))}</label>
+            <select id="c-lu-scope">
+              <option value="all_ages" ${curScope==="all_ages"?"selected":""}>${esc(getCatLabel("all_ages", STATE.lang))}</option>
+              <option value="age_8plus" ${curScope==="age_8plus"?"selected":""}>${esc(getCatLabel("age_8plus", STATE.lang))}</option>
+            </select>
+          </div>
+        </div>`;
+      document.getElementById("c-st-key").onchange = e => { STATE.compOverrides.structKey = e.target.value; renderCompareTab(); };
+      document.getElementById("c-lu-scope").onchange = e => { STATE.compOverrides.litUrScope = e.target.value; renderCompareTab(); };
+      renderWarnings(warnEl, [
+        { level: "info", text: LAYER02_RULES[path].sliceNote[STATE.lang] || LAYER02_RULES[path].sliceNote.en },
+        ...getTableWarnings(path)
+      ]);
+      const scRows = rows.filter(r => r.age_scope === curScope);
+      const yrs = [...new Set(scRows.map(r => r.census_year))].sort();
+      const seriesDefs = [
+        ["urban", "male", "#173f63"], ["urban", "female", "#5e8db5"],
+        ["rural", "male", "#246860"], ["rural", "female", "#b84a27"]
+      ];
+      const summaryRows = [];
+      const traces = seriesDefs.map(([res, sex, color]) => {
+        const yVals = yrs.map(yr => {
+          const g = scRows.filter(r => r.census_year === yr && r.residence === res && r.sex === sex);
+          const lit = g.filter(r => r.literacy_status === "literate").reduce((s, r) => s + (toNum(r.count) || 0), 0);
+          const tot = g.reduce((s, r) => s + (toNum(r.count) || 0), 0);
+          const pct = tot > 0 ? Number((lit / tot * 100).toFixed(1)) : null;
+          summaryRows.push({ census_year: yr, residence: getCatLabel(res, STATE.lang), sex: getCatLabel(sex, STATE.lang), literate: lit, total: tot, pct_literate: pct });
+          return pct;
+        });
+        const nm = `${getCatLabel(res, STATE.lang)} · ${getCatLabel(sex, STATE.lang)}`;
+        return { x: yrs, y: yVals, name: nm, type: yrs.length === 1 ? "bar" : "scatter", mode: "lines+markers", line: { color, width: 2.3 }, marker: { color, size: 7 }, hovertemplate: `<b>${esc(nm)}</b> (%{x})<br>%{y}%<extra></extra>` };
+      });
+      window.Plotly.react("comp-chart", traces, {
+        font: PLOT_FONT, hoverlabel: HOVER_STYLE, hovermode: "x unified",
+        margin: { t: 36, r: 20, b: 48, l: 56 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+        yaxis: { title: t("lblTotalPct"), range: [0, 100], gridcolor: "#edeae2" }, legend: { orientation: "h", y: 1.13 }
       }, { responsive: true, displaylogo: false });
-      sumEl.innerHTML = buildSimpleTable(r26, ["census_year", nk, "literate_total", "pct_literate_male", "pct_literate_female", "pct_literate_total", "source_ref"]);
-    } else if (structKey === "land_lorenz") {
+      sumEl.innerHTML = buildSimpleTable(summaryRows, ["census_year","residence","sex","literate","total","pct_literate"]);
+      return;
+    }
+
+    if (structKey === "eth_rel") {
+      const path = "02_structural_crosstabs_surveys/census_02_ethnicity_religion_1887_1926.csv";
+      const { rows } = await loadCsv(path);
+      const cls = STATE.compOverrides.erCls || "religion";
+      ctrl.innerHTML = `
+        <div class="control-grid">
+          <div class="field field-wide">
+            <label>${esc(t("lblDataset"))}</label>
+            <select id="c-st-key">${structOpts.map(([k, lk]) => `<option value="${k}" ${k===structKey?"selected":""}>${esc(getCompareLabel(lk, STATE.lang))}</option>`).join("")}</select>
+          </div>
+          <div class="field">
+            <label>${esc(getCatLabel("classification", STATE.lang))}</label>
+            <select id="c-er-cls">
+              <option value="religion" ${cls==="religion"?"selected":""}>${esc(getCatLabel("religion", STATE.lang))} (1887–1926)</option>
+              <option value="nationality" ${cls==="nationality"?"selected":""}>${esc(getCatLabel("nationality", STATE.lang))} (1910–1926)</option>
+            </select>
+          </div>
+        </div>`;
+      document.getElementById("c-st-key").onchange = e => { STATE.compOverrides.structKey = e.target.value; renderCompareTab(); };
+      document.getElementById("c-er-cls").onchange = e => { STATE.compOverrides.erCls = e.target.value; renderCompareTab(); };
+      renderWarnings(warnEl, getTableWarnings(path));
+      const subR = rows.filter(r => r.classification === cls);
+      const yrs = [...new Set(subR.map(r => r.census_year))].sort();
+      const nk = STATE.lang === "bg" ? "category_bg" : "category_en";
+      // Top 6 categories by 1926 total
+      const topCats = subR.filter(r => r.census_year === "1926").sort((a, b) => (toNum(b.total) || 0) - (toNum(a.total) || 0)).slice(0, 6).map(r => r.category_code);
+      const traces = topCats.map(cc => {
+        const sr = subR.filter(r => r.category_code === cc).sort((a, b) => Number(a.census_year) - Number(b.census_year));
+        const nm = sr[0]?.[nk] || cc;
+        return {
+          x: sr.map(r => r.census_year),
+          y: sr.map(r => toNum(r.total)),
+          type: "bar", name: nm,
+          hovertemplate: `<b>${esc(nm)}</b> (%{x})<br>N = %{y:,}<extra></extra>`
+        };
+      });
+      window.Plotly.react("comp-chart", traces, {
+        font: PLOT_FONT, hoverlabel: HOVER_STYLE, barmode: "stack",
+        margin: { t: 36, r: 20, b: 48, l: 74 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+        xaxis: { title: t("axisYear") }, yaxis: { title: "N", gridcolor: "#edeae2" }, legend: { orientation: "h", y: 1.14 }
+      }, { responsive: true, displaylogo: false });
+      sumEl.innerHTML = buildSimpleTable(subR, ["census_year", nk, "urban", "rural", "male", "female", "total", "source_ref"]);
+      return;
+    }
+
+    if (structKey === "land_lorenz") {
       const path = "02_structural_crosstabs_surveys/economy_01_land_inequality_farms_1934.csv";
       const { rows } = await loadCsv(path);
+      ctrl.innerHTML = `
+        <div class="control-grid">
+          <div class="field field-wide">
+            <label>${esc(t("lblDataset"))}</label>
+            <select id="c-st-key">${structOpts.map(([k, lk]) => `<option value="${k}" ${k===structKey?"selected":""}>${esc(getCompareLabel(lk, STATE.lang))}</option>`).join("")}</select>
+          </div>
+        </div>`;
+      document.getElementById("c-st-key").onchange = e => { STATE.compOverrides.structKey = e.target.value; renderCompareTab(); };
       renderWarnings(warnEl, getTableWarnings(path));
-      // Aggregate urban+rural by size_bracket in ascending order
       const order = ["le_10","10_20","20_30","30_40","40_50","50_60","60_70","70_80","80_90","90_100","100_150","150_200","200_300","300_400","400_500","500_plus"];
       const byB = {};
       for (const r of rows) {
@@ -714,27 +1041,44 @@ async function renderCompareTab() {
         txt.push(byB[b]?.label || b);
       }
       window.Plotly.react("comp-chart", [
-        { x: [0, 100], y: [0, 100], mode: "lines", name: "Line of Equality", line: { dash: "dash", color: "#8c96a4" } },
-        { x: lx, y: ly, text: txt, mode: "lines+markers", name: "1934 Lorenz Curve (Gini = 0.4587)", line: { color: "#1d4e78", width: 2.5 }, fill: "tonexty", fillcolor: "rgba(29, 78, 120, 0.12)" }
+        { x: [0, 100], y: [0, 100], mode: "lines", name: t("lblEqualityLine"), line: { dash: "dash", color: "#8c96a4" }, hoverinfo: "skip" },
+        {
+          x: lx, y: ly, text: txt, mode: "lines+markers", name: t("lblLorenz"),
+          line: { color: "#173f63", width: 2.5 }, fill: "tonexty", fillcolor: "rgba(23, 63, 99, 0.11)",
+          hovertemplate: "<b>%{text}</b><br>Cumulative farms: %{x}%<br>Cumulative area: %{y}%<extra></extra>"
+        }
       ], {
-        margin: { t: 36, r: 24, b: 56, l: 60 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
-        xaxis: { title: "Cumulative % of Farms (N = 884,869)", range: [0, 100], gridcolor: "#ece9e1" },
-        yaxis: { title: "Cumulative % of Farm Area (43.68M dca)", range: [0, 100], gridcolor: "#ece9e1" },
+        font: PLOT_FONT, hoverlabel: HOVER_STYLE,
+        margin: { t: 36, r: 24, b: 54, l: 60 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+        xaxis: { title: "Cumulative % of Farms (N = 884,869)", range: [0, 100], gridcolor: "#edeae2" },
+        yaxis: { title: "Cumulative % of Area (43.68M dca)", range: [0, 100], gridcolor: "#edeae2" },
         legend: { orientation: "h", y: 1.12 }
       }, { responsive: true, displaylogo: false });
       sumEl.innerHTML = buildSimpleTable(rows, ["residence", STATE.lang === "bg" ? "size_bg" : "size_en", "farms_n", "parcels_n", "total_area_dca", "avg_area_dca_per_farm"]);
-    } else if (structKey === "parliament") {
+      return;
+    }
+
+    if (structKey === "parliament") {
       const path = "02_structural_crosstabs_surveys/politics_03_parliament_elites_harmonized_1899_1940.csv";
       const { rows } = await loadCsv(path);
+      ctrl.innerHTML = `
+        <div class="control-grid">
+          <div class="field field-wide">
+            <label>${esc(t("lblDataset"))}</label>
+            <select id="c-st-key">${structOpts.map(([k, lk]) => `<option value="${k}" ${k===structKey?"selected":""}>${esc(getCompareLabel(lk, STATE.lang))}</option>`).join("")}</select>
+          </div>
+        </div>`;
+      document.getElementById("c-st-key").onchange = e => { STATE.compOverrides.structKey = e.target.value; renderCompareTab(); };
       renderWarnings(warnEl, getTableWarnings(path));
       const xLbls = rows.map(r => `${r.assembly} (${r.year})`);
       window.Plotly.react("comp-chart", [
-        { x: xLbls, y: rows.map(r => toNum(r.university_completed_pct)), name: "University completed (%)", mode: "lines+markers", line: { color: "#1d4e78", width: 2.3 } },
-        { x: xLbls, y: rows.map(r => toNum(r.lawyers_pct)), name: "Lawyers (%)", mode: "lines+markers", line: { color: "#b55228", width: 2.2 } },
-        { x: xLbls, y: rows.map(r => toNum(r.farmers_pct)), name: "Farmers (%)", mode: "lines+markers", line: { color: "#2b6b64", width: 2.2 } }
+        { x: xLbls, y: rows.map(r => toNum(r.university_completed_pct)), name: t("lblUniversity"), mode: "lines+markers", line: { color: "#173f63", width: 2.3 }, hovertemplate: `<b>%{x}</b><br>${esc(t("lblUniversity"))}: %{y}%<extra></extra>` },
+        { x: xLbls, y: rows.map(r => toNum(r.lawyers_pct)), name: t("lblLawyers"), mode: "lines+markers", line: { color: "#b84a27", width: 2.2 }, hovertemplate: `<b>%{x}</b><br>${esc(t("lblLawyers"))}: %{y}%<extra></extra>` },
+        { x: xLbls, y: rows.map(r => toNum(r.farmers_pct)), name: t("lblFarmers"), mode: "lines+markers", line: { color: "#246860", width: 2.2 }, hovertemplate: `<b>%{x}</b><br>${esc(t("lblFarmers"))}: %{y}%<extra></extra>` }
       ], {
-        margin: { t: 36, r: 24, b: 86, l: 56 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
-        xaxis: { tickangle: -35 }, yaxis: { title: "Share of Deputies (%)", range: [0, 80], gridcolor: "#ece9e1" },
+        font: PLOT_FONT, hoverlabel: HOVER_STYLE, hovermode: "x unified",
+        margin: { t: 36, r: 24, b: 84, l: 56 }, paper_bgcolor: "#fff", plot_bgcolor: "#fcfbf8",
+        xaxis: { tickangle: -32 }, yaxis: { title: "%", range: [0, 80], gridcolor: "#edeae2" },
         legend: { orientation: "h", y: 1.12 }
       }, { responsive: true, displaylogo: false });
       sumEl.innerHTML = buildSimpleTable(rows, ["assembly","year","deputies_total","farmers_pct","lawyers_pct","university_completed_pct","primary_only_pct","source_ref"]);
@@ -747,13 +1091,14 @@ function buildSimpleTable(rows, cols) {
   const head = cols.map(c => `<th>${esc(c)}</th>`).join("");
   const body = rows.map(r => `<tr>${cols.map(c => {
     const n = toNum(r[c]);
-    return `<td class="${n !== null && c !== "year" && c !== "census_year" ? "num" : ""}">${esc(r[c] ?? "")}</td>`;
+    const isNum = n !== null && !["year","census_year","period","is_subregion_city"].includes(c);
+    return `<td class="${isNum ? "num" : ""}">${esc(isNum ? fmtNum(n, 2) : (r[c] ?? ""))}</td>`;
   }).join("")}</tr>`).join("");
   return `<table class="data-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
 }
 
 /* --------------------------------------------------------------------------
-   TAB 3: SELECTED ANALYTICAL VIEWS (NEUTRAL, ACADEMIC)
+   TAB 3: SELECTED ANALYTICAL VIEWS
    -------------------------------------------------------------------------- */
 function renderSelectedViews() {
   const grid = document.getElementById("views-grid");
@@ -767,8 +1112,7 @@ function renderSelectedViews() {
         <div class="view-meta" style="margin-bottom:10px;">${esc(v.source)}</div>
         <button class="btn btn-primary btn-sm open-view-btn" data-view-id="${esc(v.id)}">${esc(t("btnOpenView"))}</button>
       </div>
-    </article>
-  `).join("");
+    </article>`).join("");
 
   grid.querySelectorAll(".open-view-btn").forEach(btn => {
     btn.onclick = () => {
@@ -785,11 +1129,13 @@ function renderSelectedViews() {
       } else if (v.tab === "compare") {
         STATE.subComp = v.sub;
         if (v.sub === "oblasti") {
+          STATE.compOverrides.obDs = "profile";
           STATE.compOverrides.obMode = "scatter";
           STATE.compOverrides.obX = v.xCol;
           STATE.compOverrides.obY = v.yCol;
         } else if (v.sub === "struct") {
           STATE.compOverrides.structKey = v.structKey;
+          if (v.structKey === "literacy_nat") STATE.compOverrides.litNatYr = "__TREND__";
         }
         switchTab("compare");
       }
@@ -800,17 +1146,19 @@ function renderSelectedViews() {
 /* --------------------------------------------------------------------------
    TAB 4: WEIGHTED CROSSTABS (LAYER 02 · BUILT-IN SPSS WEIGHT BY + GUARDS)
    -------------------------------------------------------------------------- */
-function populateCrosstabTableSelect() {
+function populateCrosstabTableSelect(preserve = false) {
   const sel = document.getElementById("xt-table");
+  const prev = preserve ? sel.value : null;
   const paths = Object.keys(LAYER02_RULES);
   sel.innerHTML = paths.map(p => {
     const r = LAYER02_RULES[p];
-    const tag = r.mode === "weighted_freq" ? `[WEIGHT BY ${r.weightCol}]` : "[Non-frequency summary]";
+    const tag = r.mode === "weighted_freq" ? `[WEIGHT BY ${r.weightCol}]` : `[Summary]`;
     return `<option value="${esc(p)}">${esc(p.split("/")[1])} ${tag}</option>`;
   }).join("");
+  if (prev && paths.includes(prev)) sel.value = prev;
 }
 
-async function initCrosstabTable() {
+async function initCrosstabTable(preserveSelections = false) {
   const path = document.getElementById("xt-table").value;
   if (!path) return;
   const rule = LAYER02_RULES[path];
@@ -835,7 +1183,7 @@ async function initCrosstabTable() {
       { level: "warn", text: `${t("xtNonWeightableTitle")}: ${rule.reason[STATE.lang] || rule.reason.en}` },
       ...getTableWarnings(path)
     ];
-    renderWarnings(document.getElementById("xt-warnings"), wKeys);
+    renderWarnings(document.getElementById("xt-warnings"), wKeys, true);
     document.getElementById("xt-output").innerHTML = buildSimpleTable(rows.slice(0, 80), cols);
     return;
   }
@@ -844,34 +1192,37 @@ async function initCrosstabTable() {
   colWrap.classList.remove("hidden");
   dispWrap.classList.remove("hidden");
 
-  // Mandatory Slice filter
   const sliceSel = document.getElementById("xt-slice");
+  const prevSlice = preserveSelections ? sliceSel.value : null;
   if (rule.sliceCol) {
     sliceWrap.classList.remove("hidden");
     const vals = [...new Set(rows.map(r => r[rule.sliceCol]).filter(Boolean))];
-    sliceSel.innerHTML = vals.map(v => `<option value="${esc(v)}" ${v === rule.defaultSlice ? "selected" : ""}>${esc(rule.sliceCol)} = ${esc(v)}</option>`).join("");
+    const active = (prevSlice && vals.includes(prevSlice)) ? prevSlice : rule.defaultSlice;
+    sliceSel.innerHTML = vals.map(v => `<option value="${esc(v)}" ${v===active?"selected":""}>${esc(getCatLabel(rule.sliceCol, STATE.lang))}: ${esc(getCatLabel(v, STATE.lang))}</option>`).join("");
   } else {
     sliceWrap.classList.add("hidden");
     sliceSel.innerHTML = "";
   }
 
-  // Year / Census filter
   const yearSel = document.getElementById("xt-year");
+  const prevYear = preserveSelections ? yearSel.value : null;
   if (rule.yearCol) {
     yearWrap.classList.remove("hidden");
     const yVals = [...new Set(rows.map(r => r[rule.yearCol]).filter(Boolean))];
-    yearSel.innerHTML = yVals.map(v => `<option value="${esc(v)}" ${v === rule.defaultYear ? "selected" : ""}>${esc(rule.yearCol)} = ${esc(v)}</option>`).join("")
-      + `<option value="__ALL__">${esc(t("allYearsPooled"))}</option>`;
+    const active = (prevYear && (prevYear === "__ALL__" || yVals.includes(prevYear))) ? prevYear : rule.defaultYear;
+    yearSel.innerHTML = yVals.map(v => `<option value="${esc(v)}" ${v===active?"selected":""}>${esc(v)}</option>`).join("")
+      + `<option value="__ALL__" ${active==="__ALL__"?"selected":""}>${esc(t("allYearsPooled"))}</option>`;
   } else {
     yearWrap.classList.add("hidden");
     yearSel.innerHTML = "";
   }
 
-  // Row / Col dims
   const rowSel = document.getElementById("xt-row");
   const colSel = document.getElementById("xt-col");
-  rowSel.innerHTML = rule.dims.map(d => `<option value="${esc(d)}" ${d === rule.defaultRow ? "selected" : ""}>${esc(d)}</option>`).join("");
-  colSel.innerHTML = rule.dims.map(d => `<option value="${esc(d)}" ${d === rule.defaultCol ? "selected" : ""}>${esc(d)}</option>`).join("");
+  const prevRow = preserveSelections && rule.dims.includes(rowSel.value) ? rowSel.value : rule.defaultRow;
+  const prevCol = preserveSelections && rule.dims.includes(colSel.value) ? colSel.value : rule.defaultCol;
+  rowSel.innerHTML = rule.dims.map(d => `<option value="${esc(d)}" ${d===prevRow?"selected":""}>${esc(getCatLabel(d, STATE.lang))} [${esc(d)}]</option>`).join("");
+  colSel.innerHTML = rule.dims.map(d => `<option value="${esc(d)}" ${d===prevCol?"selected":""}>${esc(getCatLabel(d, STATE.lang))} [${esc(d)}]</option>`).join("");
 
   await renderCrosstabOutput();
 }
@@ -880,7 +1231,7 @@ async function renderCrosstabOutput() {
   const path = document.getElementById("xt-table").value;
   if (!path) return;
   const rule = LAYER02_RULES[path];
-  if (rule.mode !== "weighted_freq") return initCrosstabTable();
+  if (rule.mode !== "weighted_freq") return initCrosstabTable(false);
 
   const { rows } = await loadCsv(path);
   const sliceVal = rule.sliceCol ? document.getElementById("xt-slice").value : null;
@@ -893,21 +1244,15 @@ async function renderCrosstabOutput() {
   if (rule.sliceCol && sliceVal) filtered = filtered.filter(r => r[rule.sliceCol] === sliceVal);
   if (rule.yearCol && yearVal && yearVal !== "__ALL__") filtered = filtered.filter(r => r[rule.yearCol] === yearVal);
 
-  // Build weighted matrix
-  const rowKeysSet = new Set();
-  const colKeysSet = new Set();
-  const cells = {};
+  const rowKeysSet = new Set(), colKeysSet = new Set(), cells = {};
   for (const r of filtered) {
     const rk = r[rowDim] || "(empty)";
     const ck = r[colDim] || "(empty)";
     const w = toNum(r[rule.weightCol]) || 0;
-    rowKeysSet.add(rk);
-    colKeysSet.add(ck);
-    const key = `${rk}|||${ck}`;
-    cells[key] = (cells[key] || 0) + w;
+    rowKeysSet.add(rk); colKeysSet.add(ck);
+    cells[`${rk}|||${ck}`] = (cells[`${rk}|||${ck}`] || 0) + w;
   }
 
-  // Preserve numeric/natural order when sensible
   const sortNatural = (a, b) => {
     const na = parseFloat(a), nb = parseFloat(b);
     if (!isNaN(na) && !isNaN(nb) && String(na) === a.replace("+", "") && String(nb) === b.replace("+", "")) return na - nb;
@@ -916,7 +1261,6 @@ async function renderCrosstabOutput() {
   let rowKeys = [...rowKeysSet].sort(sortNatural);
   let colKeys = [...colKeysSet].sort(sortNatural);
 
-  // Compute row/col marginals & filter out all-zero rows/cols for Chi-Square
   const rowSums = {}, colSums = {};
   let grandTotal = 0;
   for (const rk of rowKeys) {
@@ -931,7 +1275,6 @@ async function renderCrosstabOutput() {
   rowKeys = rowKeys.filter(rk => rowSums[rk] > 0);
   colKeys = colKeys.filter(ck => colSums[ck] > 0);
 
-  // Chi-Square, df, p-value, Cramér's V, sparse cells (<5 expected)
   let chiSq = 0, sparseCount = 0;
   const totalCells = rowKeys.length * colKeys.length;
   for (const rk of rowKeys) {
@@ -948,7 +1291,6 @@ async function renderCrosstabOutput() {
   const cramerV = (grandTotal > 0 && minDim > 0) ? Math.sqrt(chiSq / (grandTotal * minDim)) : NaN;
   const sparsePct = totalCells > 0 ? (sparseCount / totalCells) * 100 : 0;
 
-  // Warnings
   const wList = [];
   if (rule.sliceNote) wList.push({ level: "info", text: rule.sliceNote[STATE.lang] || rule.sliceNote.en });
   if (rule.yearCol && yearVal === "__ALL__") wList.push({ level: "warn", text: t("xtPooledWarn") });
@@ -956,25 +1298,22 @@ async function renderCrosstabOutput() {
   for (const k of getTableWarnings(path)) wList.push(k);
   renderWarnings(document.getElementById("xt-warnings"), wList);
 
-  // Stats strip
   const statsEl = document.getElementById("xt-stats");
   statsEl.classList.remove("hidden");
   const pFmt = Number.isFinite(pVal) ? (pVal < 0.0001 ? "< 0.0001" : pVal.toFixed(4)) : "—";
   statsEl.innerHTML = `
-    <div class="stat-box"><div class="s-val">${esc(fmtNum(grandTotal, 0))}</div><div class="s-lbl">${esc(t("xtTotalN"))}</div></div>
-    <div class="stat-box"><div class="s-val">${df > 0 ? esc(fmtNum(chiSq, 2)) : "—"}</div><div class="s-lbl">${esc(t("xtChiSq"))}</div></div>
-    <div class="stat-box"><div class="s-val">${df > 0 ? esc(df) : "—"}</div><div class="s-lbl">${esc(t("xtDf"))}</div></div>
-    <div class="stat-box"><div class="s-val">${esc(pFmt)}</div><div class="s-lbl">${esc(t("xtPval"))}</div></div>
-    <div class="stat-box"><div class="s-val">${Number.isFinite(cramerV) ? esc(cramerV.toFixed(4)) : "—"}</div><div class="s-lbl">${esc(t("xtCramerV"))}</div></div>
-  `;
+    <div class="stat-box"><div class="s-val">${esc(fmtNum(grandTotal, 0))}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipWeightedN"))}" title="${esc(t("tipWeightedN"))}">${esc(t("xtTotalN"))}</div></div>
+    <div class="stat-box"><div class="s-val">${df > 0 ? esc(fmtNum(chiSq, 2)) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipChiSq"))}" title="${esc(t("tipChiSq"))}">${esc(t("xtChiSq"))}</div></div>
+    <div class="stat-box"><div class="s-val">${df > 0 ? esc(df) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipDf"))}" title="${esc(t("tipDf"))}">${esc(t("xtDf"))}</div></div>
+    <div class="stat-box"><div class="s-val">${esc(pFmt)}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipPval"))}" title="${esc(t("tipPval"))}">${esc(t("xtPval"))}</div></div>
+    <div class="stat-box"><div class="s-val">${Number.isFinite(cramerV) ? esc(cramerV.toFixed(4)) : "—"}</div><div class="s-lbl has-tip" data-tip="${esc(t("tipCramerV"))}" title="${esc(t("tipCramerV"))}">${esc(t("xtCramerV"))}</div></div>`;
 
-  // Render HTML crosstab
-  let html = `<table class="data-table"><thead><tr><th>${esc(rowDim)} \\ ${esc(colDim)}</th>`;
-  for (const ck of colKeys) html += `<th class="num">${esc(ck)}</th>`;
+  let html = `<table class="data-table"><thead><tr><th>${esc(getCatLabel(rowDim, STATE.lang))} \\ ${esc(getCatLabel(colDim, STATE.lang))}</th>`;
+  for (const ck of colKeys) html += `<th class="num">${esc(getCatLabel(ck, STATE.lang))}</th>`;
   html += `<th class="num">${esc(t("xtTotal"))}</th></tr></thead><tbody>`;
 
   for (const rk of rowKeys) {
-    html += `<tr><td><strong>${esc(rk)}</strong></td>`;
+    html += `<tr><td><strong>${esc(getCatLabel(rk, STATE.lang))}</strong></td>`;
     for (const ck of colKeys) {
       const v = cells[`${rk}|||${ck}`] || 0;
       const rPct = rowSums[rk] > 0 ? (v / rowSums[rk] * 100).toFixed(1) : "0.0";
@@ -983,7 +1322,7 @@ async function renderCrosstabOutput() {
       if (disp === "row_pct") cellTxt = `${rPct}%`;
       else if (disp === "col_pct") cellTxt = `${cPct}%`;
       else if (disp === "both") cellTxt = `${fmtNum(v, 0)} (${rPct}%)`;
-      html += `<td class="num">${esc(cellTxt)}</td>`;
+      html += `<td class="num" title="${esc(getCatLabel(rk, STATE.lang))} × ${esc(getCatLabel(ck, STATE.lang))}: N=${fmtNum(v,0)} | Row ${rPct}% | Col ${cPct}%">${esc(cellTxt)}</td>`;
     }
     const totPct = grandTotal > 0 ? (rowSums[rk] / grandTotal * 100).toFixed(1) : "0.0";
     html += `<td class="num"><strong>${esc(disp === "row_pct" ? "100.0%" : `${fmtNum(rowSums[rk], 0)} (${totPct}%)`)}</strong></td></tr>`;
@@ -997,26 +1336,18 @@ async function renderCrosstabOutput() {
   html += `<td class="num">${esc(fmtNum(grandTotal, 0))} (100%)</td></tr></tbody></table>`;
   document.getElementById("xt-output").innerHTML = html;
 
-  // Equivalent IBM SPSS syntax
   const filters = [];
   if (rule.sliceCol && sliceVal) filters.push(`${rule.sliceCol} = '${sliceVal}'`);
   if (rule.yearCol && yearVal && yearVal !== "__ALL__") {
-    const isNumYr = /^\d+$/.test(yearVal);
-    filters.push(`${rule.yearCol} = ${isNumYr ? yearVal : `'${yearVal}'`}`);
+    filters.push(`${rule.yearCol} = ${/^\d+$/.test(yearVal) ? yearVal : `'${yearVal}'`}`);
   }
   const filterBlock = filters.length ? `TEMPORARY.\nSELECT IF (${filters.join(" AND ")}).\n` : "";
-  const spssCode =
-`* Equivalent IBM SPSS Statistics Syntax (v7.2.0).\n` +
-`GET FILE='datasets/exports/spss/${rule.spssFile}'.\n` +
-`WEIGHT BY ${rule.spssWeightCol}.\n` +
-filterBlock +
-`CROSSTABS\n` +
-`  /TABLES=${rowDim} BY ${colDim}\n` +
-`  /FORMAT=AVALUE TABLES\n` +
-`  /STATISTICS=CHISQ PHI\n` +
-`  /CELLS=COUNT ROW COLUMN EXPECTED.\n` +
-`WEIGHT OFF.`;
-  document.getElementById("xt-spss-code").textContent = spssCode;
+  document.getElementById("xt-spss-code").textContent =
+    `* Equivalent IBM SPSS Statistics Syntax (v7.2.0).\n` +
+    `GET FILE='datasets/exports/spss/${rule.spssFile}'.\n` +
+    `WEIGHT BY ${rule.spssWeightCol}.\n` +
+    filterBlock +
+    `CROSSTABS\n  /TABLES=${rowDim} BY ${colDim}\n  /FORMAT=AVALUE TABLES\n  /STATISTICS=CHISQ PHI\n  /CELLS=COUNT ROW COLUMN EXPECTED.\nWEIGHT OFF.`;
   document.getElementById("xt-spss-box").classList.remove("hidden");
 }
 
@@ -1043,7 +1374,7 @@ function renderCatalogTable() {
       <tr>
         <td class="num">${idx + 1}</td>
         <td><code>${esc(r.path)}</code></td>
-        <td><span class="tag tag-repo">L${esc(layerTag)}</span></td>
+        <td><span class="pill pill-ghost">L${esc(layerTag)}</span></td>
         <td class="num">${esc(r.rows)} × ${esc(nCols)}</td>
         <td class="num">${esc(formatBytes(r.bytes))}</td>
         <td>
@@ -1085,15 +1416,11 @@ function renderCatalogPreview() {
     `${res.rows} × ${res.schema.fields.length} · ${formatBytes(res.bytes)} · ${t("shaLabel")}: ${res.hash}`;
   document.getElementById("cat-preview-dl").setAttribute("href", `${STATE.datasetBase}/${STATE.previewPath}`);
 
-  // Warnings (including Layer 02 WEIGHT BY hint!)
   const wList = [];
   const l2 = LAYER02_RULES[STATE.previewPath];
   if (l2) {
     if (l2.mode === "weighted_freq") {
-      wList.push({
-        level: "warn",
-        text: `SPSS / Layer 02: WEIGHT BY ${l2.spssWeightCol}.${l2.sliceNote ? " " + (l2.sliceNote[STATE.lang] || l2.sliceNote.en) : ""}`
-      });
+      wList.push({ level: "warn", text: `SPSS / Layer 02: WEIGHT BY ${l2.spssWeightCol}.${l2.sliceNote ? " " + (l2.sliceNote[STATE.lang] || l2.sliceNote.en) : ""}` });
     } else {
       wList.push({ level: "info", text: l2.reason[STATE.lang] || l2.reason.en });
     }
@@ -1101,7 +1428,6 @@ function renderCatalogPreview() {
   for (const k of getTableWarnings(STATE.previewPath)) wList.push(k);
   renderWarnings(document.getElementById("cat-preview-warnings"), wList);
 
-  // Filter & sort rows
   const q = STATE.previewQuery.toLowerCase();
   let rows = STATE.previewRows;
   if (q) rows = rows.filter(r => STATE.previewCols.some(c => String(r[c] ?? "").toLowerCase().includes(q)));
@@ -1142,19 +1468,17 @@ function renderCatalogPreview() {
     };
   });
 
-  // Schema list
   document.getElementById("cat-schema-list").innerHTML = res.schema.fields
     .map(f => `<div class="schema-item"><span>${esc(f.name)}</span><span class="schema-type">${esc(f.type)}</span></div>`)
     .join("");
 }
 
 /* --------------------------------------------------------------------------
-   TAB 6: METHODOLOGY & QUIRKS LISTS
+   TAB 6: METHODOLOGY & QUIRKS
    -------------------------------------------------------------------------- */
 function renderMethodsLists() {
   const steps = UI_STRINGS[STATE.lang].methPipelineSteps || UI_STRINGS.en.methPipelineSteps;
   document.getElementById("meth-pipeline-list").innerHTML = steps.map(s => `<li>${esc(s)}</li>`).join("");
-
   document.getElementById("quirks-list").innerHTML = `
     <table class="data-table">
       <thead><tr><th>#</th><th>CSV</th><th>Source</th><th>Details</th></tr></thead>
@@ -1171,7 +1495,7 @@ function renderMethodsLists() {
 }
 
 /* --------------------------------------------------------------------------
-   URL Query State & Initialization
+   Boot & Events
    -------------------------------------------------------------------------- */
 function applyUrlParams() {
   const params = new URLSearchParams(window.location.search);
@@ -1181,10 +1505,7 @@ function applyUrlParams() {
     const saved = localStorage.getItem("bg_hist_lang");
     if (saved && UI_STRINGS[saved]) STATE.lang = saved;
   }
-  const v1 = params.get("v1");
-  const v2 = params.get("v2");
-  const s = params.get("start");
-  const e = params.get("end");
+  const v1 = params.get("v1"), v2 = params.get("v2"), s = params.get("start"), e = params.get("end");
   if (v1 && STATE.masterCols.includes(v1)) document.getElementById("ts-var1").value = v1;
   if (v2 !== null && (v2 === "" || STATE.masterCols.includes(v2))) document.getElementById("ts-var2").value = v2;
   if (s) document.getElementById("ts-start").value = s;
@@ -1199,29 +1520,17 @@ function wireEvents() {
       applyTranslations();
     };
   });
+  document.querySelectorAll(".nav-tab").forEach(btn => { btn.onclick = () => switchTab(btn.dataset.tab); });
+  document.querySelectorAll(".subtab").forEach(btn => { btn.onclick = () => { STATE.subComp = btn.dataset.sub; renderCompareTab(); }; });
 
-  document.querySelectorAll(".nav-tab").forEach(btn => {
-    btn.onclick = () => switchTab(btn.dataset.tab);
-  });
-
-  document.querySelectorAll(".subtab").forEach(btn => {
-    btn.onclick = () => {
-      STATE.subComp = btn.dataset.sub;
-      renderCompareTab();
-    };
-  });
-
-  // Time Series controls
   document.getElementById("ts-domain").onchange = () => { populateVarSelects(true); renderTimeSeries(); };
   ["ts-var1","ts-var2","ts-start","ts-end","ov-territories","ov-wars","ov-calendar","ov-currency"].forEach(id => {
     document.getElementById(id).onchange = () => renderTimeSeries();
   });
 
   document.getElementById("btn-ts-csv").onclick = () => {
-    const v1 = document.getElementById("ts-var1").value;
-    const v2 = document.getElementById("ts-var2").value;
-    const yStart = Number(document.getElementById("ts-start").value) || 1881;
-    const yEnd = Number(document.getElementById("ts-end").value) || 1942;
+    const v1 = document.getElementById("ts-var1").value, v2 = document.getElementById("ts-var2").value;
+    const yStart = Number(document.getElementById("ts-start").value) || 1881, yEnd = Number(document.getElementById("ts-end").value) || 1942;
     const cols = ["year", "territory_code", "territory_regime", "flag_war_period", v1, ...(v2 ? [v2] : [])];
     const rows = STATE.masterRows.filter(r => Number(r.year) >= yStart && Number(r.year) <= yEnd);
     downloadCsvFile(`bulgaria_${v1}_${yStart}_${yEnd}.csv`, cols, rows);
@@ -1238,14 +1547,12 @@ function wireEvents() {
     copyText(url.toString(), e.target);
   };
 
-  // Crosstabs controls
-  document.getElementById("xt-table").onchange = () => initCrosstabTable();
+  document.getElementById("xt-table").onchange = () => initCrosstabTable(false);
   ["xt-slice","xt-year","xt-row","xt-col","xt-disp"].forEach(id => {
     document.getElementById(id).onchange = () => renderCrosstabOutput();
   });
   document.getElementById("btn-copy-spss").onclick = e => copyText(document.getElementById("xt-spss-code").textContent, e.target);
 
-  // Catalog controls
   document.getElementById("cat-layer").onchange = () => renderCatalogTable();
   document.getElementById("cat-search").oninput = () => renderCatalogTable();
   document.getElementById("cat-preview-close").onclick = () => { STATE.previewPath = null; renderCatalogPreview(); };
@@ -1253,7 +1560,6 @@ function wireEvents() {
   document.getElementById("cat-prev").onclick = () => { STATE.previewPage = Math.max(0, STATE.previewPage - 1); renderCatalogPreview(); };
   document.getElementById("cat-next").onclick = () => { STATE.previewPage += 1; renderCatalogPreview(); };
 
-  // Citations
   document.getElementById("btn-copy-apa").onclick = e => copyText(document.getElementById("apa-cite").textContent, e.target);
   document.getElementById("btn-copy-bib").onclick = e => copyText(document.getElementById("bib-cite").textContent, e.target);
 }
@@ -1262,7 +1568,6 @@ async function boot() {
   try {
     await detectDatasetBase();
     updateStaticDatasetLinks();
-
     const [master, prov] = await Promise.all([
       loadCsv("01_national_time_series/bulgaria_master_panel_1881_1942.csv"),
       loadCsv("master_panel_provenance.csv")
@@ -1273,7 +1578,7 @@ async function boot() {
 
     populateDomainSelect();
     populateVarSelects(false);
-    populateCrosstabTableSelect();
+    populateCrosstabTableSelect(false);
     applyUrlParams();
     wireEvents();
     applyTranslations();

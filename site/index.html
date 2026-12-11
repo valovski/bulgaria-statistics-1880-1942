@@ -4,23 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942) · Interactive Research Explorer</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231d4e78'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='15' font-weight='bold' fill='%23fff'%3EBG%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23173f63'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='15' font-weight='bold' fill='%23fff'%3EBG%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand-block">
-        <div class="eyebrow">
-          <span class="tag tag-version">v7.2.0</span>
-          <a class="tag tag-doi" href="https://doi.org/10.5281/zenodo.24783494" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24783494</a>
-          <a class="tag tag-repo" href="https://github.com/valovski/bulgaria-statistics-1880-1942" target="_blank" rel="noopener">GitHub</a>
-          <span class="tag tag-license" data-i18n="badgeLicense">CC BY 4.0</span>
+    <div class="container header-top">
+      <div class="brand">
+        <div class="title-row">
+          <h1 data-i18n="siteTitle">Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)</h1>
         </div>
-        <h1 data-i18n="siteTitle">Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)</h1>
-        <p class="subtitle" data-i18n="siteSubtitle">Interactive Research Explorer · Regional, National & International Datasets (v7.2.0)</p>
+        <div class="meta-row">
+          <span class="pill pill-accent">v7.2.0</span>
+          <a class="pill pill-doi" href="https://doi.org/10.5281/zenodo.24783494" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24783494</a>
+          <a class="pill pill-ghost" href="https://github.com/valovski/bulgaria-statistics-1880-1942" target="_blank" rel="noopener">GitHub</a>
+          <span class="pill pill-green" data-i18n="badgeLicense">CC BY 4.0</span>
+          <span class="meta-summary" data-i18n="kpiSummary"></span>
+        </div>
       </div>
       <div class="lang-switcher" role="group" aria-label="Language switcher">
         <button class="lang-btn active" data-lang="en">EN</button>
@@ -28,20 +33,14 @@
         <button class="lang-btn" data-lang="de">DE</button>
       </div>
     </div>
-    <div class="container kpi-strip">
-      <div class="kpi"><span class="kpi-val">64</span><span class="kpi-lbl" data-i18n="kpiTables">Canonical CSV Tables</span></div>
-      <div class="kpi"><span class="kpi-val">218</span><span class="kpi-lbl" data-i18n="kpiVars">Master Panel Variables</span></div>
-      <div class="kpi"><span class="kpi-val">1880–1942</span><span class="kpi-lbl" data-i18n="kpiSpan">Historical Coverage</span></div>
-      <div class="kpi"><span class="kpi-val">2,508</span><span class="kpi-lbl" data-i18n="kpiChecks">Automated Checks</span></div>
-      <div class="kpi"><span class="kpi-val">23</span><span class="kpi-lbl" data-i18n="kpiVolumes">Archival Volumes Cataloged</span></div>
-    </div>
+
     <nav class="main-nav" role="tablist">
       <div class="container nav-inner">
-        <button class="nav-tab active" data-tab="explorer" data-i18n="tabExplorer">Time Series (1881–1942)</button>
+        <button class="nav-tab active" data-tab="explorer" data-i18n="tabExplorer">Time Series</button>
         <button class="nav-tab" data-tab="compare" data-i18n="tabCompare">Regional &amp; International</button>
-        <button class="nav-tab" data-tab="views" data-i18n="tabViews">Selected Analytical Views</button>
-        <button class="nav-tab" data-tab="crosstabs" data-i18n="tabCrosstabs">Weighted Crosstabs (Layer 02)</button>
-        <button class="nav-tab" data-tab="catalog" data-i18n="tabCatalog">All 64 Tables</button>
+        <button class="nav-tab" data-tab="views" data-i18n="tabViews">Analytical Views</button>
+        <button class="nav-tab" data-tab="crosstabs" data-i18n="tabCrosstabs">Crosstabs (WEIGHT BY)</button>
+        <button class="nav-tab" data-tab="catalog" data-i18n="tabCatalog">64 Tables</button>
         <button class="nav-tab" data-tab="methods" data-i18n="tabMethods">Methodology &amp; Citation</button>
       </div>
     </nav>
@@ -54,84 +53,87 @@
          TAB 1: TIME SERIES EXPLORER (LAYER 01 · MASTER PANEL)
          ================================================================ -->
     <section id="tab-explorer" class="tab-panel active">
-      <div class="section-head">
-        <h2 data-i18n="tsTitle">National Time Series Explorer (Layer 01 · Master Panel)</h2>
-        <p data-i18n="tsDesc"></p>
-      </div>
-
-      <div class="controls-card">
-        <div class="control-grid">
-          <div class="field">
-            <label for="ts-domain" data-i18n="lblDomainFilter">Filter by Domain</label>
+      <div class="toolbar-card">
+        <div class="toolbar-row-1">
+          <div class="field field-domain">
+            <label for="ts-domain" data-i18n="lblDomainFilter">Domain</label>
             <select id="ts-domain"></select>
           </div>
-          <div class="field field-wide">
-            <label for="ts-var1" data-i18n="lblPrimaryVar">Primary Variable (Y1)</label>
+          <div class="field field-grow">
+            <label for="ts-var1" data-i18n="lblPrimaryVar">Primary Indicator (Y1)</label>
             <select id="ts-var1"></select>
           </div>
-          <div class="field field-wide">
-            <label for="ts-var2" data-i18n="lblSecondaryVar">Optional Comparison Variable (Y2)</label>
+          <div class="field field-grow">
+            <label for="ts-var2" data-i18n="lblSecondaryVar">Compare Indicator (Y2)</label>
             <select id="ts-var2"></select>
           </div>
-          <div class="field field-sm">
-            <label for="ts-start" data-i18n="lblYearStart">Start Year</label>
+          <div class="field field-yr">
+            <label for="ts-start" data-i18n="lblYearStart">From</label>
             <input type="number" id="ts-start" min="1881" max="1942" value="1881" />
           </div>
-          <div class="field field-sm">
-            <label for="ts-end" data-i18n="lblYearEnd">End Year</label>
+          <div class="field field-yr">
+            <label for="ts-end" data-i18n="lblYearEnd">To</label>
             <input type="number" id="ts-end" min="1881" max="1942" value="1942" />
           </div>
         </div>
 
-        <div class="overlays-row">
-          <span class="overlay-title" data-i18n="lblOverlays">Historical Context Overlays</span>
-          <label class="chk"><input type="checkbox" id="ov-territories" checked /> <span data-i18n="ovTerritories">Territorial Regimes (6)</span></label>
-          <label class="chk"><input type="checkbox" id="ov-wars" checked /> <span data-i18n="ovWars">War Periods</span></label>
-          <label class="chk"><input type="checkbox" id="ov-calendar" /> <span data-i18n="ovCalendar">1916 Calendar Reform</span></label>
-          <label class="chk"><input type="checkbox" id="ov-currency" /> <span data-i18n="ovCurrency">Currency Regimes</span></label>
+        <div class="toolbar-row-2">
+          <span class="overlay-label" data-i18n="lblOverlays">Context:</span>
+          <label class="chk has-tip" data-tip-key="tipTerritories">
+            <input type="checkbox" id="ov-territories" checked />
+            <span data-i18n="ovTerritories">Territories (6)</span>
+          </label>
+          <label class="chk has-tip" data-tip-key="tipWars">
+            <input type="checkbox" id="ov-wars" checked />
+            <span data-i18n="ovWars">Wars</span>
+          </label>
+          <label class="chk has-tip" data-tip-key="tipCalendar">
+            <input type="checkbox" id="ov-calendar" />
+            <span data-i18n="ovCalendar">1916 Calendar</span>
+          </label>
+          <label class="chk has-tip" data-tip-key="tipCurrency">
+            <input type="checkbox" id="ov-currency" />
+            <span data-i18n="ovCurrency">Currency</span>
+          </label>
           <div class="action-group">
-            <button id="btn-ts-csv" class="btn btn-secondary" data-i18n="btnDownloadCsv">Download Filtered CSV</button>
-            <button id="btn-ts-link" class="btn btn-primary" data-i18n="btnCopyLink">Copy Shareable Link</button>
+            <button id="btn-ts-csv" class="btn btn-secondary btn-sm" data-i18n="btnDownloadCsv">Export CSV</button>
+            <button id="btn-ts-link" class="btn btn-primary btn-sm" data-i18n="btnCopyLink">Share Link</button>
           </div>
         </div>
       </div>
 
-      <div id="ts-warnings" class="warnings-box"></div>
-
-      <div class="chart-card">
+      <div class="chart-card chart-hero">
         <div id="ts-chart" class="plot-box"></div>
       </div>
 
+      <div id="ts-warnings" class="notes-drawer"></div>
       <div id="ts-provenance" class="provenance-grid"></div>
     </section>
 
     <!-- ================================================================
-         TAB 2: REGIONAL & INTERNATIONAL COMPARISONS
+         TAB 2: REGIONAL, STRUCTURAL & INTERNATIONAL COMPARISONS
          ================================================================ -->
     <section id="tab-compare" class="tab-panel">
-      <div class="section-head">
-        <h2 data-i18n="compTitle">Subnational Regions &amp; International Comparative Context</h2>
-        <p data-i18n="compDesc"></p>
-      </div>
-
       <div class="subtab-bar" role="tablist">
-        <button class="subtab active" data-sub="intl" data-i18n="subIntl">International Context</button>
-        <button class="subtab" data-sub="oblasti" data-i18n="subOblasti">Post-1934 Oblasti</button>
-        <button class="subtab" data-sub="oblasti_tax" data-i18n="subOblastiTax">Oblasti Tax Panel (1937–1941)</button>
-        <button class="subtab" data-sub="okruzi" data-i18n="subOkruzi">Pre-1934 Okruzi</button>
-        <button class="subtab" data-sub="struct" data-i18n="subStruct">Structural Distributions</button>
+        <button class="subtab active" data-sub="intl" data-i18n="subIntl">International (41 Countries)</button>
+        <button class="subtab" data-sub="oblasti" data-i18n="subOblasti">Oblasti (1934–1941)</button>
+        <button class="subtab" data-sub="oblasti_tax" data-i18n="subOblastiTax">Oblasti Taxes (1937–1941)</button>
+        <button class="subtab" data-sub="okruzi" data-i18n="subOkruzi">Okruzi (1909–1930)</button>
+        <button class="subtab" data-sub="struct" data-i18n="subStruct">Structural &amp; Censuses</button>
       </div>
 
-      <div class="controls-card" id="comp-controls"></div>
-      <div id="comp-warnings" class="warnings-box"></div>
-      <div class="chart-card">
+      <div class="toolbar-card" id="comp-controls"></div>
+
+      <div class="chart-card chart-hero">
         <div id="comp-chart" class="plot-box"></div>
       </div>
+
+      <div id="comp-warnings" class="notes-drawer"></div>
       <div id="comp-summary" class="table-wrap"></div>
     </section>
 
     <!-- ================================================================
-         TAB 3: SELECTED ANALYTICAL VIEWS (NEUTRAL, DESCRIPTIVE)
+         TAB 3: SELECTED ANALYTICAL VIEWS (NEUTRAL, ACADEMIC)
          ================================================================ -->
     <section id="tab-views" class="tab-panel">
       <div class="section-head">
@@ -145,23 +147,18 @@
          TAB 4: WEIGHTED CROSSTABS (LAYER 02 · SPSS WEIGHT BY)
          ================================================================ -->
     <section id="tab-crosstabs" class="tab-panel">
-      <div class="section-head">
-        <h2 data-i18n="xtTitle">Weighted Contingency Table Builder (Layer 02)</h2>
-        <p data-i18n="xtDesc"></p>
-      </div>
-
-      <div class="controls-card">
+      <div class="toolbar-card">
         <div class="control-grid">
           <div class="field field-wide">
-            <label for="xt-table" data-i18n="lblXtTable">Layer 02 Table</label>
+            <label for="xt-table" data-i18n="lblXtTable">Layer 02 Dataset</label>
             <select id="xt-table"></select>
           </div>
           <div class="field" id="xt-slice-wrap">
-            <label for="xt-slice" data-i18n="lblSliceGuard">Mandatory Slice / Scope Filter</label>
+            <label for="xt-slice" data-i18n="lblSliceGuard">Mandatory Slice Guard</label>
             <select id="xt-slice"></select>
           </div>
           <div class="field" id="xt-year-wrap">
-            <label for="xt-year" data-i18n="lblYearGuard">Year / Census / Assembly Filter</label>
+            <label for="xt-year" data-i18n="lblYearGuard">Year / Census Filter</label>
             <select id="xt-year"></select>
           </div>
           <div class="field" id="xt-row-wrap">
@@ -173,24 +170,24 @@
             <select id="xt-col"></select>
           </div>
           <div class="field" id="xt-disp-wrap">
-            <label for="xt-disp" data-i18n="lblXtDisplay">Cell Display</label>
+            <label for="xt-disp" data-i18n="lblXtDisplay">Cell Format</label>
             <select id="xt-disp">
               <option value="both" data-i18n="dispBoth">Counts + Row %</option>
               <option value="counts" data-i18n="dispCounts">Weighted Counts (N)</option>
-              <option value="row_pct" data-i18n="dispRowPct">Row Percentages (%)</option>
-              <option value="col_pct" data-i18n="dispColPct">Column Percentages (%)</option>
+              <option value="row_pct" data-i18n="dispRowPct">Row %</option>
+              <option value="col_pct" data-i18n="dispColPct">Column %</option>
             </select>
           </div>
         </div>
       </div>
 
-      <div id="xt-warnings" class="warnings-box"></div>
       <div id="xt-stats" class="stats-strip hidden"></div>
+      <div id="xt-warnings" class="notes-drawer"></div>
       <div id="xt-output" class="table-wrap"></div>
       <div id="xt-spss-box" class="code-card hidden">
         <div class="code-head">
           <strong data-i18n="xtSpssTitle">Equivalent IBM SPSS Syntax</strong>
-          <button id="btn-copy-spss" class="btn btn-secondary btn-sm" data-i18n="btnCopySpss">Copy SPSS Syntax</button>
+          <button id="btn-copy-spss" class="btn btn-secondary btn-sm" data-i18n="btnCopySpss">Copy Syntax</button>
         </div>
         <pre id="xt-spss-code"></pre>
       </div>
@@ -200,21 +197,16 @@
          TAB 5: ALL 64 CANONICAL TABLES CATALOG
          ================================================================ -->
     <section id="tab-catalog" class="tab-panel">
-      <div class="section-head">
-        <h2 data-i18n="catTitle">Complete 64-Table Canonical Catalog</h2>
-        <p data-i18n="catDesc"></p>
-      </div>
-
-      <div class="controls-card">
+      <div class="toolbar-card">
         <div class="control-grid">
           <div class="field">
-            <label for="cat-layer" data-i18n="lblLayerFilter">Analytical Layer</label>
+            <label for="cat-layer" data-i18n="lblLayerFilter">Layer</label>
             <select id="cat-layer">
               <option value="all" data-i18n="allLayers">All 4 Layers (64 CSVs)</option>
-              <option value="01_national_time_series" data-i18n="layer01">01 · National Time Series (30 CSVs)</option>
-              <option value="02_structural_crosstabs_surveys" data-i18n="layer02">02 · Structural Crosstabs &amp; Surveys (20 CSVs)</option>
-              <option value="03_subnational_regions" data-i18n="layer03">03 · Subnational Regions (10 CSVs)</option>
-              <option value="04_international_context" data-i18n="layer04">04 · International Context (4 CSVs)</option>
+              <option value="01_national_time_series" data-i18n="layer01">01 · National Time Series (30)</option>
+              <option value="02_structural_crosstabs_surveys" data-i18n="layer02">02 · Structural Crosstabs (20)</option>
+              <option value="03_subnational_regions" data-i18n="layer03">03 · Subnational Regions (10)</option>
+              <option value="04_international_context" data-i18n="layer04">04 · International Context (4)</option>
             </select>
           </div>
           <div class="field field-wide">
@@ -222,6 +214,33 @@
             <input type="text" id="cat-search" data-i18n-placeholder="searchPlaceholder" placeholder="e.g. literacy, budget, oblasti, chf..." />
           </div>
         </div>
+      </div>
+
+      <div id="cat-preview-panel" class="preview-panel hidden">
+        <div class="preview-head">
+          <div>
+            <h3 id="cat-preview-title"></h3>
+            <div class="mono-meta" id="cat-preview-meta"></div>
+          </div>
+          <div class="action-group">
+            <a id="cat-preview-dl" class="btn btn-primary btn-sm" download data-i18n="btnDownload">CSV</a>
+            <button id="cat-preview-close" class="btn btn-secondary btn-sm">×</button>
+          </div>
+        </div>
+        <div id="cat-preview-warnings" class="notes-drawer"></div>
+        <div class="preview-tools">
+          <input type="text" id="cat-row-search" data-i18n-placeholder="lblSearchRows" placeholder="Filter rows..." />
+          <div class="pager">
+            <span id="cat-page-info"></span>
+            <button id="cat-prev" class="btn btn-secondary btn-sm" data-i18n="btnPrev">Prev</button>
+            <button id="cat-next" class="btn btn-secondary btn-sm" data-i18n="btnNext">Next</button>
+          </div>
+        </div>
+        <div class="table-wrap scroll-x" id="cat-preview-table"></div>
+        <details class="schema-details">
+          <summary data-i18n="schemaTitle">Column Schema (Frictionless Data Package)</summary>
+          <div id="cat-schema-list" class="schema-grid"></div>
+        </details>
       </div>
 
       <div class="table-wrap">
@@ -239,33 +258,6 @@
           <tbody id="cat-tbody"></tbody>
         </table>
       </div>
-
-      <div id="cat-preview-panel" class="preview-panel hidden">
-        <div class="preview-head">
-          <div>
-            <h3 id="cat-preview-title"></h3>
-            <div class="mono-meta" id="cat-preview-meta"></div>
-          </div>
-          <div class="action-group">
-            <a id="cat-preview-dl" class="btn btn-primary btn-sm" download data-i18n="btnDownload">CSV</a>
-            <button id="cat-preview-close" class="btn btn-secondary btn-sm">×</button>
-          </div>
-        </div>
-        <div id="cat-preview-warnings" class="warnings-box"></div>
-        <div class="preview-tools">
-          <input type="text" id="cat-row-search" data-i18n-placeholder="lblSearchRows" placeholder="Filter rows in preview" />
-          <div class="pager">
-            <span id="cat-page-info"></span>
-            <button id="cat-prev" class="btn btn-secondary btn-sm" data-i18n="btnPrev">Previous</button>
-            <button id="cat-next" class="btn btn-secondary btn-sm" data-i18n="btnNext">Next</button>
-          </div>
-        </div>
-        <div class="table-wrap scroll-x" id="cat-preview-table"></div>
-        <details class="schema-details">
-          <summary data-i18n="schemaTitle">Column Schema (Frictionless Data Package)</summary>
-          <div id="cat-schema-list" class="schema-grid"></div>
-        </details>
-      </div>
     </section>
 
     <!-- ================================================================
@@ -273,20 +265,20 @@
          ================================================================ -->
     <section id="tab-methods" class="tab-panel">
       <div class="section-head">
-        <h2 data-i18n="methTitle">Methodology, Quality Assurance, Exports &amp; Citation</h2>
+        <h2 data-i18n="methTitle">Methodology, Verification, Exports &amp; Citation</h2>
         <p data-i18n="methIntro"></p>
       </div>
 
       <div class="methods-grid">
         <div class="card">
-          <h3 data-i18n="methPipelineTitle">Four-Stage Verification Protocol (0% Raw OCR for Numbers)</h3>
+          <h3 data-i18n="methPipelineTitle">Four-Stage Verification Protocol</h3>
           <ol id="meth-pipeline-list" class="styled-list"></ol>
         </div>
 
         <div class="card">
           <h3 data-i18n="methCiteTitle">Citation &amp; Archival Identifiers</h3>
           <p class="cite-block" id="apa-cite">Valovski, V. (2026). <em>Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)</em> (Version 7.2.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.24783494</p>
-          <div class="action-group" style="margin-bottom:12px;">
+          <div class="action-group" style="margin-bottom:12px; margin-left:0;">
             <button id="btn-copy-apa" class="btn btn-primary btn-sm" data-i18n="btnCopyApa">Copy APA 7th</button>
             <button id="btn-copy-bib" class="btn btn-secondary btn-sm" data-i18n="btnCopyBibtex">Copy BibTeX</button>
           </div>
@@ -304,20 +296,20 @@
         </div>
       </div>
 
-      <div class="card" style="margin-top:20px;">
-        <h3 data-i18n="methQuirksTitle">Documented Primary-Source Print Quirks (Preserved Verbatim)</h3>
+      <div class="card" style="margin-top:16px;">
+        <h3 data-i18n="methQuirksTitle">Documented Primary-Source Print Quirks</h3>
         <p class="muted" data-i18n="methQuirksIntro"></p>
         <div id="quirks-list" class="quirks-table-wrap"></div>
       </div>
 
-      <div class="methods-grid" style="margin-top:20px;">
+      <div class="methods-grid" style="margin-top:16px;">
         <div class="card">
-          <h3 data-i18n="methAuditsTitle">Offline Visual Audit Packages (Embedded Original Page Scans)</h3>
+          <h3 data-i18n="methAuditsTitle">Offline Visual Audits</h3>
           <ul class="link-list">
-            <li><a href="./datasets/audit/audit_01_vital_stats.html" target="_blank" rel="noopener">audit_01_vital_stats.html</a> — Layer 01 Population, Vital Stats, IMR, Suicides</li>
+            <li><a href="./datasets/audit/audit_01_vital_stats.html" target="_blank" rel="noopener">audit_01_vital_stats.html</a> — Population, Vital Stats, IMR, Suicides</li>
             <li><a href="./datasets/audit/audit_02_socioecon_crime.html" target="_blank" rel="noopener">audit_02_socioecon_crime.html</a> — Wages, Cost of Living, Crops, Consumption, Schools, Elections, Crime</li>
             <li><a href="./datasets/audit/audit_03_crosstabs.html" target="_blank" rel="noopener">audit_03_crosstabs.html</a> — 1934 Households, Parliamentary Elites, 1941 Convicted &amp; Suicides</li>
-            <li><a href="./datasets/audit/audit_04_culture_labor_intl.html" target="_blank" rel="noopener">audit_04_culture_labor_intl.html</a> — Budgets, Strikes, Migration, Sofia Univ., Press, Books, Theaters, Intl.</li>
+            <li><a href="./datasets/audit/audit_04_culture_labor_intl.html" target="_blank" rel="noopener">audit_04_culture_labor_intl.html</a> — Budgets, Strikes, Migration, Sofia Univ., Culture, Intl.</li>
             <li><a href="./datasets/audit/audit_05_national_extended.html" target="_blank" rel="noopener">audit_05_national_extended.html</a> — Censuses, Land Gini, Health, Budgets, Trade, Cooperatives, Prisons</li>
             <li><a href="./datasets/audit/audit_06_subnational_regions.html" target="_blank" rel="noopener">audit_06_subnational_regions.html</a> — 16 Okruzi, 7/8 Oblasti, Administrative Crosswalk</li>
             <li><a href="./datasets/audit/audit_07_v7_enrichment.html" target="_blank" rel="noopener">audit_07_v7_enrichment.html</a> — Oblasti Denominators &amp; Taxes, Okruzi Profile, Literacy by Nationality, Hist. Education</li>
@@ -325,7 +317,7 @@
         </div>
 
         <div class="card">
-          <h3 data-i18n="methExportsTitle">Ready-to-Use Software Exports &amp; Documentation</h3>
+          <h3 data-i18n="methExportsTitle">Software Exports &amp; Documentation</h3>
           <ul class="link-list">
             <li><a href="./datasets/exports/excel/01_bulgaria_national_time_series_1881_1942.xlsx" download>Excel · 01 National Time Series (30 sheets)</a></li>
             <li><a href="./datasets/exports/excel/02_bulgaria_structural_crosstabs_1880_1941.xlsx" download>Excel · 02 Structural Crosstabs (20 sheets)</a></li>
@@ -333,7 +325,7 @@
             <li><a href="./datasets/exports/excel/04_international_context_1870_1939.xlsx" download>Excel · 04 International Context (4 sheets)</a></li>
             <li><a href="./datasets/exports/spss/run_sociological_analyses.sps" download>SPSS · run_sociological_analyses.sps</a> (+ 43 .sav files in <code>datasets/exports/spss/</code>)</li>
             <li><a href="./datasets/exports/excel/load_datasets.R" download>R Starter · load_datasets.R</a> · <a href="./datasets/exports/excel/load_datasets.py" download>Python Starter · load_datasets.py</a></li>
-            <li><a href="./datasets/datapackage.json" target="_blank" rel="noopener">Frictionless datapackage.json</a> · <a href="./datasets/master_panel_provenance.csv" download>master_panel_provenance.csv</a> · <a href="./datasets/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></li>
+            <li><a href="./datasets/datapackage.json" target="_blank" rel="noopener">datapackage.json</a> · <a href="./datasets/master_panel_provenance.csv" download>master_panel_provenance.csv</a> · <a href="./datasets/SHA256SUMS.txt" target="_blank" rel="noopener">SHA256SUMS.txt</a></li>
             <li><a href="./datasets/verify_all.py" target="_blank" rel="noopener">verify_all.py (2,508 zero-dependency Python 3 checks)</a></li>
           </ul>
         </div>

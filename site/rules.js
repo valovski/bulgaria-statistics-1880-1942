@@ -205,7 +205,6 @@ export function getMasterVarWarnings(varName) {
   if (varName.startsWith("live_birth") || varName.startsWith("death") || varName.startsWith("marriage") || varName.startsWith("total_infant") || varName.startsWith("birth_rate") || varName.startsWith("edu_") || varName.endsWith("_kg_pc") || varName.endsWith("_L_pc")) {
     keys.push("calendar_war_gaps");
   }
-  keys.push("ecological_fallacy");
   return [...new Set(keys)];
 }
 
@@ -239,7 +238,6 @@ export function getTableWarnings(relPath) {
   for (const q of PRINT_QUIRKS) {
     if (q.file === relPath) keys.push(`quirk:${q.id}`);
   }
-  keys.push("ecological_fallacy");
   return [...new Set(keys)];
 }
 
