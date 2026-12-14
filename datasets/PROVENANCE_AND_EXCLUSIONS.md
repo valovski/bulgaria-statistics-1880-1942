@@ -15,7 +15,7 @@ Following the **Latest-Vintage Principle** (*Maddison Project / OECD / Clio Infr
 | 1 | `1909_Г01_Статистически_годишник` | 1908 | 557 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
 | 2 | `1910_Г02_Статистически_годишник` | 1909 | 612 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
 | 3 | `1911_Г03_Статистически_годишник` | 1910-1911 | 627 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
-| 4 | `1912_Г04_Статистически_годишник` | 1911-1912 | 570 | Cataloged only (superseded) | 0 | No embedded OCR text layer; retrospective series covered via `1931_Г23` and `1942_Г34`. |
+| 4 | `1912_Г04_Статистически_годишник` | 1911-1912 | 570 | Cataloged only (superseded; TOC visually verified) | 0 | No embedded OCR text layer; bilingual TOC (pp. 7–13) visually verified directly from rendered PNGs — standard Yearbook structure whose retrospective series are covered via `1931_Г23` and `1942_Г34`. |
 | 5 | `1913-1922_Г05-14_Статистически_годишник` | 1913-1922 | 817 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
 | 6 | `1923-1924_Г15-16_Статистически_годишник` | 1923-1924 | 695 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
 | 7 | `1925_Г17_Статистически_годишник` | 1925 | 587 | Cataloged only (superseded) | 0 | Cataloged from NSI Publications Portal (`God1925.pdf`); annual series superseded retrospectively by `1931_Г23`, `1935_Г27`, and `1942_Г34`. |
@@ -42,7 +42,7 @@ Following the **Latest-Vintage Principle** (*Maddison Project / OECD / Clio Infr
 
 The archival finding aid `../archive_toc_inventory.csv` indexes all **11,461** table-of-contents entries across the 22 OCR volumes (extracted from the bilingual French `Table des matières`). The table below records explicitly what was included and what was deliberately excluded in each domain:
 
-| CESSDA Domain | TOC Entries | Included in This Release (64 CSVs) | Deliberately Excluded (Out of Scope / Redundant) |
+| CESSDA Domain | TOC Entries | Included in This Release (82 CSVs) | Deliberately Excluded (Out of Scope / Redundant) |
 | :--- | ---: | :--- | :--- |
 | **Demography & Vital** | 2,212 | National population (`1881–1942`), national & urban/rural vital rates (`1890–1941`), infant mortality (`1912–1941`), suicides (`1900–1941` & `1941` causes), Orthodox divorces (`1926–1941`), external migration (`1931–1941`), censuses (`1880–1934`, literacy incl. 11 nationalities, ethnicity/religion `1887–1926`, age/urbanization, 1934 households), 16 Okruzi & 7/8 Oblasti vital stats and populations. | Detailed single-year tables by okoliya (district), monthly marriage/birth breakdowns for pre-1941 years, single-year causes of death by detailed medical code, and redundant earlier-vintage printings superseded by `1942_Г34`. |
 | **Finance & Credit** | 1,908 | State budget revenues & expenditures by ministry (`1914`, `1936–1941`), cooperatives (`1938–1941`), protested bills & bankruptcies (`1927–1941`), 16-Okruzi departmental budgets (`1929/30`), and 5-year Oblasti Turnover & Patente tax panel (`1937–1941`). | Individual balance sheets of BNB, BZKBank, private/popular banks, municipal budgets by town, detailed excise/stamp-duty tariff schedules, and public debt bond-by-bond tables. |
@@ -61,7 +61,7 @@ The archival finding aid `../archive_toc_inventory.csv` indexes all **11,461** t
 | **Housing & Urban** | 188 | Residential and non-residential buildings by type & urban/rural (`1910–1934`). | Building-permit tables by individual municipality, construction material sub-tables, and urban water/sewerage engineering logs. |
 | **Military & Admin** | 120 | Administrative-territorial structure (`16` Okruzi → `7/8` Oblasti crosswalk, locality counts). | Military conscription/recruitment physical examinations, administrative personnel rosters, and municipal boundary-change decrees. |
 | **International Review** | 80 | 41-country vital statistics (`1935–1939`), 29-country life expectancy (`1870–1937`), 31-country active population by economic sector (`1910–1934`), and 45-country radios & motor vehicles (`1936–1938`) from `1941_Г33`. | International agricultural output by crop, industrial production indices, gold/currency reserves, and foreign trade tables reproduced from League of Nations yearbooks. |
-| **Unindexed (No OCR)** | 1 | Historical school counts for `1911/12` were extracted from the revised retrospective table in `1931_Г23` (p. 457). | `1912_Г04` (`SG_1912_1915.pdf`) has no embedded OCR text layer and therefore could not be auto-indexed in `archive_toc_inventory.csv`; its substantive annual series are covered retrospectively in `1931_Г23` and `1942_Г34`. |
+| **Unindexed (No OCR; visually audited)** | 1 | Historical school counts for `1911/12` were extracted from the revised retrospective table in `1931_Г23` (p. 457). | `1912_Г04` (`SG_1912_1915.pdf`) has no embedded OCR text layer and therefore could not be auto-indexed in `archive_toc_inventory.csv`; its full bilingual TOC (pp. 7–13) was visually audited from rendered PNGs, confirming standard Yearbook sections whose substantive annual series are covered retrospectively in `1931_Г23` and `1942_Г34`. |
 
 ---
 
@@ -71,14 +71,14 @@ The following omissions are **not** transcription oversights; they reflect physi
 1. **Missing scanned pages in `1942_Г34` (`SG_6_1941_1942_OCR_BW.pdf`):** Printed pages `833–894` (*Aperçu international*) are absent from the NSI digital scan. International benchmarks were therefore extracted from the complete `1941_Г33` volume (pp. 829–853).
 2. **Discontinuation of national ethnicity & religion tables after 1938:** Post-1938 Yearbooks omit national ethnic and confessional census tables (retaining only Sofia City in `1942_Г34`). Complete national series (`1887–1926`) were recovered from `1931_Г23` (pp. 32, 34) and `1936_Г28` (p. 30).
 3. **No literacy by 16 Okruzi in `1931_Г23`:** The 1931 Yearbook does not publish literacy rates disaggregated by the 16 pre-1934 Okruzi; instead, `census_01b_literacy_by_nationality_1910_1926.csv` (`1936_Г28`, p. 30) provides national literacy by 11 nationalities × sex × urban/rural.
-4. **No OCR layer in `1912_Г04` (`SG_1912_1915.pdf`):** Marked `Unindexed (No OCR)` in `archive_toc_inventory.csv` (does not affect numerical tables, which use 0% OCR).
+4. **No OCR layer in `1912_Г04` (`SG_1912_1915.pdf`):** Marked `Unindexed (No OCR)` in `archive_toc_inventory.csv`, and its complete bilingual Table of Contents (PDF pp. 7–13) was subsequently visually audited from rendered PNGs to verify zero unique unextracted tables (numerical transcription across the entire repository uses 0% OCR).
 5. **Wartime statistical interruptions (`1913–1918` / `1913–1922`):** Balkan Wars and WWI disrupt vital statistics (`1913–1918`), infant mortality (`1913–1922`), suicides (`1913–1918`), consumption (`1912–1919`), and historical education (`1913–1920`). Left strictly empty (`NA`), never interpolated or zero-filled.
 6. **Encouraged factories in New Territories (`1931_Г23`, p. 238):** `Mastanli`, `Pashmakli`, and `Petrich` Okruzi are printed bracketed as a single combined total (`12` factories, `121` workers). Individual rows are left `NA` and the combined total is recorded in `source_note`.
 7. **Intentional denominator-hygiene masking (`1941` & pre-1941 Ruse Oblast):** Derived per-capita infrastructure/education ratios in `bulgaria_master_panel_1881_1942.csv` (`infra_tel_per_10k_pop`, `infra_letters_pc`, `infra_radio_per_10k_pop`, `edu_students_per_1000_pop`) are masked to `NA` in `1941` where counts include WWII newly administered territories (`flag_includes_wwii_territories=1`) while population covers `110,842 km²` (`flag=0`). Likewise, `OBL_RUSE` is masked to `NA` for 1934-based per-capita rates in `oblasti_03`.
 
 ---
 
-## 4. Exact Source Provenance of All 64 Canonical CSV Tables
+## 4. Exact Source Provenance of All 82 Canonical CSV Tables
 
 Auto-verified directly from the row-level `source_ref` column in every canonical CSV:
 
