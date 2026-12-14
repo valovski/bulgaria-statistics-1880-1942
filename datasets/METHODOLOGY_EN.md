@@ -57,3 +57,17 @@ Users of this dataset collection should account for the following methodological
 4. **Nominal vs. Real Monetary Series:** Wages, budgets, and nominal leva trade series span four monetary regimes (pre-1912 Gold Lev, ~26–27× WWI/post-WWI depreciation, 1928 stabilization, and 1940–42 wartime inflation). For inflation-free longitudinal trade analysis (`1891–1941`), always use the official **Swiss Franc (`*_1000chf` / `*_chf_pc`)** columns.
 5. **Missingness Semantics:** `0` denotes a verified zero count; empty cells (`NA` / SPSS `SYSMIS`) denote uncollected, wartime-interrupted (`1913–1918`), or structurally inapplicable values and must never be imputed as zero.
 6. **Ecological Fallacy (Robinson, 1950):** All tables report administrative aggregates or group means, not individual microdata; aggregate correlations cannot establish individual-level causality.
+
+---
+
+## 6. Cross-DOI Reconciliation with Companion Monograph Archive (`1880–1944`)
+
+This Yearbook archive (DOI #1) is paired with the companion archive of primary NSI monographs, micro-censuses, and thematic surveys ([`valovski/bulgaria-statistics-monographs-1880-1944`](https://github.com/valovski/bulgaria-statistics-monographs-1880-1944), DOI #2). Where historical domains overlap between retrospective Yearbooks and primary monographs, cross-repository reconciliation confirms high fidelity and documents authentic NSI vintage revisions:
+
+| Overlapping Domain | DOI #1 (Statistical Yearbooks) | DOI #2 (Primary Monographs) | Reconciliation Result |
+| :--- | :--- | :--- | :--- |
+| **1934 Census Total Population** | `6,077,939` (`3,053,893` M / `3,024,046` F; `census_03_age_urbanization_1880_1934.csv`) | `6,077,939` (`3,053,893` M / `3,024,046` F; `census_01_1934_religion_language_education.csv`) | **Exact match (`±0`)** to the single person. |
+| **1934 Households Total** | `1,284,943` (`households_01_size_by_class_1934.csv`, `1942_Г34` p. 33) | `1,284,993` (`365,059` Urban + `919,934` Rural; `census_03_households_religion_marital_1934.csv`) | **Exact `-50` difference** independently confirming the documented `1942_Г34` p. 33 original print typo (`336` vs. `386`). |
+| **1926 Farms (16 Okruzi)** | `734,191` farms, `44,699,870.2` dca (`okruzi_03_socioeconomic_profile_1926_1930.csv`, `1931_Г23` **preliminary** 1926 census vintage) | `750,613` farms, `42,910,815.6` dca (`economy_01_farms_machinery_16_okruzi_1926.csv`, **definitive** 1935 monograph `NSI010001189`) | Authentic **preliminary vs. final NSI vintage revision** (`+16,422` farms in final monograph); use DOI #2 for definitive 1926 agrarian totals. |
+| **1891–1905 Foreign Trade** | Rounded to `1,000` gold leva (`economy_06_foreign_trade_1891_1941.csv`; e.g., 1895 imports `69,020k`) | Exact single gold leva by 19 bilateral partners (`economy_01_trade_partners_1886_1905.csv`; 1895 imports `69,020,295`) | **Exact match** to the rounded thousand leva across overlapping years (`1891–1905`). |
+| **1908–1923 Parliamentary Elections** | Aggregate electorate, turnout & seats (`politics_01_elections_1903_1940.csv`) | Party-level national votes/seats (`1908–1923`) & Okrug × party tallies (`1914–1923`) | **Complementary granularity** (macro turnout in DOI #1; partisan fragmentation / ENP in DOI #2). |

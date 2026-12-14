@@ -15,4 +15,4 @@ labels: feedback
 <!-- Describe the discrepancy, methodological observation, or suggested addition -->
 
 ### Suggested Improvement (optional)
-<!-- Proposed note, flag, or table for a future release (e.g., v7.2.0) -->
+<!-- Proposed note, flag, or table for a future release (e.g., v8.1.0) -->
