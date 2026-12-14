@@ -4391,6 +4391,279 @@
           "time"
         ]
       }
+    },
+    {
+      "path": "ddf--datapoints--money_banknotes_dec_1000lv--by--country--year.csv",
+      "name": "ddf--datapoints--money_banknotes_dec_1000lv--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "money_banknotes_dec_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--fx_chf_100_lv--by--country--year.csv",
+      "name": "ddf--datapoints--fx_chf_100_lv--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "fx_chf_100_lv"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--fx_usd_1_lv--by--country--year.csv",
+      "name": "ddf--datapoints--fx_usd_1_lv--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "fx_usd_1_lv"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--wpi_general_1914--by--country--year.csv",
+      "name": "ddf--datapoints--wpi_general_1914--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "wpi_general_1914"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--terms_of_trade_export_import--by--country--year.csv",
+      "name": "ddf--datapoints--terms_of_trade_export_import--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "terms_of_trade_export_import"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--coal_grand_total_t--by--country--year.csv",
+      "name": "ddf--datapoints--coal_grand_total_t--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "coal_grand_total_t"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--coal_kg_per_capita--by--country--year.csv",
+      "name": "ddf--datapoints--coal_kg_per_capita--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "coal_kg_per_capita"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--elec_prod_total_1000kwh--by--country--year.csv",
+      "name": "ddf--datapoints--elec_prod_total_1000kwh--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "elec_prod_total_1000kwh"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--elec_kwh_per_capita--by--country--year.csv",
+      "name": "ddf--datapoints--elec_kwh_per_capita--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "elec_kwh_per_capita"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--ind_wage_female_to_male_pct--by--country--year.csv",
+      "name": "ddf--datapoints--ind_wage_female_to_male_pct--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "ind_wage_female_to_male_pct"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--welfare_ret_pensions_n--by--country--year.csv",
+      "name": "ddf--datapoints--welfare_ret_pensions_n--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "welfare_ret_pensions_n"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--welfare_socins_rev_1000lv--by--country--year.csv",
+      "name": "ddf--datapoints--welfare_socins_rev_1000lv--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "welfare_socins_rev_1000lv"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--cls_conscripts_total--by--country--year.csv",
+      "name": "ddf--datapoints--cls_conscripts_total--by--country--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "country"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "cls_conscripts_total"
+          }
+        ],
+        "primaryKey": [
+          "country",
+          "year"
+        ]
+      }
     }
   ],
   "ddfSchema": {
@@ -6538,6 +6811,136 @@
         "value": "urban_to_rural_imr_ratio",
         "resources": [
           "ddf--datapoints--urban_to_rural_imr_ratio--by--geo--time"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "money_banknotes_dec_1000lv",
+        "resources": [
+          "ddf--datapoints--money_banknotes_dec_1000lv--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "fx_chf_100_lv",
+        "resources": [
+          "ddf--datapoints--fx_chf_100_lv--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "fx_usd_1_lv",
+        "resources": [
+          "ddf--datapoints--fx_usd_1_lv--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "wpi_general_1914",
+        "resources": [
+          "ddf--datapoints--wpi_general_1914--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "terms_of_trade_export_import",
+        "resources": [
+          "ddf--datapoints--terms_of_trade_export_import--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "coal_grand_total_t",
+        "resources": [
+          "ddf--datapoints--coal_grand_total_t--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "coal_kg_per_capita",
+        "resources": [
+          "ddf--datapoints--coal_kg_per_capita--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "elec_prod_total_1000kwh",
+        "resources": [
+          "ddf--datapoints--elec_prod_total_1000kwh--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "elec_kwh_per_capita",
+        "resources": [
+          "ddf--datapoints--elec_kwh_per_capita--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "ind_wage_female_to_male_pct",
+        "resources": [
+          "ddf--datapoints--ind_wage_female_to_male_pct--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "welfare_ret_pensions_n",
+        "resources": [
+          "ddf--datapoints--welfare_ret_pensions_n--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "welfare_socins_rev_1000lv",
+        "resources": [
+          "ddf--datapoints--welfare_socins_rev_1000lv--by--country--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "value": "cls_conscripts_total",
+        "resources": [
+          "ddf--datapoints--cls_conscripts_total--by--country--year"
         ]
       }
     ],
