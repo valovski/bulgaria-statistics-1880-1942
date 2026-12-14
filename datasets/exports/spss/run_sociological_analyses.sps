@@ -1,5 +1,5 @@
 * ============================================================================.
-* Ready-to-Run SPSS Syntax — Statistical Yearbooks of Bulgaria (v7.1.0)
+* Ready-to-Run SPSS Syntax — Statistical Yearbooks of Bulgaria (v8.0.0)
 * Demonstrates WEIGHT BY count, Chi-Square, Cramer's V, and National Correlations
 * NOTE: Set SPSS working directory (CD) to datasets/exports/spss/ before running.
 * ============================================================================.

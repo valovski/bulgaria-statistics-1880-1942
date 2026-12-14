@@ -1,17 +1,20 @@
-# Unified DDI-Codebook 2.5 Reference (`CODEBOOK.md`, v7.2.0)
+# Unified DDI-Codebook 2.5 Reference (`CODEBOOK.md`, v8.0.0)
 
-This codebook documents the global data standards, missing-value semantics, analytical/geographic flags, all **218 Master Panel variables** (auto-synced with SPSS `.sav` DDI labels; variable-level source pages, formulas, and missing-year maps in [`master_panel_provenance.csv`](master_panel_provenance.csv) and [`PROVENANCE_AND_EXCLUSIONS.md`](PROVENANCE_AND_EXCLUSIONS.md)), the exact schema index of all **64 canonical CSV tables**, and all **8 documented original primary-source print quirks**.
+> **Documentation Status & AI-Assistance Disclosure:** Detailed per-table variable descriptions in this file were initially drafted with AI assistance (December 2026) and are undergoing line-by-line manual historical verification by the curator ahead of the final `v8.0.0` Zenodo release and data paper submission. All numerical tables are verified deterministically via `verify_all.py` (`3,401` checks, `0` errors).
 
-*(Complete machine-readable column types, byte sizes, and SHA-256 hashes of all 64 CSVs are stored in `datapackage.json`. For software guides see `exports/spss/README_SPSS.md`, `exports/gapminder/README_GAPMINDER.md` + `GAPMINDER_INDICATOR_DESCRIPTIONS.xlsx`, and `exports/excel/README_EXCEL_R_PYTHON.md`.)*
+This codebook documents the global data standards, missing-value semantics, analytical/geographic flags, all **246 Master Panel variables** (auto-synced with SPSS `.sav` DDI labels; variable-level source pages, formulas, and missing-year maps in [`master_panel_provenance.csv`](master_panel_provenance.csv) and [`PROVENANCE_AND_EXCLUSIONS.md`](PROVENANCE_AND_EXCLUSIONS.md)), the exact schema index of all **82 canonical CSV tables**, and all **13 documented original primary-source print quirks**.
+
+*(Complete machine-readable column types, byte sizes, and SHA-256 hashes of all 82 CSVs are stored in `datapackage.json`. For software guides see `exports/spss/README_SPSS.md`, `exports/gapminder/README_GAPMINDER.md` + `GAPMINDER_INDICATOR_DESCRIPTIONS.xlsx`, and `exports/excel/README_EXCEL_R_PYTHON.md`.)*
 
 ---
 
 ## 1. Global Standards & Missingness Semantics
 - **Encoding & Syntax:** Canonical CSVs use UTF-8 with BOM (`utf-8-sig`), RFC 4180 CSV, lowercase ASCII `snake_case` variable names. *(Gapminder CSVs use plain UTF-8 without BOM and human-readable headers for strict Vizabi/Gapminder Tools Offline compatibility.)*
-- **Latest-Vintage Principle:** Values reflect the latest revised Yearbook publication (`1942_Г34` primary backbone; `1935_Г27` & `1931_Г23` for pre-1934 Okruzi, 1887–1926 ethnicity/religion, 1922–1930 strikes, and 1927–28 household budgets; `1941_Г33` for the International Review missing from the scanned 1942 PDF).
-- **Missingness Semantics (ISO / DDI):**
-  - `0` = **True zero** (confirmed zero events, e.g., `1924` strikes = `0`, or exhaustive zero cells).
-  - Empty cell (`""` / `NA` / SPSS `SYSMIS`) = **Not reported, not tabulated, or structurally inapplicable** (war years `1913–1918`, uncollected breakdowns, or pre-1941 Ruse Oblast rows). Never impute `0` for `NA`.
+- **Latest-Vintage Principle:** Values reflect the latest revised Yearbook publication (`1942_Г34` primary backbone; `1936_Г28`, `1935_Г27`, `1934_Г26` [pre-May 1934 civil society organizations], and `1931_Г23` for pre-1934 Okruzi, 1887–1926 ethnicity/religion, 1922–1930 strikes, 1930 army staffing, and 1927–28 household budgets; `1941_Г33` for the International Review missing from the scanned 1942 PDF).
+- **Missing-Value & Zero Standardization Rule (ISO / DDI — Strict Print-Symbol Mapping):**
+  - Original NSI print **`—` (em-dash)** = **True zero** (nil / zero occurrences, e.g., `0` anthracite output in 1896, `0` strikes in 1924, `0` Catholic suicides in Sofia in 1941) → encoded as **numeric `0`** across CSV, Excel (`.xlsx`), SPSS (`.sav`), R, and Python.
+  - Original NSI print **`.` (dot), `...`, or blank cell** = **Missing / not reported / not collected / structurally inapplicable** (e.g., wartime gaps `1913–1918`, South Dobrudzha cities under Romanian rule `1920–1926`, unquoted exchange rates, pre-1941 Ruse Oblast rows) → encoded as **empty string `""`** in CSV, **true blank cell (`None`)** in Excel (`.xlsx`), **SPSS System-Missing (`SYSMIS`, displayed as `.`)** in `.sav` (keeping the row intact), and **`NA` / `NaN`** in R/Python. **Never impute `0` for missing cells (`NA`/`SYSMIS`).**
+- **Licensing & Third-Party Source Attribution:** The curator's **CC BY 4.0** license applies exclusively to the curated CSV datasets, schemas, code, and documentation in this repository. Original scanned publications remain official public-domain state statistical documents of the National Statistical Institute of Bulgaria (`https://statlib.nsi.bg/bg`; Bulgarian Copyright Act Art. 4). Starting in `v8.0.0`, no raw NSI page-scan images are redistributed in `datasets/audit/`.
 
 ---
 
@@ -45,7 +48,7 @@ Following the international **Diplomatic Transcription Standard (ICPSR / IPUMS /
 
 ---
 
-## 4. Complete Master Panel Variable Dictionary (`bulgaria_master_panel_1881_1942.csv`, 62 × 218)
+## 4. Complete Master Panel Variable Dictionary (`bulgaria_master_panel_1881_1942.csv`, 62 × 246)
 Auto-verified 1:1 against the native SPSS `.sav` DDI labels:
 
 | # | Variable Name | DDI Description / Label | Non-Missing Years |
@@ -268,13 +271,41 @@ Auto-verified 1:1 against the native SPSS `.sav` DDI labels:
 | 216 | `uni_sofia_grad_female_pct` | Female share among Sofia University graduates (%) | 1932–1942 (n=11) |
 | 217 | `urban_to_rural_birth_ratio` | Ratio of urban to rural crude birth rate | 1913–1941 (n=29) |
 | 218 | `urban_to_rural_imr_ratio` | Ratio of urban to rural infant mortality rate | 1912–1941 (n=20) |
+| 219 | `money_banknotes_dec_1000lv` | Banknotes in circulation on Dec 31 (thousand leva) | 1911, 1917–1941 (n=26) |
+| 220 | `money_coins_dec_1000lv` | Coins in circulation on Dec 31 (thousand leva) | 1928–1941 (n=14) |
+| 221 | `money_currency_total_dec_1000lv` | Total currency in circulation on Dec 31 = banknotes + coins (thousand leva) | 1928–1941 (n=14) |
+| 222 | `fx_chf_100_lv` | BNB average selling rate: leva per 100 Swiss francs (gold-parity anchor) | 1911–1941 (n=31) |
+| 223 | `fx_usd_1_lv` | BNB average selling rate: leva per 1 US dollar | 1913–1941 (n=29) |
+| 224 | `fx_gbp_1_lv` | BNB average selling rate: leva per 1 British pound sterling | 1911–1941 (n=31) |
+| 225 | `fx_rm_100_lv` | BNB average selling rate: leva per 100 German Reichsmarks | 1911–1941 (n=31) |
+| 226 | `fx_frf_100_lv` | BNB average selling rate: leva per 100 French francs | 1911–1941 (n=31) |
+| 227 | `wpi_general_1914` | General Wholesale Price Index (1914 = 100) | 1929–1941 (n=13) |
+| 228 | `wpi_export_1934_35` | Export Goods Wholesale Price Index (1934/35 = 100) | 1929–1941 (n=13) |
+| 229 | `wpi_import_1934_35` | Import Goods Wholesale Price Index (1934/35 = 100) | 1929–1941 (n=13) |
+| 230 | `terms_of_trade_export_import` | International Terms of Trade = (wpi_export / wpi_import) × 100 | 1929–1941 (n=13) |
+| 231 | `rent_2room_12city_lv` | 12-city mean monthly rent for 2 rooms + kitchen (leva) | 1914, 1929, 1934–1941 (n=10) |
+| 232 | `coal_grand_total_t` | Total coal production (metric tons; incl. briquettes/coke/slack from 1937) | 1896–1939 (n=44) |
+| 233 | `elec_prod_total_1000kwh` | Total electricity generation by power stations (thousand kWh) | 1933–1941 (n=9) |
+| 234 | `elec_capacity_kw` | Installed generating capacity across all power stations (kW) | 1933–1941 (n=9) |
+| 235 | `ind_wage_male_lv` | Mean gross daily wage of male industrial workers (all ages, 8h day, leva) | 1937–1941 (n=5) |
+| 236 | `ind_wage_female_lv` | Mean gross daily wage of female industrial workers (all ages, 8h day, leva) | 1937–1941 (n=5) |
+| 237 | `ind_wage_female_to_male_pct` | Female-to-male industrial daily wage ratio (%) | 1937–1941 (n=5) |
+| 238 | `welfare_ret_pensions_n` | Number of civil retirement pensions (personal + survivor) | 1927–1941 (n=15) |
+| 239 | `welfare_state_pensions_n` | Number of state pensions (war/civil invalids, veterans, national) | 1927–1941 (n=15) |
+| 240 | `welfare_socins_rev_1000lv` | Social Insurance Fund total annual revenue (thousand leva) | 1926–1940 (n=15) |
+| 241 | `welfare_socins_exp_1000lv` | Social Insurance Fund total annual expenditure (thousand leva) | 1926–1940 (n=15) |
+| 242 | `cls_conscripts_total` | Regular Compulsory Labor Service conscripts (trudovatsi) | 1929–1939 (n=11) |
+| 243 | `cls_workdays_state_total` | Compulsory Labor Service state work-days performed | 1927–1936 (n=10) |
+| 244 | `money_banknotes_per_capita_lv` | Derived: banknotes_dec_1000_lv × 1000 / pop_mid_total (leva per capita) | 1911, 1917–1941 (n=26) |
+| 245 | `coal_kg_per_capita` | Derived: coal_grand_total_t × 1000 / pop_mid_total (kg coal per capita) | 1896–1939 (n=44) |
+| 246 | `elec_kwh_per_capita` | Derived: elec_prod_total_1000kwh × 1000 / pop_mid_total (kWh per capita) | 1933–1941 (n=9) |
 
 ---
 
 ## 5. Exact File & Schema Index of All 64 Canonical CSVs (Auto-Verified)
 | # | Path | Rows × Cols | Exact Columns |
 | :-: | :--- | :---: | :--- |
-| 1 | `01_national_time_series/bulgaria_master_panel_1881_1942.csv` | 62 × 218 | `year`, `is_census_start`, `area_km2`, `pop_start_male`, `pop_start_female`, `pop_start_total`, `pop_mid_male`, `pop_mid_female`, `pop_mid_total`, `density_start_per_km2`, … *(+208 more; see `datapackage.json`)* |
+| 1 | `01_national_time_series/bulgaria_master_panel_1881_1942.csv` | 62 × 246 | `year`, `is_census_start`, `area_km2`, `pop_start_male`, `pop_start_female`, `pop_start_total`, `pop_mid_male`, `pop_mid_female`, `pop_mid_total`, `density_start_per_km2`, … *(+236 more; see `datapackage.json`)* |
 | 2 | `01_national_time_series/tables/culture_01_periodicals_press_1938_1941.csv` | 164 × 10 | `year`, `dimension`, `category_code`, `category_bg`, `category_en`, `newspapers`, `magazines`, `total`, `source_ref`, `source_note` |
 | 3 | `01_national_time_series/tables/culture_02_books_1939_1941.csv` | 48 × 30 | `year`, `subject_code`, `is_subcategory`, `subject_bg`, `subject_en`, `bg_original`, `bg_trans_en`, `bg_trans_gr`, `bg_trans_it`, `bg_trans_la`, … *(+20 more; see `datapackage.json`)* |
 | 4 | `01_national_time_series/tables/culture_03_theaters_1937_1942.csv` | 33 × 25 | `season`, `year_end`, `ownership`, `theater_type`, `theaters_n`, `seats`, `attendance`, `perf_matinee`, `perf_evening`, `perf_total`, … *(+15 more; see `datapackage.json`)* |
@@ -346,4 +377,25 @@ Auto-verified 1:1 against the native SPSS `.sav` DDI labels:
 - **License:** **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)** (`https://creativecommons.org/licenses/by/4.0/`). Free to reuse, adapt, and redistribute with attribution to both the dataset curator and the original primary source (General Directorate of Statistics of the Kingdom of Bulgaria / NSI Digital Library `https://statlib.nsi.bg/bg` & `https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192`).
 - **How to Cite:** See machine-readable [`CITATION.cff`](CITATION.cff) and formatted APA 7th / BibTeX entries in [`README.md`](README.md).
   > Valovski, V. (2026). *Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)* (Version 7.2.0) [Data set]. Digitized from the General Directorate of Statistics of the Kingdom of Bulgaria (NSI Digital Library). Zenodo. `https://doi.org/10.5281/zenodo.24783494`
-- **Data Extraction & Verification Protocol (0% Raw OCR for Numbers):** Embedded OCR fails systematically on pre-1945 Bulgarian orthography (`ѣ`, `ѫ`, `ъ`) and dense numeric grids. **Zero numerical values were extracted via OCR.** Every table was visually transcribed from 240–360 DPI renders of official NSI PDFs using an AI-assisted vision workflow, validated via **`2,508` deterministic Python arithmetic, row/column checksum, denominator-hygiene, and provenance assertions (`verify_all.py`, `0` errors)**, resolved at 350–360 DPI zooms on every discrepancy, and manually verified by the curator across **all `55 / 55` verification blocks** (`audit/audit_01..07.html`). Full methodology, exclusion registry, and epistemological notes are documented in [`METHODOLOGY_EN.md`](METHODOLOGY_EN.md), [`PROVENANCE_AND_EXCLUSIONS.md`](PROVENANCE_AND_EXCLUSIONS.md), and `../МЕТОДОЛОГИЯ.md`.
+- **Data Extraction & Verification Protocol (0% Raw OCR for Numbers):** Embedded OCR fails systematically on pre-1945 Bulgarian orthography (`ѣ`, `ѫ`, `ъ`) and dense numeric grids. **Zero numerical values were extracted via OCR.** Every table was visually transcribed from 240–400 DPI renders of official NSI PDFs using an AI-assisted vision workflow, validated via **`3,401` deterministic Python arithmetic, row/column checksum, denominator-hygiene, and provenance assertions (`verify_all.py`, `0` errors)**, resolved at 350–400 DPI zooms on every discrepancy, and scheduled for curator stratified visual audit (`n = 300` independent non-summing cells, `seed = 2026`, Clopper–Pearson 95% CI) prior to `v8.0.0` Zenodo minting. Full methodology, exclusion registry, and epistemological notes are documented in [`METHODOLOGY_EN.md`](METHODOLOGY_EN.md), [`PROVENANCE_AND_EXCLUSIONS.md`](PROVENANCE_AND_EXCLUSIONS.md), and `../МЕТОДОЛОГИЯ.md`.
+
+---
+
+## `v8.0.0` Expansion Registry (18 Canonical CSVs · 28 New Master Panel Variables · 5 Additional Documented Print Quirks)
+
+- **Layer 01 (`6` new national annual tables + `28` new columns in `bulgaria_master_panel_1881_1942.csv`, now `62 × 246`):**
+  - `economy_09_exchange_rates_money_supply_1911_1941.csv` (`SG_1942_p605-607`): Dec 31 banknotes & coins in circulation (`1000 lv`) + BNB average selling rates for 13 foreign currencies (incl. `fx_chf_100_lv`, `fx_usd_1_lv`, `fx_gbp_1_lv`, `fx_rm_100_lv`).
+  - `economy_10_wholesale_prices_rents_1914_1941.csv` (`SG_1942_p585_590-591`): Wholesale Price Indices (`1914=100`, `1929=100`), Terms-of-Trade Export/Import/Domestic/Agri/Industrial indices (`1934/35=100`), and 12-city & Sofia urban monthly housing rents (`1-, 2-, 3-room + kitchen`).
+  - `economy_11_coal_electricity_1896_1941.csv` (`SG_1942_p154_416-417`): 44-year coal output (`1896–1939`, lignite/black/anthracite × state/private) + electricity generation (`1933–1941`, installed kW, hydro/steam/thermal/mixed kWh, sales, losses, value).
+  - `labor_03_industrial_wages_sex_age_1937_1941.csv` (`SG_1942_p418_420_425-426`): National & branch (coal, metallurgy, cotton textiles, tobacco) industrial 8h gross daily wages by sex & age (`>18` vs `≤18`) + female-to-male wage ratio.
+  - `state_01_pensions_social_insurance_1926_1941.csv` (`SG_1942_p718_721`): Civil retirement & state pensions (war/civil invalids, veterans, national) + Social Insurance Fund pensions, contributions by risk branch (accident, illness/maternity, invalidity/old age, unemployment), and payouts.
+  - `state_02_compulsory_labor_service_1926_1939.csv` (`SG_1942_p450-452`): Regular Compulsory Labor Service (`Трудова повинност`) conscripts by ministry, work-days, buyout taxes, revenues, expenditures & fiscal balance.
+- **Layer 02 (`9` new structural/survey tables):** `civil_society_01_unions_associations_1932_1933.csv` (`156` named organizations pre-May 19, 1934 ban, `SG_1934_p372-377`), `demography_03_suicides_religion_nationality_1941.csv` (`SG_1942_p830`), `demography_04_newlywed_literacy_1906_1941.csv` (`SG_1942_p104`), `economy_02_debt_relief_profession_1934.csv` (`SG_1942_p626`), `economy_03_foreign_capital_joint_stock_1937_1941.csv` (`SG_1942_p647`), `economy_04_public_debt_schedule_1911_1942.csv` (`SG_1942_p684-687`), `labor_03_civil_servants_pension_census_1937.csv` (`N=138,126`, `SG_1942_p79`), `state_01_civil_service_ministries_1941_1942.csv` (`SG_1942_p650-651`), and `military_01_army_gendarmerie_1930.csv` (`SG_1931_p445`).
+- **Layer 03 (`1` new urban-history table):** `cities_01_urban_population_1887_1934.csv` (`102` Bulgarian cities across 6 censuses `1887–1934`, plus Jan 31, 1941 South Dobrudzha census, `SG_1942_p27-28`).
+- **Layer 04 (`2` new secondary-compiled international macro tables):** `intl_05_foreign_trade_43_countries_1934_1940.csv` (`SG_1941_p861`) and `intl_06_public_debt_39_countries_1938_1940.csv` (`SG_1941_p871`).
+- **5 Additional Confirmed Original Primary-Source Print Quirks (preserved diplomatically, total `13` across DOI #1):**
+  1. `economy_10` (`SG_1942_p590` Table 8, `1940`): `wpi_general_1929` printed as `84.8` vs `2520/3304*100 = 76.3`.
+  2. `economy_11` (`SG_1942_p154` Table 5, `1938`): lignite state (`1,297,583`) + private (`265,681`) = `1,563,264` vs printed total `1,563,263` (`-1 t`).
+  3. `state_02` (`SG_1942_p452` Table 6, `1926/27`): `162,292 - 146,548 = 15,744k lv` vs printed surplus `15,740k lv` (`-4k lv`).
+  4. `civil_society_01` (`SG_1934_p375` V.17 *Samaritaine*): `34,487 - 18,284 = 16,203 lv` vs printed surplus `16,213 lv` (`+10 lv`).
+  5. `intl_06` (`SG_1941_p871` Bulgaria): internal (`10,173`) + external (`12,691`) = `22,864 mln lv` vs printed total `28,864 mln lv` (`+6,000 mln lv` typeset typo).

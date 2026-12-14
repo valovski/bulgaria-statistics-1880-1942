@@ -1,12 +1,14 @@
-# Provenance, Selection & Exclusion Registry (`PROVENANCE_AND_EXCLUSIONS.md`, v7.2.0)
+# Provenance, Selection & Exclusion Registry (`PROVENANCE_AND_EXCLUSIONS.md`, v8.0.0)
 
-This registry documents explicitly **(1) which volumes and pages of the 23-volume archival corpus were extracted**, **(2) which sections and volumes were deliberately excluded and why**, **(3) which gaps originate in the primary NSI PDFs themselves**, and **(4) the exact source or derivation formula of all 64 canonical CSV tables and all 218 Master Panel variables** (paired with the machine-readable table [`master_panel_provenance.csv`](master_panel_provenance.csv)).
+> **Selection Criteria & AI-Assisted Triage Disclosure:** Table selection followed a curated thematic triage of the complete 23-volume catalog (`../catalog.csv`, `../archive_toc_inventory.csv`, and section-level reviews across `1909–1942`) prioritizing high-utility variables for quantitative sociology, historical demography, and economic history. An LLM assisted in screening tables of contents to identify high-value gaps, with final inclusion/exclusion decisions reviewed by the curator. This registry documents all inclusions and exclusions explicitly so researchers can locate any omitted administrative tables directly in the NSI Digital Library.
+
+This registry documents explicitly **(1) which volumes and pages of the 23-volume archival corpus were extracted**, **(2) which sections and volumes were deliberately excluded and why**, **(3) which gaps originate in the primary NSI PDFs themselves**, and **(4) the exact source or derivation formula of all 82 canonical CSV tables and all 246 Master Panel variables** (paired with the machine-readable table [`master_panel_provenance.csv`](master_panel_provenance.csv)).
 
 ---
 
 ## 1. Archival Corpus Coverage — All 23 Volumes (`1909–1942`)
 
-Following the **Latest-Vintage Principle** (*Maddison Project / OECD / Clio Infra*), longitudinal series were extracted from the latest revised retrospective publication (`1942_Г34` as primary backbone), supplemented by earlier volumes only where tables were discontinued, reorganized, or missing from the scanned 1942 PDF. Thus **5 volumes** serve as direct numerical sources, while the other **18 earlier volumes** are superseded retrospectively (their full bibliographic metadata and NSI URLs remain preserved in `../catalog.csv`).
+Following the **Latest-Vintage Principle** (*Maddison Project / OECD / Clio Infra*), longitudinal series were extracted from the latest revised retrospective publication (`1942_Г34` as primary backbone), supplemented by earlier volumes only where tables were discontinued, reorganized, censored, or missing from the scanned 1942 PDF. Thus **6 volumes** serve as direct numerical sources, while the other **17 earlier volumes** are superseded retrospectively (their full bibliographic metadata and NSI URLs remain preserved in `../catalog.csv`).
 
 | # | Volume Folder | Data Years | PDF Pages | Extraction Status | Direct CSVs | Role / Reason |
 | :-: | :--- | :--- | ---: | :--- | :-: | :--- |
@@ -21,10 +23,10 @@ Following the **Latest-Vintage Principle** (*Maddison Project / OECD / Clio Infr
 | 9 | `1927_Г19_Статистически_годишник` | 1927 | 569 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
 | 10 | `1928_Г20_Статистически_годишник` | 1928 | 531 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
 | 11 | `1929-1930_Г21-22_Статистически_годишник` | 1929-1930 | 531 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
-| 12 | `1931_Г23_Статистически_годишник` | 1930 | 686 | **Extracted directly** | 2 | Complete pre-1934 16-Okruzi tables (pp. 22–23, 60, 70, 73, 91, 125, 238, 440–441, 497, 499, 576–577), 1887–1926 ethnicity/religion (pp. 32, 34), 1927–28 household budgets (pp. 346–349), 1899–1931 parliamentary elites (pp. 452–454), 1911/12–1929/30 education (p. 457), and 1922–1925 strikes (pp. 252–253). |
+| 12 | `1931_Г23_Статистически_годишник` | 1930 | 686 | **Extracted directly** | 9 | Complete pre-1934 16-Okruzi tables, 1887–1926 ethnicity/religion (pp. 32, 34), 1927–28 household budgets (pp. 346–349), 1899–1931 parliamentary elites (pp. 452–454), 1930 Army/Gendarmerie/Border Guard staffing (p. 445, discontinued after 1931), 1911/12–1929/30 education (p. 457), and 1922–1925 strikes (pp. 252–253). |
 | 13 | `1932_Г24_Статистически_годишник` | 1931 | 633 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
 | 14 | `1933_Г25_Статистически_годишник` | 1932 | 643 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
-| 15 | `1934_Г26_Статистически_годишник` | 1933 | 489 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
+| 15 | `1934_Г26_Статистически_годишник` | 1933 | 489 | **Extracted directly** | 1 | 156 named trade unions, professional, cultural, refugee & sports associations (`1932/1933`, pp. 372–377) — last survey published before the May 19, 1934 coup banned independent associations. |
 | 16 | `1935_Г27_Статистически_годишник` | 1934 | 567 | **Extracted directly** | 0 | Revised 1925/26–1930/31 historical education series (p. 416) and 1926–1931 labor strikes (pp. 180–181). |
 | 17 | `1936_Г28_Статистически_годишник` | 1935 | 643 | **Extracted directly** | 0 | Final revised 1934/1926 Oblast census population & area (pp. 18–19) and 1910–1926 literacy by 11 nationalities (p. 30). |
 | 18 | `1937_Г29_Статистически_годишник` | 1936 | 719 | Cataloged only (superseded) | 0 | Earlier vintage; annual national and regional series superseded retrospectively by revised tables in `1931_Г23`–`1942_Г34`. |
@@ -82,7 +84,7 @@ Auto-verified directly from the row-level `source_ref` column in every canonical
 
 | # | Canonical CSV Path | Rows × Cols | Exact Source Reference (`source_ref`: Volume, Printed p., PDF p.) |
 | :-: | :--- | :---: | :--- |
-| 1 | `01_national_time_series/bulgaria_master_panel_1881_1942.csv` | 62 × 218 | Merged from 27 Layer-01/02/03 source tables (exact 218-column map in `master_panel_provenance.csv`) |
+| 1 | `01_national_time_series/bulgaria_master_panel_1881_1942.csv` | 62 × 246 | Merged from 33 Layer-01/02/03 source tables (exact 246-column map in `master_panel_provenance.csv`) |
 | 2 | `01_national_time_series/tables/culture_01_periodicals_press_1938_1941.csv` | 164 × 10 | `1942_G34_p766-767` |
 | 3 | `01_national_time_series/tables/culture_02_books_1939_1941.csv` | 48 × 30 | `1942_G34_p768` |
 | 4 | `01_national_time_series/tables/culture_03_theaters_1937_1942.csv` | 33 × 25 | `1942_G34_p769` |
@@ -146,24 +148,42 @@ Auto-verified directly from the row-level `source_ref` column in every canonical
 | 62 | `04_international_context/intl_02_life_expectancy_29_countries_1870_1937.csv` | 66 × 12 | `1941_G33_p835` |
 | 63 | `04_international_context/intl_03_active_pop_sectors_1910_1934.csv` | 57 × 19 | `1941_G33_p829` |
 | 64 | `04_international_context/intl_04_radios_motor_vehicles_1936_1938.csv` | 45 × 21 | `1941_G33_p850_853` |
+| 65 | `01_national_time_series/tables/economy_09_exchange_rates_money_supply_1911_1941.csv` | 31 × 19 | `SG_1942_p605-607_pdf627-629` |
+| 66 | `01_national_time_series/tables/economy_10_wholesale_prices_rents_1914_1941.csv` | 14 × 39 | `SG_1942_p585_590-591_pdf607_612-613` |
+| 67 | `01_national_time_series/tables/economy_11_coal_electricity_1896_1941.csv` | 46 × 27 | `SG_1942_p154_416-417_pdf176_438-439` |
+| 68 | `01_national_time_series/tables/labor_03_industrial_wages_sex_age_1937_1941.csv` | 5 × 23 | `SG_1942_p418_420_425-426_pdf440_442_447-448` |
+| 69 | `01_national_time_series/tables/state_01_pensions_social_insurance_1926_1941.csv` | 16 × 41 | `SG_1942_p718_721_pdf740_743` |
+| 70 | `01_national_time_series/tables/state_02_compulsory_labor_service_1926_1939.csv` | 14 × 26 | `SG_1942_p450-452_pdf472-474` |
+| 71 | `02_structural_crosstabs_surveys/civil_society_01_unions_associations_1932_1933.csv` | 156 × 17 | `SG_1934_p372-377_pdf394-399` |
+| 72 | `02_structural_crosstabs_surveys/demography_03_suicides_religion_nationality_1941.csv` | 20 × 19 | `SG_1942_p830_pdf852` |
+| 73 | `02_structural_crosstabs_surveys/demography_04_newlywed_literacy_1906_1941.csv` | 12 × 14 | `SG_1942_p104_pdf126` |
+| 74 | `02_structural_crosstabs_surveys/economy_02_debt_relief_profession_1934.csv` | 14 × 12 | `SG_1942_p626_pdf648` |
+| 75 | `02_structural_crosstabs_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv` | 24 × 18 | `SG_1942_p647_pdf669` |
+| 76 | `02_structural_crosstabs_surveys/economy_04_public_debt_schedule_1911_1942.csv` | 32 × 14 | `SG_1942_p684-687_pdf706-709` |
+| 77 | `02_structural_crosstabs_surveys/labor_03_civil_servants_pension_census_1937.csv` | 18 × 13 | `SG_1942_p79_pdf101` |
+| 78 | `02_structural_crosstabs_surveys/military_01_army_gendarmerie_1930.csv` | 12 × 9 | `SG_1931_p445_pdf482` |
+| 79 | `02_structural_crosstabs_surveys/state_01_civil_service_ministries_1941_1942.csv` | 19 × 9 | `SG_1942_p650-651_pdf672-673` |
+| 80 | `03_subnational_regions/cities_01_urban_population_1887_1934.csv` | 102 × 12 | `SG_1942_p27-28_pdf49-50` |
+| 81 | `04_international_context/intl_05_foreign_trade_43_countries_1934_1940.csv` | 43 × 22 | `SG_1941_p861_pdf881` |
+| 82 | `04_international_context/intl_06_public_debt_39_countries_1938_1940.csv` | 39 × 15 | `SG_1941_p871_pdf891` |
 
 ---
 
-## 5. Variable-Level Provenance of the National Master Panel (`218` Variables)
+## 5. Variable-Level Provenance of the National Master Panel (`246` Variables)
 
-Every single one of the **218 columns** in `01_national_time_series/bulgaria_master_panel_1881_1942.csv` is documented individually in [`master_panel_provenance.csv`](master_panel_provenance.csv) with its `source_type`, exact `source_csv`, `source_volume_pages`, `derivation_or_notes` (exact mathematical formula for derived indicators), `year_min`, `year_max`, `n_non_missing`, **`missing_years_within_span`**, and `gap_reason`:
+Every single one of the **246 columns** in `01_national_time_series/bulgaria_master_panel_1881_1942.csv` is documented individually in [`master_panel_provenance.csv`](master_panel_provenance.csv) with its `source_type`, exact `source_csv`, `source_volume_pages`, `derivation_or_notes` (exact mathematical formula for derived indicators), `year_min`, `year_max`, `n_non_missing`, **`missing_years_within_span`**, and `gap_reason`:
 
-- **Direct table columns (`direct_table`):** `120` variables (plus `1` `primary_key` = `year`)
+- **Direct table columns (`direct_table`):** `142` variables (plus `1` `primary_key` = `year`)
 - **Pivoted/reshaped from canonical tables (`pivoted_from_table`):** `67` variables
-- **Derived indicators with explicit formula (`derived_formula`):** `23` variables
+- **Derived indicators with explicit formula (`derived_formula` / `derived_within_table` / `derived_cross_table`):** `29` variables
 - **Analytical/regime flags (`analytical_flag`):** `7` variables
 
 ---
 
 ## 6. Резюме на български
 
-Този регистър документира изрично **(1) кои точно томове и страници от 23-томния архив (1909–1942 г.) са извлечени**, **(2) кои тематични раздели са съзнателно пропуснати и защо**, **(3) кои празнини идват от самите оригинални издания или сканирания на НСИ**, и **(4) точния произход и липсващите години на всяка от 64-те CSV таблици и 218-те променливи в обобщения национален панел** (вж. таблицата [`master_panel_provenance.csv`](master_panel_provenance.csv)).
+Този регистър документира изрично **(1) кои точно томове и страници от 23-томния архив (1909–1942 г.) са извлечени**, **(2) кои тематични раздели са съзнателно пропуснати и защо**, **(3) кои празнини идват от самите оригинални издания или сканирания на НСИ**, и **(4) точния произход и липсващите години на всяка от 82-те CSV таблици и 246-те променливи в обобщения национален панел** (вж. таблицата [`master_panel_provenance.csv`](master_panel_provenance.csv)).
 
-- **Ползвани томове:** 5 тома (`1942_Г34`, `1941_Г33`, `1936_Г28`, `1935_Г27`, `1931_Г23`) по принципа на последната ревизирана публикация; останалите 18 по-ранни тома са каталогизирани в `../catalog.csv`, без да се дублират по-стари неревизирани версии.
+- **Ползвани томове:** 6 тома (`1942_Г34`, `1941_Г33`, `1936_Г28`, `1935_Г27`, `1934_Г26` [за предпревратните граждански организации 1932/33], `1931_Г23`) по принципа на последната ревизирана публикация; останалите 17 по-ранни тома са каталогизирани в `../catalog.csv`, без да се дублират по-стари неревизирани версии.
 - **Съзнателно пропуснати раздели:** метеорология и хидрология (`434` записа), ветеринарна статистика и скотовъдство по околии, баланси на отделни банки и общински заеми, детайлни митнически позиции по стоки, трафик по отделни гари и пристанища, военен набор и дребни околийски/ведомствени разбивки.
 - **Празнини от оригиналите:** липсващи сканирани стр. `833–894` в том `1942` (заменени с том `1941`); отпаднали национални таблици за народност и вероизповедание след `1938` (възстановени от `1931` и `1936`); липсващ OCR слой в том `1912`; военни прекъсвания (`1913–1918`); и умишлено маскиране до `NA` през `1941 г.` при показатели на глава, където числителят включва новоприсъединените територии, а знаменателят е за `110 842 km²`.

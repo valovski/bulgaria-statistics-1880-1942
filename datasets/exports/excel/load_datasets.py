@@ -7,7 +7,7 @@ import pandas as pd
 
 DATASETS = Path("datasets")
 
-# 1. Master National Panel (62 years x 218 variables)
+# 1. Master National Panel (62 years x 246 variables)
 master = pd.read_csv(
     DATASETS / "01_national_time_series" / "bulgaria_master_panel_1881_1942.csv",
     encoding="utf-8-sig",

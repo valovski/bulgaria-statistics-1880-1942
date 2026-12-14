@@ -9,7 +9,7 @@ on:
 
 jobs:
   verify:
-    name: Deterministic Verification (2,508 checks)
+    name: Deterministic Verification (3,401 checks)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run zero-dependency verify_all.py (2,508 checks)
+      - name: Run zero-dependency verify_all.py (3,401 checks)
         run: python datasets/verify_all.py
 
       - name: Validate Frictionless datapackage.json, Gapminder DDF schemas & export inventory
@@ -28,11 +28,11 @@ jobs:
           python - << 'EOF'
           import csv, glob, json, os
 
-          # 1. Validate Frictionless datapackage.json (all 64 canonical CSVs)
+          # 1. Validate Frictionless datapackage.json (all 82 canonical CSVs)
           with open("datasets/datapackage.json", encoding="utf-8") as f:
               dp = json.load(f)
-          assert dp["total_resources"] == 64, f"Expected 64 resources, got {dp['total_resources']}"
-          assert len(dp["resources"]) == 64
+          assert dp["total_resources"] == 82, f"Expected 82 resources, got {dp['total_resources']}"
+          assert len(dp["resources"]) == 82
           for res in dp["resources"]:
               path = os.path.join("datasets", res["path"])
               assert os.path.exists(path), f"Missing CSV: {path}"
@@ -54,9 +54,10 @@ jobs:
               for r in ddp["resources"]:
                   assert os.path.exists(os.path.join(dd, r["path"])), f"{dd} missing {r['path']}"
 
-          # 3. Validate export counts
-          assert len(glob.glob("datasets/exports/spss/*.sav")) == 43
+          # 3. Validate export counts & clean audit registry (no redistributed third-party scans)
+          assert len(glob.glob("datasets/exports/spss/*.sav")) == 61
           assert len(glob.glob("datasets/exports/excel/*.xlsx")) == 4
-          assert len(glob.glob("datasets/audit/audit_*.html")) == 7
-          print("[OK] All 64 CSV schemas, 6 Gapminder DDF packages, 43 SPSS .sav, 4 Excel workbooks & 7 HTML audits verified!")
+          assert os.path.exists("datasets/audit/README.md")
+          assert len(glob.glob("datasets/audit/*.html")) == 0
+          print("[OK] All 82 CSV schemas, 6 Gapminder DDF packages, 61 SPSS .sav, 4 Excel workbooks & clean audit registry verified!")
           EOF

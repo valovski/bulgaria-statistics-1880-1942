@@ -1,0 +1,19 @@
+﻿sex,monthly_salary_bracket_lv,edu_primary_incomplete,edu_primary_complete,edu_secondary_incomplete,edu_secondary_complete,edu_higher_incomplete,edu_higher_complete,edu_illiterate,edu_self_taught,total_civil_servants,source_note,source_ref
+male,up_to_1000,7451,1058,287,240,15,19,116,38,9224,,SG_1942_p79_pdf101
+male,1001_1500,18202,6190,1917,558,42,114,282,64,27369,,SG_1942_p79_pdf101
+male,1501_2000,11059,5878,4883,5060,234,359,82,37,27592,,SG_1942_p79_pdf101
+male,2001_2500,3342,2667,3019,11002,1567,623,6,2,22228,,SG_1942_p79_pdf101
+male,2501_3000,1941,1690,2245,4958,1765,825,2,8,13434,,SG_1942_p79_pdf101
+male,3001_4000,205,431,827,2574,341,4812,0,0,9190,,SG_1942_p79_pdf101
+male,4001_5000,10,11,115,885,147,3258,0,0,4426,,SG_1942_p79_pdf101
+male,5001_7000,1,4,39,445,55,2701,0,0,3245,"1937 State Pension Fund Census (1 May 1937); 5001-7000 bracket printed as '5,000-7,000' on p.79.",SG_1942_p79_pdf101
+male,7001_plus,0,0,7,64,10,796,0,0,877,,SG_1942_p79_pdf101
+female,up_to_1000,589,48,42,53,1,0,91,15,839,,SG_1942_p79_pdf101
+female,1001_1500,897,173,177,101,9,16,94,11,1478,,SG_1942_p79_pdf101
+female,1501_2000,278,186,898,3231,120,77,29,11,4830,,SG_1942_p79_pdf101
+female,2001_2500,15,108,519,7400,1615,350,0,0,10007,,SG_1942_p79_pdf101
+female,2501_3000,3,16,71,742,959,334,0,0,2125,,SG_1942_p79_pdf101
+female,3001_4000,0,0,17,119,46,768,0,0,950,,SG_1942_p79_pdf101
+female,4001_5000,0,0,4,17,5,253,0,0,279,,SG_1942_p79_pdf101
+female,5001_7000,0,0,1,4,1,24,0,0,30,"1937 State Pension Fund Census (1 May 1937); 5001-7000 bracket printed as '5,000-7,000' on p.79.",SG_1942_p79_pdf101
+female,7001_plus,0,0,0,1,0,2,0,0,3,,SG_1942_p79_pdf101

@@ -1,4 +1,4 @@
-# Gapminder Tools Offline — User Guide (`v7.1.0`, 6 Datasets · 272 Indicators)
+# Gapminder Tools Offline — User Guide (`v8.0.0`, 6 Datasets · 285 Indicators)
 
 Every dataset in this folder is provided in **two ready-to-load formats**:
 

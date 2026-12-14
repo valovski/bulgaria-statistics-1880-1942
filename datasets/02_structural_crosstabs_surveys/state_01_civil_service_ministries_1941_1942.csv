@@ -1,0 +1,20 @@
+﻿budget_category,institution_en,staff_1941,credits_1941_1000_lv,paid_1941_1000_lv,staff_1942,credits_1942_net_1000_lv,source_note,source_ref
+state_budget,"Supreme Government (Court, Parliament, Council of Ministers, Propaganda, High Admin Court)",180,27468,30483,261,35325,,SG_1942_p650-651_pdf672-673
+state_budget,General Directorate of Public Debt,170,6520,6950,134,5705,,SG_1942_p650-651_pdf672-673
+state_budget,High & Regional Audit Courts (Cour des comptes),563,25412,26744,573,26564,,SG_1942_p650-651_pdf672-673
+state_budget,Ministry of Foreign Affairs & Cults (incl. Orthodox Church),3705,148887,159274,3810,174140,,SG_1942_p650-651_pdf672-673
+state_budget,"Ministry of Interior & Public Health (Admin, Police & Health)",18927,425791,447259,24571,661950,,SG_1942_p650-651_pdf672-673
+state_budget,Ministry of Public Education,33677,1134380,1202377,33615,1199500,,SG_1942_p650-651_pdf672-673
+state_budget,Ministry of Finance (incl. State Printing House),7501,219215,243687,7828,252800,,SG_1942_p650-651_pdf672-673
+state_budget,Ministry of Justice (incl. Prisons),5051,158290,171340,5073,173225,,SG_1942_p650-651_pdf672-673
+state_budget,"Ministry of War (Army, Air Force, Navy, Labor Troops)",16632,611635,807085,25210,920582,,SG_1942_p650-651_pdf672-673
+state_budget,"Ministry of Commerce, Industry & Labor (incl. Statistics)",2278,87618,86065,2837,127991,,SG_1942_p650-651_pdf672-673
+state_budget,Ministry of Agriculture & State Domains,10049,299057,291578,11437,375525,,SG_1942_p650-651_pdf672-673
+state_budget,"Ministry of Public Works, Roads & Buildings",1538,58454,59184,1820,89006,,SG_1942_p650-651_pdf672-673
+state_budget,"Ministry of Railways, Posts & Telegraphs (PTT Directorate)",8493,254820,231960,8849,265399,,SG_1942_p650-651_pdf672-673
+state_budget,Temporary Wartime Pay & Family Supplements (All Ministries),,776990,,,1715470,Paid 1941 wartime supplements included inside individual ministry paid_1941 rows; credits shown separately.,SG_1942_p650-651_pdf672-673
+autonomous_railways,State Railways & Ports (BDZ + Water Comms),27499,930900,832154,28252,1284068,,SG_1942_p650-651_pdf672-673
+autonomous_funds,"State-Controlled Funds (Pensions, Debt Relief, Social Insurance, Grain Export, Construction)",10587,366157,318528,11432,495966,,SG_1942_p650-651_pdf672-673
+autonomous_banks_mines,Bulgarian National Bank (BNB),1881,140112,129400,1866,153648,,SG_1942_p650-651_pdf672-673
+autonomous_banks_mines,Bulgarian Agricultural & Cooperative Bank (BZKB),3543,201157,163361,3610,220516,,SG_1942_p650-651_pdf672-673
+autonomous_banks_mines,State Coal Mines Pernik,940,46329,42449,973,53997,,SG_1942_p650-651_pdf672-673

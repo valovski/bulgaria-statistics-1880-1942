@@ -1,10 +1,10 @@
-# IBM SPSS Statistics — User Guide (`v7.1.0`, `.sav` & `.sps`)
+# IBM SPSS Statistics — User Guide (`v8.0.0`, `.sav` & `.sps`)
 
-All **43 `.sav` files** in this directory are native UTF-8 IBM SPSS datasets with **100% complete DDI-Codebook variable labels (`884 / 884` variables, 0 missing)**, value labels for coded flags, and explicit measurement levels (`nominal`/`scale`), verified by read-back via `pyreadstat.read_sav`. Together with `run_sociological_analyses.sps`, this folder covers **100% of Layer 02 (20/20)**, **100% of Layer 03 data tables (9/9)**, **100% of Layer 04 (4/4)**, and the **Master Panel (`62 × 218`) + key detailed time series in Layer 01 (10 files)**.
+All **61 `.sav` files** in this directory are native UTF-8 IBM SPSS datasets verified via `pyreadstat`, including the updated **Master National Panel (`62 × 246`, all 246 DDI variable labels)** plus **100% of Layer 02 (`29/29`)**, **100% of Layer 03 data tables (`10/10`, incl. 102 cities 1887–1934)**, **100% of Layer 04 (`6/6`, incl. foreign trade & sovereign debt)**, and **16 Layer 01 national time series**.
 
 ## Analytical Rule: `*_calc` vs. `*_printed` & Original Print Quirks
 - **`01_bulgaria_master_panel_1881_1942.sav`** uses **`wage_worker_idx1929_calc` (`66.3` in 1933)** — NOT the original 1942 inverted-digit typo (`96.3`, preserved separately in `economy_01_wages_1895_1941.csv`) — so `real_wage_worker_idx1929` (`97.2` in 1933) and all SPSS correlations/regressions are free of artificial outliers.
-- All other **8 documented primary-source print quirks (`[QUIRK]`)** are preserved **as printed** per the Diplomatic Transcription Standard and flagged in `source_note` (see `../../METHODOLOGY_EN.md` Section 4 and `../../CODEBOOK.md`).
+- All other **13 documented primary-source print quirks (`[QUIRK]`)** are preserved **as printed** per the Diplomatic Transcription Standard and flagged in `source_note` (see `../../METHODOLOGY_EN.md` Section 4 and `../../CODEBOOK.md`).
 
 ## Important Rule: Weighted vs. Unweighted Files
 
@@ -14,7 +14,7 @@ Because this collection separates datasets by **Unit of Analysis**, the two grou
 Each row is one observation (a calendar year, a region-year/period, a prison, or a country-year). **Do not apply `WEIGHT BY`.**
 
 **National Time Series (`01_` — 10 files):**
-- `01_bulgaria_master_panel_1881_1942.sav` — **Master National Panel (62 years × 218 variables)** merging all annual indicators (demography, health/10k, modernization/infra, economy, trade in leva & CHF/pc, state budget + war/edu ratio, strikes, work accidents, education 1912 & 1921–42, culture, elections, crime). Use for `CORRELATIONS`, `REGRESSION`, `TSPLOT`.
+- `01_bulgaria_master_panel_1881_1942.sav` — **Master National Panel (62 years × 246 variables)** merging all annual indicators (demography, health/10k, modernization/infra, economy, FX/money supply, wholesale prices/terms of trade, coal/electricity, trade in leva & CHF/pc, state budget + war/edu ratio, pensions/social insurance, compulsory labor service, strikes, work accidents, education 1912 & 1921–42, culture, elections, crime). Use for `CORRELATIONS`, `REGRESSION`, `TSPLOT`.
 - `01_foreign_trade_1891_1941.sav` — Foreign trade in nominal leva **and Swiss Francs (`*_1000_chf`)** for inflation-free WWI/interwar comparison.
 - `01_state_budget_1914_1941.sav` — State budget revenues & expenditures by ministry (War vs. Education vs. Public Debt).
 - `01_cooperatives_1938_1941.sav` — Cooperative societies, membership & capital by type.

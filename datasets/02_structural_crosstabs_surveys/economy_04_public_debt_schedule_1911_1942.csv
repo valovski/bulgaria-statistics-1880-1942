@@ -1,0 +1,33 @@
+﻿debt_class,loan_name,currency,nominal_original_1000,balance_1911_jan1_1000,balance_1939_jan1_1000,balance_1940_jan1_1000,balance_1941_jan1_1000,balance_1942_jan1_1000,balance_1942_jun30_orig_1000,balance_1942_jun30_gold_fr_1000,balance_1942_jun30_leva_1000,source_note,source_ref
+external_consolidated,State Loan 6% 1892,gold_francs,124963,86768,6772,6765,6765,6765,6765,3247,86729,,SG_1942_p684-687_pdf706-709
+external_consolidated,State Loan 5% 1902,gold_francs,106000,101605,81212,81200,81192,81189,81189,74510,1990090,,SG_1942_p684-687_pdf706-709
+external_consolidated,State Loan 5% 1904,gold_francs,99980,97117,79019,79011,79005,78999,78999,73430,1961233,,SG_1942_p684-687_pdf706-709
+external_consolidated,State Loan 4.5% 1907,gold_francs,145000,143460,122045,121982,121938,121870,121870,117152,3129007,,SG_1942_p684-687_pdf706-709
+external_consolidated,State Loan 4.5% 1909,gold_francs,100000,99450,81024,80946,80906,80842,80842,69175,1847587,,SG_1942_p684-687_pdf706-709
+external_consolidated,State Loan 4.75% 1909 (Russia),french_francs,82000,81799,0,0,0,0,0,0,0,,SG_1942_p684-687_pdf706-709
+external_consolidated,Eastern Rumelia Occupation Debt to Russia,paper_rubles,10618,0,0,0,0,0,0,0,0,,SG_1942_p684-687_pdf706-709
+external_consolidated,State Loan 6.5% 1923 (Allied Mixed Arbitral Tribunals),french_francs,58890,0,44310,43302,43296,43271,43271,2997,80050,,SG_1942_p684-687_pdf706-709
+external_consolidated,Refugee Settlement Loan 7% 1926 (GBP tranche),gbp,2400,0,2114,2065,2065,2065,2065,25823,689710,,SG_1942_p684-687_pdf706-709
+external_consolidated,Refugee Settlement Loan 7% 1926 (USD tranche),usd,4500,0,3873,3786,3786,3786,3786,11680,311966,,SG_1942_p684-687_pdf706-709
+external_consolidated,League of Nations Stabilization Loan 7.5% 1928 (GBP tranche),gbp,1800,0,1779,1779,1779,1779,1779,22248,594219,,SG_1942_p684-687_pdf706-709
+external_consolidated,League of Nations Stabilization Loan 7.5% 1928 (FRF tranche),french_francs,130000,0,128485,128485,128485,128485,128485,26410,705383,,SG_1942_p684-687_pdf706-709
+external_consolidated,League of Nations Stabilization Loan 7.5% 1928 (USD tranche),usd,13000,0,12849,12849,12849,12849,12849,39639,1058717,,SG_1942_p684-687_pdf706-709
+external_unconsolidated,Salonika-Constantinople Junction Co. Treasury Bills (1923/1934),french_francs,27500,0,1522,0,0,0,0,0,0,,SG_1942_p684-687_pdf706-709
+external_unconsolidated,Disconto-Gesellschaft Berlin Treasury Bills (1929),usd,4018,0,2182,2053,1930,1816,1763,5440,145304,,SG_1942_p684-687_pdf706-709
+internal_consolidated,State Loan 5% (6%) 1914,leva,85552,0,46564,46409,46409,46395,46395,1737,46395,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,National Loan 5% (6.5%) 1921,leva,204899,0,161195,160968,154898,154326,154310,5777,154310,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,Greco-Bulgarian Minority Emigration Loan 5% (6%) 1923,leva,2819212,0,2247211,2241618,2229708,2218607,2217517,83025,2217517,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,Treasury Certificates 4% 1934 (Expropriations),leva,79883,0,16311,8489,3892,1397,0,0,0,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,State Loan 3% 1936,leva,100000,0,34000,0,0,0,0,0,0,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,State Loan 5% 1936,leva,200000,0,123800,90585,55690,19025,0,0,0,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,Treasury Certificates 4% 1938 (Expropriations),leva,7700,0,0,0,3850,1925,963,36,963,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,Treasury Certificates 4% 1939 (Expropriations),leva,15558,0,0,1836,11056,10859,10010,375,10010,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,State Loan 5% 1939,leva,137100,0,0,0,0,135000,133000,4980,133000,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,State Loan 6.5% 1939 (Tranche A),leva,241400,0,0,0,0,0,237000,8873,237000,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,State Loan 6.5% 1939 (Tranche B),leva,333300,0,0,0,0,0,327000,12243,327000,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_consolidated,State Loan 5% 1941,leva,4358026,0,0,0,0,0,4358026,163167,4358026,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_unconsolidated,Debt to Bulgarian National Bank,leva,,0,3441389,3392970,3353317,3332666,3332666,124777,3332666,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_unconsolidated,"Debt to Various Institutions, Funds & Treasury Bills (combined through Jan 1942; split Jun 1942: Institutions)",leva,,0,2345025,3830013,6931228,10446468,1707266,63921,1707266,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_unconsolidated,Debt to State Funds (split Jun 1942),leva,,0,,,,,308388,11546,308388,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_unconsolidated,Debt on Treasury Bills (split Jun 1942),leva,,0,,,,,8275463,309838,8275463,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709
+internal_unconsolidated,Debt to BNB against Treasury Bills,leva,,0,400000,400000,600000,600000,0,0,0,p.687 header prints '30.VI.1941' as typo for '30.VI.1942' (cf. p.685 & footnote 2).,SG_1942_p684-687_pdf706-709

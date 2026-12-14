@@ -470,9 +470,9 @@ for r in load_csv("04_international_context/intl_04_radios_motor_vehicles_1936_1
     if a38 is not None and t38 is not None:
         ok() if a38 + t38 == tot38 else fail(f"intl_04 veh38 {r['country_code_iso3']}")
 
-# 5. Master Panel v7.1 derived indicator, backfilled education & 1941 denominator hygiene checks
+# 5. Master Panel v8.0.0 derived indicator, backfilled education & 1941 denominator hygiene checks
 mp_rows = load_csv("01_national_time_series/bulgaria_master_panel_1881_1942.csv")
-ok() if len(mp_rows) == 62 and len(mp_rows[0]) == 218 else fail(f"master panel dims {len(mp_rows)}x{len(mp_rows[0])}")
+ok() if len(mp_rows) == 62 and len(mp_rows[0]) == 246 else fail(f"master panel dims {len(mp_rows)}x{len(mp_rows[0])}")
 mp_41 = [r for r in mp_rows if r["year"] == "1941"][0]
 ok() if mp_41["infra_tel_per_10k_pop"] == "" and mp_41["infra_radio_per_10k_pop"] == "" else fail("master panel 1941 WWII denominator leak!")
 ok() if to_float(mp_41["trade_exports_chf_pc"]) > 0 and to_float(mp_41["budget_war_to_edu_ratio"]) > 5.0 else fail("master panel 1941 derived metrics")
@@ -498,10 +498,10 @@ for r in litn:
 for yr, exp_t in [("1910", 1453410), ("1920", 2154945), ("1926", 2622093)]:
     ok() if sum(to_int(r["literate_total"]) for r in litn if r["census_year"] == yr) == exp_t else fail(f"litn vert {yr}")
 
-# 8. Provenance & Exclusion Registry Parity (v7.2.0)
+# 8. Provenance & Exclusion Registry Parity (v8.0.0)
 prov_rows = load_csv("master_panel_provenance.csv")
 mp_cols = list(mp_rows[0].keys())
-ok() if len(prov_rows) == len(mp_cols) == 218 else fail(f"provenance rows={len(prov_rows)} vs mp cols={len(mp_cols)}")
+ok() if len(prov_rows) == len(mp_cols) == 246 else fail(f"provenance rows={len(prov_rows)} vs mp cols={len(mp_cols)}")
 ok() if os.path.exists(os.path.join(ROOT, "PROVENANCE_AND_EXCLUSIONS.md")) else fail("missing PROVENANCE_AND_EXCLUSIONS.md")
 for idx_p, pr in enumerate(prov_rows):
     cname = pr["variable_name"]
@@ -511,8 +511,200 @@ for idx_p, pr in enumerate(prov_rows):
     else:
         fail(f"provenance mismatch on #{idx_p+1} {cname} (n={pr['n_non_missing']} vs {actual_n})")
 
+# ==============================================================================
+# 9. v8.0.0 EXPANSION SUITE (18 new canonical CSVs across Layers 01-04)
+# ==============================================================================
+print("Verifying v8.0.0 Expansion Suite (18 canonical CSVs)...")
+
+# 9.1 Exchange rates & money supply (1911-1941)
+e09 = load_csv("01_national_time_series/tables/economy_09_exchange_rates_money_supply_1911_1941.csv")
+ok() if len(e09) == 31 else fail(f"e09 rows={len(e09)}")
+for r in e09:
+    bn, cn, tot = to_int(r["banknotes_dec_1000_lv"]), to_int(r["coins_dec_1000_lv"]), to_int(r["currency_total_dec_1000_lv"])
+    if bn is not None and cn is not None:
+        ok() if bn + cn == tot else fail(f"e09 currency sum {r['year']}")
+    ok() if to_float(r["fx_chf_100_lv"]) is not None and to_float(r["fx_chf_100_lv"]) > 90.0 else fail(f"e09 chf {r['year']}")
+
+# 9.2 Wholesale prices & urban rents (1914, 1929-1941)
+e10 = load_csv("01_national_time_series/tables/economy_10_wholesale_prices_rents_1914_1941.csv")
+ok() if len(e10) == 14 else fail(f"e10 rows={len(e10)}")
+for r in e10:
+    yr = to_int(r["year"])
+    g14, g29 = to_float(r["wpi_general_1914"]), to_float(r["wpi_general_1929"])
+    if g14 is not None and g29 is not None:
+        calc29 = round(g14 / 3304.0 * 100.0, 1)
+        if abs(calc29 - g29) <= 0.11:
+            ok()
+        elif yr == 1940 and g14 == 2520.0 and g29 == 84.8:
+            quirk("economy_10 p.590 Table 8 (1940): wpi_general_1929 printed as 84.8 vs 2520/3304*100=76.3")
+        else:
+            fail(f"e10 wpi ratio {yr}: {calc29} vs {g29}")
+    ex, im, tot_c = to_float(r["wpi_export_1934_35"]), to_float(r["wpi_import_1934_35"]), to_float(r["terms_of_trade_export_import_calc"])
+    if ex is not None and im is not None:
+        ok() if abs(round(ex / im * 100.0, 1) - tot_c) < 0.05 else fail(f"e10 tot {yr}")
+
+# 9.3 Coal & electricity (1896-1941)
+e11 = load_csv("01_national_time_series/tables/economy_11_coal_electricity_1896_1941.csv")
+ok() if len(e11) == 46 else fail(f"e11 rows={len(e11)}")
+for r in e11:
+    yr = to_int(r["year"])
+    ls, lp, lt = to_int(r["coal_lignite_state_t"]), to_int(r["coal_lignite_private_t"]), to_int(r["coal_lignite_total_t"])
+    if ls is not None and lp is not None:
+        if ls + lp == lt:
+            ok()
+        elif yr == 1938 and ls + lp == 1563264 and lt == 1563263:
+            quirk("economy_11 p.154 Table 5 (1938): lignite state+private=1,563,264 vs printed total 1,563,263 (-1t)")
+        else:
+            fail(f"e11 lignite {yr}")
+    eh = to_int(r["elec_prod_hydro_1000kwh"])
+    if eh is not None:
+        es, eo, em, et = to_int(r["elec_prod_steam_1000kwh"]), to_int(r["elec_prod_other_thermal_1000kwh"]), to_int(r["elec_prod_mixed_1000kwh"]) or 0, to_int(r["elec_prod_total_1000kwh"])
+        ok() if eh + es + eo + em == et else fail(f"e11 elec sum {yr}")
+
+# 9.4 Industrial wages by sex & age (1937-1941)
+l03 = load_csv("01_national_time_series/tables/labor_03_industrial_wages_sex_age_1937_1941.csv")
+ok() if len(l03) == 5 else fail(f"l03 rows={len(l03)}")
+for r in l03:
+    wm, wf, wt = to_float(r["wage_all_male_lv"]), to_float(r["wage_all_female_lv"]), to_float(r["wage_all_total_lv"])
+    ok() if wf < wt < wm else fail(f"l03 wage order {r['year']}")
+    ok() if abs(round(wf / wm * 100.0, 2) - to_float(r["female_to_male_wage_pct_all"])) < 0.02 else fail(f"l03 ratio {r['year']}")
+
+# 9.5 State pensions & Social Insurance Fund (1926-1941)
+s01 = load_csv("01_national_time_series/tables/state_01_pensions_social_insurance_1926_1941.csv")
+ok() if len(s01) == 16 else fail(f"s01 rows={len(s01)}")
+for r in s01:
+    if r["state_pensions_total_n"] != "":
+        ok() if sum(to_int(r[c]) for c in ("state_war_invalid_n","state_civil_invalid_n","state_veteran_n","state_national_n","state_invalid_other_n")) == to_int(r["state_pensions_total_n"]) else fail(f"s01 pen n {r['year']}")
+        ok() if sum(to_int(r[c]) for c in ("state_war_invalid_1000_lv","state_civil_invalid_1000_lv","state_veteran_1000_lv","state_national_1000_lv","state_invalid_other_1000_lv")) == to_int(r["state_pensions_total_1000_lv"]) else fail(f"s01 pen lv {r['year']}")
+    if r["socins_rev_total_1000_lv"] != "":
+        ok() if sum(to_int(r[c]) for c in ("socins_contrib_accident_1000_lv","socins_contrib_illness_maternity_1000_lv","socins_contrib_invalidity_oldage_1000_lv","socins_contrib_unemployment_1000_lv")) == to_int(r["socins_contrib_total_1000_lv"]) else fail(f"s01 contrib {r['year']}")
+        ok() if to_int(r["socins_contrib_total_1000_lv"]) + to_int(r["socins_state_subsidy_1000_lv"]) + (to_int(r["socins_capital_interest_1000_lv"]) or 0) + to_int(r["socins_other_rev_1000_lv"]) == to_int(r["socins_rev_total_1000_lv"]) else fail(f"s01 rev {r['year']}")
+        ok() if sum(to_int(r[c]) for c in ("socins_exp_med_accident_1000_lv","socins_exp_med_illness_1000_lv","socins_exp_cash_accident_1000_lv","socins_exp_cash_illness_1000_lv","socins_exp_cash_unemployment_1000_lv","socins_exp_pen_accident_1000_lv","socins_exp_pen_inv_oldage_1000_lv","socins_exp_admin_1000_lv","socins_exp_other_1000_lv")) == to_int(r["socins_exp_total_1000_lv"]) else fail(f"s01 exp {r['year']}")
+
+# 9.6 Compulsory Labor Service (1926-1939)
+s02 = load_csv("01_national_time_series/tables/state_02_compulsory_labor_service_1926_1939.csv")
+ok() if len(s02) == 14 else fail(f"s02 rows={len(s02)}")
+for r in s02:
+    if r["conscripts_total"] != "":
+        ok() if sum(to_int(r[c]) for c in ("conscripts_railways_ports","conscripts_public_works","conscripts_agri_commerce","conscripts_war_ministry","conscripts_labor_dir","conscripts_other")) == to_int(r["conscripts_total"]) else fail(f"s02 men {r['year']}")
+    if r["workdays_state_total"] != "":
+        ok() if to_int(r["workdays_roads_rail"]) + to_int(r["workdays_other_state"]) == to_int(r["workdays_state_total"]) else fail(f"s02 days {r['year']}")
+    if r["rev_total_1000_lv"] != "":
+        diff = to_int(r["rev_total_1000_lv"]) - to_int(r["exp_total_1000_lv"])
+        pr_sur = to_int(r["surplus_deficit_1000_lv"])
+        if diff == pr_sur:
+            ok()
+        elif r["year"] == "1926" and diff == 15744 and pr_sur == 15740:
+            quirk("state_02 p.452 Table 6 (1926/27): rev-exp=15,744k lv vs printed surplus 15,740k lv (-4k lv)")
+        else:
+            fail(f"s02 bal {r['year']}")
+
+# 9.7 Suicides by religion & nationality (1941)
+d03 = load_csv("02_structural_crosstabs_surveys/demography_03_suicides_religion_nationality_1941.csv")
+ok() if len(d03) == 20 else fail(f"d03 rows={len(d03)}")
+for r in d03:
+    nt = sum(to_int(r[c]) for c in ("nat_bulgarians","nat_turks","nat_roma","nat_jews","nat_other"))
+    rt = sum(to_int(r[c]) for c in ("rel_orthodox","rel_catholic","rel_protestant","rel_armenian_gregorian","rel_muslim","rel_israelite"))
+    ok() if nt == to_int(r["total_by_nationality"]) == rt == to_int(r["total_by_religion"]) else fail(f"d03 sum {r['period']} {r['residence']} {r['outcome']} {r['sex']}")
+
+# 9.8 Newlywed literacy (1906-1941)
+d04 = load_csv("02_structural_crosstabs_surveys/demography_04_newlywed_literacy_1906_1941.csv")
+ok() if len(d04) == 12 else fail(f"d04 rows={len(d04)}")
+for r in d04:
+    ok() if to_int(r["newlyweds_male"]) + to_int(r["newlyweds_female"]) == to_int(r["newlyweds_total"]) else fail("d04 newlyweds")
+    ok() if to_int(r["literate_male"]) + to_int(r["literate_female"]) == to_int(r["literate_total"]) else fail("d04 literate")
+
+# 9.9 Debt relief by profession & oblast (1934)
+dr34 = load_csv("02_structural_crosstabs_surveys/economy_02_debt_relief_profession_1934.csv")
+ok() if len(dr34) == 14 else fail(f"dr34 rows={len(dr34)}")
+for r in dr34:
+    ok() if to_int(r["farmers_debtors_n"]) + to_int(r["artisans_debtors_n"]) + to_int(r["merchants_debtors_n"]) == to_int(r["total_debtors_n"]) else fail("dr34 n")
+    ok() if to_int(r["farmers_debt_1000_lv"]) + to_int(r["artisans_debt_1000_lv"]) + to_int(r["merchants_debt_1000_lv"]) == to_int(r["total_debt_1000_lv"]) else fail("dr34 lv")
+ok() if sum(to_int(r["total_debtors_n"]) for r in dr34) == 265579 and sum(to_int(r["total_debt_1000_lv"]) for r in dr34) == 6461634 else fail("dr34 grand total")
+
+# 9.10 Foreign capital in joint-stock companies (1937-1941)
+fc41 = load_csv("02_structural_crosstabs_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv")
+ok() if len(fc41) == 24 else fail(f"fc41 rows={len(fc41)}")
+for r in fc41:
+    sp = round(sum(to_float(r[c]) for c in ("credit_paid_mln_lv","insurance_paid_mln_lv","industrial_paid_mln_lv","commercial_paid_mln_lv","transport_paid_mln_lv")), 1)
+    ok() if abs(sp - to_float(r["total_paid_mln_lv"])) <= 0.11 else fail(f"fc41 paid {r['origin_country']} {r['year']}")
+ok() if abs(sum(to_float(r["total_paid_mln_lv"]) for r in fc41 if r["record_type"] == "foreign_country") - 1220.6) <= 0.11 else fail("fc41 foreign sum")
+
+# 9.11 Public debt schedule (1911-1942)
+pds = load_csv("02_structural_crosstabs_surveys/economy_04_public_debt_schedule_1911_1942.csv")
+ok() if len(pds) == 32 else fail(f"pds rows={len(pds)}")
+ok() if sum(to_int(r["balance_1942_jun30_gold_fr_1000"]) for r in pds if r["debt_class"].startswith("external")) == 471751 else fail("pds ext gf")
+ok() if sum(to_int(r["balance_1942_jun30_leva_1000"]) for r in pds if r["debt_class"].startswith("external")) == 12599995 else fail("pds ext lv")
+ok() if sum(to_int(r["balance_1942_jun30_gold_fr_1000"]) for r in pds if r["debt_class"].startswith("internal")) == 790295 else fail("pds int gf")
+ok() if sum(to_int(r["balance_1942_jun30_leva_1000"]) for r in pds if r["debt_class"].startswith("internal")) == 21108004 else fail("pds int lv")
+
+# 9.12 Civil Servants Pension Census (1937)
+cs37 = load_csv("02_structural_crosstabs_surveys/labor_03_civil_servants_pension_census_1937.csv")
+ok() if len(cs37) == 18 else fail(f"cs37 rows={len(cs37)}")
+for r in cs37:
+    s_edu = sum(to_int(r[c]) for c in ("edu_primary_incomplete","edu_primary_complete","edu_secondary_incomplete","edu_secondary_complete","edu_higher_incomplete","edu_higher_complete","edu_illiterate","edu_self_taught"))
+    ok() if s_edu == to_int(r["total_civil_servants"]) else fail(f"cs37 row {r['sex']} {r['monthly_salary_bracket_lv']}")
+ok() if sum(to_int(r["total_civil_servants"]) for r in cs37) == 138126 else fail("cs37 grand total")
+
+# 9.13 State civil service by ministry (1941-1942)
+csm = load_csv("02_structural_crosstabs_surveys/state_01_civil_service_ministries_1941_1942.csv")
+ok() if len(csm) == 19 else fail(f"csm rows={len(csm)}")
+ok() if sum(to_int(r["staff_1941"]) or 0 for r in csm if r["budget_category"] == "state_budget") == 108764 else fail("csm staff 41")
+ok() if sum(to_int(r["staff_1942"]) or 0 for r in csm if r["budget_category"] == "state_budget") == 126018 else fail("csm staff 42")
+ok() if sum(to_int(r["credits_1942_net_1000_lv"]) or 0 for r in csm if r["budget_category"] == "state_budget") == 6023182 else fail("csm credits 42")
+
+# 9.14 Army, Gendarmerie & Border Guard (1930)
+arm = load_csv("02_structural_crosstabs_surveys/military_01_army_gendarmerie_1930.csv")
+ok() if len(arm) == 12 else fail(f"arm rows={len(arm)}")
+for r in arm:
+    ok() if to_int(r["officers"]) + to_int(r["ncos"]) + to_int(r["volunteers"]) == to_int(r["personnel_total_calc"]) else fail(f"arm row {r['unit_type']}")
+ok() if sum(to_int(r["personnel_total_calc"]) for r in arm) == 28520 and sum(to_int(r["horses"]) for r in arm) == 6391 else fail("arm totals")
+
+# 9.15 Civil Society: 156 unions & associations (1932/1933)
+civ = load_csv("02_structural_crosstabs_surveys/civil_society_01_unions_associations_1932_1933.csv")
+ok() if len(civ) == 156 else fail(f"civ rows={len(civ)}")
+for r in civ:
+    diff = to_int(r["revenue_lv"]) - to_int(r["expenditure_lv"])
+    sd = to_int(r["surplus_deficit_lv"])
+    if diff == sd:
+        ok()
+    elif r["category_code"] == "V" and r["item_no"] == "17" and diff == 16203 and sd == 16213:
+        quirk("civil_society_01 1934_G26 p.375 V.17 (Samaritaine): rev-exp=16,203 vs printed surplus 16,213 (+10 lv)")
+    else:
+        fail(f"civ bal {r['category_code']}.{r['item_no']}")
+
+# 9.16 Urban city populations (1887-1934, 102 cities)
+cit = load_csv("03_subnational_regions/cities_01_urban_population_1887_1934.csv")
+ok() if len(cit) == 102 else fail(f"cit rows={len(cit)}")
+for r in cit:
+    p00, p10, g00 = to_int(r["pop_1900"]), to_int(r["pop_1910"]), to_float(r["growth_pct_1900_1910"])
+    if p00 and p10 and g00 is not None:
+        ok() if abs(round((p10 - p00) / p00 * 100.0, 1) - g00) <= 0.11 else fail(f"cit g00 {r['city_bg']}")
+    p20, p34, g20 = to_int(r["pop_1920"]), to_int(r["pop_1934_or_1941"]), to_float(r["growth_pct_1920_1934"])
+    if p20 and p34 and g20 is not None:
+        ok() if abs(round((p34 - p20) / p20 * 100.0, 1) - g20) <= 0.11 else fail(f"cit g20 {r['city_bg']}")
+
+# 9.17 International Foreign Trade (43 countries, 1934-1940) & Public Debt (39 countries, 1938-1940)
+it5 = load_csv("04_international_context/intl_05_foreign_trade_43_countries_1934_1940.csv")
+ok() if len(it5) == 43 else fail(f"it5 rows={len(it5)}")
+for r in it5:
+    ok() if to_int(r["imports_1934"]) > 0 and to_int(r["exports_1934"]) > 0 else fail(f"it5 1934 {r['country_code_iso3']}")
+it6 = load_csv("04_international_context/intl_06_public_debt_39_countries_1938_1940.csv")
+ok() if len(it6) == 39 else fail(f"it6 rows={len(it6)}")
+for r in it6:
+    ic, ifl, itot, etot, dtot = to_int(r["internal_consolidated_mln"]), to_int(r["internal_floating_mln"]), to_int(r["internal_total_mln"]), to_int(r["external_total_mln"]), to_int(r["debt_total_mln"])
+    if ic is not None and ifl is not None and itot is not None:
+        ok() if ic + ifl == itot else fail(f"it6 int {r['country_code_iso3']}")
+    if itot is not None and etot is not None and dtot is not None:
+        if itot + etot == dtot:
+            ok()
+        elif r["country_code_iso3"] == "BGR" and itot + etot == 22864 and dtot == 28864:
+            quirk("intl_06 1941_G33 p.871 Bulgaria: internal(10,173)+external(12,691)=22,864 vs printed 28,864 (+6,000 mln lv)")
+        else:
+            fail(f"it6 tot {r['country_code_iso3']}")
+
 print("\n" + "="*72)
-print(f"UNIFIED v7.2.0 VERIFICATION COMPLETE: {checks} independent checks executed.")
+print(f"UNIFIED v8.0.0 VERIFICATION COMPLETE: {checks} independent checks executed.")
 print(f"  Documented original primary-source print quirks : {len(quirks)}")
 print(f"  Verification ERRORS                             : {len(errors)}")
 print("="*72)

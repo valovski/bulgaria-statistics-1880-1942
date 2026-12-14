@@ -1,11 +1,11 @@
 # Excel, R, and Python — Quick-Start Loading Guide
 
-## Microsoft Excel (`v7.1.0` — all 64 canonical CSVs)
+## Microsoft Excel (`v8.0.0` — all 82 canonical CSVs)
 - **Recommended:** Open the pre-formatted multi-sheet `.xlsx` workbooks directly in this folder:
-  - `01_bulgaria_national_time_series_1881_1942.xlsx` (Master Panel 62 × 218 + 29 source tables = 30 sheets)
-  - `02_bulgaria_structural_crosstabs_1880_1941.xlsx` (20 censuses, literacy by nationality, land Gini, budgets, surveys & crosstabs)
-  - `03_bulgaria_subnational_regions_1909_1942.xlsx` (IPUMS Okruzi→Oblasti crosswalk + 9 regional datasets = 10 sheets)
-  - `04_international_context_1870_1939.xlsx` (41-country vital stats, 29-country life expectancy, 31-country economic sectors & 45-country radios/vehicles = 4 sheets)
+  - `01_bulgaria_national_time_series_1881_1942.xlsx` (Master Panel 62 × 246 + 35 source tables = 36 sheets)
+  - `02_bulgaria_structural_crosstabs_1880_1941.xlsx` (29 censuses, civil society 1932–33, civil servants 1937, debt relief 1934, foreign capital, public debt, army 1930, budgets & surveys)
+  - `03_bulgaria_subnational_regions_1909_1942.xlsx` (IPUMS Okruzi→Oblasti crosswalk + 102 cities 1887–1934 + 9 regional datasets = 11 sheets)
+  - `04_international_context_1870_1939.xlsx` (41-country vital stats, 29-country life expectancy, 31-country economic sectors, 45-country radios/vehicles, 43-country foreign trade & 39-country public debt = 6 sheets)
 - **Opening raw `.csv` files in Excel:** All CSV files use **UTF-8 with BOM (`utf-8-sig`)** so Bulgarian Cyrillic displays properly when double-clicked on modern Excel (Office 365 / 2019+). If older Excel shows garbled Cyrillic, use **Data → From Text/CSV → File Origin: `65001: Unicode (UTF-8)` → Delimiter: Comma**.
 
 ## R (Tidyverse + `haven` for SPSS `.sav` labels)
