@@ -20,7 +20,7 @@ All **82 primary CSV tables** (`UTF-8` with BOM) are organized by unit of analys
 - [`datasets/04_international/`](datasets/04_international/) — **6 CSVs** (`secondary_compiled`): League of Nations comparative tables reproduced in the 1941 Yearbook (vital statistics for 41 countries, life expectancy for 29 countries, active population by economic sector for 31 countries, radios and motor vehicles per 1,000 for 45 countries, foreign trade for 43 countries, and public debt for 39 countries).
 
 Ready-to-use exports are in [`datasets/exports/`](datasets/exports/):
-- **SPSS:** 61 `.sav` files (native DDI variable labels & `scale`/`nominal` measurement levels) and `.sps` syntax ([`README_SPSS.md`](datasets/exports/spss/README_SPSS.md)).
+- **SPSS:** 82 `.sav` files (native DDI variable labels & `scale`/`nominal` measurement levels) and `.sps` syntax ([`README_SPSS.md`](datasets/exports/spss/README_SPSS.md)).
 - **Gapminder:** 8 native DDF folders (`279` indicators with descriptions) and flat `.xlsx`/`.csv` files ([`README_GAPMINDER.md`](datasets/exports/gapminder/README_GAPMINDER.md)).
 - **Excel, R and Python:** 4 multi-sheet `.xlsx` workbooks covering all 82 tables plus starter loaders `load_datasets.R` and `load_datasets.py` ([`README_EXCEL_R_PYTHON.md`](datasets/exports/excel/README_EXCEL_R_PYTHON.md)).
 

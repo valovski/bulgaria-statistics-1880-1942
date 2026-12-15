@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""
+Permanent Hostile-Reviewer Integrity Gate (Zero External Dependencies)
+Enforces cross-artifact invariants across primary CSVs, CODEBOOK.md, Gapminder/OWID
+exports, R/Python loaders, documentation, transliteration standards (UNGEGN 2012 /
+Bulgarian Transliteration Act 2009), and SHA256SUMS.txt.
+
+Run locally or in GitHub Actions CI:
+    python datasets/audit_integrity.py
+"""
+
+import csv
+import glob
+import hashlib
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, ".."))
+IS_DOI1 = os.path.exists(os.path.join(HERE, "exports", "gapminder", "csv"))
+
+errors = []
+checks = 0
+
+
+def ok():
+    global checks
+    checks += 1
+
+
+def fail(msg):
+    global checks
+    checks += 1
+    errors.append(msg)
+    print(f"  [FAIL] {msg}")
+
+
+# 1. Discover primary CSVs
+if IS_DOI1:
+    primary_csvs = sorted(glob.glob(os.path.join(HERE, "0*", "**", "*.csv"), recursive=True))
+    gm_dir = os.path.join(HERE, "exports", "gapminder", "csv")
+    sha_base, sha_file = HERE, os.path.join(HERE, "SHA256SUMS.txt")
+    r_loaders = [os.path.join(HERE, "exports", "excel", "load_datasets.R")]
+else:
+    primary_csvs = sorted(glob.glob(os.path.join(HERE, "0*", "tables", "*.csv")))
+    gm_dir = os.path.join(REPO, "exports", "owid_gapminder")
+    sha_base, sha_file = REPO, os.path.join(REPO, "SHA256SUMS.txt")
+    r_loaders = [os.path.join(REPO, "load_datasets.R")]
+
+# 2. Primary CSV hygiene, script purity, and UNGEGN 2012 transliteration
+BAD_NA = {"na", "nan", "null", "none", "n/a", "-", "..", "..."}
+NON_UNGEGN = re.compile(r"\b(Vratza|Strumitza|Gumuldjina|Rousse|Tirnovo|Turnovo|Choumen|Kustendil|Plevna|Kardjali|Kirdjali|Pazardjik)\b")
+BAD_EN_IN_BG = re.compile(r"\b(hours|memo|Ceded to Romania)\b")
+
+for cp in primary_csvs:
+    rel = os.path.relpath(cp, REPO).replace("\\", "/")
+    with open(cp, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        fail(f"Empty CSV: {rel}")
+        continue
+    ok()
+    # Duplicate full rows
+    seen = set()
+    for r in rows:
+        t = tuple(r.items())
+        if t in seen:
+            fail(f"Duplicate row in {rel}")
+            break
+        seen.add(t)
+    else:
+        ok()
+
+    for col in rows[0].keys():
+        vals = [r[col].strip() for r in rows]
+        non_empty = [v for v in vals if v != ""]
+        if not non_empty and col not in ("source_note", "note", "notes"):
+            fail(f"100%-empty column {rel}::{col}")
+        else:
+            ok()
+
+        for v in non_empty:
+            if v.lower() in BAD_NA:
+                fail(f"Literal NA placeholder {v!r} in {rel}::{col}")
+                break
+        else:
+            ok()
+
+        if col.endswith("_en"):
+            if any(re.search(r"[А-Яа-яЁё]", v) for v in non_empty):
+                fail(f"Cyrillic leak in _en column {rel}::{col}")
+            else:
+                ok()
+            if any(NON_UNGEGN.search(v) for v in non_empty):
+                fail(f"Non-UNGEGN transliteration in {rel}::{col}")
+            else:
+                ok()
+
+        if col.endswith("_bg"):
+            if any(BAD_EN_IN_BG.search(v) for v in non_empty):
+                fail(f"English leak in _bg column {rel}::{col}")
+            else:
+                ok()
+
+        # Numeric range checks
+        nums = []
+        all_num = len(non_empty) > 0
+        for v in non_empty:
+            try:
+                nums.append(float(v))
+            except ValueError:
+                all_num = False
+                break
+        if all_num:
+            cl = col.lower()
+            if any(k in cl for k in ("_count", "_total", "pop_", "births", "deaths", "farms_n", "workers_n")) and not any(k in cl for k in ("diff", "balance", "increase", "growth", "change", "surplus", "deficit", "net_")):
+                if min(nums) < 0:
+                    fail(f"Negative count {min(nums)} in {rel}::{col}")
+                else:
+                    ok()
+            if cl.endswith(("_share_pct", "_pct")) and not any(k in cl for k in ("growth", "change", "coverage", "index", "ratio", "diff")):
+                if min(nums) < -0.01 or max(nums) > 100.5:
+                    fail(f"Share % out of [0,100] ({min(nums)}..{max(nums)}) in {rel}::{col}")
+                else:
+                    ok()
+
+# 3. CODEBOOK.md 1:1 coverage of EVERY table and EVERY column
+cb_txt = open(os.path.join(HERE, "CODEBOOK.md"), encoding="utf-8").read()
+for cp in primary_csvs:
+    bn = os.path.basename(cp)
+    if bn not in cb_txt:
+        fail(f"Table missing from CODEBOOK.md: {bn}")
+    else:
+        ok()
+    with open(cp, encoding="utf-8-sig", newline="") as f:
+        hdr = next(csv.reader(f))
+    missing_cols = [c for c in hdr if f"`{c}`" not in cb_txt]
+    if missing_cols:
+        fail(f"{bn} missing {len(missing_cols)} cols in CODEBOOK.md (e.g. {missing_cols[:3]})")
+    else:
+        ok()
+
+# 4. Gapminder / OWID mixability (0 empty cols; 0 dead pairs in regional/intl/cohort files)
+ID_COLS = {"geo", "name", "time", "country", "year", "region", "region_en", "entity", "code", "assembly", "foundation_cohort", "sector_en", "settlement_type"}
+if os.path.isdir(gm_dir):
+    for fn in sorted(os.listdir(gm_dir)):
+        if not fn.endswith(".csv") or fn in ("GAPMINDER_INDICATOR_DESCRIPTIONS.csv", "indicators_metadata.csv"):
+            continue
+        with open(os.path.join(gm_dir, fn), encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        ind_cols = [c for c in rows[0].keys() if c.lower() not in ID_COLS]
+        empty = [c for c in ind_cols if not any(r[c].strip() != "" for r in rows)]
+        if empty:
+            fail(f"Gapminder/OWID empty columns in {fn}: {empty}")
+        else:
+            ok()
+        if "national" not in fn.lower():
+            dead = 0
+            for i in range(len(ind_cols)):
+                for j in range(i + 1, len(ind_cols)):
+                    if not any(r[ind_cols[i]].strip() != "" and r[ind_cols[j]].strip() != "" for r in rows):
+                        dead += 1
+            if dead > 0:
+                fail(f"Gapminder/OWID dead indicator pairs ({dead}) in {fn}")
+            else:
+                ok()
+
+# 5. R loader path integrity
+for rl in r_loaders:
+    if os.path.exists(rl):
+        txt = open(rl, encoding="utf-8").read()
+        for rp in re.findall(r'["\']([^"\']+\.(?:csv|xlsx|sav))["\']', txt):
+            if any(ch in rp for ch in ("*", "{", "http")):
+                continue
+            cands = [
+                os.path.join(REPO, rp),
+                os.path.join(HERE, rp),
+                os.path.join(gm_dir, rp),
+                os.path.join(HERE, "exports", "excel", rp),
+                os.path.join(HERE, "exports", "spss", rp),
+            ]
+            if not any(os.path.exists(c) for c in cands):
+                fail(f"Broken path in {os.path.relpath(rl, REPO)}: {rp}")
+            else:
+                ok()
+
+# 6. Doc hygiene: no local Windows paths, no broken relative MD links, no AI filler jargon, no scan leaks
+BANNED_JARGON = re.compile(r"\b(canonical|каноничн|subnational|субнационал|structural crosstabs|international context|gold-standard|publication-grade)\b", re.I)
+for root, dirs, files in os.walk(REPO):
+    dirs[:] = [d for d in dirs if d not in (".git", "raw_archive", "__pycache__")]
+    for fn in files:
+        fp = os.path.join(root, fn)
+        rel = os.path.relpath(fp, REPO).replace("\\", "/")
+        if fn.lower().endswith((".png", ".jpg", ".jpeg", ".gif", ".tif", ".tiff", ".bmp", ".pdf")):
+            fail(f"Forbidden image/PDF inside repo: {rel}")
+        if not fn.endswith(".md"):
+            continue
+        txt = open(fp, encoding="utf-8", errors="replace").read()
+        if re.search(r"C:\\Users\\|C:/Users/", txt):
+            fail(f"Local Windows path leak in {rel}")
+        else:
+            ok()
+        if BANNED_JARGON.search(txt):
+            fail(f"Banned jargon hit ({BANNED_JARGON.search(txt).group(0)}) in {rel}")
+        else:
+            ok()
+        for m in re.finditer(r"\]\(([^)#\s]+)", txt):
+            target = m.group(1)
+            if target.startswith(("http://", "https://", "mailto:", "file://")):
+                continue
+            resolved = os.path.normpath(os.path.join(root, target))
+            if not os.path.exists(resolved):
+                fail(f"Broken relative MD link in {rel} -> {target}")
+            else:
+                ok()
+
+# 7. SHA256SUMS.txt cryptographic check
+if os.path.exists(sha_file):
+    with open(sha_file, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            expected, rel = line.split("  ", 1)
+            fp = os.path.join(sha_base, rel.replace("/", os.sep))
+            if not os.path.exists(fp):
+                fail(f"SHA256 missing file: {rel}")
+                continue
+            h = hashlib.sha256()
+            with open(fp, "rb") as bf:
+                for chunk in iter(lambda: bf.read(65536), b""):
+                    h.update(chunk)
+            if h.hexdigest() != expected:
+                fail(f"SHA256 mismatch: {rel}")
+            else:
+                ok()
+
+print("=" * 72)
+print(f"HOSTILE INTEGRITY AUDIT COMPLETE: {checks} checks executed | {len(errors)} ERRORS")
+print("=" * 72)
+sys.exit(1 if errors else 0)

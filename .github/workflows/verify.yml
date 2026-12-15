@@ -55,9 +55,12 @@ jobs:
                   assert os.path.exists(os.path.join(dd, r["path"])), f"{dd} missing {r['path']}"
 
           # 3. Validate export counts & clean audit registry (no redistributed third-party scans)
-          assert len(glob.glob("datasets/exports/spss/*.sav")) == 61
+          assert len(glob.glob("datasets/exports/spss/*.sav")) == 82
           assert len(glob.glob("datasets/exports/excel/*.xlsx")) == 4
           assert os.path.exists("datasets/audit/README.md")
           assert len(glob.glob("datasets/audit/*.html")) == 0
-          print("[OK] All 82 CSV schemas, 8 Gapminder DDF packages, 61 SPSS .sav, 4 Excel workbooks & clean audit registry verified!")
+          print("[OK] All 82 CSV schemas, 8 Gapminder DDF packages, 82 SPSS .sav, 4 Excel workbooks & clean audit registry verified!")
           EOF
+
+      - name: Run permanent hostile-reviewer integrity audit
+        run: python datasets/audit_integrity.py

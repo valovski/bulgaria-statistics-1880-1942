@@ -92,7 +92,7 @@ All primary archival PDFs originate from official **National Statistical Institu
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24783494},
   url          = {https://doi.org/10.5281/zenodo.24783494},
-  note         = {Digitized from the General Directorate of Statistics of the Kingdom of Bulgaria (1909--1942). 82 primary CSV tables, 245-variable Master Panel & provenance registry, 61 SPSS .sav files + .sps syntax, 8 Gapminder Excel/CSV + DDF sets (279 indicators), 4 Excel workbooks + R/Python loaders; 0\% raw OCR for numbers; 3,400 deterministic verification checks, 0 errors.},
+  note         = {Digitized from the General Directorate of Statistics of the Kingdom of Bulgaria (1909--1942). 82 primary CSV tables, 245-variable Master Panel & provenance registry, 82 SPSS .sav files + .sps syntax, 8 Gapminder Excel/CSV + DDF sets (279 indicators), 4 Excel workbooks + R/Python loaders; 0\% raw OCR for numbers; 3,400 deterministic verification checks, 0 errors.},
   license      = {CC-BY-4.0}
 }
 ```
