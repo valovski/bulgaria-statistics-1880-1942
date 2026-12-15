@@ -9,7 +9,7 @@ on:
 
 jobs:
   verify:
-    name: Deterministic Verification (3,401 checks)
+    name: Deterministic Verification (3,400 checks)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run zero-dependency verify_all.py (3,401 checks)
+      - name: Run zero-dependency verify_all.py (3,400 checks)
         run: python datasets/verify_all.py
 
       - name: Validate Frictionless datapackage.json, Gapminder DDF schemas & export inventory
@@ -28,7 +28,7 @@ jobs:
           python - << 'EOF'
           import csv, glob, json, os
 
-          # 1. Validate Frictionless datapackage.json (all 82 canonical CSVs)
+          # 1. Validate Frictionless datapackage.json (all 82 primary CSVs)
           with open("datasets/datapackage.json", encoding="utf-8") as f:
               dp = json.load(f)
           assert dp["total_resources"] == 82, f"Expected 82 resources, got {dp['total_resources']}"
@@ -44,9 +44,9 @@ jobs:
               expected_cols = [fld["name"] for fld in res["schema"]["fields"]]
               assert header == expected_cols, f"{path}: header mismatch"
 
-          # 2. Validate 6 native Gapminder DDF packages
+          # 2. Validate 8 native Gapminder DDF packages
           ddf_dirs = sorted(glob.glob("datasets/exports/gapminder/ddf_with_descriptions/ddf_*"))
-          assert len(ddf_dirs) == 6, f"Expected 6 DDF folders, got {len(ddf_dirs)}"
+          assert len(ddf_dirs) == 8, f"Expected 8 DDF folders, got {len(ddf_dirs)}"
           for dd in ddf_dirs:
               with open(os.path.join(dd, "datapackage.json"), encoding="utf-8") as df:
                   ddp = json.load(df)
@@ -59,5 +59,5 @@ jobs:
           assert len(glob.glob("datasets/exports/excel/*.xlsx")) == 4
           assert os.path.exists("datasets/audit/README.md")
           assert len(glob.glob("datasets/audit/*.html")) == 0
-          print("[OK] All 82 CSV schemas, 6 Gapminder DDF packages, 61 SPSS .sav, 4 Excel workbooks & clean audit registry verified!")
+          print("[OK] All 82 CSV schemas, 8 Gapminder DDF packages, 61 SPSS .sav, 4 Excel workbooks & clean audit registry verified!")
           EOF

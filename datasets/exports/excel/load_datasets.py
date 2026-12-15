@@ -7,35 +7,35 @@ import pandas as pd
 
 DATASETS = Path("datasets")
 
-# 1. Master National Panel (62 years x 246 variables)
+# 1. Master National Panel (62 years x 245 variables)
 master = pd.read_csv(
     DATASETS / "01_national_time_series" / "bulgaria_master_panel_1881_1942.csv",
     encoding="utf-8-sig",
 )
 
-# 2. Subnational Regional Layer + IPUMS Crosswalk
+# 2. Regional Layer + IPUMS Crosswalk
 crosswalk = pd.read_csv(
-    DATASETS / "03_subnational_regions" / "region_crosswalk_okruzi_to_oblasti.csv",
+    DATASETS / "03_regions" / "region_crosswalk_okruzi_to_oblasti.csv",
     encoding="utf-8-sig",
 )
 okruzi_vital = pd.read_csv(
-    DATASETS / "03_subnational_regions" / "okruzi_02_vital_stats_1909_1928.csv",
+    DATASETS / "03_regions" / "okruzi_02_vital_stats_1909_1928.csv",
     encoding="utf-8-sig",
 )
 oblasti_vital = pd.read_csv(
-    DATASETS / "03_subnational_regions" / "oblasti_01_vital_stats_harmonized_1909_1941.csv",
+    DATASETS / "03_regions" / "oblasti_01_vital_stats_harmonized_1909_1941.csv",
     encoding="utf-8-sig",
 )
 
-# 3. International Context (41 countries, secondary League of Nations data)
+# 3. International (41 countries, secondary League of Nations data)
 intl_41 = pd.read_csv(
-    DATASETS / "04_international_context" / "intl_01_vital_stats_41_countries_1935_1939.csv",
+    DATASETS / "04_international" / "intl_01_vital_stats_41_countries_1935_1939.csv",
     encoding="utf-8-sig",
 )
 
 # 4. Example Crosstab (1934 Households by Class) - weight by `count`
 hh_1934 = pd.read_csv(
-    DATASETS / "02_structural_crosstabs_surveys" / "households_01_size_by_class_1934.csv",
+    DATASETS / "02_censuses_and_surveys" / "households_01_size_by_class_1934.csv",
     encoding="utf-8-sig",
 )
 ct = hh_1934.pivot_table(index="class_position", columns="hh_size", values="count", aggfunc="sum", fill_value=0)

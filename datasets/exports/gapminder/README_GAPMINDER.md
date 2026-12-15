@@ -1,16 +1,25 @@
-# Gapminder Tools Offline — User Guide (`v8.0.0`, 6 Datasets · 285 Indicators)
+# Gapminder Tools Offline — User Guide (`v8.0.0`, 8 Datasets · 279 Indicators)
+
+> **Temporal Honesty Policy:** Static cross-sectional values are **never** back-filled or cloned onto earlier years. Longitudinal packages contain strictly time-varying observations for each exact year/period, while multi-indicator regional cross-sections are provided as explicit single-year bubble matrices with the exact measurement year embedded in every indicator name.
 
 Every dataset in this folder is provided in **two ready-to-load formats**:
 
-## Option A (Recommended — Full Indicator Descriptions & World Region Colors): Native DDF Folders (`ddf_with_descriptions/`)
-Select **Charts → New chart → Your own data → DDF folder** and choose one of these **6 official Gapminder DDF packages** (verified with `ddfSchema`, full `ddf--concepts.csv` descriptions, and NSI source references):
+## Option A (Recommended — Native DDF Folders with Full Descriptions): `ddf_with_descriptions/`
+Select **Charts → New chart → Your own data → DDF folder** and choose one of these **8 official Gapminder DDF packages**:
 
-1. `ddf_bulgaria_national/` — **Bulgaria National (`1881–1942`, 219 indicators):** demography, real Swiss-franc trade per capita, war-to-education budget ratio, doctors/10k, railways/1000km², telephones/10k, cooperatives %, education (`1912`, `1921–1942`), crime, and culture.
-2. `ddf_international_41_countries/` — **41 Countries Modernization & Demography (`1926–1939`, 16 indicators + `World Region` color):** compare **`% Labor Force in Agriculture / Industry`**, **`Radios per 1,000`**, or **`Motor Vehicles per 1,000`** against **`Life Expectancy`**, **`Infant Mortality`**, or **`Birth Rate`**, sized by **`Population`** and colored by **`World Region`**.
-3. `ddf_international_life_expectancy/` — **29 Countries Life Expectancy (`1870–1937`, 3 indicators).**
-4. `ddf_subnational_16_okruzi/` — **16 Bulgarian Okruzi (`1909–1930`, 16 multidimensional indicators):** Population, Density, Growth %, Birth/Death Rates, **Orthodox Urban %**, **Agrarian Labor %**, **Avg Farm Size**, **Encouraged Factories per 100k**, **Local Fiscal Revenue per Capita**, **Chitalishta Members per 1,000**, **Divorces per 1,000 Marriages**, and **Crimes per 100k**.
-5. `ddf_subnational_oblasti/` — **7/8 Bulgarian Oblasti (`1909–1941`, 19 multidimensional indicators):** includes **Final 1934 & 1926 Census Population**, Density, Growth %, **Turnover Tax per Capita** (Sofia `180.7` vs. Vratsa `11.1` leva in 1940), **Doctors/10k**, **Pharmacies/100k**, **Liberal Professionals/10k**, **Chitalishta/100k**, **Cinemas/100k**, **Voter Turnout %**, **Divorces/1000mar**, **Crimes/100k**, and harmonized vital rates.
-6. `ddf_subnational_oblasti_annual_1937_1941/` — **5-Year Consecutive Annual Oblasti Panel (`1937–1941`, 12 indicators):** tracks annual commercial turnover tax (total & per capita), artisan & liberal-profession taxpayers, active chitalishta (`1939–41`), and cinemas (`1941`) year by year.
+### National & International Longitudinal Packages
+1. `ddf_bulgaria_national/` — **Bulgaria National (`1881–1942`, 219 indicators):** demography, real Swiss-franc trade per capita, FX/money supply, wholesale prices, coal/electricity, welfare/pensions, compulsory labor service, health, infrastructure, education, crime, and culture.
+2. `ddf_international_41_countries/` — **41 Countries Modernization & Demography (`1926–1939`, 16 indicators + `World Region` color):** all 16 indicators genuinely overlap on `1935–1939`.
+3. `ddf_international_life_expectancy/` — **29 Countries Life Expectancy (`1870–1937`, 3 indicators):** dedicated comparative longevity trajectories (male, female, combined).
+
+### Regional Longitudinal Packages (Strictly Time-Varying — Zero Back-Filling)
+4. `ddf_regions_16_okruzi_vital/` — **16 Okruzi Vital Rates (`1909–1928`, 4 indicators across 3 eras):** birth, death, natural increase rates & marriages.
+5. `ddf_regions_oblasti_vital/` — **7/8 Oblasti Vital Rates (`1909–1941`, 4 indicators across 3 eras):** GSB-harmonized vital rates.
+6. `ddf_regions_oblasti_taxes_annual/` — **8 Oblasti Annual Taxes Panel (`1937–1941`, 7 indicators):** consecutive annual turnover & patente tax series.
+
+### Regional Cross-Sectional Bubble Matrices (Explicit Single-Year Snapshots — 100% Mixable)
+7. `ddf_regions_16_okruzi_profile/` — **16 Okruzi Interwar Profile (`1926–1930`, 13 indicators, `year = 1926`):** 100% mixable scatter/bubble matrix (population, density, growth, Orthodox urban %, vital rates, farms, agrarian labor, encouraged factories, departmental budgets, chitalishta, divorces, crime).
+8. `ddf_regions_oblasti_profile/` — **8 Oblasti Late-Interwar Profile (`1934–1941`, 13 indicators, `year = 1940`):** 100% mixable scatter/bubble matrix (population, density, growth, turnover tax/cap, doctors/10k, dentists/10k, pharmacies/100k, liberal professions, 1939/40 turnout, divorces, crime, chitalishta, cinemas).
 
 ## Option B (Single-File Load — Clean Excel `.xlsx` & `csv/` Mirrors)
-All **6 flat `.xlsx` files** in this folder (and plain UTF-8 LF no-BOM `.csv` mirrors in `csv/`) follow Gapminder's **"Time goes down"** layout (`Col 1 = Entity`, `Col 2 = YYYY`, `Col 3+ = 100% numeric`). Full indicator catalog in [`GAPMINDER_INDICATOR_DESCRIPTIONS.xlsx`](./GAPMINDER_INDICATOR_DESCRIPTIONS.xlsx) (285 indicators).
+All **8 flat `.xlsx` files** (and plain UTF-8 LF no-BOM `.csv` mirrors in `csv/`) follow Gapminder's **"Time goes down"** layout. Full catalog in [`GAPMINDER_INDICATOR_DESCRIPTIONS.xlsx`](./GAPMINDER_INDICATOR_DESCRIPTIONS.xlsx) (`279` indicators).

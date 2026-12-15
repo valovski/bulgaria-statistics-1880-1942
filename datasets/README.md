@@ -1,8 +1,8 @@
 # Historical Statistical Datasets of the Kingdom of Bulgaria (1880–1942)
 
-**Version:** `8.0.0` (Unified National, Structural, Subnational & International Data Package)  
+**Version:** `8.0.0` (Unified National, Structural, Regional & International Data Package)  
 **Standards:** DDI-Codebook 2.5 · Frictionless Data Package 1.0 · FAIR Principles · Datasheets for Datasets (Gebru et al., 2021) · IPUMS Geographic Harmonization / Eurostat NUTS · CESSDA-ELSST · Gapminder DDF · ISO 8601 · ISO 3166-1 alpha-3 · SHA-256  
-**Verification:** `3,401 / 3,401` deterministic Python arithmetic, structural & provenance checks passed (`0` errors; `13` documented original primary-source print quirks preserved faithfully).
+**Verification:** `3,400 / 3,400` deterministic Python arithmetic, structural & provenance checks passed (`0` errors; `13` documented original primary-source print quirks preserved faithfully).
 
 > **Documentation Status Note:** Per-table prose in `CODEBOOK.md` and `METHODOLOGY_EN.md` was initially drafted with AI assistance (December 2026) and is undergoing final manual verification alongside a seeded (`seed = 2026`, `n = 300`) blind visual audit ahead of the frozen `v8.0.0` Zenodo release.
 
@@ -10,38 +10,38 @@
 
 ## 1. Unified 4-Layer Architecture (By Unit of Analysis & Data Tier)
 
-This collection follows international social-science data archiving standards (ICPSR / CESSDA / Clio Infra / Harvard Dataverse) by organizing all **82 canonical CSV tables** strictly by **Unit of Analysis** and **Data Tier**:
+This collection follows international social-science data archiving standards (ICPSR / CESSDA / Clio Infra / Harvard Dataverse) by organizing all **82 primary CSV tables** strictly by **Unit of Analysis** and **Data Tier**:
 
 ```text
 datasets/
 ├── README.md                          ← Overview, Datasheet for Datasets, Citation (APA 7th & BibTeX)
 ├── METHODOLOGY_EN.md                  ← English Methodology, Epistemology, QA & Cross-DOI Guide
 ├── PROVENANCE_AND_EXCLUSIONS.md       ← Explicit 23-volume & 17-domain selection/exclusion registry + 82-table provenance
-├── master_panel_provenance.csv        ← Machine-readable 246-variable lineage, formulas & exact missing-year map
+├── master_panel_provenance.csv        ← Machine-readable 245-variable lineage, formulas & exact missing-year map
 ├── DATA_COVERAGE_MATRIX.md            ← Complete 82-table map: indicators × years × gaps × verification status
-├── CODEBOOK.md                        ← Unified DDI-Codebook 2.5 reference (all 246 Master vars + 82 CSV schemas + quirks)
+├── CODEBOOK.md                        ← Unified DDI-Codebook 2.5 reference (all 245 Master vars + 82 CSV schemas + quirks)
 ├── CITATION.cff                       ← Machine-readable citation metadata (GitHub / Zenodo)
-├── datapackage.json                   ← Frictionless Data Package v8.0.0 (all 82 canonical CSV schemas & hashes)
+├── datapackage.json                   ← Frictionless Data Package v8.0.0 (all 82 primary CSV schemas & hashes)
 ├── SHA256SUMS.txt                     ← Cryptographic SHA-256 integrity manifest for every file
 ├── verify_all.py                      ← Zero-dependency Python 3 verifier (run: python datasets/verify_all.py)
 │
 ├── 01_national_time_series/           ← Unit: Bulgaria × Year (primary_national; 36 CSVs)
-│   ├── bulgaria_master_panel_1881_1942.csv   (62 years × 246 variables — macro, FX, WPI, coal/elec, welfare, education, CHF trade/pc)
+│   ├── bulgaria_master_panel_1881_1942.csv   (62 years × 245 variables — macro, FX, WPI, coal/elec, welfare, education, CHF trade/pc)
 │   └── tables/                        (35 domain-named source tables)
 │
-├── 02_structural_crosstabs_surveys/   ← Unit: Census / Social Subgroup Cell (29 CSVs; use SPSS WEIGHT BY where applicable)
+├── 02_censuses_and_surveys/   ← Unit: Census / Social Subgroup Cell (29 CSVs; use SPSS WEIGHT BY where applicable)
 │   └── (1880–1934 censuses; 1934 Land Gini=0.4587; 1934 debt relief; 1937 civil servants N=138,126; 156 pre-1934 unions; budgets; elites; crime; suicides)
 │
-├── 03_subnational_regions/            ← Unit: Okrug (pre-1934) / Oblast (1934–1942) / City × Period/Year (11 CSVs)
+├── 03_regions/            ← Unit: Okrug (pre-1934) / Oblast (1934–1942) / City × Period/Year (11 CSVs)
 │   ├── region_crosswalk_okruzi_to_oblasti.csv (IPUMS-style bridge mapping all 16 Okruzi -> 7/8 Oblasti + 3 WWII Oblasti)
 │   └── (102 Bulgarian cities 1887–1934; 16 Okruzi socioeconomic profile; 7/8 Oblasti final 1934 pop + 5-yr annual tax panel 1937–41 + per-capita profiles)
 │
-├── 04_international_context/          ← Unit: Country × Year/Period (secondary_compiled — League of Nations; 6 CSVs)
+├── 04_international/          ← Unit: Country × Year/Period (secondary_compiled — League of Nations; 6 CSVs)
 │   └── (41 countries vital stats; 29 life expectancy; 31 economic sectors; 45 radios/vehicles; 43 foreign trade; 39 public debt)
 │
 ├── exports/                           ← Software-ready packages with dedicated usage guides
 │   ├── spss/                          (61 native .sav files with DDI labels & scale/nominal measures + .sps syntax + README_SPSS.md)
-│   ├── gapminder/                     (6 clean .xlsx + csv/ + 6 official DDF folders [285 indicators] + README_GAPMINDER.md)
+│   ├── gapminder/                     (6 clean .xlsx + csv/ + 8 official DDF folders [279 indicators] + README_GAPMINDER.md)
 │   └── excel/                         (4 multi-sheet .xlsx workbooks covering all 82 CSVs + load_datasets.R + load_datasets.py)
 │
 └── audit/                             ← Pure-text verification protocol & blind-audit registry (zero redistributed NSI scan images)
@@ -66,7 +66,7 @@ All primary archival PDFs originate from official **National Statistical Institu
 
 ## 3. Datasheet for Datasets (Gebru et al., 2021 Summary)
 
-- **Zero Raw OCR for Numbers:** Embedded Cyrillic OCR fails on pre-1945 Bulgarian orthography (`ѣ`, `ѫ`, `ъ`) and numerical grids. **Zero numerical values were extracted via OCR.** All 82 CSVs were visually transcribed from 240–400 DPI renders using an AI-assisted multimodal vision workflow (December 2026), checked via deterministic Python arithmetic and provenance assertions (`verify_all.py` — `3,401` checks, `0` errors), and resolved with 350–400 DPI crops on every mismatch (`13` confirmed original print quirks preserved verbatim). Earlier `v7` manual verification (`55/55` blocks) is documented in `../МЕТОДОЛОГИЯ.md`, and a seeded (`seed = 2026`, `n = 300`) blind visual audit across all 82 CSVs is scheduled before freezing `v8.0.0` (no third-party NSI scan images are redistributed in `audit/`).
+- **Zero Raw OCR for Numbers:** Embedded Cyrillic OCR fails on pre-1945 Bulgarian orthography (`ѣ`, `ѫ`, `ъ`) and numerical grids. **Zero numerical values were extracted via OCR.** All 82 CSVs were visually transcribed from 240–400 DPI renders using an AI-assisted multimodal vision workflow (December 2026), checked via deterministic Python arithmetic and provenance assertions (`verify_all.py` — `3,400` checks, `0` errors), and resolved with 350–400 DPI crops on every mismatch (`13` confirmed original print quirks preserved verbatim). Earlier `v7` manual verification (`55/55` blocks) is documented in `../МЕТОДОЛОГИЯ.md`, and a seeded (`seed = 2026`, `n = 300`) blind visual audit across all 82 CSVs is scheduled before freezing `v8.0.0` (no third-party NSI scan images are redistributed in `audit/`).
 - **Epistemological & Methodological Safeguards:**
   1. **State Categories as Social Constructions (Desrosières / Hacking):** "Orthodox divorces," "convicted by nationality," "non-Bulgarian / ethnic-minority (`инородни`) chitalishta," and "probable suicide causes" reflect administrative/police taxonomies of the Kingdom of Bulgaria.
   2. **Political Regimes & Censorship:** Zero strikes after 1936 reflect the post-1934 authoritarian ban on strikes; removal of national ethnicity/religion tables after 1938 reflects pre-WWII state policy; `civil_society_01_unions_associations_1932_1933.csv` captures the final official snapshot before independent associations were dissolved after May 19, 1934.
@@ -92,7 +92,7 @@ All primary archival PDFs originate from official **National Statistical Institu
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24783494},
   url          = {https://doi.org/10.5281/zenodo.24783494},
-  note         = {Digitized from the General Directorate of Statistics of the Kingdom of Bulgaria (1909--1942). 82 canonical CSV tables, 246-variable Master Panel & provenance registry, 61 SPSS .sav files + .sps syntax, 6 Gapminder Excel/CSV + DDF sets (285 indicators), 4 Excel workbooks + R/Python loaders; 0\% raw OCR for numbers; 3,401 deterministic verification checks, 0 errors.},
+  note         = {Digitized from the General Directorate of Statistics of the Kingdom of Bulgaria (1909--1942). 82 primary CSV tables, 245-variable Master Panel & provenance registry, 61 SPSS .sav files + .sps syntax, 8 Gapminder Excel/CSV + DDF sets (279 indicators), 4 Excel workbooks + R/Python loaders; 0\% raw OCR for numbers; 3,400 deterministic verification checks, 0 errors.},
   license      = {CC-BY-4.0}
 }
 ```

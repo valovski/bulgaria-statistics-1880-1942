@@ -2,7 +2,7 @@
 
 > **Selection Criteria & AI-Assisted Triage Disclosure:** Table selection followed a curated thematic triage of the complete 23-volume catalog (`../catalog.csv`, `../archive_toc_inventory.csv`, and section-level reviews across `1909–1942`) prioritizing high-utility variables for quantitative sociology, historical demography, and economic history. An LLM assisted in screening tables of contents to identify high-value gaps, with final inclusion/exclusion decisions reviewed by the curator. This registry documents all inclusions and exclusions explicitly so researchers can locate any omitted administrative tables directly in the NSI Digital Library.
 
-This registry documents explicitly **(1) which volumes and pages of the 23-volume archival corpus were extracted**, **(2) which sections and volumes were deliberately excluded and why**, **(3) which gaps originate in the primary NSI PDFs themselves**, and **(4) the exact source or derivation formula of all 82 canonical CSV tables and all 246 Master Panel variables** (paired with the machine-readable table [`master_panel_provenance.csv`](master_panel_provenance.csv)).
+This registry documents explicitly **(1) which volumes and pages of the 23-volume archival corpus were extracted**, **(2) which sections and volumes were deliberately excluded and why**, **(3) which gaps originate in the primary NSI PDFs themselves**, and **(4) the exact source or derivation formula of all 82 primary CSV tables and all 245 Master Panel variables** (paired with the machine-readable table [`master_panel_provenance.csv`](master_panel_provenance.csv)).
 
 ---
 
@@ -51,7 +51,7 @@ The archival finding aid `../archive_toc_inventory.csv` indexes all **11,461** t
 | **Transport & Comms** | 988 | National railways (`1888–1940`), postal stations & letters, telegrams, telephone subscribers (`1929–1941`), and radio broadcasting revenues/subscribers (`1936–1941`). | Station-by-station railway passenger/freight traffic, Danube & Black Sea port shipping manifests by flag/tonnage, road construction by kilometer, and individual post-office logs. |
 | **Education** | 975 | National schools, teachers & students (`1911/12` & `1920/21–1941/42`) and Sofia University enrolled & graduated students by faculty & sex (`1931/32–1941/42`). | Detailed breakdowns by individual vocational/foreign/minority school types, municipal school budgets, exam pass rates by subject, and okoliya-level school counts. |
 | **Culture & Media** | 676 | Periodicals & press (`1938–1941`), book publishing by subject & language (`1939–1941`), theaters (`1937/38–1941/42`), radio subscribers by social class & city (`1941`), regional chitalishta & cinemas (`1939–1941`), and 16-Okruzi chitalishta (`1928–1929`). | Individual library book-loan breakdowns, museum visitor logs, and municipal theater inventories. |
-| **Geography & Climate** | 434 | Official state territorial areas (`1881–1942`) and subnational Okruzi/Oblasti surface areas (`km²`). | All meteorological, hydrological, and geophysical series (monthly temperature, precipitation, barometric pressure, wind, river levels, earthquakes) — excluded as physical-science data outside socioeconomic scope. |
+| **Geography & Climate** | 434 | Official state territorial areas (`1881–1942`) and regional Okruzi/Oblasti surface areas (`km²`). | All meteorological, hydrological, and geophysical series (monthly temperature, precipitation, barometric pressure, wind, river levels, earthquakes) — excluded as physical-science data outside socioeconomic scope. |
 | **Justice & Crime** | 423 | National crimes by category & judicial lag (`1921–1941`), 1941 prisons (`24` institutions), 1941 convicted persons by occupation, nationality & recidivism, 16-Okruzi crimes (`1911/1927/1928`), and 8-Oblasti crimes (`1941`). | Civil litigation caseloads, notary deeds, individual Penal Code article counts, appellate/cassation procedural backlogs, and okoliya-level court rosters. |
 | **Prices & Consumption** | 319 | Cost-of-living indices across 6 groups & 3 base periods (`1929–1941`), per-capita consumption of 9 staple commodities (`1911–1940`), and 1927–1928 household budgets (`173` civil-servant vs. `93` worker households). | Retail market prices of individual foodstuffs by town and month, wholesale commodity price quotations by exchange. |
 | **Other / Miscellaneous** | 303 | Relevant items reclassified and extracted under their substantive domains above. | Administrative errata, preface notes, table-of-contents fragments, and miscellaneous regulatory appendices. |
@@ -74,17 +74,17 @@ The following omissions are **not** transcription oversights; they reflect physi
 4. **No OCR layer in `1912_Г04` (`SG_1912_1915.pdf`):** Marked `Unindexed (No OCR)` in `archive_toc_inventory.csv`, and its complete bilingual Table of Contents (PDF pp. 7–13) was subsequently visually audited from rendered PNGs to verify zero unique unextracted tables (numerical transcription across the entire repository uses 0% OCR).
 5. **Wartime statistical interruptions (`1913–1918` / `1913–1922`):** Balkan Wars and WWI disrupt vital statistics (`1913–1918`), infant mortality (`1913–1922`), suicides (`1913–1918`), consumption (`1912–1919`), and historical education (`1913–1920`). Left strictly empty (`NA`), never interpolated or zero-filled.
 6. **Encouraged factories in New Territories (`1931_Г23`, p. 238):** `Mastanli`, `Pashmakli`, and `Petrich` Okruzi are printed bracketed as a single combined total (`12` factories, `121` workers). Individual rows are left `NA` and the combined total is recorded in `source_note`.
-7. **Intentional denominator-hygiene masking (`1941` & pre-1941 Ruse Oblast):** Derived per-capita infrastructure/education ratios in `bulgaria_master_panel_1881_1942.csv` (`infra_tel_per_10k_pop`, `infra_letters_pc`, `infra_radio_per_10k_pop`, `edu_students_per_1000_pop`) are masked to `NA` in `1941` where counts include WWII newly administered territories (`flag_includes_wwii_territories=1`) while population covers `110,842 km²` (`flag=0`). Likewise, `OBL_RUSE` is masked to `NA` for 1934-based per-capita rates in `oblasti_03`.
+7. **Intentional denominator-hygiene masking (`1941` & pre-1941 Ruse Oblast):** Derived per-capita infrastructure/education ratios in `bulgaria_master_panel_1881_1942.csv` (`infra_tel_per_10k_pop`, `infra_letters_pc`, `edu_students_per_1000_pop`) are masked to `NA` in `1941` where counts include WWII newly administered territories (`flag_includes_wwii_territories=1`) while population covers `110,842 km²` (`flag=0`). Likewise, `OBL_RUSE` is masked to `NA` for 1934-based per-capita rates in `oblasti_03`.
 
 ---
 
-## 4. Exact Source Provenance of All 82 Canonical CSV Tables
+## 4. Exact Source Provenance of All 82 Primary CSV Tables
 
-Auto-verified directly from the row-level `source_ref` column in every canonical CSV:
+Auto-verified directly from the row-level `source_ref` column in every primary CSV:
 
-| # | Canonical CSV Path | Rows × Cols | Exact Source Reference (`source_ref`: Volume, Printed p., PDF p.) |
+| # | Primary CSV Path | Rows × Cols | Exact Source Reference (`source_ref`: Volume, Printed p., PDF p.) |
 | :-: | :--- | :---: | :--- |
-| 1 | `01_national_time_series/bulgaria_master_panel_1881_1942.csv` | 62 × 246 | Merged from 33 Layer-01/02/03 source tables (exact 246-column map in `master_panel_provenance.csv`) |
+| 1 | `01_national_time_series/bulgaria_master_panel_1881_1942.csv` | 62 × 245 | Merged from 33 Layer-01/02/03 source tables (exact 245-column map in `master_panel_provenance.csv`) |
 | 2 | `01_national_time_series/tables/culture_01_periodicals_press_1938_1941.csv` | 164 × 10 | `1942_G34_p766-767` |
 | 3 | `01_national_time_series/tables/culture_02_books_1939_1941.csv` | 48 × 30 | `1942_G34_p768` |
 | 4 | `01_national_time_series/tables/culture_03_theaters_1937_1942.csv` | 33 × 25 | `1942_G34_p769` |
@@ -114,67 +114,67 @@ Auto-verified directly from the row-level `source_ref` column in every canonical
 | 28 | `01_national_time_series/tables/labor_01_strikes_1922_1936.csv` | 15 × 28 | `1931_G23_p252-253`; `1931_G23_p252_fn18`; `1935_G27_p180-181`; `1942_G34_p436-437` |
 | 29 | `01_national_time_series/tables/labor_02_work_accidents_1937_1941.csv` | 9 × 15 | `1942_G34_p441` |
 | 30 | `01_national_time_series/tables/politics_01_elections_1903_1940.csv` | 15 × 22 | `SG_1942_p776_pdf798` |
-| 31 | `02_structural_crosstabs_surveys/census_01_literacy_1910_1934.csv` | 60 × 7 | `1942_G34_p35` |
-| 32 | `02_structural_crosstabs_surveys/census_01b_literacy_by_nationality_1910_1926.csv` | 33 × 24 | `1936_G28_p30` |
-| 33 | `02_structural_crosstabs_surveys/census_02_ethnicity_religion_1887_1926.csv` | 100 × 12 | `1931_G23_p32`; `1931_G23_p34` |
-| 34 | `02_structural_crosstabs_surveys/census_03_age_urbanization_1880_1934.csv` | 90 × 15 | `1942_G34_p20`; `1942_G34_p42` |
-| 35 | `02_structural_crosstabs_surveys/culture_01_radio_subscribers_class_1941.csv` | 108 × 9 | `1942_G34_p504` |
-| 36 | `02_structural_crosstabs_surveys/demography_01_suicides_cause_residence_1941.csv` | 156 × 7 | `SG_1942_p819_pdf841` |
-| 37 | `02_structural_crosstabs_surveys/demography_02_suicides_cause_marital_1941.csv` | 208 × 7 | `SG_1942_p821_pdf843` |
-| 38 | `02_structural_crosstabs_surveys/economy_01_land_inequality_farms_1934.csv` | 32 × 12 | `1942_G34_p190` |
-| 39 | `02_structural_crosstabs_surveys/households_01_size_by_class_1934.csv` | 451 × 8 | `SG_1942_p33_pdf55` |
-| 40 | `02_structural_crosstabs_surveys/households_02_children_by_class_1934.csv` | 287 × 7 | `SG_1942_p33_pdf55` |
-| 41 | `02_structural_crosstabs_surveys/households_03_budgets_by_class_1927_1928.csv` | 1056 × 17 | `1931_G23_p346-347`; `1931_G23_p348-349` |
-| 42 | `02_structural_crosstabs_surveys/housing_01_buildings_1910_1934.csv` | 72 × 8 | `1942_G34_p456` |
-| 43 | `02_structural_crosstabs_surveys/justice_01_convicted_occupation_1941.csv` | 180 × 7 | `SG_1942_p804-805_pdf826-827` |
-| 44 | `02_structural_crosstabs_surveys/justice_02_convicted_nationality_1941.csv` | 96 × 7 | `SG_1942_p805_pdf827` |
-| 45 | `02_structural_crosstabs_surveys/justice_03_convicted_recidivism_1941.csv` | 12 × 9 | `SG_1942_p805_pdf827` |
-| 46 | `02_structural_crosstabs_surveys/labor_01_artisans_census_1936.csv` | 26 × 8 | `1942_G34_p72-73` |
-| 47 | `02_structural_crosstabs_surveys/labor_02_private_employees_1936.csv` | 140 × 10 | `1942_G34_p90-91` |
-| 48 | `02_structural_crosstabs_surveys/politics_01_parliament_elite_1939_1940.csv` | 364 × 7 | `SG_1942_p779_pdf801` |
-| 49 | `02_structural_crosstabs_surveys/politics_02_parliament_elites_1899_1931.csv` | 882 × 8 | `SG_1931_p452_pdf479`; `SG_1931_p453_pdf480`; `SG_1931_p454_pdf481` |
-| 50 | `02_structural_crosstabs_surveys/politics_03_parliament_elites_harmonized_1899_1940.csv` | 16 × 12 | `SG_1931_p453-454`; `SG_1942_p779` |
-| 51 | `03_subnational_regions/culture_01_chitalishta_by_region_1939_1941.csv` | 28 × 31 | `1942_G34_p761` |
-| 52 | `03_subnational_regions/culture_02_cinemas_by_region_1939_1941.csv` | 21 × 23 | `1942_G34_p770` |
-| 53 | `03_subnational_regions/oblasti_01_vital_stats_harmonized_1909_1941.csv` | 22 × 19 | `1942_G34_p97_114_125` |
-| 54 | `03_subnational_regions/oblasti_02_health_elections_crime_1939_1941.csv` | 8 × 21 | `1942_G34_p24_150_777_799` |
-| 55 | `03_subnational_regions/oblasti_03_population_taxes_divorces_1926_1941.csv` | 8 × 47 | `1936_G28_p18-19 + 1942_G34_p106_142_150_667_668_761_770_777_799` |
-| 56 | `03_subnational_regions/oblasti_04_taxes_panel_1937_1941.csv` | 41 × 19 | `1942_G34_p667_668` |
-| 57 | `03_subnational_regions/okruzi_01_population_density_1920_1926.csv` | 16 × 13 | `1931_G23_p22-23` |
-| 58 | `03_subnational_regions/okruzi_02_vital_stats_1909_1928.csv` | 43 × 20 | `1931_G23_p60_73_91` |
-| 59 | `03_subnational_regions/okruzi_03_socioeconomic_profile_1926_1930.csv` | 16 × 45 | `1931_G23_p22-23_70_73_91_125_238_440-441_497_499_576-577` |
-| 60 | `03_subnational_regions/region_crosswalk_okruzi_to_oblasti.csv` | 19 × 11 | `1931_G23_p22-23 + 1942_G34_p22-23` |
-| 61 | `04_international_context/intl_01_vital_stats_41_countries_1935_1939.csv` | 123 × 23 | `1941_G33_p830-833` |
-| 62 | `04_international_context/intl_02_life_expectancy_29_countries_1870_1937.csv` | 66 × 12 | `1941_G33_p835` |
-| 63 | `04_international_context/intl_03_active_pop_sectors_1910_1934.csv` | 57 × 19 | `1941_G33_p829` |
-| 64 | `04_international_context/intl_04_radios_motor_vehicles_1936_1938.csv` | 45 × 21 | `1941_G33_p850_853` |
+| 31 | `02_censuses_and_surveys/census_01_literacy_1910_1934.csv` | 60 × 7 | `1942_G34_p35` |
+| 32 | `02_censuses_and_surveys/census_01b_literacy_by_nationality_1910_1926.csv` | 33 × 24 | `1936_G28_p30` |
+| 33 | `02_censuses_and_surveys/census_02_ethnicity_religion_1887_1926.csv` | 100 × 12 | `1931_G23_p32`; `1931_G23_p34` |
+| 34 | `02_censuses_and_surveys/census_03_age_urbanization_1880_1934.csv` | 90 × 15 | `1942_G34_p20`; `1942_G34_p42` |
+| 35 | `02_censuses_and_surveys/culture_01_radio_subscribers_class_1941.csv` | 108 × 9 | `1942_G34_p504` |
+| 36 | `02_censuses_and_surveys/demography_01_suicides_cause_residence_1941.csv` | 156 × 7 | `SG_1942_p819_pdf841` |
+| 37 | `02_censuses_and_surveys/demography_02_suicides_cause_marital_1941.csv` | 208 × 7 | `SG_1942_p821_pdf843` |
+| 38 | `02_censuses_and_surveys/economy_01_land_inequality_farms_1934.csv` | 32 × 12 | `1942_G34_p190` |
+| 39 | `02_censuses_and_surveys/households_01_size_by_class_1934.csv` | 451 × 8 | `SG_1942_p33_pdf55` |
+| 40 | `02_censuses_and_surveys/households_02_children_by_class_1934.csv` | 287 × 7 | `SG_1942_p33_pdf55` |
+| 41 | `02_censuses_and_surveys/households_03_budgets_by_class_1927_1928.csv` | 1056 × 17 | `1931_G23_p346-347`; `1931_G23_p348-349` |
+| 42 | `02_censuses_and_surveys/housing_01_buildings_1910_1934.csv` | 72 × 8 | `1942_G34_p456` |
+| 43 | `02_censuses_and_surveys/justice_01_convicted_occupation_1941.csv` | 180 × 7 | `SG_1942_p804-805_pdf826-827` |
+| 44 | `02_censuses_and_surveys/justice_02_convicted_nationality_1941.csv` | 96 × 7 | `SG_1942_p805_pdf827` |
+| 45 | `02_censuses_and_surveys/justice_03_convicted_recidivism_1941.csv` | 12 × 9 | `SG_1942_p805_pdf827` |
+| 46 | `02_censuses_and_surveys/labor_01_artisans_census_1936.csv` | 26 × 8 | `1942_G34_p72-73` |
+| 47 | `02_censuses_and_surveys/labor_02_private_employees_1936.csv` | 140 × 10 | `1942_G34_p90-91` |
+| 48 | `02_censuses_and_surveys/politics_01_parliament_elite_1939_1940.csv` | 364 × 7 | `SG_1942_p779_pdf801` |
+| 49 | `02_censuses_and_surveys/politics_02_parliament_elites_1899_1931.csv` | 882 × 8 | `SG_1931_p452_pdf479`; `SG_1931_p453_pdf480`; `SG_1931_p454_pdf481` |
+| 50 | `02_censuses_and_surveys/politics_03_parliament_elites_harmonized_1899_1940.csv` | 16 × 12 | `SG_1931_p453-454`; `SG_1942_p779` |
+| 51 | `03_regions/culture_01_chitalishta_by_region_1939_1941.csv` | 28 × 31 | `1942_G34_p761` |
+| 52 | `03_regions/culture_02_cinemas_by_region_1939_1941.csv` | 21 × 23 | `1942_G34_p770` |
+| 53 | `03_regions/oblasti_01_vital_stats_harmonized_1909_1941.csv` | 22 × 19 | `1942_G34_p97_114_125` |
+| 54 | `03_regions/oblasti_02_health_elections_crime_1939_1941.csv` | 8 × 21 | `1942_G34_p24_150_777_799` |
+| 55 | `03_regions/oblasti_03_population_taxes_divorces_1926_1941.csv` | 8 × 47 | `1936_G28_p18-19 + 1942_G34_p106_142_150_667_668_761_770_777_799` |
+| 56 | `03_regions/oblasti_04_taxes_panel_1937_1941.csv` | 41 × 19 | `1942_G34_p667_668` |
+| 57 | `03_regions/okruzi_01_population_density_1920_1926.csv` | 16 × 13 | `1931_G23_p22-23` |
+| 58 | `03_regions/okruzi_02_vital_stats_1909_1928.csv` | 43 × 20 | `1931_G23_p60_73_91` |
+| 59 | `03_regions/okruzi_03_socioeconomic_profile_1926_1930.csv` | 16 × 45 | `1931_G23_p22-23_70_73_91_125_238_440-441_497_499_576-577` |
+| 60 | `03_regions/region_crosswalk_okruzi_to_oblasti.csv` | 19 × 11 | `1931_G23_p22-23 + 1942_G34_p22-23` |
+| 61 | `04_international/intl_01_vital_stats_41_countries_1935_1939.csv` | 123 × 23 | `1941_G33_p830-833` |
+| 62 | `04_international/intl_02_life_expectancy_29_countries_1870_1937.csv` | 66 × 12 | `1941_G33_p835` |
+| 63 | `04_international/intl_03_active_pop_sectors_1910_1934.csv` | 57 × 19 | `1941_G33_p829` |
+| 64 | `04_international/intl_04_radios_motor_vehicles_1936_1938.csv` | 45 × 21 | `1941_G33_p850_853` |
 | 65 | `01_national_time_series/tables/economy_09_exchange_rates_money_supply_1911_1941.csv` | 31 × 19 | `SG_1942_p605-607_pdf627-629` |
 | 66 | `01_national_time_series/tables/economy_10_wholesale_prices_rents_1914_1941.csv` | 14 × 39 | `SG_1942_p585_590-591_pdf607_612-613` |
 | 67 | `01_national_time_series/tables/economy_11_coal_electricity_1896_1941.csv` | 46 × 27 | `SG_1942_p154_416-417_pdf176_438-439` |
 | 68 | `01_national_time_series/tables/labor_03_industrial_wages_sex_age_1937_1941.csv` | 5 × 23 | `SG_1942_p418_420_425-426_pdf440_442_447-448` |
 | 69 | `01_national_time_series/tables/state_01_pensions_social_insurance_1926_1941.csv` | 16 × 41 | `SG_1942_p718_721_pdf740_743` |
 | 70 | `01_national_time_series/tables/state_02_compulsory_labor_service_1926_1939.csv` | 14 × 26 | `SG_1942_p450-452_pdf472-474` |
-| 71 | `02_structural_crosstabs_surveys/civil_society_01_unions_associations_1932_1933.csv` | 156 × 17 | `SG_1934_p372-377_pdf394-399` |
-| 72 | `02_structural_crosstabs_surveys/demography_03_suicides_religion_nationality_1941.csv` | 20 × 19 | `SG_1942_p830_pdf852` |
-| 73 | `02_structural_crosstabs_surveys/demography_04_newlywed_literacy_1906_1941.csv` | 12 × 14 | `SG_1942_p104_pdf126` |
-| 74 | `02_structural_crosstabs_surveys/economy_02_debt_relief_profession_1934.csv` | 14 × 12 | `SG_1942_p626_pdf648` |
-| 75 | `02_structural_crosstabs_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv` | 24 × 18 | `SG_1942_p647_pdf669` |
-| 76 | `02_structural_crosstabs_surveys/economy_04_public_debt_schedule_1911_1942.csv` | 32 × 14 | `SG_1942_p684-687_pdf706-709` |
-| 77 | `02_structural_crosstabs_surveys/labor_03_civil_servants_pension_census_1937.csv` | 18 × 13 | `SG_1942_p79_pdf101` |
-| 78 | `02_structural_crosstabs_surveys/military_01_army_gendarmerie_1930.csv` | 12 × 9 | `SG_1931_p445_pdf482` |
-| 79 | `02_structural_crosstabs_surveys/state_01_civil_service_ministries_1941_1942.csv` | 19 × 9 | `SG_1942_p650-651_pdf672-673` |
-| 80 | `03_subnational_regions/cities_01_urban_population_1887_1934.csv` | 102 × 12 | `SG_1942_p27-28_pdf49-50` |
-| 81 | `04_international_context/intl_05_foreign_trade_43_countries_1934_1940.csv` | 43 × 22 | `SG_1941_p861_pdf881` |
-| 82 | `04_international_context/intl_06_public_debt_39_countries_1938_1940.csv` | 39 × 15 | `SG_1941_p871_pdf891` |
+| 71 | `02_censuses_and_surveys/civil_society_01_unions_associations_1932_1933.csv` | 156 × 17 | `SG_1934_p372-377_pdf394-399` |
+| 72 | `02_censuses_and_surveys/demography_03_suicides_religion_nationality_1941.csv` | 20 × 19 | `SG_1942_p830_pdf852` |
+| 73 | `02_censuses_and_surveys/demography_04_newlywed_literacy_1906_1941.csv` | 12 × 14 | `SG_1942_p104_pdf126` |
+| 74 | `02_censuses_and_surveys/economy_02_debt_relief_profession_1934.csv` | 14 × 12 | `SG_1942_p626_pdf648` |
+| 75 | `02_censuses_and_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv` | 24 × 18 | `SG_1942_p647_pdf669` |
+| 76 | `02_censuses_and_surveys/economy_04_public_debt_schedule_1911_1942.csv` | 32 × 14 | `SG_1942_p684-687_pdf706-709` |
+| 77 | `02_censuses_and_surveys/labor_03_civil_servants_pension_census_1937.csv` | 18 × 13 | `SG_1942_p79_pdf101` |
+| 78 | `02_censuses_and_surveys/military_01_army_gendarmerie_1930.csv` | 12 × 9 | `SG_1931_p445_pdf482` |
+| 79 | `02_censuses_and_surveys/state_01_civil_service_ministries_1941_1942.csv` | 19 × 9 | `SG_1942_p650-651_pdf672-673` |
+| 80 | `03_regions/cities_01_urban_population_1887_1934.csv` | 102 × 12 | `SG_1942_p27-28_pdf49-50` |
+| 81 | `04_international/intl_05_foreign_trade_43_countries_1934_1940.csv` | 43 × 22 | `SG_1941_p861_pdf881` |
+| 82 | `04_international/intl_06_public_debt_39_countries_1938_1940.csv` | 39 × 15 | `SG_1941_p871_pdf891` |
 
 ---
 
-## 5. Variable-Level Provenance of the National Master Panel (`246` Variables)
+## 5. Variable-Level Provenance of the National Master Panel (`245` Variables)
 
-Every single one of the **246 columns** in `01_national_time_series/bulgaria_master_panel_1881_1942.csv` is documented individually in [`master_panel_provenance.csv`](master_panel_provenance.csv) with its `source_type`, exact `source_csv`, `source_volume_pages`, `derivation_or_notes` (exact mathematical formula for derived indicators), `year_min`, `year_max`, `n_non_missing`, **`missing_years_within_span`**, and `gap_reason`:
+Every single one of the **245 columns** in `01_national_time_series/bulgaria_master_panel_1881_1942.csv` is documented individually in [`master_panel_provenance.csv`](master_panel_provenance.csv) with its `source_type`, exact `source_csv`, `source_volume_pages`, `derivation_or_notes` (exact mathematical formula for derived indicators), `year_min`, `year_max`, `n_non_missing`, **`missing_years_within_span`**, and `gap_reason`:
 
 - **Direct table columns (`direct_table`):** `142` variables (plus `1` `primary_key` = `year`)
-- **Pivoted/reshaped from canonical tables (`pivoted_from_table`):** `67` variables
+- **Pivoted/reshaped from primary tables (`pivoted_from_table`):** `67` variables
 - **Derived indicators with explicit formula (`derived_formula` / `derived_within_table` / `derived_cross_table`):** `29` variables
 - **Analytical/regime flags (`analytical_flag`):** `7` variables
 
@@ -182,7 +182,7 @@ Every single one of the **246 columns** in `01_national_time_series/bulgaria_mas
 
 ## 6. Резюме на български
 
-Този регистър документира изрично **(1) кои точно томове и страници от 23-томния архив (1909–1942 г.) са извлечени**, **(2) кои тематични раздели са съзнателно пропуснати и защо**, **(3) кои празнини идват от самите оригинални издания или сканирания на НСИ**, и **(4) точния произход и липсващите години на всяка от 82-те CSV таблици и 246-те променливи в обобщения национален панел** (вж. таблицата [`master_panel_provenance.csv`](master_panel_provenance.csv)).
+Този регистър документира изрично **(1) кои точно томове и страници от 23-томния архив (1909–1942 г.) са извлечени**, **(2) кои тематични раздели са съзнателно пропуснати и защо**, **(3) кои празнини идват от самите оригинални издания или сканирания на НСИ**, и **(4) точния произход и липсващите години на всяка от 82-те CSV таблици и 245-те променливи в обобщения национален панел** (вж. таблицата [`master_panel_provenance.csv`](master_panel_provenance.csv)).
 
 - **Ползвани томове:** 6 тома (`1942_Г34`, `1941_Г33`, `1936_Г28`, `1935_Г27`, `1934_Г26` [за предпревратните граждански организации 1932/33], `1931_Г23`) по принципа на последната ревизирана публикация; останалите 17 по-ранни тома са каталогизирани в `../catalog.csv`, без да се дублират по-стари неревизирани версии.
 - **Съзнателно пропуснати раздели:** метеорология и хидрология (`434` записа), ветеринарна статистика и скотовъдство по околии, баланси на отделни банки и общински заеми, детайлни митнически позиции по стоки, трафик по отделни гари и пристанища, военен набор и дребни околийски/ведомствени разбивки.

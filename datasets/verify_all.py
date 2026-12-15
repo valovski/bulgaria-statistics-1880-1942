@@ -4,11 +4,11 @@ Unified Zero-Dependency Mathematical Verification Suite (v7.2.0)
 Kingdom of Bulgaria Statistical Yearbooks Archive (1880-1942)
 
 Runs with Python 3 standard library only (no pandas/numpy required).
-Verifies ALL 64 canonical CSV files across all 4 analytical layers + Master Panel provenance registry:
+Verifies ALL 64 primary CSV files across all 4 analytical layers + Master Panel provenance registry:
   01_national_time_series/         (Master Panel 62x218 + 29 source tables)
-  02_structural_crosstabs_surveys/ (20 sociological crosstabs & census tables)
-  03_subnational_regions/          (10 regional tables incl. IPUMS crosswalk)
-  04_international_context/        (4 League of Nations benchmark tables)
+  02_censuses_and_surveys/ (20 sociological crosstabs & census tables)
+  03_regions/          (10 regional tables incl. IPUMS crosswalk)
+  04_international/        (4 League of Nations benchmark tables)
   master_panel_provenance.csv      (218-variable source & gap registry)
 """
 import csv
@@ -263,13 +263,13 @@ mp = load_csv("01_national_time_series/bulgaria_master_panel_1881_1942.csv")
 ok() if len(mp) == 62 and len(mp[0].keys()) >= 195 else fail(f"Master panel shape {len(mp)} x {len(mp[0].keys())}")
 
 # ==============================================================================
-# LAYER 02: STRUCTURAL CROSSTABS & SURVEYS (19 tables)
+# LAYER 02: CENSUSES & SURVEYS (19 tables)
 # ==============================================================================
-print("Verifying Layer 02: Structural Crosstabs & Surveys...")
+print("Verifying Layer 02: Censuses & Surveys...")
 
 # Households 1934
 for fn in ("households_01_size_by_class_1934.csv", "households_02_children_by_class_1934.csv"):
-    tot = sum(to_int(r["count"]) for r in load_csv(f"02_structural_crosstabs_surveys/{fn}"))
+    tot = sum(to_int(r["count"]) for r in load_csv(f"02_censuses_and_surveys/{fn}"))
     if tot == 1284993:
         ok()
     elif fn == "households_01_size_by_class_1934.csv" and tot == 1284943:
@@ -279,7 +279,7 @@ for fn in ("households_01_size_by_class_1934.csv", "households_02_children_by_cl
 
 # Household Budgets 1927-28
 by_gb = {}
-for r in load_csv("02_structural_crosstabs_surveys/households_03_budgets_by_class_1927_1928.csv"):
+for r in load_csv("02_censuses_and_surveys/households_03_budgets_by_class_1927_1928.csv"):
     by_gb.setdefault((r["social_group"], r["income_bracket"]), []).append(r)
 for (grp, brk), items in by_gb.items():
     m = {x["item_code"]: to_int(x["avg_per_household_lv"]) for x in items}
@@ -299,35 +299,35 @@ for (grp, brk), items in by_gb.items():
     ok() if s_ee == m["exp_total_extraordinary"] and m["inc_grand_total"] == m["exp_grand_total"] else fail(f"hb {grp} {brk} bal")
 
 # Census Literacy 1910-1934 (v5.0)
-lit_rows = load_csv("02_structural_crosstabs_surveys/census_01_literacy_1910_1934.csv")
+lit_rows = load_csv("02_censuses_and_surveys/census_01_literacy_1910_1934.csv")
 for (yr, sc), exp in {("1910","all_ages"):4337513,("1920","all_ages"):4846971,("1926","all_ages"):5478741,("1934","all_ages"):6077939,("1934","age_8plus"):4941848}.items():
     ok() if sum(to_int(r["count"]) for r in lit_rows if r["census_year"]==yr and r["age_scope"]==sc) == exp else fail(f"census_lit {yr} {sc}")
 
 # Census Ethnicity & Religion 1887-1926 (v5.0)
-er_rows = load_csv("02_structural_crosstabs_surveys/census_02_ethnicity_religion_1887_1926.csv")
+er_rows = load_csv("02_censuses_and_surveys/census_02_ethnicity_religion_1887_1926.csv")
 for yr, exp in [("1887",3154375),("1892",3310713),("1900",3744283),("1905",4035575),("1910",4337513),("1920",4846971),("1926",5478741)]:
     ok() if sum(to_int(r["total"]) for r in er_rows if r["classification"]=="religion" and r["census_year"]==yr) == exp else fail(f"census_rel {yr}")
 for yr, exp in [("1910",4337513),("1920",4846971),("1926",5478741)]:
     ok() if sum(to_int(r["total"]) for r in er_rows if r["classification"]=="nationality" and r["census_year"]==yr) == exp else fail(f"census_nat {yr}")
 
 # Census Age & Urbanization 1880-1934 (v5.0)
-au_rows = load_csv("02_structural_crosstabs_surveys/census_03_age_urbanization_1880_1934.csv")
+au_rows = load_csv("02_censuses_and_surveys/census_03_age_urbanization_1880_1934.csv")
 for yr, exp in [("1910",4337513),("1920",4846971),("1926",5478741),("1934",6077939)]:
     ok() if sum(to_int(r["grand_total"]) for r in au_rows if r["section"]=="age_pyramid" and r["census_year"]==yr) == exp else fail(f"census_age {yr}")
 
 # Land Inequality Farms 1934 (v5.0)
-f_rows = load_csv("02_structural_crosstabs_surveys/economy_01_land_inequality_farms_1934.csv")
+f_rows = load_csv("02_censuses_and_surveys/economy_01_land_inequality_farms_1934.csv")
 ok() if sum(to_int(r["farms_n"]) for r in f_rows) == 884869 else fail("farms total != 884869")
 ok() if abs(sum(to_float(r["total_area_dca"]) for r in f_rows) - 43684291.5) < 0.2 else fail("farms area mismatch")
 
 # Artisans 1936, Private Employees 1936, Buildings 1910-1934, Radio 1941 (v5.0)
-art_rows = load_csv("02_structural_crosstabs_surveys/labor_01_artisans_census_1936.csv")
+art_rows = load_csv("02_censuses_and_surveys/labor_01_artisans_census_1936.csv")
 ok() if sum(to_int(r["count"]) for r in art_rows if r["dimension"]=="education") == 71823 and sum(to_int(r["count"]) for r in art_rows if r["dimension"]=="nationality") == 71823 else fail("artisans total != 71823")
-ok() if sum(to_int(r["count"]) for r in load_csv("02_structural_crosstabs_surveys/labor_02_private_employees_1936.csv")) == 15326 else fail("employees total != 15326")
-bldg_rows = load_csv("02_structural_crosstabs_surveys/housing_01_buildings_1910_1934.csv")
+ok() if sum(to_int(r["count"]) for r in load_csv("02_censuses_and_surveys/labor_02_private_employees_1936.csv")) == 15326 else fail("employees total != 15326")
+bldg_rows = load_csv("02_censuses_and_surveys/housing_01_buildings_1910_1934.csv")
 for yr, exp in [("1910",1247372),("1920",1384895),("1926",1674088),("1934",2043122)]:
     ok() if sum(to_int(r["count"]) for r in bldg_rows if r["census_year"]==yr) == exp else fail(f"buildings {yr}")
-ok() if sum(to_int(r["count"]) for r in load_csv("02_structural_crosstabs_surveys/culture_01_radio_subscribers_class_1941.csv")) == 109367 else fail("radio total != 109367")
+ok() if sum(to_int(r["count"]) for r in load_csv("02_censuses_and_surveys/culture_01_radio_subscribers_class_1941.csv")) == 109367 else fail("radio total != 109367")
 
 # Remaining Layer 02 crosstabs (elites, crime, suicides)
 for fn in [
@@ -340,39 +340,39 @@ for fn in [
     "demography_01_suicides_cause_residence_1941.csv",
     "demography_02_suicides_cause_marital_1941.csv",
 ]:
-    r_list = load_csv(f"02_structural_crosstabs_surveys/{fn}")
+    r_list = load_csv(f"02_censuses_and_surveys/{fn}")
     cnt_col = "count" if "count" in r_list[0] else ("seats" if "seats" in r_list[0] else None)
     if cnt_col:
         ok() if all((to_int(x[cnt_col]) or 0) >= 0 for x in r_list) else fail(f"Neg count {fn}")
 
 # ==============================================================================
-# LAYER 03: SUBNATIONAL REGIONS (7 tables incl. IPUMS Crosswalk!)
+# LAYER 03: REGIONS (7 tables incl. IPUMS Crosswalk!)
 # ==============================================================================
-print("Verifying Layer 03: Subnational Regions...")
+print("Verifying Layer 03: Regions...")
 
 # 1. Crosswalk
-cw = load_csv("03_subnational_regions/region_crosswalk_okruzi_to_oblasti.csv")
+cw = load_csv("03_regions/region_crosswalk_okruzi_to_oblasti.csv")
 ok() if len(cw) == 19 else fail(f"crosswalk rows={len(cw)} != 19")
 
 # 2. Okruzi Population 1920-1926
-op = load_csv("03_subnational_regions/okruzi_01_population_density_1920_1926.csv")
+op = load_csv("03_regions/okruzi_01_population_density_1920_1926.csv")
 ok() if len(op) == 16 and sum(to_int(r["pop_1926_total"]) for r in op) == 5478741 and sum(to_int(r["pop_1920_total"]) for r in op) == 4846971 else fail("okruzi pop sum")
 ok() if abs(sum(to_float(r["area_km2"]) for r in op) - 103146.2) < 0.1 else fail("okruzi area sum")
 
 # 3. Okruzi Vital Stats 1909-1928
-ov = load_csv("03_subnational_regions/okruzi_02_vital_stats_1909_1928.csv")
+ov = load_csv("03_regions/okruzi_02_vital_stats_1909_1928.csv")
 for per, exp_b in [("1909-1912",179596),("1919-1922",188234),("1925-1928",192988)]:
     sb = sum(to_int(r["births_total_avg"]) for r in ov if r["period"]==per)
     ok() if abs(sb - exp_b) <= 15 else fail(f"okruzi vital births {per}: {sb} vs {exp_b}")
 
 # 4. Oblasti Vital Stats Harmonized 1909-1941
-obv = load_csv("03_subnational_regions/oblasti_01_vital_stats_harmonized_1909_1941.csv")
+obv = load_csv("03_regions/oblasti_01_vital_stats_harmonized_1909_1941.csv")
 for per, (em, eb, ed) in [("1909-1912",(35959,179596,99636)),("1933-1936",(52374,170618,88638)),("1941",(61256,149058,85011))]:
     sub = [r for r in obv if r["period"]==per]
     ok() if (sum(to_int(r["marriages_total"]) for r in sub), sum(to_int(r["births_total"]) for r in sub), sum(to_int(r["deaths_total"]) for r in sub)) == (em, eb, ed) else fail(f"oblasti vital {per}")
 
 # 5. Oblasti Multi-Indicator Profile 1939-1941
-obm = load_csv("03_subnational_regions/oblasti_02_health_elections_crime_1939_1941.csv")
+obm = load_csv("03_regions/oblasti_02_health_elections_crime_1939_1941.csv")
 ok() if sum(to_int(r["doctors_1941"]) or 0 for r in obm) == 3203 else fail("obm doctors")
 ok() if sum(to_int(r["elec_1940_voters"]) or 0 for r in obm) == 2175163 else fail("obm voters")
 ok() if sum(to_int(r["crimes_1941"]) or 0 for r in obm) == 24369 else fail("obm crimes")
@@ -381,12 +381,12 @@ ok() if sum(to_int(r["crimes_1941"]) or 0 for r in obm) == 24369 else fail("obm 
 f_cols = ["founded_pre1870","founded_1871_1880","founded_1881_1890","founded_1891_1900",
           "founded_1901_1905","founded_1906_1910","founded_1911_1915","founded_1916_1920",
           "founded_1921_1925","founded_1926_1930","founded_1931_1935","founded_1936_1940","founded_1941"]
-for r in load_csv("03_subnational_regions/culture_01_chitalishta_by_region_1939_1941.csv"):
+for r in load_csv("03_regions/culture_01_chitalishta_by_region_1939_1941.csv"):
     ok() if sum(to_int(r[c]) for c in f_cols) == to_int(r["founded_total"]) else fail("chit founded")
     ok() if to_int(r["active_1941"]) + to_int(r["stagnant_1941"]) + to_int(r["ceased_1941"]) == to_int(r["founded_total"]) else fail("chit 1941 status")
 
 # 7. Cinemas by region 1939-1941
-cin = load_csv("03_subnational_regions/culture_02_cinemas_by_region_1939_1941.csv")
+cin = load_csv("03_regions/culture_02_cinemas_by_region_1939_1941.csv")
 for r in cin:
     ok() if sum(to_int(r[c]) for c in ("own_private","own_chitalishte","own_society","own_state_muni")) == to_int(r["cinemas_total"]) else fail("cin own")
     ok() if sum(to_int(r[c]) for c in ("days_le100","days_101_200","days_201_300","days_301_365")) == to_int(r["cinemas_total"]) else fail("cin days")
@@ -398,7 +398,7 @@ for r in cin:
         fail("cin films")
 
 # 8. Oblasti Complete Profile 1926-1941 (v7.0)
-ob3 = load_csv("03_subnational_regions/oblasti_03_population_taxes_divorces_1926_1941.csv")
+ob3 = load_csv("03_regions/oblasti_03_population_taxes_divorces_1926_1941.csv")
 ok() if len(ob3) == 8 else fail(f"ob3 rows={len(ob3)}")
 ok() if abs(sum(to_float(r["area_km2"]) or 0.0 for r in ob3) - 103146.2) < 0.1 else fail("ob3 area sum")
 ok() if sum(to_int(r["pop_1934_total"]) or 0 for r in ob3) == 6090215 else fail("ob3 pop 1934 sum")
@@ -412,7 +412,7 @@ for r in ob3:
         ok() if to_float(r["doctors_per_10k_pop"]) > 0 and to_float(r["turnover_tax_1940_lv_pc"]) > 0 else fail(f"ob3 pc {r['region_code']}")
 
 # 9. Oblasti Annual Tax Panel 1937-1941 (v7.0)
-ob4 = load_csv("03_subnational_regions/oblasti_04_taxes_panel_1937_1941.csv")
+ob4 = load_csv("03_regions/oblasti_04_taxes_panel_1937_1941.csv")
 for r in ob4:
     ok() if to_int(r["turnover_general_taxpayers"]) + to_int(r["turnover_special_taxpayers"]) == to_int(r["turnover_total_taxpayers"]) else fail("ob4 tt n")
     ok() if to_int(r["turnover_general_1000lv"]) + to_int(r["turnover_special_1000lv"]) == to_int(r["turnover_total_1000lv"]) else fail("ob4 tt lv")
@@ -422,7 +422,7 @@ for yr, (exp_tt, exp_pat) in {1937:(210896,50090),1938:(284408,46064),1939:(3134
     ok() if sum(to_int(r["patente_artisans_1000lv"]) for r in sub) == exp_pat else fail(f"ob4 pat total {yr}")
 
 # 10. 16 Okruzi Socioeconomic Profile 1926-1930 (v7.0)
-ok3 = load_csv("03_subnational_regions/okruzi_03_socioeconomic_profile_1926_1930.csv")
+ok3 = load_csv("03_regions/okruzi_03_socioeconomic_profile_1926_1930.csv")
 ok() if len(ok3) == 16 else fail(f"ok3 rows={len(ok3)}")
 ok() if sum(to_int(r["farms_1926_n"]) for r in ok3) == 734191 else fail("ok3 farms n")
 ok() if abs(sum(to_float(r["farms_area_1926_dca"]) for r in ok3) - 44699870.2) < 0.2 else fail("ok3 farms area")
@@ -434,10 +434,10 @@ ok() if sum(to_int(r["crimes_1928"]) for r in ok3) == 18878 else fail("ok3 crime
 ok() if sum(to_int(r["encouraged_factories_1930"]) or 0 for r in ok3) + 12 == 1264 else fail("ok3 factories 1930")
 
 # ==============================================================================
-# LAYER 04: INTERNATIONAL CONTEXT (4 tables — secondary League of Nations)
+# LAYER 04: INTERNATIONAL (4 tables — secondary League of Nations)
 # ==============================================================================
-print("Verifying Layer 04: International Context...")
-for r in load_csv("04_international_context/intl_01_vital_stats_41_countries_1935_1939.csv"):
+print("Verifying Layer 04: International...")
+for r in load_csv("04_international/intl_01_vital_stats_41_countries_1935_1939.csv"):
     lb, dth, ni = to_int(r["live_births"]), to_int(r["deaths"]), to_int(r["natural_increase"])
     if lb - dth == ni:
         ok()
@@ -445,14 +445,14 @@ for r in load_csv("04_international_context/intl_01_vital_stats_41_countries_193
         quirk("intl p.833 British India 1937: births-deaths=3,275,882 vs printed 3,276,082 (+200)")
     else:
         fail(f"intl vital {r['country_code_iso3']} {r['year']}")
-for r in load_csv("04_international_context/intl_02_life_expectancy_29_countries_1870_1937.csv"):
+for r in load_csv("04_international/intl_02_life_expectancy_29_countries_1870_1937.csv"):
     m, f = to_float(r["life_exp_male"]), to_float(r["life_exp_female"])
     ok() if m is not None and 20.0 <= m <= 80.0 else fail("intl le male")
     if f is not None:
         ok() if 20.0 <= f <= 80.0 else fail("intl le female")
 
 # 3. International Active Population by Economic Sector (v7.0)
-for r in load_csv("04_international_context/intl_03_active_pop_sectors_1910_1934.csv"):
+for r in load_csv("04_international/intl_03_active_pop_sectors_1910_1934.csv"):
     pcts = [to_float(r[c]) for c in ("pct_agriculture","pct_industry","pct_commerce","pct_army","pct_public_services","pct_domestic") if to_float(r[c]) is not None]
     if pcts:
         s_pct = round(sum(pcts), 1)
@@ -462,7 +462,7 @@ for r in load_csv("04_international_context/intl_03_active_pop_sectors_1910_1934
             ok() if 99.8 <= s_pct <= 100.2 else fail(f"intl_03 pct {r['country_code_iso3']}={s_pct}")
 
 # 4. International Radios & Motor Vehicles (v7.0)
-for r in load_csv("04_international_context/intl_04_radios_motor_vehicles_1936_1938.csv"):
+for r in load_csv("04_international/intl_04_radios_motor_vehicles_1936_1938.csv"):
     a37, t37, tot37 = to_int(r["automobiles_1937"]), to_int(r["trucks_1937"]), to_int(r["vehicles_total_1937"])
     if a37 is not None and t37 is not None:
         ok() if a37 + t37 == tot37 else fail(f"intl_04 veh37 {r['country_code_iso3']}")
@@ -472,9 +472,9 @@ for r in load_csv("04_international_context/intl_04_radios_motor_vehicles_1936_1
 
 # 5. Master Panel v8.0.0 derived indicator, backfilled education & 1941 denominator hygiene checks
 mp_rows = load_csv("01_national_time_series/bulgaria_master_panel_1881_1942.csv")
-ok() if len(mp_rows) == 62 and len(mp_rows[0]) == 246 else fail(f"master panel dims {len(mp_rows)}x{len(mp_rows[0])}")
+ok() if len(mp_rows) == 62 and len(mp_rows[0]) == 245 else fail(f"master panel dims {len(mp_rows)}x{len(mp_rows[0])}")
 mp_41 = [r for r in mp_rows if r["year"] == "1941"][0]
-ok() if mp_41["infra_tel_per_10k_pop"] == "" and mp_41["infra_radio_per_10k_pop"] == "" else fail("master panel 1941 WWII denominator leak!")
+ok() if mp_41["infra_tel_per_10k_pop"] == "" and "infra_radio_per_10k_pop" not in mp_41 else fail("master panel 1941 WWII denominator leak!")
 ok() if to_float(mp_41["trade_exports_chf_pc"]) > 0 and to_float(mp_41["budget_war_to_edu_ratio"]) > 5.0 else fail("master panel 1941 derived metrics")
 ok() if sum(1 for r in mp_rows if r["edu_students_total"] != "") == 23 else fail("master panel education backfill count != 23")
 
@@ -490,7 +490,7 @@ for r in eduh:
     ok() if sum(to_int(r[c]) for c in u_cols) == to_int(r["students_total"]) else fail(f"eduh students {r['school_year']}")
 
 # 7. Literacy by Nationality 1910-1926 (v7.1)
-litn = load_csv("02_structural_crosstabs_surveys/census_01b_literacy_by_nationality_1910_1926.csv")
+litn = load_csv("02_censuses_and_surveys/census_01b_literacy_by_nationality_1910_1926.csv")
 ok() if len(litn) == 33 else fail(f"litn rows={len(litn)}")
 for r in litn:
     ok() if to_int(r["literate_urban_total"]) + to_int(r["literate_rural_total"]) == to_int(r["literate_total"]) else fail("litn horiz tot")
@@ -501,7 +501,7 @@ for yr, exp_t in [("1910", 1453410), ("1920", 2154945), ("1926", 2622093)]:
 # 8. Provenance & Exclusion Registry Parity (v8.0.0)
 prov_rows = load_csv("master_panel_provenance.csv")
 mp_cols = list(mp_rows[0].keys())
-ok() if len(prov_rows) == len(mp_cols) == 246 else fail(f"provenance rows={len(prov_rows)} vs mp cols={len(mp_cols)}")
+ok() if len(prov_rows) == len(mp_cols) == 245 else fail(f"provenance rows={len(prov_rows)} vs mp cols={len(mp_cols)}")
 ok() if os.path.exists(os.path.join(ROOT, "PROVENANCE_AND_EXCLUSIONS.md")) else fail("missing PROVENANCE_AND_EXCLUSIONS.md")
 for idx_p, pr in enumerate(prov_rows):
     cname = pr["variable_name"]
@@ -512,9 +512,9 @@ for idx_p, pr in enumerate(prov_rows):
         fail(f"provenance mismatch on #{idx_p+1} {cname} (n={pr['n_non_missing']} vs {actual_n})")
 
 # ==============================================================================
-# 9. v8.0.0 EXPANSION SUITE (18 new canonical CSVs across Layers 01-04)
+# 9. v8.0.0 EXPANSION SUITE (18 new primary CSVs across Layers 01-04)
 # ==============================================================================
-print("Verifying v8.0.0 Expansion Suite (18 canonical CSVs)...")
+print("Verifying v8.0.0 Expansion Suite (18 primary CSVs)...")
 
 # 9.1 Exchange rates & money supply (1911-1941)
 e09 = load_csv("01_national_time_series/tables/economy_09_exchange_rates_money_supply_1911_1941.csv")
@@ -600,7 +600,7 @@ for r in s02:
             fail(f"s02 bal {r['year']}")
 
 # 9.7 Suicides by religion & nationality (1941)
-d03 = load_csv("02_structural_crosstabs_surveys/demography_03_suicides_religion_nationality_1941.csv")
+d03 = load_csv("02_censuses_and_surveys/demography_03_suicides_religion_nationality_1941.csv")
 ok() if len(d03) == 20 else fail(f"d03 rows={len(d03)}")
 for r in d03:
     nt = sum(to_int(r[c]) for c in ("nat_bulgarians","nat_turks","nat_roma","nat_jews","nat_other"))
@@ -608,14 +608,14 @@ for r in d03:
     ok() if nt == to_int(r["total_by_nationality"]) == rt == to_int(r["total_by_religion"]) else fail(f"d03 sum {r['period']} {r['residence']} {r['outcome']} {r['sex']}")
 
 # 9.8 Newlywed literacy (1906-1941)
-d04 = load_csv("02_structural_crosstabs_surveys/demography_04_newlywed_literacy_1906_1941.csv")
+d04 = load_csv("02_censuses_and_surveys/demography_04_newlywed_literacy_1906_1941.csv")
 ok() if len(d04) == 12 else fail(f"d04 rows={len(d04)}")
 for r in d04:
     ok() if to_int(r["newlyweds_male"]) + to_int(r["newlyweds_female"]) == to_int(r["newlyweds_total"]) else fail("d04 newlyweds")
     ok() if to_int(r["literate_male"]) + to_int(r["literate_female"]) == to_int(r["literate_total"]) else fail("d04 literate")
 
 # 9.9 Debt relief by profession & oblast (1934)
-dr34 = load_csv("02_structural_crosstabs_surveys/economy_02_debt_relief_profession_1934.csv")
+dr34 = load_csv("02_censuses_and_surveys/economy_02_debt_relief_profession_1934.csv")
 ok() if len(dr34) == 14 else fail(f"dr34 rows={len(dr34)}")
 for r in dr34:
     ok() if to_int(r["farmers_debtors_n"]) + to_int(r["artisans_debtors_n"]) + to_int(r["merchants_debtors_n"]) == to_int(r["total_debtors_n"]) else fail("dr34 n")
@@ -623,7 +623,7 @@ for r in dr34:
 ok() if sum(to_int(r["total_debtors_n"]) for r in dr34) == 265579 and sum(to_int(r["total_debt_1000_lv"]) for r in dr34) == 6461634 else fail("dr34 grand total")
 
 # 9.10 Foreign capital in joint-stock companies (1937-1941)
-fc41 = load_csv("02_structural_crosstabs_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv")
+fc41 = load_csv("02_censuses_and_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv")
 ok() if len(fc41) == 24 else fail(f"fc41 rows={len(fc41)}")
 for r in fc41:
     sp = round(sum(to_float(r[c]) for c in ("credit_paid_mln_lv","insurance_paid_mln_lv","industrial_paid_mln_lv","commercial_paid_mln_lv","transport_paid_mln_lv")), 1)
@@ -631,7 +631,7 @@ for r in fc41:
 ok() if abs(sum(to_float(r["total_paid_mln_lv"]) for r in fc41 if r["record_type"] == "foreign_country") - 1220.6) <= 0.11 else fail("fc41 foreign sum")
 
 # 9.11 Public debt schedule (1911-1942)
-pds = load_csv("02_structural_crosstabs_surveys/economy_04_public_debt_schedule_1911_1942.csv")
+pds = load_csv("02_censuses_and_surveys/economy_04_public_debt_schedule_1911_1942.csv")
 ok() if len(pds) == 32 else fail(f"pds rows={len(pds)}")
 ok() if sum(to_int(r["balance_1942_jun30_gold_fr_1000"]) for r in pds if r["debt_class"].startswith("external")) == 471751 else fail("pds ext gf")
 ok() if sum(to_int(r["balance_1942_jun30_leva_1000"]) for r in pds if r["debt_class"].startswith("external")) == 12599995 else fail("pds ext lv")
@@ -639,7 +639,7 @@ ok() if sum(to_int(r["balance_1942_jun30_gold_fr_1000"]) for r in pds if r["debt
 ok() if sum(to_int(r["balance_1942_jun30_leva_1000"]) for r in pds if r["debt_class"].startswith("internal")) == 21108004 else fail("pds int lv")
 
 # 9.12 Civil Servants Pension Census (1937)
-cs37 = load_csv("02_structural_crosstabs_surveys/labor_03_civil_servants_pension_census_1937.csv")
+cs37 = load_csv("02_censuses_and_surveys/labor_03_civil_servants_pension_census_1937.csv")
 ok() if len(cs37) == 18 else fail(f"cs37 rows={len(cs37)}")
 for r in cs37:
     s_edu = sum(to_int(r[c]) for c in ("edu_primary_incomplete","edu_primary_complete","edu_secondary_incomplete","edu_secondary_complete","edu_higher_incomplete","edu_higher_complete","edu_illiterate","edu_self_taught"))
@@ -647,21 +647,21 @@ for r in cs37:
 ok() if sum(to_int(r["total_civil_servants"]) for r in cs37) == 138126 else fail("cs37 grand total")
 
 # 9.13 State civil service by ministry (1941-1942)
-csm = load_csv("02_structural_crosstabs_surveys/state_01_civil_service_ministries_1941_1942.csv")
+csm = load_csv("02_censuses_and_surveys/state_01_civil_service_ministries_1941_1942.csv")
 ok() if len(csm) == 19 else fail(f"csm rows={len(csm)}")
 ok() if sum(to_int(r["staff_1941"]) or 0 for r in csm if r["budget_category"] == "state_budget") == 108764 else fail("csm staff 41")
 ok() if sum(to_int(r["staff_1942"]) or 0 for r in csm if r["budget_category"] == "state_budget") == 126018 else fail("csm staff 42")
 ok() if sum(to_int(r["credits_1942_net_1000_lv"]) or 0 for r in csm if r["budget_category"] == "state_budget") == 6023182 else fail("csm credits 42")
 
 # 9.14 Army, Gendarmerie & Border Guard (1930)
-arm = load_csv("02_structural_crosstabs_surveys/military_01_army_gendarmerie_1930.csv")
+arm = load_csv("02_censuses_and_surveys/military_01_army_gendarmerie_1930.csv")
 ok() if len(arm) == 12 else fail(f"arm rows={len(arm)}")
 for r in arm:
     ok() if to_int(r["officers"]) + to_int(r["ncos"]) + to_int(r["volunteers"]) == to_int(r["personnel_total_calc"]) else fail(f"arm row {r['unit_type']}")
 ok() if sum(to_int(r["personnel_total_calc"]) for r in arm) == 28520 and sum(to_int(r["horses"]) for r in arm) == 6391 else fail("arm totals")
 
 # 9.15 Civil Society: 156 unions & associations (1932/1933)
-civ = load_csv("02_structural_crosstabs_surveys/civil_society_01_unions_associations_1932_1933.csv")
+civ = load_csv("02_censuses_and_surveys/civil_society_01_unions_associations_1932_1933.csv")
 ok() if len(civ) == 156 else fail(f"civ rows={len(civ)}")
 for r in civ:
     diff = to_int(r["revenue_lv"]) - to_int(r["expenditure_lv"])
@@ -674,7 +674,7 @@ for r in civ:
         fail(f"civ bal {r['category_code']}.{r['item_no']}")
 
 # 9.16 Urban city populations (1887-1934, 102 cities)
-cit = load_csv("03_subnational_regions/cities_01_urban_population_1887_1934.csv")
+cit = load_csv("03_regions/cities_01_urban_population_1887_1934.csv")
 ok() if len(cit) == 102 else fail(f"cit rows={len(cit)}")
 for r in cit:
     p00, p10, g00 = to_int(r["pop_1900"]), to_int(r["pop_1910"]), to_float(r["growth_pct_1900_1910"])
@@ -685,11 +685,11 @@ for r in cit:
         ok() if abs(round((p34 - p20) / p20 * 100.0, 1) - g20) <= 0.11 else fail(f"cit g20 {r['city_bg']}")
 
 # 9.17 International Foreign Trade (43 countries, 1934-1940) & Public Debt (39 countries, 1938-1940)
-it5 = load_csv("04_international_context/intl_05_foreign_trade_43_countries_1934_1940.csv")
+it5 = load_csv("04_international/intl_05_foreign_trade_43_countries_1934_1940.csv")
 ok() if len(it5) == 43 else fail(f"it5 rows={len(it5)}")
 for r in it5:
     ok() if to_int(r["imports_1934"]) > 0 and to_int(r["exports_1934"]) > 0 else fail(f"it5 1934 {r['country_code_iso3']}")
-it6 = load_csv("04_international_context/intl_06_public_debt_39_countries_1938_1940.csv")
+it6 = load_csv("04_international/intl_06_public_debt_39_countries_1938_1940.csv")
 ok() if len(it6) == 39 else fail(f"it6 rows={len(it6)}")
 for r in it6:
     ic, ifl, itot, etot, dtot = to_int(r["internal_consolidated_mln"]), to_int(r["internal_floating_mln"]), to_int(r["internal_total_mln"]), to_int(r["external_total_mln"]), to_int(r["debt_total_mln"])

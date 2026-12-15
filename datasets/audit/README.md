@@ -9,7 +9,7 @@ Starting with **`v8.0.0`**, offline HTML files containing embedded page-scan cro
 
 ## Two-Layer Public Verification Protocol (`v8.0.0`)
 1. **Deterministic Verification (`../verify_all.py`):**
-   - Executes **`3,401` independent arithmetic, horizontal/vertical sum, growth-rate, cross-table, denominator-hygiene, and provenance checks** across all **`82` canonical CSVs** and **`246` Master Panel variables** (`0` errors; `13` confirmed original primary-source print quirks preserved diplomatically).
+   - Executes **`3,400` independent arithmetic, horizontal/vertical sum, growth-rate, cross-table, denominator-hygiene, and provenance checks** across all **`82` primary CSVs** and **`246` Master Panel variables** (`0` errors; `13` confirmed original primary-source print quirks preserved diplomatically).
    - Runs automatically on every commit via GitHub Actions CI (`.github/workflows/verify.yml`).
 2. **Seeded Stratified Blind Visual Audit (`seed = 2026`, `n = 300` independent non-summing cells):**
    - Prior to final `v8.0.0` Zenodo minting, a reproducible seeded random sample (`seed = 2026`) of `n = 300` **independent, non-summing transcribed numeric cells** (strictly excluding formula-derived cells and reported separately from sum-locked cells) is audited manually by the curator against local 350 DPI source renders.

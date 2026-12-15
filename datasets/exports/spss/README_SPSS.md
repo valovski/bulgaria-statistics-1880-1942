@@ -1,8 +1,8 @@
 # IBM SPSS Statistics — User Guide (`v8.0.0`, `.sav` & `.sps`)
 
-All **61 `.sav` files** in this directory are native UTF-8 IBM SPSS datasets verified via `pyreadstat` with full DDI variable labels and native SPSS measurement levels (`scale` / `nominal`), including the updated **Master National Panel (`62 × 246`, all 246 DDI variable labels)** plus **100% of Layer 02 (`29/29`)**, **100% of Layer 03 data tables (`10/10`, incl. 102 cities 1887–1934)**, **100% of Layer 04 (`6/6`, incl. foreign trade & sovereign debt)**, and **16 Layer 01 national time series**.
+All **61 `.sav` files** in this directory are native UTF-8 IBM SPSS datasets verified via `pyreadstat` with full DDI variable labels and native SPSS measurement levels (`scale` / `nominal`), including the updated **Master National Panel (`62 × 245`, all 245 DDI variable labels)** plus **100% of Layer 02 (`29/29`)**, **100% of Layer 03 data tables (`10/10`, incl. 102 cities 1887–1934)**, **100% of Layer 04 (`6/6`, incl. foreign trade & sovereign debt)**, and **16 Layer 01 national time series**.
 
-> **Why `61` `.sav` files for `82` canonical CSVs?** Every single canonical CSV is represented: the `20` flat single-theme annual Layer-01 source CSVs (population, vital rates, infant mortality, suicides, divorces, wages, cost of living, crop yields, consumption, trade partners, bankruptcies, schools, public health, transport/comms, work accidents, elections, press, theaters, etc.) are already merged directly into `01_bulgaria_master_panel_1881_1942.sav`, while `region_crosswalk_okruzi_to_oblasti.csv` is a geographic lookup reference (`61 + 20 + 1 = 82`). All standalone, multi-dimensional, structural, subnational, and international tables have dedicated `.sav` files.
+> **Why `61` `.sav` files for `82` primary CSVs?** Every single primary CSV is represented: the `20` flat single-theme annual Layer-01 source CSVs (population, vital rates, infant mortality, suicides, divorces, wages, cost of living, crop yields, consumption, trade partners, bankruptcies, schools, public health, transport/comms, work accidents, elections, press, theaters, etc.) are already merged directly into `01_bulgaria_master_panel_1881_1942.sav`, while `region_crosswalk_okruzi_to_oblasti.csv` is a geographic lookup reference (`61 + 20 + 1 = 82`). All standalone, multi-dimensional, structural, regional, and international tables have dedicated `.sav` files.
 
 ## Analytical Rule: `*_calc` vs. `*_printed` & Original Print Quirks
 - **`01_bulgaria_master_panel_1881_1942.sav`** uses **`wage_worker_idx1929_calc` (`66.3` in 1933)** — NOT the original 1942 inverted-digit typo (`96.3`, preserved separately in `economy_01_wages_1895_1941.csv`) — so `real_wage_worker_idx1929` (`97.2` in 1933) and all SPSS correlations/regressions are free of artificial outliers.
@@ -16,7 +16,7 @@ Because this collection separates datasets by **Unit of Analysis**, the two grou
 Each row is one observation (a calendar year, a region-year/period, a city, a prison, or a country-year). **Do not apply `WEIGHT BY`.**
 
 **National Time Series (`01_` — 16 files):**
-- `01_bulgaria_master_panel_1881_1942.sav` — **Master National Panel (62 years × 246 variables)** merging all annual indicators (demography, health/10k, modernization/infra, economy, FX/money supply, wholesale prices/terms of trade, coal/electricity, trade in leva & CHF/pc, state budget + war/edu ratio, pensions/social insurance, compulsory labor service, strikes, work accidents, education 1912 & 1921–42, culture, elections, crime). Use for `CORRELATIONS`, `REGRESSION`, `TSPLOT`.
+- `01_bulgaria_master_panel_1881_1942.sav` — **Master National Panel (62 years × 245 variables)** merging all annual indicators (demography, health/10k, modernization/infra, economy, FX/money supply, wholesale prices/terms of trade, coal/electricity, trade in leva & CHF/pc, state budget + war/edu ratio, pensions/social insurance, compulsory labor service, strikes, work accidents, education 1912 & 1921–42, culture, elections, crime). Use for `CORRELATIONS`, `REGRESSION`, `TSPLOT`.
 - `01_economy_coal_electricity_1896_1941.sav` — Coal extraction (state/private) & electric power generation (`1896–1941`).
 - `01_economy_exchange_rates_money_supply_1911_1941.sav` — BNB exchange rates (Swiss Franc, Gold Lev, USD, GBP, RM), gold reserves & banknotes in circulation (`1911–1941`).
 - `01_economy_wholesale_prices_rents_1914_1941.sav` — Wholesale price indices by commodity group, domestic vs. export/import terms of trade & Sofia rents (`1914–1941`).
@@ -33,7 +33,7 @@ Each row is one observation (a calendar year, a region-year/period, a city, a pr
 - `01_justice_crime_1921_1941.sav` — Annual crimes by category & judicial lag.
 - `01_prisons_1941.sav` — Prison population & movement across 22 prisons (incl. `flag_includes_wwii_territories` for Skopje).
 
-**Subnational Regional & Urban Layer (`03_` — 10 files; IPUMS/Eurostat NUTS harmonized via `admin_system`):**
+**Regional & Urban Layer (`03_` — 10 files; IPUMS/Eurostat NUTS harmonized via `admin_system`):**
 - `03_cities_urban_population_1887_1934.sav` — **102 Bulgarian cities across 6 censuses (`1887–1934`)** with exact city populations & intercensal urban growth.
 - `03_okruzi_population_1920_1926.sav` — 16 Okruzi area, population, sex ratio, urbanization & density (`1920` & `1926`).
 - `03_okruzi_vital_stats_1909_1928.sav` — 16 Okruzi vital rates across 3 eras (`1909–1912`, `1919–1922`, `1925–1928`).

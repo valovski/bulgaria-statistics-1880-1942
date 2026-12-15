@@ -1,7 +1,7 @@
 {
   "title": "Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)",
   "upload_type": "dataset",
-  "description": "Curated, deterministically verified historical statistics archive extracted visually (0% raw OCR for numbers) from the 23-volume Statistical Yearbooks of the Kingdom of Bulgaria (1909–1942, 15,582 pages; NSI Digital Library). Comprises 82 canonical UTF-8 CSV tables across four Unit-of-Analysis layers (including a 62-year × 246-variable National Master Panel, 156 pre-May 1934 civil society organizations, 102 Bulgarian cities across 6 censuses 1887–1934, 1937 Civil Servants Census, 1934 debt relief, exchange rates, wholesale prices, coal/electricity, welfare funds, and international macro benchmarks), verified by 3,401 deterministic checks in verify_all.py (0 errors; 13 confirmed original print quirks preserved diplomatically). Provided in CSV, multi-sheet Excel, 61 DDI-labeled SPSS .sav files, Gapminder DDF, and Frictionless Data Package 1.0.",
+  "description": "Curated, deterministically verified historical statistics archive extracted visually (0% raw OCR for numbers) from the 23-volume Statistical Yearbooks of the Kingdom of Bulgaria (1909–1942, 15,582 pages; NSI Digital Library). Comprises 82 primary UTF-8 CSV tables across four Unit-of-Analysis layers (including a 62-year × 245-variable National Master Panel, 156 pre-May 1934 civil society organizations, 102 Bulgarian cities across 6 censuses 1887–1934, 1937 Civil Servants Census, 1934 debt relief, exchange rates, wholesale prices, coal/electricity, welfare funds, and international macro benchmarks), verified by 3,400 deterministic checks in verify_all.py (0 errors; 13 confirmed original print quirks preserved diplomatically). Provided in CSV, multi-sheet Excel, 61 DDI-labeled SPSS .sav files, Gapminder DDF, and Frictionless Data Package 1.0.",
   "creators": [
     {
       "name": "Valovski, Vladimir",
@@ -25,7 +25,7 @@
     "Historical Demography",
     "Statistical Yearbooks",
     "Census Data",
-    "Subnational Data",
+    "Regional Data",
     "Open Research Data"
   ],
   "notes": "CC BY 4.0 applies exclusively to the curated datasets, schemas, code, and documentation. Original scanned source volumes remain official public-domain publications of the National Statistical Institute of Bulgaria (https://statlib.nsi.bg/bg; Bulgarian Copyright Act Art. 4)."

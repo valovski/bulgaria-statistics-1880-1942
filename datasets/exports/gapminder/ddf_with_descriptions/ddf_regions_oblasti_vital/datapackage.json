@@ -1,0 +1,257 @@
+{
+  "name": "ddf_regions_oblasti_vital",
+  "title": "gapminder_regions_oblasti_vital_1909_1941",
+  "version": "8.0.0",
+  "language": {
+    "id": "en",
+    "name": "English"
+  },
+  "ddfSchema": {
+    "concepts": [
+      {
+        "primaryKey": "concept",
+        "value": "concept_type",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "name",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "name_short",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "description",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "source_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "indicator_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "domain",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "color",
+        "resources": [
+          "ddf--concepts"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "primaryKey": "region",
+        "value": "name",
+        "resources": [
+          "ddf--entities--region"
+        ]
+      }
+    ],
+    "datapoints": [
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "birth_rate_per_1000",
+        "resources": [
+          "ddf--datapoints--birth_rate_per_1000--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "death_rate_per_1000",
+        "resources": [
+          "ddf--datapoints--death_rate_per_1000--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "natural_increase_rate_calc",
+        "resources": [
+          "ddf--datapoints--natural_increase_rate_calc--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "marriages_total",
+        "resources": [
+          "ddf--datapoints--marriages_total--by--region--year"
+        ]
+      }
+    ]
+  },
+  "resources": [
+    {
+      "path": "ddf--concepts.csv",
+      "name": "ddf--concepts",
+      "schema": {
+        "fields": [
+          {
+            "name": "concept"
+          },
+          {
+            "name": "concept_type"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "name_short"
+          },
+          {
+            "name": "description"
+          },
+          {
+            "name": "source_url"
+          },
+          {
+            "name": "indicator_url"
+          },
+          {
+            "name": "domain"
+          },
+          {
+            "name": "color"
+          }
+        ],
+        "primaryKey": "concept"
+      }
+    },
+    {
+      "path": "ddf--entities--region.csv",
+      "name": "ddf--entities--region",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "name"
+          }
+        ],
+        "primaryKey": "region"
+      }
+    },
+    {
+      "path": "ddf--datapoints--birth_rate_per_1000--by--region--year.csv",
+      "name": "ddf--datapoints--birth_rate_per_1000--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "birth_rate_per_1000"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--death_rate_per_1000--by--region--year.csv",
+      "name": "ddf--datapoints--death_rate_per_1000--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "death_rate_per_1000"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--natural_increase_rate_calc--by--region--year.csv",
+      "name": "ddf--datapoints--natural_increase_rate_calc--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "natural_increase_rate_calc"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--marriages_total--by--region--year.csv",
+      "name": "ddf--datapoints--marriages_total--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "marriages_total"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    }
+  ]
+}

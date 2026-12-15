@@ -1,0 +1,536 @@
+{
+  "name": "ddf_regions_oblasti_profile",
+  "title": "gapminder_regions_oblasti_profile_1934_1941",
+  "version": "8.0.0",
+  "language": {
+    "id": "en",
+    "name": "English"
+  },
+  "ddfSchema": {
+    "concepts": [
+      {
+        "primaryKey": "concept",
+        "value": "concept_type",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "name",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "name_short",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "description",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "source_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "indicator_url",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "domain",
+        "resources": [
+          "ddf--concepts"
+        ]
+      },
+      {
+        "primaryKey": "concept",
+        "value": "color",
+        "resources": [
+          "ddf--concepts"
+        ]
+      }
+    ],
+    "entities": [
+      {
+        "primaryKey": "region",
+        "value": "name",
+        "resources": [
+          "ddf--entities--region"
+        ]
+      }
+    ],
+    "datapoints": [
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "pop_1934_total",
+        "resources": [
+          "ddf--datapoints--pop_1934_total--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "density_1934_per_km2",
+        "resources": [
+          "ddf--datapoints--density_1934_per_km2--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "pop_growth_1926_1934_pct",
+        "resources": [
+          "ddf--datapoints--pop_growth_1926_1934_pct--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "turnover_tax_1940_lv_pc",
+        "resources": [
+          "ddf--datapoints--turnover_tax_1940_lv_pc--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "doctors_per_10k_pop",
+        "resources": [
+          "ddf--datapoints--doctors_per_10k_pop--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "dentists_per_10k_pop",
+        "resources": [
+          "ddf--datapoints--dentists_per_10k_pop--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "pharmacies_per_100k_pop",
+        "resources": [
+          "ddf--datapoints--pharmacies_per_100k_pop--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "libprof_per_10k_pop_1940",
+        "resources": [
+          "ddf--datapoints--libprof_per_10k_pop_1940--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "elec_1940_turnout_pct",
+        "resources": [
+          "ddf--datapoints--elec_1940_turnout_pct--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "divorces_1933_36_per_1000mar",
+        "resources": [
+          "ddf--datapoints--divorces_1933_36_per_1000mar--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "crimes_1941_per_100k_pop",
+        "resources": [
+          "ddf--datapoints--crimes_1941_per_100k_pop--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "chitalishta_1940_per_100k_pop",
+        "resources": [
+          "ddf--datapoints--chitalishta_1940_per_100k_pop--by--region--year"
+        ]
+      },
+      {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "value": "cinemas_1941_per_100k_pop",
+        "resources": [
+          "ddf--datapoints--cinemas_1941_per_100k_pop--by--region--year"
+        ]
+      }
+    ]
+  },
+  "resources": [
+    {
+      "path": "ddf--concepts.csv",
+      "name": "ddf--concepts",
+      "schema": {
+        "fields": [
+          {
+            "name": "concept"
+          },
+          {
+            "name": "concept_type"
+          },
+          {
+            "name": "name"
+          },
+          {
+            "name": "name_short"
+          },
+          {
+            "name": "description"
+          },
+          {
+            "name": "source_url"
+          },
+          {
+            "name": "indicator_url"
+          },
+          {
+            "name": "domain"
+          },
+          {
+            "name": "color"
+          }
+        ],
+        "primaryKey": "concept"
+      }
+    },
+    {
+      "path": "ddf--entities--region.csv",
+      "name": "ddf--entities--region",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "name"
+          }
+        ],
+        "primaryKey": "region"
+      }
+    },
+    {
+      "path": "ddf--datapoints--pop_1934_total--by--region--year.csv",
+      "name": "ddf--datapoints--pop_1934_total--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "pop_1934_total"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--density_1934_per_km2--by--region--year.csv",
+      "name": "ddf--datapoints--density_1934_per_km2--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "density_1934_per_km2"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--pop_growth_1926_1934_pct--by--region--year.csv",
+      "name": "ddf--datapoints--pop_growth_1926_1934_pct--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "pop_growth_1926_1934_pct"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--turnover_tax_1940_lv_pc--by--region--year.csv",
+      "name": "ddf--datapoints--turnover_tax_1940_lv_pc--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "turnover_tax_1940_lv_pc"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--doctors_per_10k_pop--by--region--year.csv",
+      "name": "ddf--datapoints--doctors_per_10k_pop--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "doctors_per_10k_pop"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--dentists_per_10k_pop--by--region--year.csv",
+      "name": "ddf--datapoints--dentists_per_10k_pop--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "dentists_per_10k_pop"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--pharmacies_per_100k_pop--by--region--year.csv",
+      "name": "ddf--datapoints--pharmacies_per_100k_pop--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "pharmacies_per_100k_pop"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--libprof_per_10k_pop_1940--by--region--year.csv",
+      "name": "ddf--datapoints--libprof_per_10k_pop_1940--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "libprof_per_10k_pop_1940"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--elec_1940_turnout_pct--by--region--year.csv",
+      "name": "ddf--datapoints--elec_1940_turnout_pct--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "elec_1940_turnout_pct"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--divorces_1933_36_per_1000mar--by--region--year.csv",
+      "name": "ddf--datapoints--divorces_1933_36_per_1000mar--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "divorces_1933_36_per_1000mar"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--crimes_1941_per_100k_pop--by--region--year.csv",
+      "name": "ddf--datapoints--crimes_1941_per_100k_pop--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "crimes_1941_per_100k_pop"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--chitalishta_1940_per_100k_pop--by--region--year.csv",
+      "name": "ddf--datapoints--chitalishta_1940_per_100k_pop--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "chitalishta_1940_per_100k_pop"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    },
+    {
+      "path": "ddf--datapoints--cinemas_1941_per_100k_pop--by--region--year.csv",
+      "name": "ddf--datapoints--cinemas_1941_per_100k_pop--by--region--year",
+      "schema": {
+        "fields": [
+          {
+            "name": "region"
+          },
+          {
+            "name": "year"
+          },
+          {
+            "name": "cinemas_1941_per_100k_pop"
+          }
+        ],
+        "primaryKey": [
+          "region",
+          "year"
+        ]
+      }
+    }
+  ]
+}
