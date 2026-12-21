@@ -1,10 +1,10 @@
-# Historical Statistical Datasets of the Kingdom of Bulgaria (1880–1942)
+# Statistical Datasets from the Yearbooks of the Kingdom of Bulgaria (1880–1942)
 
-**Version:** `8.0.0` (Unified National, Structural, Regional & International Data Package)  
+**Version:** `8.0.0-alpha` (National, Censuses & Surveys, Regional & International Data Package — AI-Assisted Alpha Pre-Release)  
 **Standards:** DDI-Codebook 2.5 · Frictionless Data Package 1.0 · FAIR Principles · Datasheets for Datasets (Gebru et al., 2021) · IPUMS Geographic Harmonization / Eurostat NUTS · CESSDA-ELSST · Gapminder DDF · ISO 8601 · ISO 3166-1 alpha-3 · SHA-256  
 **Verification:** `3,400 / 3,400` deterministic Python arithmetic, structural & provenance checks passed (`0` errors; `13` documented original primary-source print quirks preserved faithfully).
 
-> **Documentation Status Note:** Per-table prose in `CODEBOOK.md` and `METHODOLOGY_EN.md` was initially drafted with AI assistance (December 2026) and is undergoing final manual verification alongside a seeded (`seed = 2026`, `n = 300`) blind visual audit ahead of the frozen `v8.0.0` Zenodo release.
+> **ALPHA PRE-RELEASE NOTICE (`v8.0.0-alpha` — AI-ASSISTED / UNAUDITED):** Tables were visually transcribed with AI assistance (`0%` raw OCR for numeric cells) and passed `3,400` deterministic checks (`verify_all.py`) and `4,643` integrity checks (`audit_integrity.py`) with `0` errors, alongside a full `23/23` Yearbook preface and `81/81` source-CSV footnote audit. Prose documentation is AI-drafted; the curator's independent stratified blind visual audit (`n = 300`, `seed = 2026`, Clopper–Pearson 95% CI) and manual line-by-line rewrite have **not yet been completed** ahead of frozen `v8.0.0`.
 
 ---
 

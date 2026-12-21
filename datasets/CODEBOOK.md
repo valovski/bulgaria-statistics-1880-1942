@@ -1105,7 +1105,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_note` | string | `nominal` | Archival footnote, scope caveat, or documented print quirk | 14 | `Protested bills 1941 cover old K` |
 
 ### 7.21. `01_national_time_series/tables/economy_09_exchange_rates_money_supply_1911_1941.csv` (31 rows × 19 columns)
-- **Matching SPSS file:** `exports/spss/01_economy_exchange_rates_money_supply_1911_1941.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — economy_09_*
+- **Matching SPSS file:** `exports/spss/01_economy_exchange_rates_money_supply_1911_1941.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — economy_09_*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `year` | integer | `scale` | Calendar year (count/value) | 0 | `1911`, `1912`, `1913` |
@@ -1129,7 +1129,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Primary NSI Yearbook volume, printed page & PDF page reference | 0 | `SG_1942_p605-607_pdf627-629` |
 
 ### 7.22. `01_national_time_series/tables/economy_10_wholesale_prices_rents_1914_1941.csv` (14 rows × 40 columns)
-- **Matching SPSS file:** `exports/spss/01_economy_wholesale_prices_rents_1914_1941.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — economy_10_*
+- **Matching SPSS file:** `exports/spss/01_economy_wholesale_prices_rents_1914_1941.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — economy_10_*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `year` | integer | `scale` | Calendar year (count/value) | 0 | `1914`, `1929`, `1930` |
@@ -1174,7 +1174,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Primary NSI Yearbook volume, printed page & PDF page reference | 0 | `SG_1942_p585_590-591_pdf607_612-` |
 
 ### 7.23. `01_national_time_series/tables/economy_11_coal_electricity_1896_1941.csv` (46 rows × 27 columns)
-- **Matching SPSS file:** `exports/spss/01_economy_coal_electricity_1896_1941.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — economy_11_*
+- **Matching SPSS file:** `exports/spss/01_economy_coal_electricity_1896_1941.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — economy_11_*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `year` | integer | `scale` | Calendar year (count/value) | 0 | `1896`, `1897`, `1898` |
@@ -1452,7 +1452,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Exact primary source citation (Yearbook volume & printed page) | 0 | `1942_G34_p441` |
 
 ### 7.33. `01_national_time_series/tables/labor_03_industrial_wages_sex_age_1937_1941.csv` (5 rows × 23 columns)
-- **Matching SPSS file:** `exports/spss/01_labor_industrial_wages_sex_age_1937_1941.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — labor_03_in*
+- **Matching SPSS file:** `exports/spss/01_labor_industrial_wages_sex_age_1937_1941.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — labor_03_in*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `year` | integer | `scale` | Calendar year (count/value) | 0 | `1937`, `1938`, `1939` |
@@ -1507,7 +1507,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Exact primary source citation (Yearbook volume & printed page) | 0 | `SG_1942_p776_pdf798` |
 
 ### 7.35. `01_national_time_series/tables/state_01_pensions_social_insurance_1926_1941.csv` (16 rows × 41 columns)
-- **Matching SPSS file:** `exports/spss/01_state_pensions_social_insurance_1926_1941.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — state_01_pe*
+- **Matching SPSS file:** `exports/spss/01_state_pensions_social_insurance_1926_1941.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — state_01_pe*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `year` | integer | `scale` | Calendar year (count/value) | 0 | `1926`, `1927`, `1928` |
@@ -1553,7 +1553,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Primary NSI Yearbook volume, printed page & PDF page reference | 0 | `SG_1942_p718_721_pdf740_743` |
 
 ### 7.36. `01_national_time_series/tables/state_02_compulsory_labor_service_1926_1939.csv` (14 rows × 26 columns)
-- **Matching SPSS file:** `exports/spss/01_state_compulsory_labor_service_1926_1939.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — state_02_co*
+- **Matching SPSS file:** `exports/spss/01_state_compulsory_labor_service_1926_1939.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — state_02_co*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `year` | integer | `scale` | Calendar year (count/value) | 0 | `1926`, `1927`, `1928` |
@@ -1662,7 +1662,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Exact primary source citation (Yearbook volume & printed page) | 0 | `1942_G34_p20`, `1942_G34_p42` |
 
 ### 7.41. `02_censuses_and_surveys/civil_society_01_unions_associations_1932_1933.csv` (156 rows × 17 columns)
-- **Matching SPSS file:** `exports/spss/02_civil_society_unions_associations_1932_1933.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — civil_socie*
+- **Matching SPSS file:** `exports/spss/02_civil_society_unions_associations_1932_1933.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — civil_socie*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `category_code` | string | `nominal` | Category code (category/text) | 0 | `I`, `II`, `III` |
@@ -1722,7 +1722,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Source citation (text/category) | 0 | `SG_1942_p821_pdf843` |
 
 ### 7.45. `02_censuses_and_surveys/demography_03_suicides_religion_nationality_1941.csv` (20 rows × 19 columns)
-- **Matching SPSS file:** `exports/spss/02_suicides_religion_nationality_1941.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — demography_*
+- **Matching SPSS file:** `exports/spss/02_suicides_religion_nationality_1941.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — demography_*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `period` | string | `nominal` | Period (category/text) (text/category) | 0 | `1941`, `1940`, `1929-1941_avg` |
@@ -1746,7 +1746,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Primary NSI Yearbook volume, printed page & PDF page reference | 0 | `SG_1942_p830_pdf852` |
 
 ### 7.46. `02_censuses_and_surveys/demography_04_newlywed_literacy_1906_1941.csv` (12 rows × 14 columns)
-- **Matching SPSS file:** `exports/spss/02_newlywed_literacy_1906_1941.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — demography_*
+- **Matching SPSS file:** `exports/spss/02_newlywed_literacy_1906_1941.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — demography_*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `period` | string | `nominal` | Period (category/text) (text/category) | 0 | `1906-1910`, `1926-1930`, `1936-1940` |
@@ -1782,7 +1782,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Exact primary source citation (Yearbook volume & printed page) | 0 | `1942_G34_p190` |
 
 ### 7.48. `02_censuses_and_surveys/economy_02_debt_relief_profession_1934.csv` (14 rows × 12 columns)
-- **Matching SPSS file:** `exports/spss/02_debt_relief_profession_1934.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — economy_02_*
+- **Matching SPSS file:** `exports/spss/02_debt_relief_profession_1934.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — economy_02_*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `filing_wave` | string | `nominal` | Filing wave (category/text) | 0 | `1934_wave`, `1939_wave` |
@@ -1799,7 +1799,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Primary NSI Yearbook volume, printed page & PDF page reference | 0 | `SG_1942_p626_pdf648` |
 
 ### 7.49. `02_censuses_and_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv` (24 rows × 18 columns)
-- **Matching SPSS file:** `exports/spss/02_foreign_capital_joint_stock_1937_1941.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — economy_03_*
+- **Matching SPSS file:** `exports/spss/02_foreign_capital_joint_stock_1937_1941.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — economy_03_*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `year` | integer | `scale` | Calendar year (count/value) | 0 | `1941`, `1940`, `1939` |
@@ -1822,7 +1822,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Primary NSI Yearbook volume, printed page & PDF page reference | 0 | `SG_1942_p647_pdf669` |
 
 ### 7.50. `02_censuses_and_surveys/economy_04_public_debt_schedule_1911_1942.csv` (32 rows × 14 columns)
-- **Matching SPSS file:** `exports/spss/02_public_debt_schedule_1911_1942.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — economy_04_*
+- **Matching SPSS file:** `exports/spss/02_public_debt_schedule_1911_1942.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — economy_04_*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `debt_class` | string | `nominal` | Debt class (category/text) | 0 | `external_consolidated`, `external_unconsolidated`, `internal_consolidated` |
@@ -1967,7 +1967,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Exact primary source citation (Yearbook volume & printed page) | 0 | `1942_G34_p90-91` |
 
 ### 7.60. `02_censuses_and_surveys/labor_03_civil_servants_pension_census_1937.csv` (18 rows × 13 columns)
-- **Matching SPSS file:** `exports/spss/02_civil_servants_pension_census_1937.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — labor_03_ci*
+- **Matching SPSS file:** `exports/spss/02_civil_servants_pension_census_1937.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — labor_03_ci*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `sex` | string | `nominal` | Sex (category/text) (text/category) | 0 | `male`, `female` |
@@ -1985,7 +1985,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Primary NSI Yearbook volume, printed page & PDF page reference | 0 | `SG_1942_p79_pdf101` |
 
 ### 7.61. `02_censuses_and_surveys/military_01_army_gendarmerie_1930.csv` (12 rows × 9 columns)
-- **Matching SPSS file:** `exports/spss/02_military_army_gendarmerie_1930.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — military_01*
+- **Matching SPSS file:** `exports/spss/02_military_army_gendarmerie_1930.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — military_01*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `branch` | string | `nominal` | Branch (category/text) (text/category) | 0 | `Army`, `Gendarmerie`, `Border Guard` |
@@ -2041,7 +2041,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Source citation (text/category) | 0 | `SG_1931_p453-454`, `SG_1942_p779` |
 
 ### 7.65. `02_censuses_and_surveys/state_01_civil_service_ministries_1941_1942.csv` (19 rows × 9 columns)
-- **Matching SPSS file:** `exports/spss/02_civil_service_ministries_1941_1942.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — state_01_ci*
+- **Matching SPSS file:** `exports/spss/02_civil_service_ministries_1941_1942.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — state_01_ci*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `budget_category` | string | `nominal` | Budget category (category/text) | 0 | `state_budget`, `autonomous_railways`, `autonomous_funds` |
@@ -2055,7 +2055,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_ref` | string | `nominal` | Primary NSI Yearbook volume, printed page & PDF page reference | 0 | `SG_1942_p650-651_pdf672-673` |
 
 ### 7.66. `03_regions/cities_01_urban_population_1887_1934.csv` (102 rows × 12 columns)
-- **Matching SPSS file:** `exports/spss/03_cities_urban_population_1887_1934.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — cities_01_u*
+- **Matching SPSS file:** `exports/spss/03_cities_urban_population_1887_1934.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — cities_01_u*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `city_bg` | string | `nominal` | City name (Bulgarian) | 0 | `Айтос`, `Асеновград`, `Ахтопол` |
@@ -2466,7 +2466,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_note` | string | `nominal` | Archival footnote or methodological caveat | 37 | `per_1000 = 1937`, `1938 excl. Sudetenland`, `1938 incl. Austria & Sudetenland` |
 
 ### 7.81. `04_international/intl_05_foreign_trade_43_countries_1934_1940.csv` (43 rows × 22 columns)
-- **Matching SPSS file:** `exports/spss/04_intl_foreign_trade_43_countries_1934_1940.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — intl_05_for*
+- **Matching SPSS file:** `exports/spss/04_intl_foreign_trade_43_countries_1934_1940.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — intl_05_for*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `region` | string | `nominal` | Region (category/text) (text/category) | 0 | `Europe`, `Americas`, `Asia` |
@@ -2493,7 +2493,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `source_note` | string | `nominal` | Methodological note / original primary-source print quirk | 38 | `Original 1941 print quirk: curre`, `Original 1941 print quirk: South` |
 
 ### 7.82. `04_international/intl_06_public_debt_39_countries_1938_1940.csv` (39 rows × 15 columns)
-- **Matching SPSS file:** `exports/spss/04_intl_public_debt_39_countries_1938_1940.sav` — *Kingdom of Bulgaria Historical Statistics v8.0.0 — intl_06_pub*
+- **Matching SPSS file:** `exports/spss/04_intl_public_debt_39_countries_1938_1940.sav` — *Kingdom of Bulgaria Statistical Yearbooks v8.0.0 — intl_06_pub*
 | Column | Type | Measure | Description | Missing | Examples |
 |---|---|---|---|---:|---|
 | `region` | string | `nominal` | Region (category/text) (text/category) | 0 | `Europe`, `Americas`, `Asia` |

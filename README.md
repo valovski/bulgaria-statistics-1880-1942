@@ -6,7 +6,7 @@
 
 > **ALPHA PRE-RELEASE NOTICE (`v8.0.0-alpha` — AI-ASSISTED / UNAUDITED):** All 82 primary CSVs were extracted via an AI-assisted visual transcription workflow (`0%` raw OCR for numeric cells) and passed `3,400` deterministic arithmetic/structural checks (`verify_all.py`) and `4,643` integrity checks (`audit_integrity.py`) with `0` errors, alongside an exhaustive front/back preface and table/cell-level footnote audit across all 23 Yearbooks (`81/81` source CSVs). However, **prose documentation is AI-drafted and the curator's independent stratified blind visual audit (`seed = 2026`, `n = 300`, Clopper–Pearson 95% CI) and manual line-by-line review/rewrite have NOT yet been completed.** Published transparently as a versioned Alpha pre-release (`v8.0.0-alpha`) to supersede earlier versions lacking full archival methodology/footnote notes, ahead of the manually audited `v8.0.0` release.
 
-This repository contains structured historical statistical datasets digitized from the 23-volume corpus of the *Statistical Yearbooks of the Kingdom of Bulgaria* (*Статистически годишник на Българското царство / Annuaire statistique du Royaume de Bulgarie*, Vols. I–XXXIV, 1909–1942; 15,582 pages), originally published by the General Directorate of Statistics in Sofia and preserved by the National Statistical Institute of Bulgaria (NSI).
+This repository contains structured statistical datasets digitized from the 23-volume corpus of the *Statistical Yearbooks of the Kingdom of Bulgaria* (*Статистически годишник на Българското царство / Annuaire statistique du Royaume de Bulgarie*, Vols. I–XXXIV, 1909–1942; 15,582 pages), originally published by the General Directorate of Statistics in Sofia and preserved by the National Statistical Institute of Bulgaria (NSI).
 
 Archived releases are deposited on Zenodo under Concept DOI https://doi.org/10.5281/zenodo.24783494 (always resolves to the latest version). Original NSI archival PDFs and scanned page images are **not** redistributed here; bibliographic metadata and official NSI source URLs for all 23 volumes are recorded in [`catalog.csv`](catalog.csv) ([NSI Digital Library](https://statlib.nsi.bg/bg) and [Vol. XVII, 1925](https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192)). Companion censuses & thematic publications archive: [`valovski/bulgaria-statistics-censuses-surveys-1880-1944`](https://github.com/valovski/bulgaria-statistics-censuses-surveys-1880-1944).
 
@@ -50,7 +50,7 @@ Three practical notes before analysis:
 
 ## Citation and License
 
-Curated datasets, schemas, code, and documentation are licensed under [CC BY 4.0](LICENSE). Primary historical statistics (`1909–1942`) published by the General Directorate of Statistics of the Kingdom of Bulgaria are official public-domain publications (Bulgarian Copyright Act Art. 4; `https://statlib.nsi.bg/bg`). Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff).
+Curated datasets, schemas, code, and documentation are licensed under [CC BY 4.0](LICENSE). Primary official statistics (`1909–1942`) published by the General Directorate of Statistics of the Kingdom of Bulgaria are official public-domain publications (Bulgarian Copyright Act Art. 4; `https://statlib.nsi.bg/bg`). Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff).
 
 > Valovski, V. (2026). *Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)* (Version 8.0.0-alpha) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.24783494
 
