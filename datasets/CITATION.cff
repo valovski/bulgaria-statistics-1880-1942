@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this dataset collection in academic research, please cite it using the metadata below."
 title: "Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)"
-version: "8.0.0"
+version: "8.0.0-rc1"
 date-released: "2026-12-14"
 doi: "10.5281/zenodo.24783494"
 url: "https://doi.org/10.5281/zenodo.24783494"

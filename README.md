@@ -4,7 +4,7 @@
 [![Verify Datasets](https://github.com/valovski/bulgaria-statistics-1880-1942/actions/workflows/verify.yml/badge.svg)](https://github.com/valovski/bulgaria-statistics-1880-1942/actions/workflows/verify.yml)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-> **Release & Documentation Status (`v8.0.0` Pre-Freeze):** All 82 primary CSVs have passed `3,400` deterministic arithmetic, structural, and provenance checks (`0` errors). Detailed per-table prose in `CODEBOOK.md` and `METHODOLOGY_EN.md` was drafted with AI assistance (December 2026) and is undergoing final manual verification alongside a seeded (`seed = 2026`, `n = 300`) blind visual audit ahead of the frozen `v8.0.0` Zenodo release and data paper submission.
+> **Release & Documentation Status (Release Candidate (`v8.0.0-rc1`)):** All 82 primary CSVs have passed `3,400` deterministic arithmetic, structural, and provenance checks (`0` errors). Detailed per-table prose in `CODEBOOK.md` and `METHODOLOGY_EN.md` was drafted with AI assistance (December 2026) and is undergoing final manual verification alongside a seeded (`seed = 2026`, `n = 300`) blind visual audit ahead of the frozen `v8.0.0` Zenodo release and data paper submission.
 
 This repository contains structured historical statistical datasets digitized from the 23-volume corpus of the *Statistical Yearbooks of the Kingdom of Bulgaria* (*Статистически годишник на Българското царство / Annuaire statistique du Royaume de Bulgarie*, Vols. I–XXXIV, 1909–1942; 15,582 pages), originally published by the General Directorate of Statistics in Sofia and preserved by the National Statistical Institute of Bulgaria (NSI).
 
@@ -59,3 +59,8 @@ Curated datasets, schemas, code, and documentation are licensed under [CC BY 4.0
 ### Резюме на български
 
 Колекцията съдържа структурирани данни от 23-томната поредица „Статистически годишник на Българското царство“ (`1909–1942 г.`, `15 582 стр.`, Дигитална библиотека на НСИ). Включва **82 основни `.csv` таблици** в четири слоя (национални времеви редове `1881–1942 г.` и главен панел с `245` променливи, преброявания и структурни кростаблици, регионални и градски данни за `102` града, `16` окръга и `7/8` области, и международен контекст), регистър на извлеченото, пропуснатото и произхода на всяка променлива ([`datasets/PROVENANCE_AND_EXCLUSIONS.md`](datasets/PROVENANCE_AND_EXCLUSIONS.md) и [`datasets/master_panel_provenance.csv`](datasets/master_panel_provenance.csv)), готови експорти за SPSS (`61` `.sav` файла), Gapminder (`8` DDF/Excel пакета, `279` индикатора), Excel (`4` книги), R и Python, както и методологична документация ([`МЕТОДОЛОГИЯ.md`](МЕТОДОЛОГИЯ.md) и [`datasets/METHODOLOGY_EN.md`](datasets/METHODOLOGY_EN.md)). Числовите стойности не са извличани чрез OCR; всички таблици преминават през **`3 401` автоматични проверки (`0` грешки)**, а одитната процедура без преразпространение на чужди сканове е описана в [`datasets/audit/README.md`](datasets/audit/README.md).
+
+---
+
+### Cross-DOI Companion Guide (`1880–1991`)
+See [`CROSS_DOI_GUIDE.md`](CROSS_DOI_GUIDE.md) for the domain-by-domain table mapping across all three companion repositories (`DOI #1` Yearbooks `1880–1942`, `DOI #2` Monographs `1880–1944`, and `DOI #3` PRB `1943–1991`) and key regime/currency/boundary bridging rules.
