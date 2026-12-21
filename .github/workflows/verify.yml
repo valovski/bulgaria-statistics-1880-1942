@@ -64,3 +64,31 @@ jobs:
 
       - name: Run permanent hostile-reviewer integrity audit
         run: python datasets/audit_integrity.py
+
+  r-interop:
+    name: R & SPSS (.sav) Interoperability (82 files + load_datasets.R)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install R, readr, dplyr & haven
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-readr r-cran-dplyr r-cran-haven
+
+      - name: Run load_datasets.R end-to-end
+        run: Rscript datasets/exports/excel/load_datasets.R
+
+      - name: Verify haven::read_sav() loads all 82 SPSS .sav files cleanly
+        run: |
+          Rscript -e '
+            library(haven)
+            savs <- sort(Sys.glob("datasets/exports/spss/*.sav"))
+            stopifnot(length(savs) == 82)
+            for (f in savs) {
+              df <- read_sav(f)
+              stopifnot(nrow(df) > 0, ncol(df) > 0)
+            }
+            cat("[OK] haven::read_sav() cleanly loaded all", length(savs), "SPSS .sav files!\n")
+          '

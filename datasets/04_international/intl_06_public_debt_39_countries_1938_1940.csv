@@ -1,6 +1,6 @@
-﻿region,country_code_iso3,country_bg,country_en,currency_millions,reference_date,internal_consolidated_mln,internal_floating_mln,internal_total_mln,external_total_mln,debt_total_mln,fiscal_year,data_tier,source_ref,source_note
+region,country_code_iso3,country_bg,country_en,currency_millions,reference_date,internal_consolidated_mln,internal_floating_mln,internal_total_mln,external_total_mln,debt_total_mln,fiscal_year,data_tier,source_ref,source_note
 Europe,BEL,Белгия,Belgium,Franc,1939-12-31,35888,4430,40318,19000,59318,1940,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
-Europe,BGR,България,Bulgaria,Lev,1939-12-31,5943,4230,10173,12691,28864,1940,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,Original 1941 print quirk on p.871: internal(10173) + external(12691) = 22864 vs printed total 28864; preserved diplomatically.
+Europe,BGR,България,Bulgaria,Lev,1939-12-31,5943,4230,10173,12691,22864,1940,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,"Corrected per official SG 1941 Errata slip (PDF p.925, p.871): printed debt_total_mln=28864 corrected to 22864 (matches internal 10173 + external 12691 = 22864 exact)."
 Europe,GBR,Великобритания,United Kingdom,GBP,1940-03-31,6410,1489,7899,1032,8931,1940/41,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,DEU,Германия,Germany,Mark,1940-06-30,32373,22780,55153,1273,56426,1940/41,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,GRC,Гърция,Greece,Drachma,1940-01-31,15051,450,15501,37373,52874,1939/40,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,

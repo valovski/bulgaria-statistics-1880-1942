@@ -475,7 +475,7 @@ mp_rows = load_csv("01_national_time_series/bulgaria_master_panel_1881_1942.csv"
 ok() if len(mp_rows) == 62 and len(mp_rows[0]) == 245 else fail(f"master panel dims {len(mp_rows)}x{len(mp_rows[0])}")
 mp_41 = [r for r in mp_rows if r["year"] == "1941"][0]
 ok() if mp_41["infra_tel_per_10k_pop"] == "" and "infra_radio_per_10k_pop" not in mp_41 else fail("master panel 1941 WWII denominator leak!")
-ok() if to_float(mp_41["trade_exports_chf_pc"]) > 0 and to_float(mp_41["budget_war_to_edu_ratio"]) > 5.0 else fail("master panel 1941 derived metrics")
+ok() if mp_41["trade_exports_chf_pc"] == "" and mp_41["trade_imports_chf_pc"] == "" and mp_41["trade_total_chf_pc"] == "" and mp_41["money_banknotes_per_capita_lv"] == "" and to_float(mp_41["budget_war_to_edu_ratio"]) > 5.0 else fail("master panel 1941 derived metrics & territorial denominator guard")
 ok() if sum(1 for r in mp_rows if r["edu_students_total"] != "") == 23 else fail("master panel education backfill count != 23")
 
 # 6. Historical Education 1911/12 & 1920/21-1930/31 (v7.1)
