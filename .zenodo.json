@@ -35,20 +35,25 @@
       "resource_type": "publication-book"
     },
     {
+      "identifier": "https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-book"
+    },
+    {
       "identifier": "https://github.com/valovski/bulgaria-statistics-1880-1942",
-      "relation": "isSupplementTo",
+      "relation": "isSupplementedBy",
       "resource_type": "software"
     },
     {
-      "identifier": "https://github.com/valovski/bulgaria-statistics-censuses-surveys-1880-1944",
-      "relation": "isDocumentedBy",
+      "identifier": "10.5281/zenodo.25501203",
+      "relation": "isSupplementedBy",
       "resource_type": "dataset"
     },
     {
-      "identifier": "https://github.com/valovski/bulgaria-statistics-prb-1943-1991",
+      "identifier": "10.5281/zenodo.25501525",
       "relation": "isContinuedBy",
       "resource_type": "dataset"
     }
   ],
-  "notes": "CC BY 4.0 applies exclusively to the curated datasets, schemas, code, and documentation. Original scanned source volumes remain official public-domain publications of the National Statistical Institute of Bulgaria (https://statlib.nsi.bg/bg; Bulgarian Copyright Act Art. 4). Institutional ROR: Sofia University 'St. Kliment Ohridski' (https://ror.org/02jv3hz03)."
+  "notes": "CC BY 4.0 applies exclusively to the curated datasets, schemas, code, and documentation. Original scanned source volumes remain official public-domain publications of the National Statistical Institute of Bulgaria (https://statlib.nsi.bg/bg; Bulgarian Copyright Act Art. 4). Institutional ROR: Sofia University 'St. Kliment Ohridski' (https://ror.org/02jv3hz03). Companion collections: DOI #2 (10.5281/zenodo.25501203) and DOI #3 (10.5281/zenodo.25501525)."
 }
