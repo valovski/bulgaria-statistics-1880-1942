@@ -1,6 +1,6 @@
-# Unified DDI-Codebook 2.5 Reference (`CODEBOOK.md`, v8.0.0)
+# Unified DDI-Codebook 2.5 Reference (`CODEBOOK.md`, v8.0.0-alpha)
 
-> **Documentation Status & AI-Assistance Disclosure:** Detailed per-table variable descriptions in this file were initially drafted with AI assistance (December 2026) and are undergoing line-by-line manual historical verification by the curator ahead of the final `v8.0.0` Zenodo release and data paper submission. All numerical tables are verified deterministically via `verify_all.py` (`3,400` checks, `0` errors).
+> **ALPHA PRE-RELEASE NOTICE (AI-ASSISTED / UNAUDITED):** Per-table variable descriptions and notes in this codebook were drafted with AI assistance (December 2026). All 82 numerical tables passed `verify_all.py` (`3,400` checks, `0` errors) and `audit_integrity.py` (`4,643` checks, `0` errors), and all `81/81` source CSVs underwent an exhaustive front/back preface and cell-level footnote audit (documented in `METHODOLOGY_EN.md` and `../МЕТОДОЛОГИЯ.md`). However, the curator's independent stratified blind visual audit (`n = 300`, `seed = 2026`, Clopper–Pearson 95% CI) and manual line-by-line prose rewrite have **not yet been completed** ahead of the frozen `v8.0.0` release.
 
 This codebook documents the global data standards, missing-value semantics, analytical/geographic flags, all **245 Master Panel variables** (auto-synced with SPSS `.sav` DDI labels; variable-level source pages, formulas, and missing-year maps in [`master_panel_provenance.csv`](master_panel_provenance.csv) and [`PROVENANCE_AND_EXCLUSIONS.md`](PROVENANCE_AND_EXCLUSIONS.md)), the exact schema index of all **82 primary CSV tables**, and all **13 documented original primary-source print quirks**.
 

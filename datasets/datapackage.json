@@ -3,8 +3,8 @@
   "id": "https://doi.org/10.5281/zenodo.24783494",
   "name": "kingdom-of-bulgaria-statistical-yearbooks-1881-1942",
   "title": "Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)",
-  "version": "8.0.0-rc1",
-  "created": "2026-12-14",
+  "version": "8.0.0-alpha",
+  "created": "2026-12-21",
   "contributors": [
     {
       "title": "Vladimir Valovski",
