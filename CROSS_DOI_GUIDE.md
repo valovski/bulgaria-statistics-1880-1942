@@ -7,7 +7,7 @@ The 111-year Bulgarian statistical archive is intentionally distributed as **thr
 | Archive | Repository | Span | Primary Scope |
 |---|---|---|---|
 | **DOI #1** | `valovski/bulgaria-statistics-1880-1942` (`10.5281/zenodo.24783494`) | `1880–1942` | 23 Kingdom Statistical Yearbooks (`82` primary CSVs, incl. `62×245` Master Panel) |
-| **DOI #2** | `valovski/bulgaria-statistics-monographs-1880-1944` | `1880–1944` | 61 Kingdom Censuses, Special Surveys & Thematic Statistical Publications (`27` primary CSVs) |
+| **DOI #2** | `valovski/bulgaria-statistics-censuses-surveys-1880-1944` | `1880–1944` | 61 Kingdom Censuses, Special Surveys & Thematic Statistical Publications (`27` primary CSVs) |
 | **DOI #3** | `valovski/bulgaria-statistics-prb-1943-1991` | `1943–1991` | People's Republic of Bulgaria Yearbooks, Censuses & Surveys (`28` primary CSVs, incl. Master Panel) |
 
 ---

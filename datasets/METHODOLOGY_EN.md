@@ -62,7 +62,7 @@ Users of this dataset collection should account for the following methodological
 
 ## 6. Cross-DOI Reconciliation with Companion Censuses & Thematic Publications Archive (`1880–1944`)
 
-This Yearbook archive (DOI #1) is paired with the companion archive of primary NSI censuses, special surveys, and thematic statistical publications ([`valovski/bulgaria-statistics-monographs-1880-1944`](https://github.com/valovski/bulgaria-statistics-monographs-1880-1944), DOI #2). Where historical domains overlap between retrospective Yearbooks and primary thematic publications, cross-repository reconciliation confirms high fidelity and documents authentic NSI vintage revisions:
+This Yearbook archive (DOI #1) is paired with the companion archive of primary NSI censuses, special surveys, and thematic statistical publications ([`valovski/bulgaria-statistics-censuses-surveys-1880-1944`](https://github.com/valovski/bulgaria-statistics-censuses-surveys-1880-1944), DOI #2). Where historical domains overlap between retrospective Yearbooks and primary thematic publications, cross-repository reconciliation confirms high fidelity and documents authentic NSI vintage revisions:
 
 | Overlapping Domain | DOI #1 (Statistical Yearbooks) | DOI #2 (Censuses & Thematic Publications) | Reconciliation Result |
 | :--- | :--- | :--- | :--- |
