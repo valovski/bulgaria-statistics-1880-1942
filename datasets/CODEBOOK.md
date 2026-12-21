@@ -229,7 +229,7 @@ Auto-verified 1:1 against the native SPSS `.sav` DDI labels:
 | 174 | `infra_tel_subscribers` | Telephone subscribers (1941 incl. WWII territories) | 1929–1941 (n=13) |
 | 175 | `infra_telegrams_1000` | Domestic telegrams sent (thousands) | 1911–1941 (n=12) |
 | 176 | `infra_radio_rev_1000lv` | State radio broadcasting revenue (1000 nominal leva) | 1936–1941 (n=6) |
-| 177 | `infra_radio_subs_n` | Registered radio subscribers (end of 1941) | 1941–1941 (n=1) |
+| 177 | `infra_radio_subs_n` | Registered radio subscribers (end of 1941) | 1941 (n=1) |
 | 178 | `trade_imports_1000lv` | Total imports (1000 nominal leva) | 1891–1941 (n=51) |
 | 179 | `trade_exports_1000lv` | Total exports (1000 nominal leva) | 1891–1941 (n=51) |
 | 180 | `trade_imports_1000chf` | Total imports (1000 Swiss francs — inflation-free) | 1891–1941 (n=51) |
@@ -252,9 +252,9 @@ Auto-verified 1:1 against the native SPSS `.sav` DDI labels:
 | 197 | `fin_bankruptcies_n` | Declared commercial bankruptcies (count) | 1934–1941 (n=8) |
 | 198 | `accidents_work_n` | Workplace accidents (excl. State Railways) | 1937–1941 (n=5) |
 | 199 | `accidents_work_fatal` | Fatal workplace accidents (excl. State Railways) | 1937–1941 (n=5) |
-| 200 | `trade_imports_chf_pc` | Foreign trade imports per capita (Swiss francs, real/inflation-free) | 1891–1941 (n=51) |
-| 201 | `trade_exports_chf_pc` | Foreign trade exports per capita (Swiss francs, real/inflation-free) | 1891–1941 (n=51) |
-| 202 | `trade_total_chf_pc` | Total foreign trade turnover per capita (Swiss francs, real/inflation-free) | 1891–1941 (n=51) |
+| 200 | `trade_imports_chf_pc` | Foreign trade imports per capita (Swiss francs, real/inflation-free) | 1891–1940 (n=50) |
+| 201 | `trade_exports_chf_pc` | Foreign trade exports per capita (Swiss francs, real/inflation-free) | 1891–1940 (n=50) |
+| 202 | `trade_total_chf_pc` | Total foreign trade turnover per capita (Swiss francs, real/inflation-free) | 1891–1940 (n=50) |
 | 203 | `trade_balance_1000chf` | Foreign trade balance (1000 Swiss francs, exports minus imports) | 1891–1941 (n=51) |
 | 204 | `budget_war_to_edu_ratio` | Ratio of Ministry of War to Ministry of Education budget expenditures | 1914–1941 (n=7) |
 | 205 | `health_doctors_per_10k` | Licensed physicians (doctors) per 10,000 inhabitants | 1936–1941 (n=6) |
@@ -270,7 +270,7 @@ Auto-verified 1:1 against the native SPSS `.sav` DDI labels:
 | 216 | `uni_sofia_grad_female_pct` | Female share among Sofia University graduates (%) | 1932–1942 (n=11) |
 | 217 | `urban_to_rural_birth_ratio` | Ratio of urban to rural crude birth rate | 1913–1941 (n=29) |
 | 218 | `urban_to_rural_imr_ratio` | Ratio of urban to rural infant mortality rate | 1912–1941 (n=20) |
-| 219 | `money_banknotes_dec_1000lv` | Banknotes in circulation on Dec 31 (thousand leva) | 1911, 1917–1941 (n=26) |
+| 219 | `money_banknotes_dec_1000lv` | Banknotes in circulation on Dec 31 (thousand leva) | 1911–1941 (n=26) |
 | 220 | `money_coins_dec_1000lv` | Coins in circulation on Dec 31 (thousand leva) | 1928–1941 (n=14) |
 | 221 | `money_currency_total_dec_1000lv` | Total currency in circulation on Dec 31 = banknotes + coins (thousand leva) | 1928–1941 (n=14) |
 | 222 | `fx_chf_100_lv` | BNB average selling rate: leva per 100 Swiss francs (gold-parity anchor) | 1911–1941 (n=31) |
@@ -282,7 +282,7 @@ Auto-verified 1:1 against the native SPSS `.sav` DDI labels:
 | 228 | `wpi_export_1934_35` | Export Goods Wholesale Price Index (1934/35 = 100) | 1929–1941 (n=13) |
 | 229 | `wpi_import_1934_35` | Import Goods Wholesale Price Index (1934/35 = 100) | 1929–1941 (n=13) |
 | 230 | `terms_of_trade_export_import` | International Terms of Trade = (wpi_export / wpi_import) × 100 | 1929–1941 (n=13) |
-| 231 | `rent_2room_12city_lv` | 12-city mean monthly rent for 2 rooms + kitchen (leva) | 1914, 1929, 1934–1941 (n=10) |
+| 231 | `rent_2room_12city_lv` | 12-city mean monthly rent for 2 rooms + kitchen (leva) | 1914–1941 (n=10) |
 | 232 | `coal_grand_total_t` | Total coal production (metric tons; incl. briquettes/coke/slack from 1937) | 1896–1939 (n=44) |
 | 233 | `elec_prod_total_1000kwh` | Total electricity generation by power stations (thousand kWh) | 1933–1941 (n=9) |
 | 234 | `elec_capacity_kw` | Installed generating capacity across all power stations (kW) | 1933–1941 (n=9) |
@@ -295,7 +295,7 @@ Auto-verified 1:1 against the native SPSS `.sav` DDI labels:
 | 241 | `welfare_socins_exp_1000lv` | Social Insurance Fund total annual expenditure (thousand leva) | 1926–1940 (n=15) |
 | 242 | `cls_conscripts_total` | Regular Compulsory Labor Service conscripts (trudovatsi) | 1929–1939 (n=11) |
 | 243 | `cls_workdays_state_total` | Compulsory Labor Service state work-days performed | 1927–1936 (n=10) |
-| 244 | `money_banknotes_per_capita_lv` | Derived: banknotes_dec_1000_lv × 1000 / pop_mid_total (leva per capita) | 1911, 1917–1941 (n=26) |
+| 244 | `money_banknotes_per_capita_lv` | Derived: banknotes_dec_1000_lv × 1000 / pop_mid_total (leva per capita) | 1911–1940 (n=25) |
 | 245 | `coal_kg_per_capita` | Derived: coal_grand_total_t × 1000 / pop_mid_total (kg coal per capita) | 1896–1939 (n=44) |
 | 245 | `elec_kwh_per_capita` | Derived: elec_prod_total_1000kwh × 1000 / pop_mid_total (kWh per capita) | 1933–1941 (n=9) |
 
@@ -421,7 +421,7 @@ Auto-verified 1:1 against the native SPSS `.sav` DDI labels:
 
 ## Summary / Total Rows Mixed with Breakdowns (Double-Count Prevention)
 
-Five tables in this archive retain published aggregate/subtotal rows alongside category breakdowns for diplomatic fidelity (`culture_02_books_1939_1941.csv`, `demography_07_external_migration_1931_1941.csv`, `economy_06b_foreign_trade_partners_1937_1941.csv`, `economy_07_cooperatives_1938_1941.csv`, and `education_02_sofia_university_1931_1942.csv`). Always filter out summary/total rows before summing across categories (see `exports/spss/README_SPSS.md`).
+Five tables in this collection retain published aggregate/subtotal rows alongside category breakdowns for diplomatic fidelity (`culture_02_books_1939_1941.csv`, `demography_07_external_migration_1931_1941.csv`, `economy_06b_foreign_trade_partners_1937_1941.csv`, `economy_07_cooperatives_1938_1941.csv`, and `education_02_sofia_university_1931_1942.csv`). Always filter out summary/total rows before summing across categories (see `exports/spss/README_SPSS.md`).
 
 ---
 ## 7. Complete 1:1 Per-Table Variable Dictionary (All 82 Primary CSVs)
@@ -630,9 +630,9 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `fin_bankruptcies_n` | numeric | `scale` | Declared commercial bankruptcies (count) | 54 | `22.0`, `16.0`, `20.0` |
 | `accidents_work_n` | numeric | `scale` | Workplace accidents (excl. State Railways) | 57 | `5880.0`, `7069.0`, `6994.0` |
 | `accidents_work_fatal` | numeric | `scale` | Fatal workplace accidents (excl. State Railways) | 57 | `146.0`, `154.0`, `147.0` |
-| `trade_imports_chf_pc` | numeric | `scale` | Foreign trade imports per capita (Swiss francs, real/inflation-free) | 11 | `24.93`, `23.46`, `27.24` |
-| `trade_exports_chf_pc` | numeric | `scale` | Foreign trade exports per capita (Swiss francs, real/inflation-free) | 11 | `21.78`, `22.65`, `27.41` |
-| `trade_total_chf_pc` | numeric | `scale` | Total foreign trade turnover per capita (Swiss francs, real/inflation-free) | 11 | `46.71`, `46.12`, `54.65` |
+| `trade_imports_chf_pc` | numeric | `scale` | Foreign trade imports per capita (Swiss francs, real/inflation-free) | 12 | `24.93`, `23.46`, `27.24` |
+| `trade_exports_chf_pc` | numeric | `scale` | Foreign trade exports per capita (Swiss francs, real/inflation-free) | 12 | `21.78`, `22.65`, `27.41` |
+| `trade_total_chf_pc` | numeric | `scale` | Total foreign trade turnover per capita (Swiss francs, real/inflation-free) | 12 | `46.71`, `46.12`, `54.65` |
 | `trade_balance_1000chf` | numeric | `scale` | Foreign trade balance (1000 Swiss francs, exports minus imports) | 11 | `-10283.0`, `-2663.0`, `596.0` |
 | `budget_war_to_edu_ratio` | numeric | `scale` | Ratio of Ministry of War to Ministry of Education budget expenditures | 55 | `2.05`, `1.87`, `2.44` |
 | `health_doctors_per_10k` | numeric | `scale` | Licensed physicians (doctors) per 10,000 inhabitants | 56 | `4.56`, `4.74`, `4.95` |
@@ -673,7 +673,7 @@ Every column across all 82 primary CSV tables is documented below 1:1 with its d
 | `welfare_socins_exp_1000lv` | numeric | `scale` | Social Insurance Fund total annual expenditure (thousand leva; fiscal-start indexed through 1933/34) | 47 | `40815`, `54257`, `66592` |
 | `cls_conscripts_total` | numeric | `scale` | Regular Compulsory Labor Service conscripts (trudovatsi) | 51 | `16320`, `16440`, `16605` |
 | `cls_workdays_state_total` | numeric | `scale` | Compulsory Labor Service state work-days performed | 52 | `1541736`, `1615157`, `1822284` |
-| `money_banknotes_per_capita_lv` | numeric | `scale` | Derived: banknotes_dec_1000_lv * 1000 / pop_mid_total (leva per capita) | 36 | `25.36`, `295.52`, `450.67` |
+| `money_banknotes_per_capita_lv` | numeric | `scale` | Derived: banknotes_dec_1000_lv * 1000 / pop_mid_total (leva per capita) | 37 | `25.36`, `295.52`, `450.67` |
 | `coal_kg_per_capita` | numeric | `scale` | Derived: coal_grand_total_t * 1000 / pop_mid_total (kg coal per capita) | 18 | `22.02`, `22.73`, `29.11` |
 | `elec_kwh_per_capita` | numeric | `scale` | Derived: elec_prod_total_1000kwh * 1000 / pop_mid_total (kWh per capita) | 53 | `21.55`, `22.87`, `23.0` |
 

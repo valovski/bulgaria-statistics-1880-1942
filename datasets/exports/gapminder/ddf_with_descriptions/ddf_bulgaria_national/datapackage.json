@@ -2,7 +2,7 @@
   "name": "ddf_bulgaria_national",
   "title": "Kingdom of Bulgaria National Time Series (1881-1942, 207 Indicators)",
   "description": "Gapminder Tools Offline DDF package with full indicator descriptions and NSI archival provenance.",
-  "author": "General Directorate of Statistics of the Kingdom of Bulgaria (Digitized Archive)",
+  "author": "General Directorate of Statistics of the Kingdom of Bulgaria (Digitized Dataset Collection)",
   "license": "CC-BY-4.0",
   "language": {
     "id": "en",

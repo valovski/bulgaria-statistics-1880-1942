@@ -2,7 +2,7 @@
   "name": "ddf_international_life_expectancy",
   "title": "International Life Expectancy Convergence: 29 Countries (1870-1937)",
   "description": "Gapminder Tools Offline DDF package with full indicator descriptions and NSI archival provenance.",
-  "author": "General Directorate of Statistics of the Kingdom of Bulgaria (Digitized Archive)",
+  "author": "General Directorate of Statistics of the Kingdom of Bulgaria (Digitized Dataset Collection)",
   "license": "CC-BY-4.0",
   "language": {
     "id": "en",

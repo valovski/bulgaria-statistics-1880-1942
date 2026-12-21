@@ -2,9 +2,9 @@
 
 > **ALPHA PRE-RELEASE NOTICE (AI-ASSISTED / UNAUDITED):** All three companion repositories are currently in Alpha pre-release (`v8.0.0-alpha` for DOI #1; `v0.9.0-alpha` for DOI #2 and DOI #3). Data extraction and documentation were produced with AI assistance (`0%` raw OCR for numeric cells) and passed automated deterministic verification (`0` errors) plus front/back preface and cell-level footnote audits, but have **not yet completed** the curator's independent manual prose rewrite or stratified blind visual audit (`n = 300` cells per DOI, `seed = 2026`, Clopper–Pearson 95% CI). Researchers using these Alpha pre-releases should cite the exact version (`v8.0.0-alpha` / `v0.9.0-alpha`) and verify critical figures against the cited primary NSI pages pending the frozen, manually audited releases (`v8.0.0` / `v1.0.0`).
 
-The 111-year Bulgarian statistical archive is intentionally distributed as **three separate companion repositories (DOIs)** rather than one spliced database, so that political, monetary, accounting, and territorial regime shifts remain explicit and researchers never accidentally pool incompatible definitions.
+The 111-year Bulgarian statistical dataset collection is intentionally distributed as **three separate companion repositories (DOIs)** rather than one spliced database, so that political, monetary, accounting, and territorial regime shifts remain explicit and researchers never accidentally pool incompatible definitions.
 
-| Archive | Repository | Span | Primary Scope |
+| Collection | Repository | Span | Primary Scope |
 |---|---|---|---|
 | **DOI #1** | `valovski/bulgaria-statistics-1880-1942` (`10.5281/zenodo.24783494`) | `1880–1942` | 23 Kingdom Statistical Yearbooks (`82` primary CSVs, incl. `62×245` Master Panel) |
 | **DOI #2** | `valovski/bulgaria-statistics-censuses-surveys-1880-1944` | `1880–1944` | 61 Kingdom Censuses, Special Surveys & Thematic Statistical Publications (`27` primary CSVs) |
@@ -33,7 +33,7 @@ The 111-year Bulgarian statistical archive is intentionally distributed as **thr
 
 Audited front-to-back from `SG 1942` methodological appendix (`PDF pp. 855–865`), DOI #2 bilingual volume prefaces, and `SG 1980` / `SG 1992` chapter-opening methodological notes:
 
-| Archive | Series / Table | Break Year / Scope Rule | Official Archival Rule |
+| Collection | Series / Table | Break Year / Scope Rule | Official Archival Rule |
 |---|---|---|---|
 | **DOI #1 & #3** | Population (`demography_01`) | **`1964 → 1965`** | **Present (*de facto* / *налично*)** population through `1964` (all of DOI #1 + DOI #3 `1943–1964`) switches to **Permanent (*de jure* / *постоянно*)** population from `1965` onward (`SG 1980 p. 49`, `SG 1992 p. 35`). |
 | **DOI #1** | Foreign Trade (`economy_06`) | **`1937 → 1938`** | **`1938–1940` values INCLUDE FX compensation premiums (*валутни премии*)**, whereas `1933–1937` EXCLUDE them (`SG 1942 p. 861`). |

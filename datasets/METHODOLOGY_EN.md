@@ -60,9 +60,9 @@ Users of this dataset collection should account for the following methodological
 
 ---
 
-## 6. Cross-DOI Reconciliation with Companion Censuses & Thematic Publications Archive (`1880–1944`)
+## 6. Cross-DOI Reconciliation with Companion Censuses & Thematic Publications Collection (`1880–1944`)
 
-This Yearbook archive (DOI #1) is paired with the companion archive of primary NSI censuses, special surveys, and thematic statistical publications ([`valovski/bulgaria-statistics-censuses-surveys-1880-1944`](https://github.com/valovski/bulgaria-statistics-censuses-surveys-1880-1944), DOI #2). Where historical domains overlap between retrospective Yearbooks and primary thematic publications, cross-repository reconciliation confirms agreement and documents authentic NSI vintage revisions:
+This Yearbook collection (DOI #1) is paired with the companion collection of primary NSI censuses, special surveys, and thematic statistical publications ([`valovski/bulgaria-statistics-censuses-surveys-1880-1944`](https://github.com/valovski/bulgaria-statistics-censuses-surveys-1880-1944), DOI #2). Where historical domains overlap between retrospective Yearbooks and primary thematic publications, cross-repository reconciliation confirms agreement and documents authentic NSI vintage revisions:
 
 | Overlapping Domain | DOI #1 (Statistical Yearbooks) | DOI #2 (Censuses & Thematic Publications) | Reconciliation Result |
 | :--- | :--- | :--- | :--- |
@@ -169,11 +169,11 @@ Every cited Yearbook page (`150` unique printed pages across `SG 1931`, `SG 1934
 ## Ethics, Scope, 2026 Standards & Maintenance Policy
 
 ### Scope & Selection Criteria
-- This archive is a **thematically curated social-science and economic-history dataset collection**, not a complete cover-to-cover transcription of every table in the NSI Digital Library. Inclusion prioritized long-run demographic, macroeconomic, fiscal, trade, labor, household-budget, education, healthcare, housing, justice, electoral, regional, and comparative benchmark tables directly usable in sociological, demographic, and economic research; specialized technical/engineering sub-tables (e.g., meteorological station readings, veterinary epizootics, postal parcel routing, granular customs tariff sub-lines) are explicitly catalogued as excluded in `PROVENANCE_AND_EXCLUSIONS.md`.
+- This collection is a **thematically curated social-science and economic-history dataset collection**, not a complete cover-to-cover transcription of every table in the NSI Digital Library. Inclusion prioritized long-run demographic, macroeconomic, fiscal, trade, labor, household-budget, education, healthcare, housing, justice, electoral, regional, and comparative benchmark tables directly usable in sociological, demographic, and economic research; specialized technical/engineering sub-tables (e.g., meteorological station readings, veterinary epizootics, postal parcel routing, granular customs tariff sub-lines) are explicitly catalogued as excluded in `PROVENANCE_AND_EXCLUSIONS.md`.
 
 ### CARE Principles, Historical Terminology & Zero-PII Ethics Statement
 - **Historical Terminology:** Original state statistical classifications of ethnic, religious, linguistic, and legal-deviance groups (including archaic terms such as *„цигани“*, *„българо-мохамедани“*, *„израилтяни“*, police-attributed *„причини за самоубийство“*, the 1934 suppression of *„народност“*, the 1946 merging of Bulgarian Muslims into *„българи“*, and the post-1965 / 1985–1989 Revival Process suppression of ethnic tables) are preserved verbatim as **state administrative categories** for historical fidelity, without endorsing those classifications.
-- **Zero-PII & Human-Subjects Exemption:** All tables consist exclusively of **aggregated macro-level published official tabulations (`1880–1991`)**. The archive contains **zero individual microdata**, **zero personally identifiable information (PII)**, and **zero re-identification risk** for living individuals (exempt from IRB/GDPR personal-data processing requirements).
+- **Zero-PII & Human-Subjects Exemption:** All tables consist exclusively of **aggregated macro-level published official tabulations (`1880–1991`)**. The collection contains **zero individual microdata**, **zero personally identifiable information (PII)**, and **zero re-identification risk** for living individuals (exempt from IRB/GDPR personal-data processing requirements).
 
 ### 2026 AI-Assistance Disclosure & Zero-Imputation Guarantee (COPE / ICMJE / *Scientific Data*)
 - **Tool & Scope:** Google Gemini multimodal vision workflow (December 2026) assisted with visual transcription from archival PDFs (`0%` raw OCR for numeric cells), Python verification script generation, and initial English/Bulgarian documentation drafting.
@@ -186,9 +186,9 @@ Every cited Yearbook page (`150` unique printed pages across `SG 1931`, `SG 1934
 
 ### Maintenance, Versioning & Errata Policy (Datasheets for Datasets, Section 7)
 - **Maintainer & Issue Reporting:** Maintained by Vladimir Valovski (`valovski`). Transcription errors, newly verified NSI errata, or schema issues can be reported via GitHub Issues on the respective repository.
-- **Semantic Versioning & DOI Immutability:** Releases follow `MAJOR.MINOR.PATCH` semantic versioning (`-alpha` suffix prior to curator manual audit and prose rewrite). Every Zenodo version DOI is immutable and permanently resolvable; corrections are published as new numbered versions with full changelogs rather than silently overwriting prior archives.
+- **Semantic Versioning & DOI Immutability:** Releases follow `MAJOR.MINOR.PATCH` semantic versioning (`-alpha` suffix prior to curator manual audit and prose rewrite). Every Zenodo version DOI is immutable and permanently resolvable; corrections are published as new numbered versions with full changelogs rather than silently overwriting prior versions.
 - **Diplomatic Errata Rule:** Original NSI printed arithmetic quirks and published *Печатни грешки / Поправки* (Errata slips) are audited against source PDFs and documented transparently (either reconciled via official NSI errata/later-edition revisions or preserved verbatim with explicit `[QUIRK]` flags and `source_note` provenance).
 ### Official NSI Printed Errata (*Печатни грешки / Поправки*) Audit (200-DPI Visual Inspection)
-- All `23` Yearbooks (`100%` of cited DOI #1 volumes) were visually audited for printed front/back Errata slips (`69` Errata pages visually read across the full 3-DOI archive).
+- All `23` Yearbooks (`100%` of cited DOI #1 volumes) were visually audited for printed front/back Errata slips (`69` Errata pages visually read across the full 3-DOI collection).
 - **Applied Official Erratum (`1` hit):** `intl_06_public_debt_39_countries_1938_1940.csv` (Bulgaria, `debt_total_mln`): `SG 1941` (`1941_Г33`) Errata slip (PDF p. 925 → p. 871) officially corrects `28,864 → 22,864` mln lv (matching `internal 10,173 + external 12,691 = 22,864` exact).
 - **Verified Publisher-Erroneous Erratum (Explicitly Rejected):** `SG 1941` Errata (PDF p. 925) erroneously directs changing Italy 1939 natural increase (`intl_01_vital_stats_41_countries_1935_1939.csv`) from `449,761 → 549,761`; arithmetic proves `1,040,413 births − 590,652 deaths = 449,761` exact (`10.1/1,000`), so `449,761` is retained.
