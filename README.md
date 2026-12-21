@@ -8,7 +8,7 @@
 
 This repository contains structured historical statistical datasets digitized from the 23-volume corpus of the *Statistical Yearbooks of the Kingdom of Bulgaria* (*Статистически годишник на Българското царство / Annuaire statistique du Royaume de Bulgarie*, Vols. I–XXXIV, 1909–1942; 15,582 pages), originally published by the General Directorate of Statistics in Sofia and preserved by the National Statistical Institute of Bulgaria (NSI).
 
-Archived releases are deposited on Zenodo under Concept DOI https://doi.org/10.5281/zenodo.24783494 (always resolves to the latest version). Original NSI archival PDFs and scanned page images are **not** redistributed here; bibliographic metadata and official NSI source URLs for all 23 volumes are recorded in [`catalog.csv`](catalog.csv) ([NSI Digital Library](https://statlib.nsi.bg/bg) and [Vol. XVII, 1925](https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192)). Companion monograph archive: [`valovski/bulgaria-statistics-monographs-1880-1944`](https://github.com/valovski/bulgaria-statistics-monographs-1880-1944).
+Archived releases are deposited on Zenodo under Concept DOI https://doi.org/10.5281/zenodo.24783494 (always resolves to the latest version). Original NSI archival PDFs and scanned page images are **not** redistributed here; bibliographic metadata and official NSI source URLs for all 23 volumes are recorded in [`catalog.csv`](catalog.csv) ([NSI Digital Library](https://statlib.nsi.bg/bg) and [Vol. XVII, 1925](https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192)). Companion censuses & thematic publications archive: [`valovski/bulgaria-statistics-monographs-1880-1944`](https://github.com/valovski/bulgaria-statistics-monographs-1880-1944).
 
 ## Structure
 
@@ -65,4 +65,4 @@ Curated datasets, schemas, code, and documentation are licensed under [CC BY 4.0
 ---
 
 ### Cross-DOI Companion Guide (`1880–1991`)
-See [`CROSS_DOI_GUIDE.md`](CROSS_DOI_GUIDE.md) for the domain-by-domain table mapping across all three companion repositories (`DOI #1` Yearbooks `1880–1942`, `DOI #2` Monographs `1880–1944`, and `DOI #3` PRB `1943–1991`) and key regime/currency/boundary bridging rules.
+See [`CROSS_DOI_GUIDE.md`](CROSS_DOI_GUIDE.md) for the domain-by-domain table mapping across all three companion repositories (`DOI #1` Yearbooks `1880–1942`, `DOI #2` Censuses & Surveys `1880–1944`, and `DOI #3` PRB `1943–1991`) and key regime/currency/boundary bridging rules.
