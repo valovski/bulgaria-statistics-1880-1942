@@ -52,7 +52,8 @@ Three practical notes before analysis:
 
 Curated datasets, schemas, code, and documentation are licensed under [CC BY 4.0](LICENSE). Primary official statistics (`1909–1942`) published by the General Directorate of Statistics of the Kingdom of Bulgaria are official public-domain publications (Bulgarian Copyright Act Art. 4; `https://statlib.nsi.bg/bg`). Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff).
 
-> Valovski, V. (2026). *Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)* (Version 8.0.0-alpha) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.24783494
+> Valovski, V. (2026). *Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)* (8.0.0-alpha) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24783494  
+> **Zenodo Community (all 3 collections):** https://zenodo.org/communities/bulgaria-statistics
 
 ---
 
