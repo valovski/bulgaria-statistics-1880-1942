@@ -125,7 +125,7 @@ All table- and cell-level archival footnotes, errata slips, and source-specific 
 - **Zero-PII & Human-Subjects Exemption:** All tables consist exclusively of **aggregated macro-level published official tabulations (`1880–1991`)**. The collection contains **zero individual microdata**, **zero personally identifiable information (PII)**, and **zero re-identification risk** for living individuals (exempt from IRB/GDPR personal-data processing requirements).
 
 ### 2026 AI-Assistance Disclosure, Component Audit Matrix & Zero-Imputation Guarantee (COPE / ICMJE / *Scientific Data*)
-- **Exact AI System & Model Family:** Google **Gemini** multimodal vision and coding models accessed via **Google Antigravity** (December 2026).
+- **Exact AI System & Model Family:** **Google Gemini Neon** (`High` thinking level; initially designated `Gemini 4 Neon` during December 2026; provider: Google).
 - **Zero-Imputation Guarantee:** No AI system or script was permitted to interpolate, smooth, back-cast, extrapolate, or synthesize missing historical figures. Every cell absent from the cited primary NSI print table remains blank (`NA`).
 - **Component-Level Transparency (AI-Generated vs. Checked vs. Pending Human Audit/Rewrite):**
 
