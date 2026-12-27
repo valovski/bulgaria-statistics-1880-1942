@@ -7,14 +7,14 @@
 1926,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,rural,533847,1942_G34_p456
 1934,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,urban,211255,1942_G34_p456
 1934,dwelling_only,ordinary_houses,Обикновени къщи,Ordinary houses,rural,573608,1942_G34_p456
-1910,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",urban,1629,1942_G34_p456
-1910,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",rural,768,1942_G34_p456
-1920,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",urban,1716,1942_G34_p456
-1920,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",rural,1037,1942_G34_p456
-1926,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",urban,1590,1942_G34_p456
-1926,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",rural,1083,1942_G34_p456
-1934,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",urban,2327,1942_G34_p456
-1934,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential (hotels, hospitals, barracks, prisons)",rural,2299,1942_G34_p456
+1910,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential buildings (hotels, hospitals, monasteries, barracks, prisons)",urban,1629,1942_G34_p456
+1910,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential buildings (hotels, hospitals, monasteries, barracks, prisons)",rural,768,1942_G34_p456
+1920,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential buildings (hotels, hospitals, monasteries, barracks, prisons)",urban,1716,1942_G34_p456
+1920,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential buildings (hotels, hospitals, monasteries, barracks, prisons)",rural,1037,1942_G34_p456
+1926,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential buildings (hotels, hospitals, monasteries, barracks, prisons)",urban,1590,1942_G34_p456
+1926,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential buildings (hotels, hospitals, monasteries, barracks, prisons)",rural,1083,1942_G34_p456
+1934,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential buildings (hotels, hospitals, monasteries, barracks, prisons)",urban,2327,1942_G34_p456
+1934,dwelling_only,collective_dwellings,"Други сгради за живеене (хотели, болници, манастири, казарми, затвори)","Other residential buildings (hotels, hospitals, monasteries, barracks, prisons)",rural,2299,1942_G34_p456
 1910,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,urban,2956,1942_G34_p456
 1910,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,rural,10101,1942_G34_p456
 1920,mixed_dwelling_other,public_admin,Учреждения и сгради за обществено ползуване,Public administration buildings,urban,3678,1942_G34_p456

@@ -5,7 +5,7 @@ All **82 `.sav` files** in this directory are native UTF-8 IBM SPSS datasets ver
 > **Why `61` `.sav` files for `82` primary CSVs?** Every single primary CSV is represented: the `20` flat single-theme annual Layer-01 source CSVs (population, vital rates, infant mortality, suicides, divorces, wages, cost of living, crop yields, consumption, trade partners, bankruptcies, schools, public health, transport/comms, work accidents, elections, press, theaters, etc.) are already merged directly into `01_bulgaria_master_panel_1881_1942.sav`, while `region_crosswalk_okruzi_to_oblasti.csv` is a geographic lookup reference (`61 + 20 + 1 = 82`). All standalone, multi-dimensional, structural, regional, and international tables have dedicated `.sav` files.
 
 ## Analytical Rule: `*_calc` vs. `*_printed` & Original Print Quirks
-- **`01_bulgaria_master_panel_1881_1942.sav`** uses **`wage_worker_idx1929_calc` (`66.3` in 1933)** — NOT the original 1942 inverted-digit typo (`96.3`, preserved separately in `economy_01_wages_1895_1941.csv`) — so `real_wage_worker_idx1929` (`97.2` in 1933) and all SPSS correlations/regressions are free of artificial outliers.
+- **`01_bulgaria_master_panel_1881_1942.sav`** uses **`wage_ordinary_worker_idx1929_calc` (`66.3` in 1933)** — NOT the original 1942 inverted-digit typo (`96.3`, preserved separately in `economy_01_wages_1895_1941.csv`) — so `real_wage_worker_idx1929` (`97.2` in 1933) and all SPSS correlations/regressions are free of artificial outliers.
 - All other **13 documented primary-source print quirks (`[QUIRK]`)** are preserved **as printed** per the Diplomatic Transcription Standard and flagged in `source_note` (see `../../METHODOLOGY_EN.md` Section 4 and `../../CODEBOOK.md`).
 
 ## Important Rule: Weighted vs. Unweighted Files
@@ -63,7 +63,7 @@ For frequency contingency tables, each row represents a cell in an official cros
 GET FILE='02_households_size_by_class_1934.sav'.
 WEIGHT BY count.
 CROSSTABS
-  /TABLES=class_position BY hh_size
+  /TABLES=occupational_status BY hh_size
   /FORMAT=AVALUE TABLES
   /STATISTICS=CHISQ PHI
   /CELLS=COUNT ROW COLUMN RESID.

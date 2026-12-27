@@ -52,7 +52,7 @@ hh_1934 <- read_csv(
   locale = locale(encoding = "UTF-8"),
   show_col_types = FALSE
 )
-tab_hh <- xtabs(count ~ class_position + hh_size, data = hh_1934)
+tab_hh <- xtabs(count ~ occupational_status + hh_size, data = hh_1934)
 print(chisq.test(tab_hh))
 
 cat("Loaded successfully! Master panel:", nrow(master_csv), "years x", ncol(master_csv), "variables.\n")

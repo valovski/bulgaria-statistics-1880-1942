@@ -9,14 +9,14 @@ Design rules:
   1. Excludes derived summary panels (master_panel) and crosswalk/catalog files.
   2. Excludes total/aggregate rows (e.g., Total, Kingdom Total, Общо, Ensemble)
      whenever non-total rows exist in the table.
-  3. Excludes all Type 3 curator-derived columns (*_calc, trade_balance, enp,
-     surplus_deficit), all Type 4 structural/plotting/dimension keys (year_end,
-     period_midyear, children_under14, hh_size, lower_leva, upper_leva, brackets,
-     flags, codes), and all Type 2 printed totals/rates/percentages/averages
-     (pct_*, rate_*, avg_*, mean_*, *_per100*, *_per1000*, *_pc, nat_increase,
-     trade_turnover) from Tier 1 so every sampled cell is an independent raw
-     printed primary value (falling back to Tier 2 printed rates/averages ONLY
-     for tables whose published numeric columns contain no Tier 1 primary counts).
+  3. Reads datasets/codebook_master.csv directly as the Single Source of Truth
+     for column provenance (`origin`):
+       - Tier 1 (`primary_raw`): strictly `origin == 'printed_primary'` numeric columns.
+       - Tier 2 (`printed_rate_or_index`): fallback strictly to `origin == 'printed_agg_rate'`
+         numeric columns ONLY for tables whose published numeric columns contain zero
+         `printed_primary` columns.
+       - 100% exclusion of ALL `curator_derived` (Classes D1-D4) and `structural_key`
+         columns (0.00% derived-cell leakage into the visual transcription audit).
   4. Disproportionate stratified probability sample (Bankier 1988 square-root
      power allocation): guarantees a per-table minimum floor across 100% of
      eligible primary CSVs, then allocates remaining cells proportionally to
@@ -45,41 +45,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATASETS_DIR = os.path.abspath(os.path.join(HERE, ".."))
 REPO_ROOT = os.path.abspath(os.path.join(DATASETS_DIR, ".."))
 IS_DOI1 = os.path.exists(os.path.join(DATASETS_DIR, "exports", "gapminder"))
+CODEBOOK_MASTER = os.path.join(DATASETS_DIR, "codebook_master.csv")
 
-BAD_COL_EXACT = {
-    "year", "census_year", "election_year", "cohort_year", "year_end",
-    "fiscal_year", "reporting_year", "survey_year", "period", "period_midyear",
-    "period_label", "socins_fiscal_period", "budget_fiscal_period",
-    "life_exp_period", "time", "height_cm", "age", "rank", "row_id", "id",
-    "sort_order", "item_no", "hh_size", "children_under14", "size_bracket",
-    "monthly_salary_bracket_lv", "lower_leva", "upper_leva",
-    "total", "grand_total", "natural_increase", "nat_increase",
-    "trade_turnover_mln_valuta_leva",
-}
-BAD_COL_PREFIX = (
-    "pct_", "rate_", "share_", "ratio_", "avg_", "mean_", "calc_", "derived_",
-    "flag_", "is_", "source_", "total_", "sum_", "nat_increase",
-    "natural_increase", "trade_turnover", "lower_", "upper_",
-)
-BAD_COL_SUBSTR = (
-    "_calc", "_pct", "_rate", "_per_", "per100", "per_100", "per1000",
-    "per_1000", "per100k", "_pc", "_share", "_ratio", "_avg", "_mean",
-    "_code", "_id", "note", "_total", "_sum", "enp", "balance", "surplus",
-    "deficit", "growth", "_midyear", "_bracket", "_period",
-)
 
-TIER2_EXCLUDE_EXACT = {
-    "year", "census_year", "election_year", "cohort_year", "year_end",
-    "fiscal_year", "reporting_year", "survey_year", "period", "period_midyear",
-    "period_label", "socins_fiscal_period", "budget_fiscal_period",
-    "life_exp_period", "time", "height_cm", "age", "rank", "row_id", "id",
-    "sort_order", "item_no", "hh_size", "children_under14", "size_bracket",
-    "monthly_salary_bracket_lv", "lower_leva", "upper_leva",
-    "total", "grand_total", "natural_increase", "nat_increase",
-    "trade_turnover_mln_valuta_leva",
-}
-TIER2_EXCLUDE_PREFIX = ("flag_", "is_", "source_", "calc_", "derived_", "lower_", "upper_", "total_", "sum_")
-TIER2_EXCLUDE_SUBSTR = ("_calc", "_id", "_code", "_midyear", "_bracket", "_period", "_total", "_sum", "enp", "balance", "surplus", "deficit", "note")
+def load_origin_map():
+    """Load (csv_rel, column_name) -> origin from datasets/codebook_master.csv."""
+    omap = {}
+    if not os.path.exists(CODEBOOK_MASTER):
+        raise FileNotFoundError(f"Missing codebook_master.csv: {CODEBOOK_MASTER}")
+    with open(CODEBOOK_MASTER, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            omap[(r["csv_rel"].replace("\\", "/"), r["column_name"])] = r["origin"].strip()
+    return omap
 
 
 def is_numeric_val(v):
@@ -116,7 +93,9 @@ def is_total_row(row):
     return False
 
 
-def extract_candidate_cells(csv_path, repo_root):
+def extract_candidate_cells(csv_path, repo_root, origin_map=None):
+    if origin_map is None:
+        origin_map = load_origin_map()
     rel = os.path.relpath(csv_path, repo_root).replace("\\", "/")
     m_l = re.search(r"/(0[1-4]_[^/]+)/", "/" + rel)
     layer = m_l.group(1) if m_l else "other"
@@ -132,35 +111,31 @@ def extract_candidate_cells(csv_path, repo_root):
         cl = c.lower()
         if cl.startswith("source_") or cl in ("note", "notes", "source_note", "source_ref", "source_pages", "source_nsi_id", "source_volume"):
             continue
-        if cl in (
-            "year", "census_year", "election_year", "cohort_year", "year_end",
-            "fiscal_year", "reporting_year", "survey_year", "period", "period_label",
-            "season", "ag_year", "assembly", "election_date", "height_cm", "age",
-            "age_group", "age_scope", "hh_size", "children_under14", "size_bracket",
-            "monthly_salary_bracket_lv", "lower_leva", "upper_leva"
-        ):
+        orig = origin_map.get((rel, c), "")
+        if orig == "structural_key" and not cl.startswith("flag_") and not cl.startswith("is_"):
             key_cols.append(c)
-        elif not any(is_numeric_val(r.get(c)) for r in rows):
+        elif not any(is_numeric_val(r.get(c)) for r in rows) and orig != "curator_derived":
             key_cols.append(c)
 
     strict_cols = []
+    agg_cols = []
     for c in cols:
-        cl = c.lower()
-        if cl in BAD_COL_EXACT or cl.startswith(BAD_COL_PREFIX) or any(sub in cl for sub in BAD_COL_SUBSTR):
+        orig = origin_map.get((rel, c), "")
+        if orig in ("curator_derived", "structural_key"):
             continue
-        if any(is_numeric_val(r.get(c)) for r in rows):
+        if not any(is_numeric_val(r.get(c)) for r in rows):
+            continue
+        if orig == "printed_primary":
             strict_cols.append(c)
+        elif orig == "printed_agg_rate":
+            agg_cols.append(c)
 
-    tier = "primary_raw"
-    target_cols = strict_cols
-    if not target_cols:
+    if strict_cols:
+        tier = "primary_raw"
+        target_cols = strict_cols
+    else:
         tier = "printed_rate_or_index"
-        for c in cols:
-            cl = c.lower()
-            if cl in TIER2_EXCLUDE_EXACT or cl.startswith(TIER2_EXCLUDE_PREFIX) or any(sub in cl for sub in TIER2_EXCLUDE_SUBSTR):
-                continue
-            if any(is_numeric_val(r.get(c)) for r in rows):
-                target_cols.append(c)
+        target_cols = agg_cols
 
     non_total_rows = [(i + 2, r) for i, r in enumerate(rows) if not is_total_row(r)]
     use_rows = non_total_rows if non_total_rows else [(i + 2, r) for i, r in enumerate(rows)]
@@ -174,7 +149,11 @@ def extract_candidate_cells(csv_path, repo_root):
                 if IS_DOI1:
                     src = r.get("source_ref", "").strip() or r.get("source_note", "").strip()
                 else:
-                    src = " | ".join(r.get(sc, "").strip() for sc in ("source_nsi_id", "source_pages", "source_ref", "source_volume", "source_id") if r.get(sc, "").strip())
+                    src = " | ".join(
+                        r.get(sc, "").strip()
+                        for sc in ("source_nsi_id", "source_pages", "source_ref", "source_volume", "source_id")
+                        if r.get(sc, "").strip()
+                    )
                 cands.append({
                     "layer": layer,
                     "csv_rel": rel,
@@ -190,12 +169,13 @@ def extract_candidate_cells(csv_path, repo_root):
 
 def sample_stratified(csv_paths, repo_root, n_target=N_SAMPLE, seed=SEED):
     rng = random.Random(seed)
+    origin_map = load_origin_map()
     by_file = {}
     for p in sorted(csv_paths):
         bn = os.path.basename(p).lower()
         if "master_panel" in bn or "crosswalk" in bn or bn == "catalog.csv":
             continue
-        layer, cands = extract_candidate_cells(p, repo_root)
+        layer, cands = extract_candidate_cells(p, repo_root, origin_map=origin_map)
         if cands:
             by_file[p] = (layer, cands)
 
@@ -249,26 +229,36 @@ def main():
     ap.add_argument("--out", default="", help="Optional output CSV path (prints summary if omitted).")
     args = ap.parse_args()
 
-    if IS_DOI1:
-        csvs = sorted(glob.glob(os.path.join(DATASETS_DIR, "0*", "**", "*.csv"), recursive=True))
-    else:
-        csvs = sorted(glob.glob(os.path.join(DATASETS_DIR, "0*", "tables", "*.csv")))
-
-    sampled = sample_stratified(csvs, REPO_ROOT, n_target=args.n, seed=args.seed)
-    by_layer = {}
+    csv_paths = (
+        sorted(glob.glob(os.path.join(DATASETS_DIR, "0*", "**", "*.csv"), recursive=True))
+        if IS_DOI1
+        else sorted(glob.glob(os.path.join(DATASETS_DIR, "0*", "tables", "*.csv")))
+    )
+    sampled = sample_stratified(csv_paths, REPO_ROOT, n_target=args.n, seed=args.seed)
+    layers = {}
+    tables = set()
+    tiers = {}
     for s in sampled:
-        by_layer[s["layer"]] = by_layer.get(s["layer"], 0) + 1
-    tot_frame = sum({s["csv_rel"]: s["stratum_N"] for s in sampled}.values())
-    print(f"Reproduced blind-audit sample: n={len(sampled)}, seed={args.seed}, tables={len(set(s['csv_rel'] for s in sampled))}, eligible_frame_N={tot_frame:,}")
-    print("Layer distribution:", dict(sorted(by_layer.items())))
+        layers[s["layer"]] = layers.get(s["layer"], 0) + 1
+        tables.add(s["csv_rel"])
+        tiers[s["sampling_tier"]] = tiers.get(s["sampling_tier"], 0) + 1
+
+    print(f"Sampled {len(sampled)} cells across {len(tables)} tables (seed={args.seed}) | tiers={tiers}")
+    for l in sorted(layers):
+        print(f"  {l}: {layers[l]}")
 
     if args.out:
-        with open(args.out, "w", encoding="utf-8", newline="") as f:
-            w = csv.writer(f, lineterminator="\n")
-            w.writerow(["audit_id", "layer", "csv_rel", "csv_line", "column", "value", "sampling_tier", "stratum_N", "stratum_n", "row_context", "source_citation"])
-            for s in sampled:
-                w.writerow([s["audit_id"], s["layer"], s["csv_rel"], s["csv_line"], s["column"], s["value"], s["sampling_tier"], s["stratum_N"], s["stratum_n"], s["row_context"], s["source_citation"]])
-        print(f"Wrote manifest: {args.out}")
+        out_path = args.out if os.path.isabs(args.out) else os.path.join(REPO_ROOT, args.out)
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        fields = [
+            "audit_id", "layer", "csv_rel", "csv_line", "column", "value",
+            "sampling_tier", "stratum_N", "stratum_n", "row_context", "source_citation"
+        ]
+        with open(out_path, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields)
+            w.writeheader()
+            w.writerows(sampled)
+        print(f"Wrote {out_path}")
 
 
 if __name__ == "__main__":

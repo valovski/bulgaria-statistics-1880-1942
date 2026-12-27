@@ -1,4 +1,4 @@
-admin_system,region_code,region_bg,region_en,period,period_midyear,flag_includes_wwii_territories,marriages_urban,marriages_rural,marriages_total,births_total,birth_rate_per_1000,deaths_male,deaths_female,deaths_total,death_rate_per_1000,natural_increase,natural_increase_rate_calc,source_ref
+admin_system,region_code,region_bg,region_en,period,period_midyear,flag_includes_wwii_territories,marriages_urban,marriages_rural,marriages_total,births_total,birth_rate_per_1000,deaths_male,deaths_female,deaths_total,death_rate_per_1000,natural_increase_calc,natural_increase_rate_calc,source_ref
 oblast_1934_1940,OBL_BURGAS,Бургас,Burgas,1909-1912,1910.5,0,737,2284,3021,14896,42.4,5088,4617,9705,27.6,5191,14.8,1942_G34_p97_114_125
 oblast_1934_1940,OBL_VRATSA,Враца,Vratsa,1909-1912,1910.5,0,519,3625,4144,19248,42.4,6018,5537,11555,21.0,7693,21.4,1942_G34_p97_114_125
 oblast_1934_1940,OBL_PLOVDIV,Пловдив,Plovdiv,1909-1912,1910.5,0,890,2611,3501,23292,43.1,5965,5687,11652,26.0,11640,17.1,1942_G34_p97_114_125

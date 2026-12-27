@@ -38,7 +38,7 @@ hh_1934 = pd.read_csv(
     DATASETS / "02_censuses_and_surveys" / "households_01_size_by_class_1934.csv",
     encoding="utf-8-sig",
 )
-ct = hh_1934.pivot_table(index="class_position", columns="hh_size", values="count", aggfunc="sum", fill_value=0)
+ct = hh_1934.pivot_table(index="occupational_status", columns="hh_size", values="count", aggfunc="sum", fill_value=0)
 
 print(f"Master panel: {master.shape[0]} years x {master.shape[1]} variables")
 print(f"International 41 countries: {len(intl_41)} rows")

@@ -550,8 +550,8 @@
       }
     },
     {
-      "name": "ddf--datapoints--birth_rate_per1000--by--geo--time",
-      "path": "ddf--datapoints--birth_rate_per1000--by--geo--time.csv",
+      "name": "ddf--datapoints--live_birth_rate_per1000--by--geo--time",
+      "path": "ddf--datapoints--live_birth_rate_per1000--by--geo--time.csv",
       "schema": {
         "fields": [
           {
@@ -561,7 +561,7 @@
             "name": "time"
           },
           {
-            "name": "birth_rate_per1000"
+            "name": "live_birth_rate_per1000"
           }
         ],
         "primaryKey": [
@@ -1348,8 +1348,8 @@
       }
     },
     {
-      "name": "ddf--datapoints--wage_worker_leva--by--geo--time",
-      "path": "ddf--datapoints--wage_worker_leva--by--geo--time.csv",
+      "name": "ddf--datapoints--wage_ordinary_worker_leva--by--geo--time",
+      "path": "ddf--datapoints--wage_ordinary_worker_leva--by--geo--time.csv",
       "schema": {
         "fields": [
           {
@@ -1359,7 +1359,7 @@
             "name": "time"
           },
           {
-            "name": "wage_worker_leva"
+            "name": "wage_ordinary_worker_leva"
           }
         ],
         "primaryKey": [
@@ -1390,8 +1390,8 @@
       }
     },
     {
-      "name": "ddf--datapoints--wage_worker_idx1929_calc--by--geo--time",
-      "path": "ddf--datapoints--wage_worker_idx1929_calc--by--geo--time.csv",
+      "name": "ddf--datapoints--wage_ordinary_worker_idx1929_calc--by--geo--time",
+      "path": "ddf--datapoints--wage_ordinary_worker_idx1929_calc--by--geo--time.csv",
       "schema": {
         "fields": [
           {
@@ -1401,7 +1401,7 @@
             "name": "time"
           },
           {
-            "name": "wage_worker_idx1929_calc"
+            "name": "wage_ordinary_worker_idx1929_calc"
           }
         ],
         "primaryKey": [
@@ -1726,8 +1726,8 @@
       }
     },
     {
-      "name": "ddf--datapoints--tobacco_kg_pc--by--geo--time",
-      "path": "ddf--datapoints--tobacco_kg_pc--by--geo--time.csv",
+      "name": "ddf--datapoints--tobacco_mfg_kg_pc--by--geo--time",
+      "path": "ddf--datapoints--tobacco_mfg_kg_pc--by--geo--time.csv",
       "schema": {
         "fields": [
           {
@@ -1737,7 +1737,7 @@
             "name": "time"
           },
           {
-            "name": "tobacco_kg_pc"
+            "name": "tobacco_mfg_kg_pc"
           }
         ],
         "primaryKey": [
@@ -1831,8 +1831,8 @@
       }
     },
     {
-      "name": "ddf--datapoints--wheat_rye_kg_pc--by--geo--time",
-      "path": "ddf--datapoints--wheat_rye_kg_pc--by--geo--time.csv",
+      "name": "ddf--datapoints--wheat_rye_maslin_kg_pc--by--geo--time",
+      "path": "ddf--datapoints--wheat_rye_maslin_kg_pc--by--geo--time.csv",
       "schema": {
         "fields": [
           {
@@ -1842,7 +1842,7 @@
             "name": "time"
           },
           {
-            "name": "wheat_rye_kg_pc"
+            "name": "wheat_rye_maslin_kg_pc"
           }
         ],
         "primaryKey": [
@@ -4967,9 +4967,9 @@
           "geo",
           "time"
         ],
-        "value": "birth_rate_per1000",
+        "value": "live_birth_rate_per1000",
         "resources": [
-          "ddf--datapoints--birth_rate_per1000--by--geo--time"
+          "ddf--datapoints--live_birth_rate_per1000--by--geo--time"
         ]
       },
       {
@@ -5347,9 +5347,9 @@
           "geo",
           "time"
         ],
-        "value": "wage_worker_leva",
+        "value": "wage_ordinary_worker_leva",
         "resources": [
-          "ddf--datapoints--wage_worker_leva--by--geo--time"
+          "ddf--datapoints--wage_ordinary_worker_leva--by--geo--time"
         ]
       },
       {
@@ -5367,9 +5367,9 @@
           "geo",
           "time"
         ],
-        "value": "wage_worker_idx1929_calc",
+        "value": "wage_ordinary_worker_idx1929_calc",
         "resources": [
-          "ddf--datapoints--wage_worker_idx1929_calc--by--geo--time"
+          "ddf--datapoints--wage_ordinary_worker_idx1929_calc--by--geo--time"
         ]
       },
       {
@@ -5527,9 +5527,9 @@
           "geo",
           "time"
         ],
-        "value": "tobacco_kg_pc",
+        "value": "tobacco_mfg_kg_pc",
         "resources": [
-          "ddf--datapoints--tobacco_kg_pc--by--geo--time"
+          "ddf--datapoints--tobacco_mfg_kg_pc--by--geo--time"
         ]
       },
       {
@@ -5577,9 +5577,9 @@
           "geo",
           "time"
         ],
-        "value": "wheat_rye_kg_pc",
+        "value": "wheat_rye_maslin_kg_pc",
         "resources": [
-          "ddf--datapoints--wheat_rye_kg_pc--by--geo--time"
+          "ddf--datapoints--wheat_rye_maslin_kg_pc--by--geo--time"
         ]
       },
       {

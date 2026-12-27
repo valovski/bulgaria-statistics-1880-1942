@@ -71,7 +71,7 @@ for r in load_csv("01_national_time_series/tables/demography_01_population_1881_
 
 # 2. Vital Stats National 1890-1941
 for r in load_csv("01_national_time_series/tables/demography_02_vital_stats_national_1890_1941.csv"):
-    lb, dth, ni = to_int(r.get("live_births")), to_int(r.get("deaths")), to_int(r.get("natural_increase"))
+    lb, dth, ni = to_int(r.get("live_births")), to_int(r.get("deaths")), to_int(r.get("natural_increase_calc"))
     if lb is not None and dth is not None and ni is not None:
         ok() if lb - dth == ni else fail(f"vital_nat {r['year']}: {lb}-{dth}!={ni}")
     br, dr, nir = to_float(r.get("birth_rate_per_1000")), to_float(r.get("death_rate_per_1000")), to_float(r.get("natural_increase_rate_per_1000"))
@@ -197,7 +197,7 @@ for yr in (1939,1940,1941):
 
 # 20. Theaters 1937/38-1941/42
 for r in load_csv("01_national_time_series/tables/culture_03_theaters_1937_1942.csv"):
-    ok() if to_int(r["perf_matinee"]) + to_int(r["perf_evening"]) == to_int(r["perf_total"]) else fail("theaters perf")
+    ok() if to_int(r["perf_daytime"]) + to_int(r["perf_evening"]) == to_int(r["perf_total"]) else fail("theaters perf")
     ok() if to_int(r["new_plays_bg"]) + to_int(r["new_plays_trans"]) == to_int(r["new_plays_total"]) else fail("theaters plays")
 
 # 21. Public Health 1936-1941 (v5.0)
@@ -404,7 +404,7 @@ ok() if abs(sum(to_float(r["area_km2"]) or 0.0 for r in ob3) - 103146.2) < 0.1 e
 ok() if sum(to_int(r["pop_1934_total"]) or 0 for r in ob3) == 6090215 else fail("ob3 pop 1934 sum")
 ok() if sum(to_int(r["pop_1926_total"]) or 0 for r in ob3) == 5478741 else fail("ob3 pop 1926 sum")
 ok() if sum(to_int(r["pharmacies_total_1941"]) or 0 for r in ob3) == 467 else fail("ob3 pharmacies sum")
-ok() if sum(to_int(r["divorces_1941"]) or 0 for r in ob3) == 1637 else fail("ob3 divorces 1941 sum")
+ok() if sum(to_int(r["orthodox_divorces_1941"]) or 0 for r in ob3) == 1637 else fail("ob3 divorces 1941 sum")
 for r in ob3:
     if r["region_code"] == "OBL_RUSE":
         ok() if r["doctors_per_10k_pop"] == "" and r["turnover_tax_1940_lv_pc"] == "" else fail("ob3 Ruse denominator guard")
@@ -415,10 +415,10 @@ for r in ob3:
 ob4 = load_csv("03_regions/oblasti_04_taxes_panel_1937_1941.csv")
 for r in ob4:
     ok() if to_int(r["turnover_general_taxpayers"]) + to_int(r["turnover_special_taxpayers"]) == to_int(r["turnover_total_taxpayers"]) else fail("ob4 tt n")
-    ok() if to_int(r["turnover_general_1000lv"]) + to_int(r["turnover_special_1000lv"]) == to_int(r["turnover_total_1000lv"]) else fail("ob4 tt lv")
+    ok() if to_int(r["turnover_tax_general_1000lv"]) + to_int(r["turnover_tax_special_1000lv"]) == to_int(r["turnover_tax_total_1000lv"]) else fail("ob4 tt lv")
 for yr, (exp_tt, exp_pat) in {1937:(210896,50090),1938:(284408,46064),1939:(313437,47329),1940:(401081,49013),1941:(560105,45407)}.items():
     sub = [r for r in ob4 if to_int(r["year"]) == yr and to_int(r["is_subregion_city"]) == 0]
-    ok() if sum(to_int(r["turnover_total_1000lv"]) for r in sub) == exp_tt else fail(f"ob4 tt total {yr}")
+    ok() if sum(to_int(r["turnover_tax_total_1000lv"]) for r in sub) == exp_tt else fail(f"ob4 tt total {yr}")
     ok() if sum(to_int(r["patente_artisans_1000lv"]) for r in sub) == exp_pat else fail(f"ob4 pat total {yr}")
 
 # 10. 16 Okruzi Socioeconomic Profile 1926-1930 (v7.0)
@@ -453,7 +453,7 @@ for r in load_csv("04_international/intl_02_life_expectancy_29_countries_1870_19
 
 # 3. International Active Population by Economic Sector (v7.0)
 for r in load_csv("04_international/intl_03_active_pop_sectors_1910_1934.csv"):
-    pcts = [to_float(r[c]) for c in ("pct_agriculture","pct_industry","pct_commerce","pct_army","pct_public_services","pct_domestic") if to_float(r[c]) is not None]
+    pcts = [to_float(r[c]) for c in ("pct_agriculture_forestry_fishing","pct_industry_mining","pct_commerce_communications","pct_army_navy","pct_public_services_liberal_prof","pct_domestic") if to_float(r[c]) is not None]
     if pcts:
         s_pct = round(sum(pcts), 1)
         if r["country_code_iso3"] == "BGR":
@@ -574,11 +574,11 @@ s01 = load_csv("01_national_time_series/tables/state_01_pensions_social_insuranc
 ok() if len(s01) == 16 else fail(f"s01 rows={len(s01)}")
 for r in s01:
     if r["state_pensions_total_n"] != "":
-        ok() if sum(to_int(r[c]) for c in ("state_war_invalid_n","state_civil_invalid_n","state_veteran_n","state_national_n","state_invalid_other_n")) == to_int(r["state_pensions_total_n"]) else fail(f"s01 pen n {r['year']}")
-        ok() if sum(to_int(r[c]) for c in ("state_war_invalid_1000_lv","state_civil_invalid_1000_lv","state_veteran_1000_lv","state_national_1000_lv","state_invalid_other_1000_lv")) == to_int(r["state_pensions_total_1000_lv"]) else fail(f"s01 pen lv {r['year']}")
+        ok() if sum(to_int(r[c]) for c in ("state_war_invalid_n","state_civil_invalid_n","state_militia_volunteer_n","state_national_n","state_state_invalid_n")) == to_int(r["state_pensions_total_n"]) else fail(f"s01 pen n {r['year']}")
+        ok() if sum(to_int(r[c]) for c in ("state_war_invalid_1000_lv","state_civil_invalid_1000_lv","state_militia_volunteer_1000_lv","state_national_1000_lv","state_state_invalid_1000_lv")) == to_int(r["state_pensions_total_1000_lv"]) else fail(f"s01 pen lv {r['year']}")
     if r["socins_rev_total_1000_lv"] != "":
         ok() if sum(to_int(r[c]) for c in ("socins_contrib_accident_1000_lv","socins_contrib_illness_maternity_1000_lv","socins_contrib_invalidity_oldage_1000_lv","socins_contrib_unemployment_1000_lv")) == to_int(r["socins_contrib_total_1000_lv"]) else fail(f"s01 contrib {r['year']}")
-        ok() if to_int(r["socins_contrib_total_1000_lv"]) + to_int(r["socins_state_subsidy_1000_lv"]) + (to_int(r["socins_capital_interest_1000_lv"]) or 0) + to_int(r["socins_other_rev_1000_lv"]) == to_int(r["socins_rev_total_1000_lv"]) else fail(f"s01 rev {r['year']}")
+        ok() if to_int(r["socins_contrib_total_1000_lv"]) + to_int(r["socins_state_contrib_1000_lv"]) + (to_int(r["socins_capital_interest_1000_lv"]) or 0) + to_int(r["socins_other_rev_1000_lv"]) == to_int(r["socins_rev_total_1000_lv"]) else fail(f"s01 rev {r['year']}")
         ok() if sum(to_int(r[c]) for c in ("socins_exp_med_accident_1000_lv","socins_exp_med_illness_1000_lv","socins_exp_cash_accident_1000_lv","socins_exp_cash_illness_1000_lv","socins_exp_cash_unemployment_1000_lv","socins_exp_pen_accident_1000_lv","socins_exp_pen_inv_oldage_1000_lv","socins_exp_admin_1000_lv","socins_exp_other_1000_lv")) == to_int(r["socins_exp_total_1000_lv"]) else fail(f"s01 exp {r['year']}")
 
 # 9.6 Compulsory Labor Service (1926-1939)
@@ -643,8 +643,8 @@ cs37 = load_csv("02_censuses_and_surveys/labor_03_civil_servants_pension_census_
 ok() if len(cs37) == 18 else fail(f"cs37 rows={len(cs37)}")
 for r in cs37:
     s_edu = sum(to_int(r[c]) for c in ("edu_primary_incomplete","edu_primary_complete","edu_secondary_incomplete","edu_secondary_complete","edu_higher_incomplete","edu_higher_complete","edu_illiterate","edu_self_taught"))
-    ok() if s_edu == to_int(r["total_civil_servants"]) else fail(f"cs37 row {r['sex']} {r['monthly_salary_bracket_lv']}")
-ok() if sum(to_int(r["total_civil_servants"]) for r in cs37) == 138126 else fail("cs37 grand total")
+    ok() if s_edu == to_int(r["total_fund_participants"]) else fail(f"cs37 row {r['sex']} {r['monthly_salary_bracket_lv']}")
+ok() if sum(to_int(r["total_fund_participants"]) for r in cs37) == 138126 else fail("cs37 grand total")
 
 # 9.13 State civil service by ministry (1941-1942)
 csm = load_csv("02_censuses_and_surveys/state_01_civil_service_ministries_1941_1942.csv")

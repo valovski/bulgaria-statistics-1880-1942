@@ -269,7 +269,7 @@ for _root_dir, _dirs, _files in os.walk(os.path.dirname(os.path.abspath(__file__
     for _fn in sorted(_files):
         if not _fn.endswith(".csv"):
             continue
-        if _fn in ("catalog.csv", "master_panel_provenance.csv", "spss_excel_format_manifest.csv"):
+        if _fn in ("catalog.csv", "master_panel_provenance.csv", "spss_excel_format_manifest.csv", "codebook_master.csv"):
             continue
         _p = os.path.join(_root_dir, _fn)
         with open(_p, "r", encoding="utf-8-sig", newline="") as _f:
@@ -290,5 +290,76 @@ for _root_dir, _dirs, _files in os.walk(os.path.dirname(os.path.abspath(__file__
                 if _c not in _bad_col:
                     ok()
 
+# 9. Diplomatic Codebook Master, Standalone Per-Table Codebooks & Zero-Stub Guard
+_cm_path = os.path.join(HERE, "codebook_master.csv")
+if not os.path.exists(_cm_path):
+    fail("Missing datasets/codebook_master.csv")
+else:
+    ok()
+    _cm_by_rel = {}
+    _valid_orig_plain = {"printed_primary", "printed_agg_rate", "curator_derived", "structural_key"}
+    _valid_dclass = {"D1", "D2", "D3", "D4"}
+    _stub_re = re.compile(r"\(count\)o|\(count/value\)|\(category/text\)|\(text/category\)|\(numeric value\)", re.I)
+    with open(_cm_path, encoding="utf-8-sig", newline="") as _cmf:
+        for _cmr in csv.DictReader(_cmf):
+            _rel_k = _cmr["csv_rel"].replace("\\", "/")
+            _cm_by_rel.setdefault(_rel_k, []).append(_cmr)
+            if _cmr["origin"] not in _valid_orig_plain:
+                fail(f"Invalid origin in codebook_master.csv: {_rel_k}::{_cmr['column_name']} -> {_cmr['origin']}")
+            else:
+                ok()
+            if _cmr["origin"] == "curator_derived":
+                if _cmr.get("derivation_class") not in _valid_dclass or _cmr.get("derivation_formula", "—").strip() in ("", "—"):
+                    fail(f"Missing D1-D4 class/formula on curator_derived {_rel_k}::{_cmr['column_name']}")
+                else:
+                    ok()
+            if _stub_re.search(_cmr.get("literal_label_en", "")):
+                fail(f"Forbidden auto-stub in codebook_master.csv: {_rel_k}::{_cmr['column_name']}")
+            else:
+                ok()
+
+    for cp in primary_csvs:
+        rel = os.path.relpath(cp, REPO).replace("\\", "/")
+        with open(cp, encoding="utf-8-sig", newline="") as _cf:
+            _hdr = next(csv.reader(_cf))
+        _cm_cols = [r["column_name"] for r in _cm_by_rel.get(rel, [])]
+        if _cm_cols != _hdr:
+            fail(f"codebook_master.csv column mismatch for {rel}: csv={len(_hdr)} vs master={len(_cm_cols)}")
+        else:
+            ok()
+        if _cm_by_rel.get(rel):
+            _lay = _cm_by_rel[rel][0]["layer"]
+            _st = _cm_by_rel[rel][0]["table_stem"]
+            _pt_cb = os.path.join(HERE, "codebooks", _lay, f"{_st}_codebook.md")
+            if not os.path.exists(_pt_cb):
+                fail(f"Missing standalone per-table codebook: datasets/codebooks/{_lay}/{_st}_codebook.md")
+            else:
+                _pt_txt = open(_pt_cb, encoding="utf-8").read()
+                _miss_pt = [c for c in _hdr if f"`{c}`" not in _pt_txt]
+                if _miss_pt:
+                    fail(f"Standalone codebook {_st}_codebook.md missing cols: {_miss_pt[:3]}")
+                elif _stub_re.search(_pt_txt):
+                    fail(f"Forbidden auto-stub inside {_st}_codebook.md")
+                else:
+                    ok()
+
+    if _stub_re.search(cb_txt):
+        fail("Forbidden auto-stub string detected in CODEBOOK.md")
+    else:
+        ok()
+
+# 10. Zero-tool-brand leak guard across all Markdown documentation
+for _r3, _d3, _f3 in os.walk(REPO):
+    _d3[:] = [d for d in _d3 if d not in (".git", "raw_archive", "__pycache__")]
+    for _fn3 in _f3:
+        if _fn3.endswith(".md"):
+            _t3 = open(os.path.join(_r3, _fn3), encoding="utf-8", errors="replace").read()
+            if re.search(r"\bantigravity\b", _t3, re.I):
+                fail(f"Forbidden tool mention in {os.path.relpath(os.path.join(_r3, _fn3), REPO)}")
+            else:
+                ok()
+
+print("=" * 72)
+print(f"FINAL INTEGRITY TOTAL: {checks:,} checks executed | {len(errors)} ERRORS")
 print("=" * 72)
 sys.exit(1 if errors else 0)

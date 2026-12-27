@@ -1,4 +1,4 @@
-﻿year,wage_worker_leva,wage_mason_leva,wage_worker_idx1929_printed,wage_mason_idx1929_printed,wage_worker_idx1929_calc,skill_premium_mason_to_worker,flag_currency_regime,source_note,source_ref
+﻿year,wage_ordinary_worker_leva,wage_mason_leva,wage_ordinary_worker_idx1929_printed,wage_mason_idx1929_printed,wage_ordinary_worker_idx1929_calc,skill_premium_mason_to_worker,flag_currency_regime,source_note,source_ref
 1895,1.78,2.91,2.9,2.6,2.9,1.635,1,,SG_1942_p427_pdf449
 1896,1.7,2.81,2.8,2.5,2.8,1.653,1,,SG_1942_p427_pdf449
 1897,1.73,2.81,2.9,2.5,2.9,1.624,1,,SG_1942_p427_pdf449

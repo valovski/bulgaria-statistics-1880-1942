@@ -53,3 +53,5 @@ Every cited Yearbook page (`150` unique printed pages across `SG 1931`, `SG 1934
 - **`intl_05_foreign_trade_43_countries_1934_1940.csv` (p. 861):** Egypt excl. Sudan trade; Brazil general trade; British India maritime trade only; Dutch East Indies incl. export duties (notably native rubber); Japan incl. Korea & Formosa (`1940` comparable); Poland incl. Danzig.
 - **`intl_06_public_debt_39_countries_1938_1940.csv` (p. 871):** `*` *"Probable situation"* (*Вѣроятенъ размѣръ*) flagged on **10 countries**: Bulgaria, Germany, Denmark, Finland, France, Czechoslovakia, Sweden, United States, Japan, and Union of South Africa.
 ---
+
+- **`intl_03_active_pop_sectors_1910_1934.csv` (`SG 1941` p. 829, Footnote 2):** Union of South Africa (`1921`, `1926`) active population figures carry printed Footnote 2 verbatim: *"Население отъ бѣлата раса — Population de race blanche"* (White population only). Belgium (`1920`, `1930`) excludes Eupen-Malmedy (`безъ Йопенъ-Малмеди`); Lithuania (`1923`) excludes Memel (`безъ Мемелъ`).
