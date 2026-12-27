@@ -180,6 +180,23 @@ def main():
                         f"| {c['col_order']} | `{cn}` | `{c['origin']}` | {md_esc(c['literal_label_en'])} | {yr_str} |"
                     )
                 prefix = prefix[:s4_start].rstrip() + "\n\n" + "\n".join(s4_lines) + "\n\n---\n\n" + prefix[s5_start:].lstrip()
+        # Also regenerate Section 5 Exact File & Schema Index directly from codebook_master.csv
+        s5_start = prefix.find("## 5. Exact File & Schema Index")
+        s6_start = prefix.find("## 6. License")
+        if s5_start != -1 and s6_start != -1:
+            s5_lines = [
+                f"## 5. Exact File & Schema Index of All {len(by_table)} Primary CSVs (Auto-Verified)",
+                "",
+                "| # | File | Shape | First 8 Columns (exact `snake_case`) |",
+                "| :-: | :--- | :---: | :--- |",
+            ]
+            for i_t, (c_rel, t_cols) in enumerate(by_table.items(), 1):
+                c_short = c_rel[len("datasets/"):] if c_rel.startswith("datasets/") else c_rel
+                f_full = os.path.join(REPO, c_rel.replace("/", os.sep))
+                nr = sum(1 for _ in csv.reader(open(f_full, encoding="utf-8-sig", newline=""))) - 1 if os.path.exists(f_full) else 0
+                first8 = ", ".join(f"`{x['column_name']}`" for x in t_cols[:8]) + (" ..." if len(t_cols) > 8 else "")
+                s5_lines.append(f"| {i_t} | `{c_short}` | {nr} × {len(t_cols)} | {first8} |")
+            prefix = prefix[:s5_start].rstrip() + "\n\n" + "\n".join(s5_lines) + "\n\n---\n\n" + prefix[s6_start:].lstrip()
 
     # Build fresh Per-Table Variable Dictionary section
     sec_lines = [

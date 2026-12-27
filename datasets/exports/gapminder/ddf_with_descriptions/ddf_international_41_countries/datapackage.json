@@ -301,8 +301,8 @@
       }
     },
     {
-      "name": "ddf--datapoints--pct_agriculture--by--geo--time",
-      "path": "ddf--datapoints--pct_agriculture--by--geo--time.csv",
+      "name": "ddf--datapoints--pct_agriculture_forestry_fishing--by--geo--time",
+      "path": "ddf--datapoints--pct_agriculture_forestry_fishing--by--geo--time.csv",
       "schema": {
         "fields": [
           {
@@ -312,7 +312,7 @@
             "name": "time"
           },
           {
-            "name": "pct_agriculture"
+            "name": "pct_agriculture_forestry_fishing"
           }
         ],
         "primaryKey": [
@@ -322,8 +322,8 @@
       }
     },
     {
-      "name": "ddf--datapoints--pct_industry--by--geo--time",
-      "path": "ddf--datapoints--pct_industry--by--geo--time.csv",
+      "name": "ddf--datapoints--pct_industry_mining--by--geo--time",
+      "path": "ddf--datapoints--pct_industry_mining--by--geo--time.csv",
       "schema": {
         "fields": [
           {
@@ -333,7 +333,7 @@
             "name": "time"
           },
           {
-            "name": "pct_industry"
+            "name": "pct_industry_mining"
           }
         ],
         "primaryKey": [
@@ -343,8 +343,8 @@
       }
     },
     {
-      "name": "ddf--datapoints--pct_commerce--by--geo--time",
-      "path": "ddf--datapoints--pct_commerce--by--geo--time.csv",
+      "name": "ddf--datapoints--pct_commerce_communications--by--geo--time",
+      "path": "ddf--datapoints--pct_commerce_communications--by--geo--time.csv",
       "schema": {
         "fields": [
           {
@@ -354,7 +354,7 @@
             "name": "time"
           },
           {
-            "name": "pct_commerce"
+            "name": "pct_commerce_communications"
           }
         ],
         "primaryKey": [
@@ -617,9 +617,9 @@
           "geo",
           "time"
         ],
-        "value": "pct_agriculture",
+        "value": "pct_agriculture_forestry_fishing",
         "resources": [
-          "ddf--datapoints--pct_agriculture--by--geo--time"
+          "ddf--datapoints--pct_agriculture_forestry_fishing--by--geo--time"
         ]
       },
       {
@@ -627,9 +627,9 @@
           "geo",
           "time"
         ],
-        "value": "pct_industry",
+        "value": "pct_industry_mining",
         "resources": [
-          "ddf--datapoints--pct_industry--by--geo--time"
+          "ddf--datapoints--pct_industry_mining--by--geo--time"
         ]
       },
       {
@@ -637,9 +637,9 @@
           "geo",
           "time"
         ],
-        "value": "pct_commerce",
+        "value": "pct_commerce_communications",
         "resources": [
-          "ddf--datapoints--pct_commerce--by--geo--time"
+          "ddf--datapoints--pct_commerce_communications--by--geo--time"
         ]
       },
       {

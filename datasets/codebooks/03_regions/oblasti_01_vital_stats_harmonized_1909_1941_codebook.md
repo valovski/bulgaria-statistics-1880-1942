@@ -28,7 +28,7 @@
 | 15 | `deaths_total` | integer | `scale` | `printed_primary` | Умирания — брой (Срѣдно годишно за 1909-1912, 1933-1936; 1941) — об | Décès — nombre (Moyennes annuelles pour 1909-1912, 1933-1936; 1941) — t | Deaths — number (annual average for 1909-1912 and 1933-1936; 1941) — total | — | — | 0 | `9705`, `11555`, `11652` |
 | 16 | `death_rate_per_1000` | numeric | `scale` | `printed_agg_rate` | Умирания — Срѣдно годишно — на 1000 жители съответно — об | Décès — Moyennes annuelles — pour 1000 habitants respectivement — t | Deaths — annual average — per 1,000 inhabitants respectively — total (printed for 1909-1912 and 1933-1936) | — | — | 8 | `27.6`, `21.0`, `26.0` |
 | 17 | `natural_increase_calc` | integer | `scale` | `curator_derived` | — (не е отпечатано на стр. 97, 114 или 125; изчислено като Раждания minus Умирания) | — (non imprimé aux pp. 97, 114 ou 125; calculé comme Naissances moins Décès) | Calculated natural increase (births_total minus deaths_total; not printed on pp. 97, 114, or 125) | **D3:** births_total - deaths_total | — | 0 | `5191`, `7693`, `11640` |
-| 18 | `natural_increase_rate_calc` | numeric | `scale` | `curator_derived` | — (не е отпечатано на стр. 97, 114 или 125; изчислено като разлика между раждаемость и смъртность на 1000 жители) | — (non imprimé aux pp. 97, 114 ou 125; calculé comme différence entre taux de natalité et de mortalité pour 1000 hab.) | Calculated natural increase rate per 1,000 inhabitants (birth_rate_per_1000 minus death_rate_per_1000; not printed on pp. 97, 114, or 125) | **D3:** birth_rate_per1000 - death_rate_per1000 | — | 8 | `14.8`, `21.4`, `17.1` |
+| 18 | `natural_increase_rate_calc` | numeric | `scale` | `curator_derived` | — (не е отпечатано на стр. 97, 114 или 125; изчислено като разлика между раждаемость и смъртность на 1000 жители) | — (non imprimé aux pp. 97, 114 ou 125; calculé comme différence entre taux de natalité et de mortalité pour 1000 hab.) | Calculated natural increase rate per 1,000 inhabitants (birth_rate_per_1000 minus death_rate_per_1000; not printed on pp. 97, 114, or 125) | **D3:** live_birth_rate_per1000 - death_rate_per1000 | — | 8 | `14.8`, `21.4`, `17.1` |
 | 19 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source yearbook and page reference | — | — | 0 | `1942_G34_p97_114_125` |
 
 ## Curator-Derived Variables in This Table (4-Class Policy D1–D4)
@@ -36,4 +36,4 @@
 The following variables are computed deterministically by the curator rather than transcribed verbatim from a printed cell, and are automatically excluded from `datasets/audit/sample_blind_audit.py`:
 
 - **`natural_increase_calc` (`D3`):** births_total - deaths_total
-- **`natural_increase_rate_calc` (`D3`):** birth_rate_per1000 - death_rate_per1000
+- **`natural_increase_rate_calc` (`D3`):** live_birth_rate_per1000 - death_rate_per1000

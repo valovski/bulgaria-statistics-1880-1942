@@ -28,7 +28,7 @@
 | 15 | `deaths_total_avg` | integer | `scale` | `printed_agg_rate` | Срѣденъ годиш. брой на умрѣлитѣ презъ периодитъ -> изобщо (p.91) | Nombre moyen annuel des décédés pend. les périodes -> en génér. (p.91) | Annual average number of deceased during the periods, total | — | — | 0 | `9705`, `11099`, `9831` |
 | 16 | `death_rate_per_1000` | numeric | `scale` | `printed_agg_rate` | На 1,000 жители -> изобщо (p.91) | Pour 1,000 habitants -> en génér. (p.91) | Deaths per 1,000 inhabitants, total | — | — | 0 | `27.6`, `25.9`, `20.3` |
 | 17 | `natural_increase_avg` | integer | `scale` | `curator_derived` | — | — | Annual average natural increase (births_total_avg minus deaths_total_avg) | **D1:** births_total_avg - deaths_total_avg | — | 0 | `5191`, `7284`, `9859` |
-| 18 | `natural_increase_rate_calc` | numeric | `scale` | `curator_derived` | — | — | Natural increase rate per 1,000 (birth_rate_per_1000 minus death_rate_per_1000) | **D3:** birth_rate_per1000 - death_rate_per1000 | — | 0 | `14.8`, `17.0`, `20.3` |
+| 18 | `natural_increase_rate_calc` | numeric | `scale` | `curator_derived` | — | — | Natural increase rate per 1,000 (birth_rate_per_1000 minus death_rate_per_1000) | **D3:** live_birth_rate_per1000 - death_rate_per1000 | — | 0 | `14.8`, `17.0`, `20.3` |
 | 19 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source volume and page reference string | — | — | 0 | `1931_G23_p60_73_91` |
 | 20 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator editorial and source footnote text | — | — | 42 | `ORIGINAL_1931_PRINT_QUIRK: S...` |
 
@@ -37,4 +37,4 @@
 The following variables are computed deterministically by the curator rather than transcribed verbatim from a printed cell, and are automatically excluded from `datasets/audit/sample_blind_audit.py`:
 
 - **`natural_increase_avg` (`D1`):** births_total_avg - deaths_total_avg
-- **`natural_increase_rate_calc` (`D3`):** birth_rate_per1000 - death_rate_per1000
+- **`natural_increase_rate_calc` (`D3`):** live_birth_rate_per1000 - death_rate_per1000

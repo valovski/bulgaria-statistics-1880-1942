@@ -25,7 +25,7 @@ intl <- read_csv("datasets/04_international/intl_01_vital_stats_41_countries_193
 # Crosstabs (use xtabs with frequency count)
 hh <- read_csv("datasets/02_censuses_and_surveys/households_01_size_by_class_1934.csv",
                locale = locale(encoding = "UTF-8"))
-chisq.test(xtabs(count ~ class_position + hh_size, data = hh))
+chisq.test(xtabs(count ~ occupational_status + hh_size, data = hh))
 ```
 
 ## Python (Pandas)

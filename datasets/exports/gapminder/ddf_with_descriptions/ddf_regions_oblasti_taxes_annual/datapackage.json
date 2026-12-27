@@ -80,9 +80,9 @@
           "region",
           "year"
         ],
-        "value": "turnover_total_1000lv",
+        "value": "turnover_tax_total_1000lv",
         "resources": [
-          "ddf--datapoints--turnover_total_1000lv--by--region--year"
+          "ddf--datapoints--turnover_tax_total_1000lv--by--region--year"
         ]
       },
       {
@@ -200,8 +200,8 @@
       }
     },
     {
-      "path": "ddf--datapoints--turnover_total_1000lv--by--region--year.csv",
-      "name": "ddf--datapoints--turnover_total_1000lv--by--region--year",
+      "path": "ddf--datapoints--turnover_tax_total_1000lv--by--region--year.csv",
+      "name": "ddf--datapoints--turnover_tax_total_1000lv--by--region--year",
       "schema": {
         "fields": [
           {
@@ -211,7 +211,7 @@
             "name": "year"
           },
           {
-            "name": "turnover_total_1000lv"
+            "name": "turnover_tax_total_1000lv"
           }
         ],
         "primaryKey": [

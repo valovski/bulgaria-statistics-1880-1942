@@ -28,11 +28,11 @@
 | 15 | `patente_artisans_1000lv` | integer | `scale` | `printed_primary` | Данъкъ отъ занаятчии -> общо -> данъкъ 1000 лв. | Impôt d'artisans -> total -> impôt 1000 lv. | Patente tax from artisans, total assessed tax in thousand leva | — | — | 0 | `4623`, `4166`, `4610` |
 | 16 | `patente_libprof_taxpayers` | integer | `scale` | `printed_primary` | Данъкъ отъ свободни професии -> общо -> данъкоплатци | Impôt de professions libres -> total -> contribuables | Patente tax from liberal professions, total taxpayers | — | — | 0 | `670`, `608`, `643` |
 | 17 | `patente_libprof_1000lv` | integer | `scale` | `printed_primary` | Данъкъ отъ свободни професии -> общо -> данъкъ 1000 лв. | Impôt de professions libres -> total -> impôt 1000 lv. | Patente tax from liberal professions, total assessed tax in thousand leva | — | — | 0 | `1006`, `1055`, `1120` |
-| 18 | `turnover_lv_per_capita_1934pop` | numeric | `scale` | `curator_derived` | — | — | Total turnover tax collections in leva per capita of 1934 census population | **D2:** 1000 * turnover_total_1000lv / pop_1934_total | — | 9 | `23.11`, `30.74`, `31.38` |
+| 18 | `turnover_lv_per_capita_1934pop` | numeric | `scale` | `curator_derived` | — | — | Total turnover tax collections in leva per capita of 1934 census population | **D2:** 1000 * turnover_tax_total_1000lv / pop_1934_total | — | 9 | `23.11`, `30.74`, `31.38` |
 | 19 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source volume and page reference string | — | — | 0 | `1942_G34_p667_668` |
 
 ## Curator-Derived Variables in This Table (4-Class Policy D1–D4)
 
 The following variables are computed deterministically by the curator rather than transcribed verbatim from a printed cell, and are automatically excluded from `datasets/audit/sample_blind_audit.py`:
 
-- **`turnover_lv_per_capita_1934pop` (`D2`):** 1000 * turnover_total_1000lv / pop_1934_total
+- **`turnover_lv_per_capita_1934pop` (`D2`):** 1000 * turnover_tax_total_1000lv / pop_1934_total

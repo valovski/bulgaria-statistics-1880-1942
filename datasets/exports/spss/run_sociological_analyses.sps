@@ -40,7 +40,7 @@ WEIGHT OFF.
 GET FILE='02_households_children_by_class_1934.sav'.
 WEIGHT BY count.
 CROSSTABS
-  /TABLES=class_position BY children_under14
+  /TABLES=occupational_status BY children_up_to_14
   /STATISTICS=CHISQ PHI
   /CELLS=COUNT ROW ASRESID.
 WEIGHT OFF.
@@ -62,7 +62,7 @@ WEIGHT OFF.
 * 6. National Master Panel (1881-1942 — UNWEIGHTED!): Modernization & Demographic Transition.
 GET FILE='01_bulgaria_master_panel_1881_1942.sav'.
 CORRELATIONS
-  /VARIABLES=birth_rate_per1000 death_rate_per1000 total_infant_mortality_per1000
+  /VARIABLES=live_birth_rate_per1000 death_rate_per1000 total_infant_mortality_per1000
              urban_pop_share_pct trade_exports_1000chf budget_war_pct_reg
   /PRINT=TWOTAIL NOSIG
   /MISSING=PAIRWISE.

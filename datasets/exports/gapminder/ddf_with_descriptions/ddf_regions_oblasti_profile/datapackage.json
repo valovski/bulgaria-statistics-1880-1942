@@ -170,9 +170,9 @@
           "region",
           "year"
         ],
-        "value": "divorces_1933_36_per_1000mar",
+        "value": "orthodox_divorces_1933_36_per_1000_new_marriages",
         "resources": [
-          "ddf--datapoints--divorces_1933_36_per_1000mar--by--region--year"
+          "ddf--datapoints--orthodox_divorces_1933_36_per_1000_new_marriages--by--region--year"
         ]
       },
       {
@@ -449,8 +449,8 @@
       }
     },
     {
-      "path": "ddf--datapoints--divorces_1933_36_per_1000mar--by--region--year.csv",
-      "name": "ddf--datapoints--divorces_1933_36_per_1000mar--by--region--year",
+      "path": "ddf--datapoints--orthodox_divorces_1933_36_per_1000_new_marriages--by--region--year.csv",
+      "name": "ddf--datapoints--orthodox_divorces_1933_36_per_1000_new_marriages--by--region--year",
       "schema": {
         "fields": [
           {
@@ -460,7 +460,7 @@
             "name": "year"
           },
           {
-            "name": "divorces_1933_36_per_1000mar"
+            "name": "orthodox_divorces_1933_36_per_1000_new_marriages"
           }
         ],
         "primaryKey": [
