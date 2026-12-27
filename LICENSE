@@ -1,13 +1,15 @@
 Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Copyright (c) 2026 Vladimir Valovski
+Copyright (c) 2026 Vladimir Valovski, Sofia University "St. Kliment Ohridski"
+ORCID: https://orcid.org/0009-0000-6215-0707
+Concept DOI: https://doi.org/10.5281/zenodo.24783494
 
-Original primary historical statistics (1909–1942) published by the General
-Directorate of Statistics of the Kingdom of Bulgaria are in the public domain.
-
-This dataset compilation, its structured tables, metadata, verification scripts,
-and documentation are licensed under the Creative Commons Attribution 4.0
-International License (CC BY 4.0).
+Scope of License & Public-Domain Source Carve-Out
+--------------------------------------------------
+This Creative Commons Attribution 4.0 International (CC BY 4.0) license applies
+exclusively to the curated tabular datasets (CSV, Excel, SPSS .sav, Gapminder DDF), schemas
+(datapackage.json, codebook_master.csv), verification/ETL scripts, and
+documentation authored for this repository.
 
 You are free to:
 - Share — copy and redistribute the material in any medium or format for any
@@ -17,8 +19,14 @@ You are free to:
 
 Under the following terms:
 - Attribution — You must give appropriate credit (cite Vladimir Valovski, 2026,
-  DOI: https://doi.org/10.5281/zenodo.24783495, and the General Directorate of
-  Statistics of the Kingdom of Bulgaria / NSI Digital Library), provide a link
-  to the license, and indicate if changes were made.
+  https://doi.org/10.5281/zenodo.24783494, and the General Directorate of Statistics of the Kingdom of Bulgaria / National Statistical Institute of Bulgaria (NSI)), provide a link to the license,
+  and indicate if changes were made.
 
-Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+No original third-party page scans or facsimile PDFs from the National
+Statistical Institute of Bulgaria (NSI) Digital Library are redistributed in this
+repository. The underlying historical publications (1880–1942) are official state
+statistical publications in the public domain under Article 4 of the Bulgarian
+Copyright and Neighboring Rights Act (ЗАПСП), accessible directly at
+https://statlib.nsi.bg/bg via the source URLs in catalog.csv.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
