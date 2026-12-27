@@ -1,4 +1,4 @@
-country,year,elec_prod_total_1000kwh
+geo,time,elec_prod_total_1000kwh
 bgr,1933,128454.0
 bgr,1934,138104.0
 bgr,1935,140350.0

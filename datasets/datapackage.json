@@ -3,7 +3,7 @@
   "id": "https://doi.org/10.5281/zenodo.24783494",
   "name": "kingdom-of-bulgaria-statistical-yearbooks-1881-1942",
   "title": "Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)",
-  "version": "8.0.0-alpha",
+  "version": "8.0.0-alpha.2",
   "created": "2026-12-21",
   "contributors": [
     {
@@ -6576,7 +6576,7 @@
           },
           {
             "name": "period_midyear",
-            "type": "integer"
+            "type": "number"
           },
           {
             "name": "flag_includes_wwii_territories",
@@ -7127,7 +7127,7 @@
           },
           {
             "name": "period_midyear",
-            "type": "integer"
+            "type": "number"
           },
           {
             "name": "flag_includes_wwii_territories",
@@ -7583,7 +7583,7 @@
           },
           {
             "name": "period_midyear",
-            "type": "integer"
+            "type": "number"
           },
           {
             "name": "life_exp_male",

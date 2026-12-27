@@ -58,6 +58,10 @@ jobs:
           assert len(glob.glob("datasets/exports/spss/*.sav")) == 82
           assert len(glob.glob("datasets/exports/excel/*.xlsx")) == 4
           assert os.path.exists("datasets/audit/README.md")
+          assert os.path.exists("README_BG.md")
+          assert os.path.exists("datasets/METHODOLOGY_BG.md")
+          assert os.path.exists("CHANGELOG.md")
+          assert os.path.exists("datasets/ARCHIVAL_FOOTNOTES.md")
           assert len(glob.glob("datasets/audit/*.html")) == 0
           print("[OK] All 82 CSV schemas, 8 Gapminder DDF packages, 82 SPSS .sav, 4 Excel workbooks & clean audit registry verified!")
           EOF

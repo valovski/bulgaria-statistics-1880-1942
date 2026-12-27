@@ -3532,27 +3532,6 @@
       }
     },
     {
-      "name": "ddf--datapoints--infra_radio_subs_n--by--geo--time",
-      "path": "ddf--datapoints--infra_radio_subs_n--by--geo--time.csv",
-      "schema": {
-        "fields": [
-          {
-            "name": "geo"
-          },
-          {
-            "name": "time"
-          },
-          {
-            "name": "infra_radio_subs_n"
-          }
-        ],
-        "primaryKey": [
-          "geo",
-          "time"
-        ]
-      }
-    },
-    {
       "name": "ddf--datapoints--trade_imports_1000lv--by--geo--time",
       "path": "ddf--datapoints--trade_imports_1000lv--by--geo--time.csv",
       "schema": {
@@ -4393,275 +4372,275 @@
       }
     },
     {
-      "path": "ddf--datapoints--money_banknotes_dec_1000lv--by--country--year.csv",
-      "name": "ddf--datapoints--money_banknotes_dec_1000lv--by--country--year",
+      "path": "ddf--datapoints--money_banknotes_dec_1000lv--by--geo--time.csv",
+      "name": "ddf--datapoints--money_banknotes_dec_1000lv--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "money_banknotes_dec_1000lv"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--fx_chf_100_lv--by--country--year.csv",
-      "name": "ddf--datapoints--fx_chf_100_lv--by--country--year",
+      "path": "ddf--datapoints--fx_chf_100_lv--by--geo--time.csv",
+      "name": "ddf--datapoints--fx_chf_100_lv--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "fx_chf_100_lv"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--fx_usd_1_lv--by--country--year.csv",
-      "name": "ddf--datapoints--fx_usd_1_lv--by--country--year",
+      "path": "ddf--datapoints--fx_usd_1_lv--by--geo--time.csv",
+      "name": "ddf--datapoints--fx_usd_1_lv--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "fx_usd_1_lv"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--wpi_general_1914--by--country--year.csv",
-      "name": "ddf--datapoints--wpi_general_1914--by--country--year",
+      "path": "ddf--datapoints--wpi_general_1914--by--geo--time.csv",
+      "name": "ddf--datapoints--wpi_general_1914--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "wpi_general_1914"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--terms_of_trade_export_import--by--country--year.csv",
-      "name": "ddf--datapoints--terms_of_trade_export_import--by--country--year",
+      "path": "ddf--datapoints--terms_of_trade_export_import--by--geo--time.csv",
+      "name": "ddf--datapoints--terms_of_trade_export_import--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "terms_of_trade_export_import"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--coal_grand_total_t--by--country--year.csv",
-      "name": "ddf--datapoints--coal_grand_total_t--by--country--year",
+      "path": "ddf--datapoints--coal_grand_total_t--by--geo--time.csv",
+      "name": "ddf--datapoints--coal_grand_total_t--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "coal_grand_total_t"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--coal_kg_per_capita--by--country--year.csv",
-      "name": "ddf--datapoints--coal_kg_per_capita--by--country--year",
+      "path": "ddf--datapoints--coal_kg_per_capita--by--geo--time.csv",
+      "name": "ddf--datapoints--coal_kg_per_capita--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "coal_kg_per_capita"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--elec_prod_total_1000kwh--by--country--year.csv",
-      "name": "ddf--datapoints--elec_prod_total_1000kwh--by--country--year",
+      "path": "ddf--datapoints--elec_prod_total_1000kwh--by--geo--time.csv",
+      "name": "ddf--datapoints--elec_prod_total_1000kwh--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "elec_prod_total_1000kwh"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--elec_kwh_per_capita--by--country--year.csv",
-      "name": "ddf--datapoints--elec_kwh_per_capita--by--country--year",
+      "path": "ddf--datapoints--elec_kwh_per_capita--by--geo--time.csv",
+      "name": "ddf--datapoints--elec_kwh_per_capita--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "elec_kwh_per_capita"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--ind_wage_female_to_male_pct--by--country--year.csv",
-      "name": "ddf--datapoints--ind_wage_female_to_male_pct--by--country--year",
+      "path": "ddf--datapoints--ind_wage_female_to_male_pct--by--geo--time.csv",
+      "name": "ddf--datapoints--ind_wage_female_to_male_pct--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "ind_wage_female_to_male_pct"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--welfare_ret_pensions_n--by--country--year.csv",
-      "name": "ddf--datapoints--welfare_ret_pensions_n--by--country--year",
+      "path": "ddf--datapoints--welfare_ret_pensions_n--by--geo--time.csv",
+      "name": "ddf--datapoints--welfare_ret_pensions_n--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "welfare_ret_pensions_n"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--welfare_socins_rev_1000lv--by--country--year.csv",
-      "name": "ddf--datapoints--welfare_socins_rev_1000lv--by--country--year",
+      "path": "ddf--datapoints--welfare_socins_rev_1000lv--by--geo--time.csv",
+      "name": "ddf--datapoints--welfare_socins_rev_1000lv--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "welfare_socins_rev_1000lv"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     },
     {
-      "path": "ddf--datapoints--cls_conscripts_total--by--country--year.csv",
-      "name": "ddf--datapoints--cls_conscripts_total--by--country--year",
+      "path": "ddf--datapoints--cls_conscripts_total--by--geo--time.csv",
+      "name": "ddf--datapoints--cls_conscripts_total--by--geo--time",
       "schema": {
         "fields": [
           {
-            "name": "country"
+            "name": "geo"
           },
           {
-            "name": "year"
+            "name": "time"
           },
           {
             "name": "cls_conscripts_total"
           }
         ],
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ]
       }
     }
@@ -6409,9 +6388,7 @@
           "time"
         ],
         "value": "infra_radio_subs_n",
-        "resources": [
-          "ddf--datapoints--infra_radio_subs_n--by--geo--time"
-        ]
+        "resources": []
       },
       {
         "primaryKey": [
@@ -6815,132 +6792,132 @@
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "money_banknotes_dec_1000lv",
         "resources": [
-          "ddf--datapoints--money_banknotes_dec_1000lv--by--country--year"
+          "ddf--datapoints--money_banknotes_dec_1000lv--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "fx_chf_100_lv",
         "resources": [
-          "ddf--datapoints--fx_chf_100_lv--by--country--year"
+          "ddf--datapoints--fx_chf_100_lv--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "fx_usd_1_lv",
         "resources": [
-          "ddf--datapoints--fx_usd_1_lv--by--country--year"
+          "ddf--datapoints--fx_usd_1_lv--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "wpi_general_1914",
         "resources": [
-          "ddf--datapoints--wpi_general_1914--by--country--year"
+          "ddf--datapoints--wpi_general_1914--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "terms_of_trade_export_import",
         "resources": [
-          "ddf--datapoints--terms_of_trade_export_import--by--country--year"
+          "ddf--datapoints--terms_of_trade_export_import--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "coal_grand_total_t",
         "resources": [
-          "ddf--datapoints--coal_grand_total_t--by--country--year"
+          "ddf--datapoints--coal_grand_total_t--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "coal_kg_per_capita",
         "resources": [
-          "ddf--datapoints--coal_kg_per_capita--by--country--year"
+          "ddf--datapoints--coal_kg_per_capita--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "elec_prod_total_1000kwh",
         "resources": [
-          "ddf--datapoints--elec_prod_total_1000kwh--by--country--year"
+          "ddf--datapoints--elec_prod_total_1000kwh--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "elec_kwh_per_capita",
         "resources": [
-          "ddf--datapoints--elec_kwh_per_capita--by--country--year"
+          "ddf--datapoints--elec_kwh_per_capita--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "ind_wage_female_to_male_pct",
         "resources": [
-          "ddf--datapoints--ind_wage_female_to_male_pct--by--country--year"
+          "ddf--datapoints--ind_wage_female_to_male_pct--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "welfare_ret_pensions_n",
         "resources": [
-          "ddf--datapoints--welfare_ret_pensions_n--by--country--year"
+          "ddf--datapoints--welfare_ret_pensions_n--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "welfare_socins_rev_1000lv",
         "resources": [
-          "ddf--datapoints--welfare_socins_rev_1000lv--by--country--year"
+          "ddf--datapoints--welfare_socins_rev_1000lv--by--geo--time"
         ]
       },
       {
         "primaryKey": [
-          "country",
-          "year"
+          "geo",
+          "time"
         ],
         "value": "cls_conscripts_total",
         "resources": [
-          "ddf--datapoints--cls_conscripts_total--by--country--year"
+          "ddf--datapoints--cls_conscripts_total--by--geo--time"
         ]
       }
     ],

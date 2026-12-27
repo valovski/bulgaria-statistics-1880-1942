@@ -1,4 +1,4 @@
-country,year,welfare_ret_pensions_n
+geo,time,welfare_ret_pensions_n
 bgr,1927,27291.0
 bgr,1928,32837.0
 bgr,1929,36666.0

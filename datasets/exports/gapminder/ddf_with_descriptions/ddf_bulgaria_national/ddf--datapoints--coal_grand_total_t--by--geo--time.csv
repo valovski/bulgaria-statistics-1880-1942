@@ -1,4 +1,4 @@
-country,year,coal_grand_total_t
+geo,time,coal_grand_total_t
 bgr,1896,76953.0
 bgr,1897,80645.0
 bgr,1898,104886.0

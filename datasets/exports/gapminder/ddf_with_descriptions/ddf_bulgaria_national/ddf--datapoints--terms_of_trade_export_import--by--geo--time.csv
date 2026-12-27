@@ -1,4 +1,4 @@
-country,year,terms_of_trade_export_import
+geo,time,terms_of_trade_export_import
 bgr,1929,177.8
 bgr,1930,141.0
 bgr,1931,140.8

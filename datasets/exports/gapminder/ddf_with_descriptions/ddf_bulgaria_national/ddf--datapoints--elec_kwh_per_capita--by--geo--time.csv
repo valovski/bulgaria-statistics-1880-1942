@@ -1,4 +1,4 @@
-country,year,elec_kwh_per_capita
+geo,time,elec_kwh_per_capita
 bgr,1933,21.55
 bgr,1934,22.87
 bgr,1935,23.0

@@ -141,6 +141,30 @@ for cp in primary_csvs:
     else:
         ok()
 
+# 3b. Enforce explicit 4-type Origin provenance tag on every CODEBOOK.md variable row
+_valid_origins = {"`printed_primary`", "`printed_agg_rate`", "`curator_derived`", "`structural_key`"}
+_in_cb_tbl = False
+_origin_checked = 0
+for _cb_ln in cb_txt.splitlines():
+    if _cb_ln.startswith("| Column | Type |") and "| Origin |" in _cb_ln:
+        _in_cb_tbl = True
+        continue
+    if _in_cb_tbl:
+        if _cb_ln.startswith("|---"):
+            continue
+        if _cb_ln.startswith("|"):
+            _p = [x.strip() for x in _cb_ln.split("|")]
+            if len(_p) >= 8:
+                checks += 1
+                _origin_checked += 1
+                if _p[4] not in _valid_origins:
+                    fail(f"CODEBOOK.md missing/invalid Origin tag on {_p[1]}: {_p[4]}")
+        else:
+            _in_cb_tbl = False
+checks += 1
+if _origin_checked == 0:
+    fail("CODEBOOK.md contains zero Origin-tagged variable rows!")
+
 # 4. Gapminder / OWID mixability (0 empty cols; 0 dead pairs in regional/intl/cohort files)
 ID_COLS = {"geo", "name", "time", "country", "year", "region", "region_en", "entity", "code", "assembly", "foundation_cohort", "sector_en", "settlement_type"}
 if os.path.isdir(gm_dir):
@@ -238,5 +262,33 @@ if os.path.exists(sha_file):
 
 print("=" * 72)
 print(f"HOSTILE INTEGRITY AUDIT COMPLETE: {checks} checks executed | {len(errors)} ERRORS")
+
+# 8. Machine-readable *_code / flag_* ASCII-only guard
+for _root_dir, _dirs, _files in os.walk(os.path.dirname(os.path.abspath(__file__))):
+    _dirs[:] = [d for d in _dirs if d not in (".git", "exports", "audit") and not d.startswith("ddf_")]
+    for _fn in sorted(_files):
+        if not _fn.endswith(".csv"):
+            continue
+        if _fn in ("catalog.csv", "master_panel_provenance.csv", "spss_excel_format_manifest.csv"):
+            continue
+        _p = os.path.join(_root_dir, _fn)
+        with open(_p, "r", encoding="utf-8-sig", newline="") as _f:
+            _r = csv.DictReader(_f)
+            _code_cols = [c for c in (_r.fieldnames or []) if c.endswith("_code") or c.startswith("flag_")]
+            if not _code_cols:
+                continue
+            _bad_col = set()
+            for _ri, _row in enumerate(_r, 2):
+                for _c in _code_cols:
+                    if _c in _bad_col:
+                        continue
+                    _v = _row.get(_c, "") or ""
+                    if any(ord(_ch) > 127 for _ch in _v):
+                        fail(f"Non-ASCII in machine code column {_fn}:{_c} row {_ri} ({_v!r})")
+                        _bad_col.add(_c)
+            for _c in _code_cols:
+                if _c not in _bad_col:
+                    ok()
+
 print("=" * 72)
 sys.exit(1 if errors else 0)

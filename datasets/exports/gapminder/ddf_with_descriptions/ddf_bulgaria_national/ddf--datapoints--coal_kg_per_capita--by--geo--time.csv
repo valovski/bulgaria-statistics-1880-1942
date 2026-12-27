@@ -1,4 +1,4 @@
-country,year,coal_kg_per_capita
+geo,time,coal_kg_per_capita
 bgr,1896,22.02
 bgr,1897,22.73
 bgr,1898,29.11

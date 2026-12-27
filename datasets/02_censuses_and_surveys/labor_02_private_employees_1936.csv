@@ -1,4 +1,4 @@
-﻿census_date,role_code,role_bg,role_en,education_code,education_bg,education_en,sex,count,source_ref
+census_date,role_code,role_bg,role_en,education_code,education_bg,education_en,sex,count,source_ref
 1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,primary_incomplete,Основно незавършено,Primary incomplete,male,38,1942_G34_p90-91
 1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
 1936-06-01,office_managers,Канцеларски персонал — Ръководители,Office managers,primary_complete,Основно завършено,Primary complete,male,98,1942_G34_p90-91
@@ -83,20 +83,20 @@
 1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,higher_complete,Висше завършено,Higher complete,female,5,1942_G34_p90-91
 1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,unspecified,Непоказано,Unspecified,male,0,1942_G34_p90-91
 1936-06-01,other_health,Други заети в здравеопазване и лечение,Other health personnel,unspecified,Непоказано,Unspecified,female,1,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,primary_incomplete,Основно незавършено,Primary incomplete,male,2,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,primary_complete,Основно завършено,Primary complete,male,46,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,primary_complete,Основно завършено,Primary complete,female,7,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,secondary_incomplete,Средно незавършено,Secondary incomplete,male,27,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,secondary_incomplete,Средно незавършено,Secondary incomplete,female,21,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,secondary_complete,Средно завършено,Secondary complete,male,104,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,secondary_complete,Средно завършено,Secondary complete,female,277,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,higher_incomplete,Висше незавършено,Higher incomplete,male,21,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,higher_incomplete,Висше незавършено,Higher incomplete,female,65,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,higher_complete,Висше завършено,Higher complete,male,142,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,higher_complete,Висше завършено,Higher complete,female,84,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,unspecified,Непоказано,Unspecified,male,2,1942_G34_p90-91
-1936-06-01,teachers,Учители (частни),Private teachers,unspecified,Непоказано,Unspecified,female,1,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,primary_incomplete,Основно незавършено,Primary incomplete,male,2,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,primary_complete,Основно завършено,Primary complete,male,46,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,primary_complete,Основно завършено,Primary complete,female,7,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,secondary_incomplete,Средно незавършено,Secondary incomplete,male,27,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,secondary_incomplete,Средно незавършено,Secondary incomplete,female,21,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,secondary_complete,Средно завършено,Secondary complete,male,104,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,secondary_complete,Средно завършено,Secondary complete,female,277,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,higher_incomplete,Висше незавършено,Higher incomplete,male,21,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,higher_incomplete,Висше незавършено,Higher incomplete,female,65,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,higher_complete,Висше завършено,Higher complete,male,142,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,higher_complete,Висше завършено,Higher complete,female,84,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,unspecified,Непоказано,Unspecified,male,2,1942_G34_p90-91
+1936-06-01,teachers,Учители,Private teachers,unspecified,Непоказано,Unspecified,female,1,1942_G34_p90-91
 1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_incomplete,Основно незавършено,Primary incomplete,male,0,1942_G34_p90-91
 1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
 1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_complete,Основно завършено,Primary complete,male,0,1942_G34_p90-91
