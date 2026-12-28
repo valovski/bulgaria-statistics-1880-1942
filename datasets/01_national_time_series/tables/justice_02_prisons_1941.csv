@@ -1,4 +1,4 @@
-﻿snapshot_date,prison_code,prison_bg,prison_en,flag_includes_wwii_territories,remand_total,convicted_hard_labor,convicted_reclusion,convicted_imprisonment,convicted_male,convicted_female,convicted_total,all_male_adult,all_male_minor,all_female_adult,all_female_minor,grand_total,source_ref
+snapshot_date,prison_code,prison_bg,prison_en,flag_includes_wwii_territories,remand_total,convicted_hard_labor,convicted_reclusion,convicted_imprisonment,convicted_male,convicted_female,convicted_total,all_male_adult,all_male_minor,all_female_adult,all_female_minor,grand_total,source_ref
 1941-12-31,burgas,Бургас,Burgas,0,74,102,142,10,254,0,254,314,14,0,0,328,1942_G34_p814-815
 1941-12-31,varna,Варна,Varna,0,88,128,78,2,201,7,208,283,3,9,1,296,1942_G34_p814-815
 1941-12-31,vidin,Видин,Vidin,0,54,109,39,0,138,10,148,187,0,15,0,202,1942_G34_p814-815

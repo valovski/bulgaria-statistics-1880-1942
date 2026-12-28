@@ -1,4 +1,4 @@
-﻿year,area_type,legit_live_births,legit_deaths_under1m,legit_deaths_1m_to_1y,legit_deaths_under1y,legit_rate_under1m_per1000,legit_rate_1m_to_1y_per1000surv,legit_rate_under1y_per1000,illegit_live_births,illegit_deaths_under1y,illegit_rate_under1y_per1000,total_live_births,total_infant_deaths_under1y,total_infant_mortality_per1000,illegit_birth_share_pct,source_ref
+year,area_type,legit_live_births,legit_deaths_under1m,legit_deaths_1m_to_1y,legit_deaths_under1y,legit_rate_under1m_per1000,legit_rate_1m_to_1y_per1000surv,legit_rate_under1y_per1000,illegit_live_births,illegit_deaths_under1y,illegit_rate_under1y_per1000,total_live_births,total_infant_deaths_under1y,total_infant_mortality_per1000,illegit_birth_share_pct,source_ref
 1912,rural,157589,8057,12559,20616,51.1,84.0,130.8,797,109,136.8,158386,20725,130.85,0.5,SG_1942_p128_pdf150
 1912,total,183583,9609,14829,24438,52.3,85.2,133.1,1122,151,134.6,184705,24589,133.13,0.61,SG_1942_p128_pdf150
 1912,urban,25994,1552,2270,3822,59.7,92.9,147.0,325,42,129.2,26319,3864,146.81,1.23,SG_1942_p128_pdf150

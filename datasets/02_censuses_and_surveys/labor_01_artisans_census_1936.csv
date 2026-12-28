@@ -1,4 +1,4 @@
-﻿census_date,dimension,category_code,category_bg,category_en,sex,count,source_ref
+census_date,dimension,category_code,category_bg,category_en,sex,count,source_ref
 1936-09-15,education,primary_incomplete,Основно незавършено,Primary incomplete,male,51317,1942_G34_p72-73
 1936-09-15,education,primary_incomplete,Основно незавършено,Primary incomplete,female,1882,1942_G34_p72-73
 1936-09-15,education,primary_complete,Основно завършено,Primary complete,male,9858,1942_G34_p72-73

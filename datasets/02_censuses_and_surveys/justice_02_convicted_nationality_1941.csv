@@ -1,4 +1,4 @@
-﻿year,sex,law_type,crime_group,nationality,count,source_ref
+year,sex,law_type,crime_group,nationality,count,source_ref
 1941,male,penal_code,state,Bulgarians,1246,SG_1942_p805_pdf827
 1941,male,penal_code,state,Turks,67,SG_1942_p805_pdf827
 1941,male,penal_code,state,Greeks,1,SG_1942_p805_pdf827

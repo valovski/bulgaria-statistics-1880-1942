@@ -1,4 +1,4 @@
-﻿census_year,age_scope,residence,literacy_status,sex,count,source_ref
+census_year,age_scope,residence,literacy_status,sex,count,source_ref
 1910,all_ages,urban,literate,male,274933,1942_G34_p35
 1910,all_ages,urban,literate,female,177652,1942_G34_p35
 1910,all_ages,urban,illiterate,male,151813,1942_G34_p35

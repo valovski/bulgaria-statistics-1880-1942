@@ -1,4 +1,4 @@
-﻿election_date,year,assembly,deputies,voters_urban,voters_rural,voters_total,electors_urban,electors_rural,electors_total,sections,pop_urban,pop_rural,pop_total,electors_per_deputy,turnout_urban_pct,turnout_rural_pct,turnout_total_pct,pop_per_section,electors_per_section,flag_women_suffrage_partial,source_ref
+election_date,year,assembly,deputies,voters_urban,voters_rural,voters_total,electors_urban,electors_rural,electors_total,sections,pop_urban,pop_rural,pop_total,electors_per_deputy,turnout_urban_pct,turnout_rural_pct,turnout_total_pct,pop_per_section,electors_per_section,flag_women_suffrage_partial,source_ref
 19.X.1903,1903,XIII,189,81875,263807,345682,187235,652370,839605,374,780440,3081810,3862250,4442,43.7,40.4,41.2,10327,2245,0,SG_1942_p776_pdf798
 25.V.1908,1908,XIV,203,96097,371510,467607,207302,724331,931633,399,822998,3341439,4164437,4589,46.4,51.3,50.2,10437,2335,0,SG_1942_p776_pdf798
 5.VI.1911,1911,V Grand,426,100589,456193,556782,222768,808042,1030810,2252,883728,3500731,4384459,2420,45.2,56.5,54.0,1947,458,0,SG_1942_p776_pdf798

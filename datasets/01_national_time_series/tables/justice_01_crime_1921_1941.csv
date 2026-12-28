@@ -1,4 +1,4 @@
-﻿year,crime_group,crimes_by_perp_year,crimes_by_conv_year,lag0_same_yr,lag1_yr,lag2_yr,lag3_yr,lag4_yr,lag5_yr,lag6_yr,lag7_yr,lag8_yr,lag_other_yrs,attempts,pop_mid_total,conv_rate_per100k,perp_rate_per100k,flag_right_censored_perp,flag_post_1934_special_laws,source_note,source_ref
+year,crime_group,crimes_by_perp_year,crimes_by_conv_year,lag0_same_yr,lag1_yr,lag2_yr,lag3_yr,lag4_yr,lag5_yr,lag6_yr,lag7_yr,lag8_yr,lag_other_yrs,attempts,pop_mid_total,conv_rate_per100k,perp_rate_per100k,flag_right_censored_perp,flag_post_1934_special_laws,source_note,source_ref
 1921,state,892,471,136,157,60,,,,,,,118,5,4897000,9.62,18.22,0,0,,SG_1942_p796-797_pdf818-819
 1922,state,1232,518,98,238,73,,,,,,,109,7,4998000,10.36,24.65,0,0,,SG_1942_p796-797_pdf818-819
 1923,state,1235,846,126,331,169,,,,,,,220,10,5101100,16.58,24.21,0,0,,SG_1942_p796-797_pdf818-819

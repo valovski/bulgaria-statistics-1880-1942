@@ -1,4 +1,4 @@
-﻿admin_system,year,residence,region_code,region_bg,region_en,flag_includes_wwii_territories,own_private,own_chitalishte,own_society,own_state_muni,cinemas_total,days_le100,days_101_200,days_201_300,days_301_365,total_work_days,films_silent,films_sound,films_total,film_length_1000m,source_ref,source_note
+admin_system,year,residence,region_code,region_bg,region_en,flag_includes_wwii_territories,own_private,own_chitalishte,own_society,own_state_muni,cinemas_total,days_le100,days_101_200,days_201_300,days_301_365,total_work_days,films_silent,films_sound,films_total,film_length_1000m,source_ref,source_note
 oblast_1941_1942,1941,urban,bitola,Битоля,Bitola,1,2,0,0,0,2,0,1,0,1,470,0,140,140,380,1942_G34_p770,
 oblast_1941_1942,1941,urban,burgas,Бургас,Burgas,0,8,4,2,0,14,0,0,4,10,4596,2,1235,1237,3228,1942_G34_p770,
 oblast_1941_1942,1941,urban,belomorie,Беломорие,Belomorie (Aegean Thrace),1,3,1,0,1,5,4,1,0,0,347,0,110,110,287,1942_G34_p770,

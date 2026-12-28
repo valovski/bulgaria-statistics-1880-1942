@@ -1,4 +1,4 @@
-﻿census_year,section,category_code,scope_note,urban_male,urban_female,urban_total,rural_male,rural_female,rural_total,male_total,female_total,grand_total,urban_pct,source_ref
+census_year,section,category_code,scope_note,urban_male,urban_female,urban_total,rural_male,rural_female,rural_total,male_total,female_total,grand_total,urban_pct,source_ref
 1880,urbanization,urban_rural_summary,Northern Bulgaria (Principality only),179490,156612,336102,848313,823504,1671817,1027803,980116,2007919,16.7,1942_G34_p20
 1884,urbanization,urban_rural_summary,Eastern Rumelia only,112280,111825,224105,364182,354393,718575,476462,466218,942680,23.8,1942_G34_p20
 1887,urbanization,urban_rural_summary,Unified Principality of Bulgaria,307310,286237,593547,1298079,1262749,2560828,1605389,1548986,3154375,18.8,1942_G34_p20

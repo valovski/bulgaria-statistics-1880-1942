@@ -1,4 +1,4 @@
-﻿census_year,residence,size_bracket,size_bg,size_en,farms_n,parcels_n,avg_parcels_per_farm,total_area_dca,cultivated_area_dca,avg_area_dca_per_farm,source_ref
+census_year,residence,size_bracket,size_bg,size_en,farms_n,parcels_n,avg_parcels_per_farm,total_area_dca,cultivated_area_dca,avg_area_dca_per_farm,source_ref
 1934,urban,le_10,До 10 дка,Up to 10 dca (<=1 ha),42224,85171,2.02,171878.0,160063.6,4.07,1942_G34_p190
 1934,rural,le_10,До 10 дка,Up to 10 dca (<=1 ha),77403,273951,3.54,412211.1,379823.2,5.33,1942_G34_p190
 1934,urban,10_20,10–20 дка,10–20 dca (1–2 ha),15657,70561,4.51,218620.0,200659.4,13.96,1942_G34_p190

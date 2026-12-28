@@ -1,4 +1,4 @@
-﻿year,area_type,pop_mid,marriages,live_births,deaths,nat_increase,marriage_rate_per1000,live_birth_rate_per1000,death_rate_per1000,nat_increase_rate_per1000,area_type_code,flag_calendar_1916,source_note,source_ref
+year,area_type,pop_mid,marriages,live_births,deaths,nat_increase,marriage_rate_per1000,live_birth_rate_per1000,death_rate_per1000,nat_increase_rate_per1000,area_type_code,flag_calendar_1916,source_note,source_ref
 1913,rural,3355900,19599,90004,96622,-6618,5.8,26.8,28.8,-2.0,2,0,,SG_1942_p94_pdf116
 1913,urban,838200,4153,17653,24878,-7225,5.0,21.1,29.7,-8.6,1,0,,SG_1942_p94_pdf116
 1914,rural,3406300,43769,164974,71361,93613,12.8,48.4,20.9,27.5,2,0,,SG_1942_p94_pdf116

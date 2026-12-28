@@ -1,4 +1,4 @@
-﻿region,country_code_iso3,country_bg,country_en,currency_millions,imports_1934,imports_1935,imports_1936,imports_1937,imports_1938,imports_1939,imports_1940,exports_1934,exports_1935,exports_1936,exports_1937,exports_1938,exports_1939,exports_1940,data_tier,source_ref,source_note
+region,country_code_iso3,country_bg,country_en,currency_millions,imports_1934,imports_1935,imports_1936,imports_1937,imports_1938,imports_1939,imports_1940,exports_1934,exports_1935,exports_1936,exports_1937,exports_1938,exports_1939,exports_1940,data_tier,source_ref,source_note
 Europe,BEL,Белгия и Люксембург,Belgium and Luxembourg,Francs,13703,17112,21299,27487,22694,19428,,13540,15786,19525,25206,21493,21576,,secondary_compiled (League of Nations via GSB 1941),SG_1941_p861_pdf881,
 Europe,BGR,България,Bulgaria,Leva,2247,3009,3181,4986,4934,5197,7028,2535,3253,3910,5019,5578,6065,7019,secondary_compiled (League of Nations via GSB 1941),SG_1941_p861_pdf881,
 Europe,GBR,Великобритания и Северна Ирландия,United Kingdom,GBP,680,701,787,953,859,840,1074,396,426,441,521,471,439,413,secondary_compiled (League of Nations via GSB 1941),SG_1941_p861_pdf881,

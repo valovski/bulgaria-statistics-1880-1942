@@ -17,7 +17,7 @@ This repository contains structured, machine-readable statistical datasets digit
 | Metric | Value |
 | :--- | :--- |
 | **Time Span** | `1880–1942` (Principality and Kingdom of Bulgaria, across six territorial regimes) |
-| **Primary CSV Tables** | **82** UTF-8 (with BOM, LF) CSVs across **4 Unit-of-Analysis layers** |
+| **Primary CSV Tables** | **82** UTF-8 (no BOM, LF) CSVs across **4 Unit-of-Analysis layers** |
 | **Total Structured Data** | **7,310** data rows · **108,788** cells · **1,675** documented variables |
 | **Primary Source Volumes** | **23** official Statistical Yearbooks (`1909–1942`, `15,582` pages) indexed in [`catalog.csv`](catalog.csv) |
 | **Deterministic Verification** | **`3,400`** arithmetic/structural checks ([`verify_all.py`](datasets/verify_all.py)) + **`10,600+`** integrity checks ([`audit_integrity.py`](datasets/audit_integrity.py)) — **`0` errors** |

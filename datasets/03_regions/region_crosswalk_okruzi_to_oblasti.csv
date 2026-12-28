@@ -1,4 +1,4 @@
-﻿okrug_code_pre1934,okrug_bg,okrug_en,oblast_code_1934_1940,oblast_bg_note,oblast_en_note,oblast_code_1941_1942,mapping_type,flag_includes_wwii_territories,harmonization_note,source_ref
+okrug_code_pre1934,okrug_bg,okrug_en,oblast_code_1934_1940,oblast_bg_note,oblast_en_note,oblast_code_1941_1942,mapping_type,flag_includes_wwii_territories,harmonization_note,source_ref
 OKR_BURGAS,Бургас,Burgas Okrug,OBL_BURGAS,Бургас,Burgas Oblast,OBL_BURGAS,exact_many_to_one,0,All 12 okoliis transferred intact to Burgas Oblast,1931_G23_p22-23 + 1942_G34_p22-23
 OKR_VIDIN,Видин,Vidin Okrug,OBL_VRATSA,Враца,Vratsa Oblast,OBL_VRATSA,exact_many_to_one,0,"All 4 okoliis (Belogradchik, Vidin, Kula, Lom) merged into Vratsa Oblast",1931_G23_p22-23 + 1942_G34_p22-23
 OKR_VRATSA,Враца,Vratsa Okrug,OBL_VRATSA,Враца,Vratsa Oblast,OBL_VRATSA,exact_many_to_one,0,All 5 okoliis merged into Vratsa Oblast,1931_G23_p22-23 + 1942_G34_p22-23

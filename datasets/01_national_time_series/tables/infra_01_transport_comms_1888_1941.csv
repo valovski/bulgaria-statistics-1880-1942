@@ -1,4 +1,4 @@
-﻿year,rail_std_total_km,rail_std_state_km,rail_std_private_km,rail_narrow_km,post_stations,post_boxes,post_routes_km,post_dom_letters_1000,post_dom_newspapers_1000,tel_stations,tel_subscribers,tel_wire_km,tel_local_calls_1000,tg_stations,tg_dom_sent_1000,tg_intl_sent_1000,tg_intl_rec_1000,radio_revenue_1000lv,radio_subscribers_end,flag_includes_wwii_territories,source_ref
+year,rail_std_total_km,rail_std_state_km,rail_std_private_km,rail_narrow_km,post_stations,post_boxes,post_routes_km,post_dom_letters_1000,post_dom_newspapers_1000,tel_stations,tel_subscribers,tel_wire_km,tel_local_calls_1000,tg_stations,tg_dom_sent_1000,tg_intl_sent_1000,tg_intl_rec_1000,radio_revenue_1000lv,radio_subscribers_end,flag_includes_wwii_territories,source_ref
 1888,693.04,337.523,309.23,0.0,,,,,,,,,,,,,,,,0,1942_G34_p487_502_504_506
 1911,1934.166,1930.93,3.236,0.0,374,3333,24910,26401,23653,34,,11770,7126,374,1794,207,214,,,0,1942_G34_p487_502_504_506
 1926,2337.925,2297.379,29.974,412.9,,,,,,,,,,,,,,,,0,1942_G34_p487_502_504_506

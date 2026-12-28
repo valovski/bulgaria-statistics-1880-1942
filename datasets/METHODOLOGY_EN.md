@@ -213,3 +213,12 @@ In accordance with 2026 COPE, ICMJE, and *Scientific Data* AI transparency guide
 
 ### 10.2. Maintenance, Versioning & Errata Policy (Datasheets for Datasets, Section 7)
 This repository is maintained by Vladimir Valovski (`valovski`); transcription discrepancies, newly verified NSI errata, or schema issues can be reported via GitHub Issues. Releases follow `MAJOR.MINOR.PATCH` semantic versioning (`-alpha` suffix prior to curator manual audit and prose rewrite), and every Zenodo version DOI is immutable and permanently resolvable—corrections are published as new numbered versions documented in [`../CHANGELOG.md`](../CHANGELOG.md) rather than silently overwriting prior releases. Under the diplomatic errata rule, original NSI printed arithmetic quirks and official *Печатни грешки / Поправки* slips are visually audited against source PDFs and documented transparently via `[QUIRK]` flags and `source_note`.
+---
+
+## References
+
+- Desrosières, A. (1998). *The Politics of Large Numbers: A History of Statistical Reasoning* (C. Naish, Trans.). Harvard University Press.
+- Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., & Crawford, K. (2021). Datasheets for datasets. *Communications of the ACM*, 64(12), 86–92. https://doi.org/10.1145/3458723
+- Hacking, I. (1990). *The Taming of Chance*. Cambridge University Press.
+- Robinson, W. S. (1950). Ecological correlations and the behavior of individuals. *American Sociological Review*, 15(3), 351–357. https://doi.org/10.2307/2087176
+- United Nations Group of Experts on Geographical Names (UNGEGN). (2012). *Resolution X/6: Romanization of Bulgarian*. Tenth United Nations Conference on the Standardization of Geographical Names, New York.

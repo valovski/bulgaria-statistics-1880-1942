@@ -1,4 +1,4 @@
-﻿year,outcome,sex,cause,marital_status,count,source_ref
+year,outcome,sex,cause,marital_status,count,source_ref
 1941,suicide,male,mental_disorder,single,25,SG_1942_p821_pdf843
 1941,suicide,male,mental_disorder,married,56,SG_1942_p821_pdf843
 1941,suicide,male,mental_disorder,widowed,14,SG_1942_p821_pdf843

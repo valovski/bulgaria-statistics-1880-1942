@@ -1,4 +1,4 @@
-﻿flow_type,period_type,period,destination_origin,destination_origin_bg,destination_origin_en,male,female,total,source_ref,source_note
+flow_type,period_type,period,destination_origin,destination_origin_bg,destination_origin_en,male,female,total,source_ref,source_note
 emigrants,monthly_1941,1941-01,germany,Германия,Germany,304,4,308,1942_G34_p136,1940-1941 include Austria and Protectorate of Bohemia-Moravia; earlier years include Austria
 emigrants,monthly_1941,1941-01,greece,Гърция,Greece,0,0,0,1942_G34_p136,
 emigrants,monthly_1941,1941-01,european_turkey,Европейска Турция,European Turkey,121,101,222,1942_G34_p136,

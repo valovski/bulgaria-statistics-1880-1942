@@ -1,4 +1,4 @@
-﻿admin_system,region_code,region_bg,region_en,area_km2,pop_1926_male,pop_1926_female,pop_1926_total,pop_1920_total,density_1926_per_km2,density_1920_per_km2,flag_includes_wwii_territories,source_ref
+admin_system,region_code,region_bg,region_en,area_km2,pop_1926_male,pop_1926_female,pop_1926_total,pop_1920_total,density_1926_per_km2,density_1920_per_km2,flag_includes_wwii_territories,source_ref
 okrug_1909_1933,OKR_BURGAS,Бургас,Burgas,13618.3,245667,239092,484759,432755,35.6,31.8,0,1931_G23_p22-23
 okrug_1909_1933,OKR_VARNA,Варна,Varna,3809.7,116291,113830,230121,203137,60.4,53.3,0,1931_G23_p22-23
 okrug_1909_1933,OKR_VIDIN,Видин,Vidin,4236.4,138049,138855,276904,249282,65.4,58.8,0,1931_G23_p22-23

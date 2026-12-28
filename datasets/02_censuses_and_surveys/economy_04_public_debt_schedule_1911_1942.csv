@@ -1,4 +1,4 @@
-﻿debt_class,loan_name,currency,nominal_original_1000,balance_1911_jan1_1000,balance_1939_jan1_1000,balance_1940_jan1_1000,balance_1941_jan1_1000,balance_1942_jan1_1000,balance_1942_jun30_orig_1000,balance_1942_jun30_gold_fr_1000,balance_1942_jun30_leva_1000,source_note,source_ref
+debt_class,loan_name,currency,nominal_original_1000,balance_1911_jan1_1000,balance_1939_jan1_1000,balance_1940_jan1_1000,balance_1941_jan1_1000,balance_1942_jan1_1000,balance_1942_jun30_orig_1000,balance_1942_jun30_gold_fr_1000,balance_1942_jun30_leva_1000,source_note,source_ref
 external_consolidated,State Loan 6% 1892,gold_francs,124963,86768,6772,6765,6765,6765,6765,3247,86729,,SG_1942_p684-687_pdf706-709
 external_consolidated,State Loan 5% 1902,gold_francs,106000,101605,81212,81200,81192,81189,81189,74510,1990090,,SG_1942_p684-687_pdf706-709
 external_consolidated,State Loan 5% 1904,gold_francs,99980,97117,79019,79011,79005,78999,78999,73430,1961233,,SG_1942_p684-687_pdf706-709

@@ -1,4 +1,4 @@
-﻿year,sex,law_type,crime_group,total_convicted,general_crime_convicted,recidivists,recidivism_pct,source_ref
+year,sex,law_type,crime_group,total_convicted,general_crime_convicted,recidivists,recidivism_pct,source_ref
 1941,male,penal_code,state,1352,1338,335,25.0,SG_1942_p805_pdf827
 1941,male,penal_code,persons,5452,1648,434,26.3,SG_1942_p805_pdf827
 1941,male,penal_code,property,10979,10870,3324,30.6,SG_1942_p805_pdf827

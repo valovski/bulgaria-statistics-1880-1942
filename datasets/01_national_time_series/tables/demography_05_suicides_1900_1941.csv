@@ -1,4 +1,4 @@
-﻿year,suicides_male,suicides_female,suicides_total,attempts_male,attempts_female,attempts_total,suic_and_att_male,suic_and_att_female,suic_and_att_total,suic_att_rate_male_per1M,suic_att_rate_female_per1M,suic_att_rate_total_per1M,flag_attempts_reporting_shift_1926,source_note,source_ref
+year,suicides_male,suicides_female,suicides_total,attempts_male,attempts_female,attempts_total,suic_and_att_male,suic_and_att_female,suic_and_att_total,suic_att_rate_male_per1M,suic_att_rate_female_per1M,suic_att_rate_total_per1M,flag_attempts_reporting_shift_1926,source_note,source_ref
 1900,94,31,125,9,2,11,103,33,136,54,18,37,0,,SG_1942_p817_pdf839
 1901,101,35,136,6,0,6,107,35,142,56,19,38,0,,SG_1942_p817_pdf839
 1902,126,36,162,16,2,18,142,38,180,73,20,47,0,First digit of suic_att_rate_total_per1M ('47') is partially faint in scan; confirmed as 47 via 180/3829400*1M = 47.00.,SG_1942_p817_pdf839

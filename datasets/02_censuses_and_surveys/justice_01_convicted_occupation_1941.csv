@@ -1,4 +1,4 @@
-﻿year,sex,law_type,crime_group,occupation,count,source_ref
+year,sex,law_type,crime_group,occupation,count,source_ref
 1941,male,penal_code,state,agriculture,1032,SG_1942_p804-805_pdf826-827
 1941,male,penal_code,state,mining,1,SG_1942_p804-805_pdf826-827
 1941,male,penal_code,state,manufacturing,118,SG_1942_p804-805_pdf826-827
