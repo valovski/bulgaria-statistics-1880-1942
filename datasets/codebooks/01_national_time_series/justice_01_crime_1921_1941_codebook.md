@@ -26,7 +26,7 @@
 | 13 | `lag8_yr` | integer | `scale` | `printed_primary` | Отъ тѣхъ извършени -> презъ предшествуващитѣ години -> 8 | Dont perpétrés -> pendant les années précédentes -> 8 | Of those, perpetrated 8 preceding years earlier (number) | — | — | 50 | `39`, `54`, `41` |
 | 14 | `lag_other_yrs` | integer | `scale` | `printed_primary` | Отъ тѣхъ извършени -> други години | Dont perpétrés -> autres années | Of those, perpetrated in other years (number) | — | — | 0 | `118`, `109`, `220` |
 | 15 | `attempts` | integer | `scale` | `printed_primary` | Опити за престѫпления | Tentatives faites en vue de perpétrer des crimes et délits | Attempts made to perpetrate crimes and misdemeanors (number) | — | — | 0 | `5`, `7`, `10` |
-| 16 | `pop_mid_total` | integer | `scale` | `printed_primary` | — [not printed on pp.796-797] | — [not printed on pp.796-797] | Mid-year total population imported from demographic tables for rate denominator | — | — | 0 | `4897000`, `4998000`, `5101100` |
+| 16 | `pop_mid_total` | integer | `scale` | `curator_derived` | — [not printed on pp.796-797] | — [not printed on pp.796-797] | Mid-year total population denominator (joined from demography_01) | **D4:** Joined mid-year total population denominator from demography_01_population_1881_1942.csv (not printed on SG 1942 pp. 796-797) | — | 0 | `4897000`, `4998000`, `5101100` |
 | 17 | `conv_rate_per100k` | numeric | `scale` | `curator_derived` | — | — | Curator-derived crimes by judgment year per 100,000 mid-year population | **D2:** 100000 * crimes_by_judgment_year / pop_mid_total | — | 0 | `9.62`, `10.36`, `16.58` |
 | 18 | `perp_rate_per100k` | numeric | `scale` | `curator_derived` | — | — | Curator-derived crimes by perpetration year per 100,000 mid-year population | **D2:** 100000 * crimes_by_perpetration_year / pop_mid_total | — | 0 | `18.22`, `24.65`, `24.21` |
 | 19 | `flag_right_censored_perp` | integer | `nominal` | `structural_key` | — | — | Curator flag for right-censored perpetration-year counts | — | — | 0 | `0`, `1` |
@@ -38,5 +38,6 @@
 
 The following variables are computed deterministically by the curator rather than transcribed verbatim from a printed cell, and are automatically excluded from `datasets/audit/sample_blind_audit.py`:
 
+- **`pop_mid_total` (`D4`):** Joined mid-year total population denominator from demography_01_population_1881_1942.csv (not printed on SG 1942 pp. 796-797)
 - **`conv_rate_per100k` (`D2`):** 100000 * crimes_by_judgment_year / pop_mid_total
 - **`perp_rate_per100k` (`D2`):** 100000 * crimes_by_perpetration_year / pop_mid_total

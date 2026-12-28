@@ -4,7 +4,13 @@ All notable methodological revisions, archival discoveries, verification milesto
 
 ---
 
-## [v8.0.0-alpha.2] — 2026-12-27
+## [v8.0.0-alpha.2] — 2026-12-28
+
+### 100% Verbatim Header Backfill, Derivation Hardening, Source-Hallucination Audit & 1:1 Doc Unification (2026-12-28)
+- **100.00% Verbatim Printed Header Coverage (`1,075/1,075` printed variables):** Completed direct visual inspection of all remaining below-crop `SG 1942` pages (`68` columns across `9` tables) plus Master Panel inheritance (`wpi_general_1914`, `rent_2room_12city_lv`), achieving `0` missing or placeholder BG/FR printed headers across all `82` tables.
+- **Exhaustive `curator_derived` Reclassification (`+11` source cols + `36` Master Panel cols):** Explicitly reclassified all `8` per-capita columns in `economy_04_consumption_1911_1940.csv` (`D2`), `economy_09::currency_total_dec_1000_lv` (`D1`), `health_01::tb_beds_total` (`D1`), `justice_01::pop_mid_total` (`D4`), and all derived Master Panel variables to `curator_derived` with exact formulas (100% excluded from `sample_blind_audit.py`); documented footnote-sourced `households_03::n_households` (incl. `SG 1931` p. 347 French misprint `180` vs. BG `173`), `economy_04::spirit_hl_local_fact` (`чистъ-рафине`), and `politics_02::share_pct` (Table 3) in `codebook_master.csv` and `ARCHIVAL_FOOTNOTES.md`.
+- **Source-Citation & Hallucination Audit (`14,338/14,338` `source_ref` checks):** Verified every volume and page citation physically against all `23` PDFs on disk (`0` out-of-bounds); caught and replaced one erroneous cross-DOI reference (`NSI010001189` → `NSI010001058`) in `METHODOLOGY_EN/BG.md` and `CHANGELOG.md`.
+- **1:1 Cross-DOI Documentation Unification:** Unified `README.md`, `README_BG.md`, `datasets/METHODOLOGY_EN.md`, and `datasets/METHODOLOGY_BG.md` across DOIs #1–#3 into an identical 10-section / 22-subsection (`1.1–10.2`) and 5-table architecture ready for curator prose editing; regenerated all `82` standalone codebooks, consolidated `CODEBOOK.md`, and refreshed pure-LF `SHA256SUMS.txt`.
 
 ### Diplomatic Header Audit, Semantic-Drift Elimination & Standalone Codebooks (2026-12-27)
 - **100% Visual Printed-Header Audit (Google Gemini Hydrogen, Dec 2026):** Audited rendered header crops for all **`81` primary source tables** (`1,430` source columns) in DOI1 as part of the pooled `135`-table (`2,768`-column) archive-wide visual check (pre-fix drift in DOI1: **`71/1,430` columns = `4.97%`** across `21/81` tables = `25.9%`; pooled 3-DOI drift: `148/2,768` = `5.35%`).
@@ -40,7 +46,7 @@ All notable methodological revisions, archival discoveries, verification milesto
   - Layer 04 (`+2` tables): international foreign trade (`43` countries, `1934–1940`) and public debt (`39` countries, `1938–1940`).
 - **Licensing hygiene (`datasets/audit/`):** Removed offline HTML files containing embedded NSI page scans (`audit_01..07.html`) from the repository so zero third-party images are redistributed under `CC BY 4.0`, replacing them with a pure-text audit protocol (`datasets/audit/README.md`) linking directly to `statlib.nsi.bg`.
 - **Visual TOC audit of `1912_Г04` (`SG_1912_1915.pdf`):** Visually inspected rendered pages (pp. 7–13) of the sole volume without an OCR text layer, confirming standard Yearbook structure with no missed unique tables.
-- **Exports, verification & cross-DOI reconciliation:** All `82` SPSS `.sav` files equipped with DDI labels & `scale`/`nominal` levels; Gapminder DDF reached `279` indicators; `verify_all.py` reached `3,400` checks (`0` errors, `13` documented original print quirks). Cross-DOI verification against DOI #2 (`1880–1944`) confirmed exact 1934 population agreement (`6,077,939 ± 0`), independently proved the `-50` original print typo in 1934 households (`1942_Г34 p. 33`), and documented the preliminary (`1931_Г23`: `734,191` farms) vs. final (`NSI010001189`: `750,613` farms) 1926 agricultural census totals.
+- **Exports, verification & cross-DOI reconciliation:** All `82` SPSS `.sav` files equipped with DDI labels & `scale`/`nominal` levels; Gapminder DDF reached `279` indicators; `verify_all.py` reached `3,400` checks (`0` errors, `13` documented original print quirks). Cross-DOI verification against DOI #2 (`1880–1944`) confirmed exact 1934 population agreement (`6,077,939 ± 0`), independently proved the `-50` original print typo in 1934 households (`1942_Г34 p. 33`), and documented the preliminary (`1931_Г23`: `734,191` farms) vs. final (`NSI010001058`: `750,613` farms) 1926 agricultural census totals.
 
 ---
 

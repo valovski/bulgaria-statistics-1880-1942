@@ -3,7 +3,7 @@ type: dataset
 message: "If you use this dataset collection in academic research, please cite it using the metadata below."
 title: "Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)"
 version: "8.0.0-alpha.2"
-date-released: "2026-12-27"
+date-released: "2026-12-28"
 doi: "10.5281/zenodo.24783494"
 url: "https://doi.org/10.5281/zenodo.24783494"
 license: CC-BY-4.0

@@ -1,6 +1,6 @@
-# Unified DDI-Codebook 2.5 Reference (`CODEBOOK.md`, v8.0.0-alpha.2)
+# Diplomatic Codebook & Variable Dictionary — DOI #1: Statistical Yearbooks of the Kingdom of Bulgaria (`1880–1942`, `v8.0.0-alpha.2`)
 
-> **ALPHA PRE-RELEASE NOTICE (AI-ASSISTED / UNAUDITED):** Per-table variable descriptions and notes in this codebook were drafted with AI assistance (December 2026). All 82 numerical tables passed `verify_all.py` (`3,400` checks, `0` errors) and `audit_integrity.py` (`4,643` checks, `0` errors), and all `81/81` source CSVs underwent an exhaustive front/back preface and cell-level footnote audit (documented in `METHODOLOGY_EN.md` and `METHODOLOGY_BG.md`). However, the curator's independent stratified blind visual audit (`n = 150` / DOI [`450` pooled], `seed = 2026`, Clopper–Pearson 95% CI) and manual line-by-line prose rewrite have **not yet been completed** ahead of the frozen `v8.0.0` release.
+> **ALPHA PRE-RELEASE NOTICE (`v8.0.0-alpha.2` — AI-ASSISTED / UNAUDITED):** Per-table variable schemas and notes in this codebook are generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py) (primary visual transcription: **Google Gemini Neon**, `High`, Dec 2026; `100%` visual printed-header audit: **Google Gemini Hydrogen**, Dec 2026). All `82` primary CSV tables passed `verify_all.py` (`3,400` checks, `0` errors) and `audit_integrity.py` (`10,600+` checks, `0` errors), and all `81/81` source CSVs underwent an exhaustive front/back preface and cell-level footnote audit (documented in [`METHODOLOGY_EN.md`](METHODOLOGY_EN.md) and [`METHODOLOGY_BG.md`](METHODOLOGY_BG.md)). However, narrative prose is AI-drafted and the curator's independent stratified blind visual audit (`n = 150` / DOI [`450` pooled], `seed = 2026`, Clopper–Pearson 95% CI) and manual line-by-line review/rewrite have **not yet been completed** ahead of the frozen `v8.0.0` release.
 
 This codebook documents the global data standards, missing-value semantics, analytical/geographic flags, all **245 Master Panel variables** (auto-synced with SPSS `.sav` DDI labels; variable-level source pages, formulas, and missing-year maps in [`master_panel_provenance.csv`](master_panel_provenance.csv) and [`PROVENANCE_AND_EXCLUSIONS.md`](PROVENANCE_AND_EXCLUSIONS.md)), the exact schema index of all **82 primary CSV tables**, and all **13 documented original primary-source print quirks**.
 
@@ -8,7 +8,7 @@ This codebook documents the global data standards, missing-value semantics, anal
 
 ---
 
-## Variable Provenance Taxonomy (`Origin` Column)
+## 1. Variable Provenance Taxonomy (`Origin` Column)
 
 Every variable documented below carries an explicit `Origin` classification so zero derivations or curator-constructed helper keys are ever implicit:
 
@@ -19,7 +19,7 @@ Every variable documented below carries an explicit `Origin` classification so z
 | `curator_derived` | Deterministic analytical variable computed by the curator from primary columns (e.g., `*_calc`, `trade_balance_*`, `enp_*`); never overwrites a printed NSI value. | Formula documented explicitly + verified in `verify_all.py` |
 | `structural_key` | Curator-constructed or source-identifying key, flag, date/period plotting key (e.g., exact midpoint `period_midyear = (start + end) / 2`, `year_end`, `lower_leva`/`upper_leva`), or metadata citation. | Enforced by `audit_integrity.py` & documented with explicit rules |
 
-## Diplomatic Codebook Standard & 4-Class Derivation Policy (D1–D4)
+## 2. Diplomatic Codebook Standard & 4-Class Derivation Policy (D1–D4)
 
 Every variable across all primary CSVs is governed by two strict archival standards enforced by `datasets/audit_integrity.py` and generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py):
 
@@ -30,7 +30,9 @@ Every variable across all primary CSVs is governed by two strict archival standa
    - **Class D3 — Diplomatic Verification Counterpart (`*_calc`):** Paired beside a printed NSI total, percentage, or index when authentic printer typos or rounding differences exist, preserving the original printed value verbatim.
    - **Class D4 — Analytical Typology, Multi-Period Bridge, or Denominator Join:** Explicit scholarly harmonizations across changing historical classifications (e.g., `party_family`, `wheat_primary_kgha`, `useful_area_m2` 1956 bridge, or joined mid-year population denominators).
 
-## 1. Global Standards & Missingness Semantics
+## 3. Missingness, Zero-Value & Flag Conventions
+
+### 3.1 Global Standards & Missingness Semantics
 - **Encoding & Syntax:** Primary CSVs use UTF-8 with BOM (`utf-8-sig`), RFC 4180 CSV, lowercase ASCII `snake_case` variable names. *(Gapminder CSVs use plain UTF-8 without BOM and human-readable headers for strict Vizabi/Gapminder Tools Offline compatibility.)*
 - **Latest-Vintage Principle:** Values reflect the latest revised Yearbook publication (`1942_Г34` primary backbone; `1936_Г28`, `1935_Г27`, `1934_Г26` [pre-May 1934 civil society organizations], and `1931_Г23` for pre-1934 Okruzi, 1887–1926 ethnicity/religion, 1922–1930 strikes, 1930 army staffing, and 1927–28 household budgets; `1941_Г33` for the International Review missing from the scanned 1942 PDF).
 - **Missing-Value & Zero Standardization Rule (ISO / DDI — Strict Print-Symbol Mapping):**
@@ -40,7 +42,7 @@ Every variable across all primary CSVs is governed by two strict archival standa
 
 ---
 
-## 2. Standard Analytical & Geographic Flags (Exact Column Names)
+### 3.2 Standard Analytical & Geographic Flags (Exact Column Names)
 | Variable | Values / Format | Meaning |
 | :--- | :--- | :--- |
 | `territory_code` | `1`–`6` (int) | Identifies the 6 official historical territorial regimes in `demography_01_population_1881_1942.csv` & Master Panel: `1` = `1881–1885` (`97,985.1 km²`), `2` = `1886–1913` (`96,345.5 km²`), `3` = `1914–1915` (`111,836.9 km²`), `4` = `1916–1919` (`114,424.5 km²`), `5` = `1920–1940` (`103,146.2 km²`), `6` = `1941–1942` incl. Southern Dobrudzha (`110,842.0 km²`, excl. WWII newly administered territories). |
@@ -54,7 +56,9 @@ Every variable across all primary CSVs is governed by two strict archival standa
 
 ---
 
-## 3. Documented Original Primary-Source Print Quirks (Preserved Faithfully)
+## 4. Confirmed Original NSI Print Quirks (`[QUIRK]`) & Double-Count Prevention
+
+### 4.1 Documented Original Primary-Source Print Quirks (Preserved Faithfully)
 Following the international **Diplomatic Transcription Standard (ICPSR / IPUMS / Clio Infra)**, authentic printer typos in the original GSB Yearbooks are **never silently altered**; they are preserved exactly as printed and documented below:
 
 | # | Dataset | Source Page | Printed Value vs. Mathematical Identity | Notes |
@@ -70,7 +74,9 @@ Following the international **Diplomatic Transcription Standard (ICPSR / IPUMS /
 
 ---
 
-## 4. Complete Master Panel Variable Dictionary (`bulgaria_master_panel_1881_1942.csv`, 62 × 245)
+## 5. Master Panel Reference, File Schema Index & Expansion Registry
+
+### 5.1 Complete Master Panel Variable Dictionary (`bulgaria_master_panel_1881_1942.csv`, 62 × 245)
 Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgaria_master_panel_1881_1942_codebook.md`](codebooks/01_national_time_series/bulgaria_master_panel_1881_1942_codebook.md), and native SPSS `.sav` DDI labels:
 
 | # | Variable Name | Origin | Literal EN Label / DDI Description | Non-Missing Years |
@@ -83,7 +89,7 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 | 6 | `pop_start_total` | `printed_agg_rate` | Population toward the beginning of the year: total | 1881–1942 (n=62) |
 | 7 | `pop_mid_male` | `printed_primary` | Population toward the middle of the year: male | 1881–1941 (n=61) |
 | 8 | `pop_mid_female` | `printed_primary` | Population toward the middle of the year: female | 1881–1941 (n=61) |
-| 9 | `pop_mid_total` | `printed_agg_rate` | Population toward the middle of the year: total | 1881–1941 (n=61) |
+| 9 | `pop_mid_total` | `curator_derived` | Population toward the middle of the year: total | 1881–1941 (n=61) |
 | 10 | `density_start_per_km2` | `printed_agg_rate` | Population density at the beginning of the year (per sq. km) | 1881–1942 (n=62) |
 | 11 | `territory_regime` | `structural_key` | Curator territorial regime label | 1881–1942 (n=62) |
 | 12 | `territory_code` | `structural_key` | Curator territorial regime numeric code | 1881–1942 (n=62) |
@@ -142,7 +148,7 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 | 65 | `suic_att_rate_female_per1M` | `printed_agg_rate` | Suicides and suicide attempts per 1,000,000 inhabitants: female | 1900–1941 (n=33) |
 | 66 | `suic_att_rate_total_per1M` | `printed_agg_rate` | Suicides and suicide attempts per 1,000,000 inhabitants: total | 1900–1941 (n=35) |
 | 67 | `flag_attempts_reporting_shift_1926` | `structural_key` | Flag for 1926 shift in suicide attempts reporting | 1900–1941 (n=36) |
-| 68 | `urban_pop_share_pct` | `printed_agg_rate` | Urban pop share pct | 1913–1941 (n=29) |
+| 68 | `urban_pop_share_pct` | `curator_derived` | Urban pop share pct | 1913–1941 (n=29) |
 | 69 | `completed_suicide_rate_per1M` | `printed_agg_rate` | Completed suicide rate per1m | 1900–1941 (n=36) |
 | 70 | `wage_ordinary_worker_leva` | `printed_primary` | Daily wage of an ordinary worker / unskilled laborer (leva) | 1895–1941 (n=47) |
 | 71 | `wage_mason_leva` | `printed_primary` | Daily wage of a mason (leva) | 1895–1941 (n=47) |
@@ -154,22 +160,22 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 | 77 | `col_total_1908_12` | `printed_agg_rate` | Cost-of-living index, total (1908–1912 = 100) | 1929–1941 (n=13) |
 | 78 | `col_total_1914` | `printed_agg_rate` | Cost-of-living index, total (1914 = 100) | 1929–1941 (n=13) |
 | 79 | `col_total_1929` | `printed_agg_rate` | Cost-of-living index, total (1929 = 100) | 1929–1941 (n=13) |
-| 80 | `real_wage_worker_idx1929` | `printed_agg_rate` | Real wage worker idx1929 | 1929–1941 (n=13) |
-| 81 | `real_wage_mason_idx1929` | `printed_agg_rate` | Real wage mason idx1929 | 1929–1941 (n=13) |
+| 80 | `real_wage_worker_idx1929` | `curator_derived` | Real wage worker idx1929 | 1929–1941 (n=13) |
+| 81 | `real_wage_mason_idx1929` | `curator_derived` | Real wage mason idx1929 | 1929–1941 (n=13) |
 | 82 | `wheat_primary_kgha` | `curator_derived` | Curator-derived primary wheat yield per hectare coalescing combined (1896–1899) and winter wheat series (kg/ha) | 1897–1940 (n=41) |
 | 83 | `maize_kgha` | `printed_agg_rate` | Yield per hectare, maize (kg/ha) | 1897–1940 (n=41) |
 | 84 | `oats_kgha` | `printed_agg_rate` | Yield per hectare, oats (kg/ha) | 1897–1940 (n=41) |
 | 85 | `tobacco_kgha` | `printed_agg_rate` | Yield per hectare, tobacco (kg/ha) | 1897–1940 (n=41) |
 | 86 | `sugar_beet_kgha` | `printed_agg_rate` | Yield per hectare, sugar beet (kg/ha) | 1898–1940 (n=40) |
 | 87 | `sunflower_kgha` | `printed_agg_rate` | Yield per hectare, sunflower (kg/ha) | 1920–1940 (n=21) |
-| 88 | `salt_kg_pc` | `printed_agg_rate` | Salt consumption per capita (kg) | 1911–1940 (n=25) |
-| 89 | `tobacco_mfg_kg_pc` | `printed_agg_rate` | Manufactured tobacco consumption per capita (kg) | 1911–1940 (n=25) |
-| 90 | `sugar_kg_pc` | `printed_agg_rate` | Sugar consumption per capita (kg) | 1911–1940 (n=25) |
-| 91 | `wine_L_pc` | `printed_agg_rate` | Wine consumption per capita (liters) | 1911–1940 (n=25) |
-| 92 | `rakia_L_pc` | `printed_agg_rate` | Rakia consumption per capita (liters) | 1911–1940 (n=25) |
-| 93 | `beer_L_pc` | `printed_agg_rate` | Beer consumption per capita (liters) | 1911–1940 (n=25) |
-| 94 | `wheat_rye_maslin_kg_pc` | `printed_agg_rate` | Wheat, rye and maslin remainder for sowing/consumption per capita (kg) | 1911–1940 (n=25) |
-| 95 | `maize_kg_pc` | `printed_agg_rate` | Maize remainder for sowing/consumption per capita (kg) | 1911–1940 (n=25) |
+| 88 | `salt_kg_pc` | `curator_derived` | Salt consumption per capita (kg) | 1911–1940 (n=25) |
+| 89 | `tobacco_mfg_kg_pc` | `curator_derived` | Manufactured tobacco consumption per capita (kg) | 1911–1940 (n=25) |
+| 90 | `sugar_kg_pc` | `curator_derived` | Sugar consumption per capita (kg) | 1911–1940 (n=25) |
+| 91 | `wine_L_pc` | `curator_derived` | Wine consumption per capita (liters) | 1911–1940 (n=25) |
+| 92 | `rakia_L_pc` | `curator_derived` | Rakia consumption per capita (liters) | 1911–1940 (n=25) |
+| 93 | `beer_L_pc` | `curator_derived` | Beer consumption per capita (liters) | 1911–1940 (n=25) |
+| 94 | `wheat_rye_maslin_kg_pc` | `curator_derived` | Wheat, rye and maslin remainder for sowing/consumption per capita (kg) | 1911–1940 (n=25) |
+| 95 | `maize_kg_pc` | `curator_derived` | Maize remainder for sowing/consumption per capita (kg) | 1911–1940 (n=25) |
 | 96 | `crime_office_conv` | `printed_primary` | Crime office conv | 1921–1941 (n=21) |
 | 97 | `crime_persons_conv` | `printed_primary` | Crime persons conv | 1921–1941 (n=21) |
 | 98 | `crime_property_conv` | `printed_primary` | Crime property conv | 1921–1941 (n=21) |
@@ -188,7 +194,7 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 | 111 | `edu_students_total` | `printed_agg_rate` | Edu students total | 1912–1942 (n=23) |
 | 112 | `edu_teachers_total` | `printed_agg_rate` | Edu teachers total | 1912–1942 (n=23) |
 | 113 | `edu_university_students` | `printed_primary` | Edu university students | 1912–1942 (n=23) |
-| 114 | `edu_students_per_teacher` | `printed_primary` | Edu students per teacher | 1912–1942 (n=23) |
+| 114 | `edu_students_per_teacher` | `curator_derived` | Edu students per teacher | 1912–1942 (n=23) |
 | 115 | `election_turnout_total_pct` | `printed_agg_rate` | Election turnout total pct | 1903–1940 (n=12) |
 | 116 | `election_turnout_urban_pct` | `printed_agg_rate` | Election turnout urban pct | 1903–1940 (n=12) |
 | 117 | `election_turnout_rural_pct` | `printed_agg_rate` | Election turnout rural pct | 1903–1940 (n=12) |
@@ -242,7 +248,7 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 | 165 | `health_dentists_n` | `printed_primary` | Health dentists n | 1936–1941 (n=6) |
 | 166 | `health_feldshers_n` | `printed_primary` | Health feldshers n | 1936–1941 (n=6) |
 | 167 | `health_midwives_n` | `printed_primary` | Health midwives n | 1936–1941 (n=6) |
-| 168 | `health_tb_beds_n` | `printed_primary` | Health tb beds n | 1936–1940 (n=5) |
+| 168 | `health_tb_beds_n` | `curator_derived` | Health tb beds n | 1936–1940 (n=5) |
 | 169 | `health_contag_cases` | `printed_primary` | Health contag cases | 1936–1941 (n=6) |
 | 170 | `health_contag_deaths` | `printed_primary` | Health contag deaths | 1936–1941 (n=6) |
 | 171 | `infra_rail_km` | `printed_primary` | Infra rail km | 1888–1940 (n=17) |
@@ -274,27 +280,27 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 | 197 | `fin_bankruptcies_n` | `printed_primary` | Fin bankruptcies n | 1934–1941 (n=8) |
 | 198 | `accidents_work_n` | `printed_primary` | Accidents work n | 1937–1941 (n=5) |
 | 199 | `accidents_work_fatal` | `printed_primary` | Accidents work fatal | 1937–1941 (n=5) |
-| 200 | `trade_imports_chf_pc` | `printed_agg_rate` | Trade imports chf pc | 1891–1940 (n=50) |
-| 201 | `trade_exports_chf_pc` | `printed_agg_rate` | Trade exports chf pc | 1891–1940 (n=50) |
-| 202 | `trade_total_chf_pc` | `printed_agg_rate` | Trade total chf pc | 1891–1940 (n=50) |
+| 200 | `trade_imports_chf_pc` | `curator_derived` | Trade imports chf pc | 1891–1940 (n=50) |
+| 201 | `trade_exports_chf_pc` | `curator_derived` | Trade exports chf pc | 1891–1940 (n=50) |
+| 202 | `trade_total_chf_pc` | `curator_derived` | Trade total chf pc | 1891–1940 (n=50) |
 | 203 | `trade_balance_1000chf` | `curator_derived` | Trade balance 1000chf | 1891–1941 (n=51) |
-| 204 | `budget_war_to_edu_ratio` | `printed_primary` | Budget war to edu ratio | 1914–1941 (n=7) |
-| 205 | `health_doctors_per_10k` | `printed_primary` | Health doctors per 10k | 1936–1941 (n=6) |
-| 206 | `health_dentists_per_10k` | `printed_primary` | Health dentists per 10k | 1936–1941 (n=6) |
-| 207 | `health_midwives_per_10k` | `printed_primary` | Health midwives per 10k | 1936–1941 (n=6) |
-| 208 | `health_tb_beds_per_100k` | `printed_primary` | Health tb beds per 100k | 1936–1940 (n=5) |
-| 209 | `infra_rail_km_per_1000km2` | `printed_agg_rate` | Infra rail km per 1000km2 | 1888–1940 (n=17) |
-| 210 | `infra_rail_km_per_100k_pop` | `printed_primary` | Infra rail km per 100k pop | 1888–1940 (n=17) |
-| 211 | `infra_tel_per_10k_pop` | `printed_primary` | Infra tel per 10k pop | 1929–1940 (n=12) |
-| 212 | `infra_letters_pc` | `printed_agg_rate` | Infra letters pc | 1911–1940 (n=11) |
-| 213 | `coop_members_pct_pop` | `printed_agg_rate` | Coop members pct pop | 1938–1941 (n=4) |
-| 214 | `edu_students_per_1000_pop` | `printed_agg_rate` | Edu students per 1000 pop | 1912–1940 (n=21) |
-| 215 | `uni_sofia_grad_female_pct` | `printed_agg_rate` | Uni sofia grad female pct | 1932–1942 (n=11) |
-| 216 | `urban_to_rural_birth_ratio` | `printed_primary` | Urban to rural birth ratio | 1913–1941 (n=29) |
-| 217 | `urban_to_rural_imr_ratio` | `printed_primary` | Urban to rural imr ratio | 1912–1941 (n=20) |
+| 204 | `budget_war_to_edu_ratio` | `curator_derived` | Budget war to edu ratio | 1914–1941 (n=7) |
+| 205 | `health_doctors_per_10k` | `curator_derived` | Health doctors per 10k | 1936–1941 (n=6) |
+| 206 | `health_dentists_per_10k` | `curator_derived` | Health dentists per 10k | 1936–1941 (n=6) |
+| 207 | `health_midwives_per_10k` | `curator_derived` | Health midwives per 10k | 1936–1941 (n=6) |
+| 208 | `health_tb_beds_per_100k` | `curator_derived` | Health tb beds per 100k | 1936–1940 (n=5) |
+| 209 | `infra_rail_km_per_1000km2` | `curator_derived` | Infra rail km per 1000km2 | 1888–1940 (n=17) |
+| 210 | `infra_rail_km_per_100k_pop` | `curator_derived` | Infra rail km per 100k pop | 1888–1940 (n=17) |
+| 211 | `infra_tel_per_10k_pop` | `curator_derived` | Infra tel per 10k pop | 1929–1940 (n=12) |
+| 212 | `infra_letters_pc` | `curator_derived` | Infra letters pc | 1911–1940 (n=11) |
+| 213 | `coop_members_pct_pop` | `curator_derived` | Coop members pct pop | 1938–1941 (n=4) |
+| 214 | `edu_students_per_1000_pop` | `curator_derived` | Edu students per 1000 pop | 1912–1940 (n=21) |
+| 215 | `uni_sofia_grad_female_pct` | `curator_derived` | Uni sofia grad female pct | 1932–1942 (n=11) |
+| 216 | `urban_to_rural_birth_ratio` | `curator_derived` | Urban to rural birth ratio | 1913–1941 (n=29) |
+| 217 | `urban_to_rural_imr_ratio` | `curator_derived` | Urban to rural imr ratio | 1912–1941 (n=20) |
 | 218 | `money_banknotes_dec_1000lv` | `printed_primary` | Money banknotes dec 1000lv | 1911–1941 (n=26) |
 | 219 | `money_coins_dec_1000lv` | `printed_primary` | Money coins dec 1000lv | 1928–1941 (n=14) |
-| 220 | `money_currency_total_dec_1000lv` | `printed_agg_rate` | Money currency total dec 1000lv | 1928–1941 (n=14) |
+| 220 | `money_currency_total_dec_1000lv` | `curator_derived` | Money currency total dec 1000lv | 1928–1941 (n=14) |
 | 221 | `fx_chf_100_lv` | `printed_agg_rate` | BNB average selling exchange rate (devises): Switzerland, 100 francs (leva) | 1911–1941 (n=31) |
 | 222 | `fx_usd_1_lv` | `printed_agg_rate` | BNB average selling exchange rate (devises): United States, 1 dollar (leva) | 1913–1941 (n=29) |
 | 223 | `fx_gbp_1_lv` | `printed_agg_rate` | BNB average selling exchange rate (devises): England, 1 pound sterling (leva) | 1911–1941 (n=31) |
@@ -310,20 +316,20 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 | 233 | `elec_capacity_kw` | `printed_primary` | Capacity of electricity-producing machines in all power stations (kW) | 1933–1941 (n=9) |
 | 234 | `ind_wage_male_lv` | `printed_primary` | Ind wage male lv | 1937–1941 (n=5) |
 | 235 | `ind_wage_female_lv` | `printed_primary` | Ind wage female lv | 1937–1941 (n=5) |
-| 236 | `ind_wage_female_to_male_pct` | `printed_agg_rate` | Ind wage female to male pct | 1937–1941 (n=5) |
+| 236 | `ind_wage_female_to_male_pct` | `curator_derived` | Ind wage female to male pct | 1937–1941 (n=5) |
 | 237 | `welfare_ret_pensions_n` | `printed_primary` | Welfare ret pensions n | 1927–1941 (n=15) |
 | 238 | `welfare_state_pensions_n` | `printed_primary` | Welfare state pensions n | 1927–1941 (n=15) |
 | 239 | `welfare_socins_rev_1000lv` | `printed_primary` | Welfare socins rev 1000lv | 1926–1940 (n=15) |
 | 240 | `welfare_socins_exp_1000lv` | `printed_primary` | Welfare socins exp 1000lv | 1926–1940 (n=15) |
 | 241 | `cls_conscripts_total` | `printed_agg_rate` | Cls conscripts total | 1929–1939 (n=11) |
 | 242 | `cls_workdays_state_total` | `printed_agg_rate` | Cls workdays state total | 1927–1936 (n=10) |
-| 243 | `money_banknotes_per_capita_lv` | `printed_primary` | Money banknotes per capita lv | 1911–1940 (n=25) |
-| 244 | `coal_kg_per_capita` | `printed_primary` | Coal kg per capita | 1896–1939 (n=44) |
-| 245 | `elec_kwh_per_capita` | `printed_primary` | Elec kwh per capita | 1933–1941 (n=9) |
+| 243 | `money_banknotes_per_capita_lv` | `curator_derived` | Money banknotes per capita lv | 1911–1940 (n=25) |
+| 244 | `coal_kg_per_capita` | `curator_derived` | Coal kg per capita | 1896–1939 (n=44) |
+| 245 | `elec_kwh_per_capita` | `curator_derived` | Elec kwh per capita | 1933–1941 (n=9) |
 
 ---
 
-## 5. Exact File & Schema Index of All 82 Primary CSVs (Auto-Verified)
+### 5.2 Exact File & Schema Index of All 82 Primary CSVs (Auto-Verified)
 
 | # | File | Shape | First 8 Columns (exact `snake_case`) |
 | :-: | :--- | :---: | :--- |
@@ -412,7 +418,7 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 
 ---
 
-## 6. License, Citation & Extraction/Verification Protocol
+### 5.3 License, Citation & Extraction/Verification Protocol
 
 - **License:** **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)** (`https://creativecommons.org/licenses/by/4.0/`). Free to reuse, adapt, and redistribute with attribution to both the dataset curator and the original primary source (General Directorate of Statistics of the Kingdom of Bulgaria / NSI Digital Library `https://statlib.nsi.bg/bg` & `https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192`).
 - **How to Cite:** See machine-readable [`CITATION.cff`](CITATION.cff) and formatted APA 7th / BibTeX entries in [`README.md`](README.md).
@@ -421,7 +427,7 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 
 ---
 
-## `v8.0.0` Expansion Registry (18 Primary CSVs · 28 New Master Panel Variables · 5 Additional Documented Print Quirks)
+### 5.4 `v8.0.0` Expansion Registry (18 Primary CSVs · 28 New Master Panel Variables · 5 Additional Documented Print Quirks)
 
 - **Layer 01 (`6` new national annual tables + `28` new columns in `bulgaria_master_panel_1881_1942.csv`, now `62 × 245`):**
   - `economy_09_exchange_rates_money_supply_1911_1941.csv` (`SG_1942_p605-607`): Dec 31 banknotes & coins in circulation (`1000 lv`) + BNB average selling rates for 13 foreign currencies (incl. `fx_chf_100_lv`, `fx_usd_1_lv`, `fx_gbp_1_lv`, `fx_rm_100_lv`).
@@ -438,18 +444,18 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
   2. `economy_11` (`SG_1942_p154` Table 5, `1938`): lignite state (`1,297,583`) + private (`265,681`) = `1,563,264` vs printed total `1,563,263` (`-1 t`).
   3. `state_02` (`SG_1942_p452` Table 6, `1926/27`): `162,292 - 146,548 = 15,744k lv` vs printed surplus `15,740k lv` (`-4k lv`).
   4. `civil_society_01` (`SG_1934_p375` V.17 *Samaritaine*): `34,487 - 18,284 = 16,203 lv` vs printed surplus `16,213 lv` (`+10 lv`).
-  5. `intl_06` (`SG_1941_p871` Bulgaria): internal (`10,173`) + external (`12,691`) = `22,864 mln lv` vs printed total `28,864 mln lv` (`+6,000 mln lv` typeset typo).
+  5. `intl_06` (`SG_1941_p871` Bulgaria): internal (`10,173`) + external (`12,691`) = `22,864 mln lv` vs. original printed total `28,864 mln lv` (`+6,000 mln lv` typeset typo; officially corrected to `22,864` via `SG 1941` Errata slip, PDF p. 925).
 
 
 ---
 
-## Summary / Total Rows Mixed with Breakdowns (Double-Count Prevention)
+### 5.5 Summary / Total Rows Mixed with Breakdowns (Double-Count Prevention)
 
 Five tables in this collection retain published aggregate/subtotal rows alongside category breakdowns for diplomatic fidelity (`culture_02_books_1939_1941.csv`, `demography_07_external_migration_1931_1941.csv`, `economy_06b_foreign_trade_partners_1937_1941.csv`, `economy_07_cooperatives_1938_1941.csv`, and `education_02_sofia_university_1931_1942.csv`). Always filter out summary/total rows before summing across categories (see `exports/spss/README_SPSS.md`).
 
 ---
 
-## 7. Complete 1:1 Per-Table Variable Dictionary (All 82 Primary CSVs)
+## 6. Complete 1:1 Per-Table Variable Dictionary (All 82 Primary CSVs)
 
 *(Generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py). Every table also has a standalone diplomatic codebook under `datasets/codebooks/<layer>/<table_stem>_codebook.md` with full source-page locations and D1–D4 derivation formulas. Zero auto-generated placeholder stubs.)*
 
@@ -466,7 +472,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `pop_start_total` | integer | `scale` | `printed_agg_rate` | Къмъ началото на годината  /  общо | Vers le début de l'année  /  total | Population toward the beginning of the year: total | — | 0 | `2852600`, `2908900`, `2966800` |
 | `pop_mid_male` | numeric | `scale` | `printed_primary` | Къмъ срѣдата на годината  /  мѫже | Vers le milieu de l'année  /  hommes | Population toward the middle of the year: male | — | 1 | `1468300.0`, `1497100.0`, `1526750.0` |
 | `pop_mid_female` | numeric | `scale` | `printed_primary` | Къмъ срѣдата на годината  /  жени | Vers le milieu de l'année  /  femmes | Population toward the middle of the year: female | — | 1 | `1412500.0`, `1440700.0`, `1469650.0` |
-| `pop_mid_total` | numeric | `scale` | `printed_agg_rate` | Къмъ срѣдата на годината  /  общо | Vers le milieu de l'année  /  total | Population toward the middle of the year: total | — | 1 | `2880800.0`, `2937800.0`, `2996400.0` |
+| `pop_mid_total` | numeric | `scale` | `curator_derived` | Къмъ срѣдата на годината  /  общо | Vers le milieu de l'année  /  total | Population toward the middle of the year: total [D4: Joined mid-year total population denominator from demography_01_population_1881_1942.csv (not printed on SG 1942 pp. 796-797)] | — | 1 | `2880800.0`, `2937800.0`, `2996400.0` |
 | `density_start_per_km2` | numeric | `scale` | `printed_agg_rate` | Гѫстота на населението къмъ началото на годината | Densité de la population au début de l'année | Population density at the beginning of the year (per sq. km) | — | 0 | `29.1`, `29.7`, `30.3` |
 | `territory_regime` | string | `nominal` | `structural_key` | — | — | Curator territorial regime label | — | 0 | `1881-1885_Principality_Easte...`, `1886-1913_PostUnification_96...`, `1914-1915_PostBucharest_1118...` |
 | `territory_code` | integer | `nominal` | `structural_key` | — | — | Curator territorial regime numeric code | — | 0 | `1`, `2`, `3` |
@@ -507,9 +513,9 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `rural_nat_increase_rate_per1000` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Rural nat increase rate per1000 | — | 33 | `-2.0`, `27.5`, `22.9` |
 | `legit_rate_under1y_per1000` | numeric | `scale` | `printed_agg_rate` | Законни  /  Умрѣли на възрасть до 1 год.  /  на 1000 родени | Légitimes  /  Décédés à l'âge jusqu'à 1 an  /  pour 1000 nés | Legitimate infants deceased up to 1 year per 1,000 births | — | 42 | `133.1`, `164.4`, `149.5` |
 | `illegit_rate_under1y_per1000` | numeric | `scale` | `printed_agg_rate` | Незаконни  /  Умрѣли на възрасть до 1 година на 1000 родени | Illégitimes  /  Enfants décédés à l'âge de moins de 1 an pour 1000 enfants nés | Illegitimate infants deceased at age under 1 year per 1,000 births | — | 42 | `134.6`, `200.2`, `196.5` |
-| `total_infant_deaths_under1y` | numeric | `scale` | `curator_derived` | — | — | Curator-computed sum of legitimate and illegitimate deaths under age 1 year [D1: Exact sum of printed component columns (Curator-computed sum of legitimate and illegitimate deaths under age 1 year)] | — | 42 | `24589.0`, `31702.0`, `31074.0` |
-| `total_infant_mortality_per1000` | numeric | `scale` | `curator_derived` | — | — | Curator-computed total infant deaths under 1 year per 1,000 total live births [D2: Deterministic curator rate/ratio/share (Curator-computed total infant deaths under 1 year per 1,000 total live births)] | — | 42 | `133.13`, `164.79`, `150.03` |
-| `illegit_birth_share_pct` | numeric | `scale` | `curator_derived` | — | — | Curator-computed percentage share of illegitimate births in total live births [D2: Deterministic curator rate/ratio/share (Curator-computed percentage share of illegitimate births in total live births)] | — | 42 | `0.61`, `1.09`, `1.17` |
+| `total_infant_deaths_under1y` | numeric | `scale` | `curator_derived` | — | — | Curator-computed sum of legitimate and illegitimate deaths under age 1 year [D1: legit_deaths_under1y + illegit_deaths_under1y] | — | 42 | `24589.0`, `31702.0`, `31074.0` |
+| `total_infant_mortality_per1000` | numeric | `scale` | `curator_derived` | — | — | Curator-computed total infant deaths under 1 year per 1,000 total live births [D2: 1000 * total_infant_deaths_under1y / total_live_births] | — | 42 | `133.13`, `164.79`, `150.03` |
+| `illegit_birth_share_pct` | numeric | `scale` | `curator_derived` | — | — | Curator-computed percentage share of illegitimate births in total live births [D2: 100 * illegit_live_births / total_live_births] | — | 42 | `0.61`, `1.09`, `1.17` |
 | `urban_infant_mortality_per1000` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Urban infant mortality per1000 | — | 42 | `146.81`, `158.74`, `152.51` |
 | `rural_infant_mortality_per1000` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Rural infant mortality per1000 | — | 42 | `130.85`, `165.9`, `149.58` |
 | `suicides_male` | numeric | `scale` | `printed_primary` | Самоубийства  /  м | Suicides  /  h | Suicides: male | — | 29 | `94.0`, `101.0`, `126.0` |
@@ -525,34 +531,34 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `suic_att_rate_female_per1M` | numeric | `scale` | `printed_agg_rate` | Самоубийства и опити за самоубийство на 1000000 жители  /  ж | Suicides et tentatives de suicide pour 1000000 habitants  /  f | Suicides and suicide attempts per 1,000,000 inhabitants: female | — | 29 | `18.0`, `19.0`, `20.0` |
 | `suic_att_rate_total_per1M` | numeric | `scale` | `printed_agg_rate` | Самоубийства и опити за самоубийство на 1000000 жители  /  общо | Suicides et tentatives de suicide pour 1000000 habitants  /  total | Suicides and suicide attempts per 1,000,000 inhabitants: total | — | 27 | `37.0`, `38.0`, `47.0` |
 | `flag_attempts_reporting_shift_1926` | numeric | `nominal` | `structural_key` | — | — | Flag for 1926 shift in suicide attempts reporting | — | 26 | `0.0`, `1.0` |
-| `urban_pop_share_pct` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Urban pop share pct | — | 33 | `19.99`, `19.55`, `19.66` |
+| `urban_pop_share_pct` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Urban pop share pct [D2: urban_pop_mid / (urban_pop_mid + rural_pop_mid) * 100] | — | 33 | `19.99`, `19.55`, `19.66` |
 | `completed_suicide_rate_per1M` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Completed suicide rate per1m | — | 26 | `33.6`, `36.1`, `42.3` |
 | `wage_ordinary_worker_leva` | numeric | `scale` | `printed_primary` | Обикновенъ работникъ  /  лева | Ouvrier manoeuvre  /  leva | Daily wage of an ordinary worker / unskilled laborer (leva) | — | 15 | `1.78`, `1.7`, `1.73` |
 | `wage_mason_leva` | numeric | `scale` | `printed_primary` | Зидарь  /  лева | Maçon  /  leva | Daily wage of a mason (leva) | — | 15 | `2.91`, `2.81`, `2.68` |
-| `wage_ordinary_worker_idx1929_calc` | numeric | `scale` | `curator_derived` | — | — | Curator-recalculated wage index of an ordinary worker (1929 = 100) [D3: Deterministic curator verification calculation (Curator-recalculated wage index of an ordinary worker (1929 = 100))] | — | 15 | `2.9`, `2.8`, `2.4` |
+| `wage_ordinary_worker_idx1929_calc` | numeric | `scale` | `curator_derived` | — | — | Curator-recalculated wage index of an ordinary worker (1929 = 100) [D3: 100 * wage_ordinary_worker_leva / wage_ordinary_worker_leva[1929] (recalculated counterpart verifying printed index)] | — | 15 | `2.9`, `2.8`, `2.4` |
 | `wage_mason_idx1929_printed` | numeric | `scale` | `printed_agg_rate` | Зидарь  /  индекси 1929=100 | Maçon  /  indices 1929=100 | Wage index of a mason (1929 = 100, printed) | — | 15 | `2.6`, `2.5`, `2.4` |
-| `skill_premium_mason_to_worker` | numeric | `scale` | `curator_derived` | — | — | Curator-computed ratio of mason daily wage to ordinary worker daily wage [D2: Deterministic curator rate/ratio/share (Curator-computed ratio of mason daily wage to ordinary worker daily wage)] | — | 15 | `1.635`, `1.653`, `1.624` |
+| `skill_premium_mason_to_worker` | numeric | `scale` | `curator_derived` | — | — | Curator-computed ratio of mason daily wage to ordinary worker daily wage [D2: wage_mason_leva / wage_ordinary_worker_leva] | — | 15 | `1.635`, `1.653`, `1.624` |
 | `flag_currency_regime` | numeric | `nominal` | `structural_key` | — | — | Flag for currency regime period | — | 15 | `1.0`, `2.0`, `3.0` |
 | `col_food_1929` | numeric | `scale` | `printed_agg_rate` | 1929 = 100  /  Храна | 1929 = 100  /  Vivres | Cost-of-living index, food (1929 = 100) | — | 49 | `100.0`, `81.5`, `64.0` |
 | `col_total_1908_12` | numeric | `scale` | `printed_agg_rate` | 1908–1912 = 100  /  Общо | 1908–1912 = 100  /  Total | Cost-of-living index, total (1908–1912 = 100) | — | 49 | `3281.0`, `3001.0`, `2621.0` |
 | `col_total_1914` | numeric | `scale` | `printed_agg_rate` | 1914 = 100  /  Общо | 1914 = 100  /  Total | Cost-of-living index, total (1914 = 100) | — | 49 | `2941.0`, `2690.0`, `2349.0` |
 | `col_total_1929` | numeric | `scale` | `printed_agg_rate` | 1929 = 100  /  Общо | 1929 = 100  /  Total | Cost-of-living index, total (1929 = 100) | — | 49 | `100.0`, `91.5`, `79.9` |
-| `real_wage_worker_idx1929` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Real wage worker idx1929 | — | 49 | `100.0`, `98.8`, `100.8` |
-| `real_wage_mason_idx1929` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Real wage mason idx1929 | — | 49 | `100.0`, `100.3`, `100.4` |
-| `wheat_primary_kgha` | numeric | `scale` | `curator_derived` | — | — | Curator-derived primary wheat yield per hectare coalescing combined (1896–1899) and winter wheat series (kg/ha) [D4: Curator harmonized/analytical variable (Curator-derived primary wheat yield per hectare coalescing combined (1896–1899) and winter wheat series (kg/ha))] | — | 21 | `896.0`, `1182.0`, `713.0` |
+| `real_wage_worker_idx1929` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Real wage worker idx1929 [D2: wage_ordinary_worker_idx1929_calc / col_total_1929 * 100 (uses calculated 66.3 for 1933, not inverted-digit print typo 96.3)] | — | 49 | `100.0`, `98.8`, `100.8` |
+| `real_wage_mason_idx1929` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Real wage mason idx1929 [D2: wage_mason_idx1929_printed / col_total_1929 * 100] | — | 49 | `100.0`, `100.3`, `100.4` |
+| `wheat_primary_kgha` | numeric | `scale` | `curator_derived` | — | — | Curator-derived primary wheat yield per hectare coalescing combined (1896–1899) and winter wheat series (kg/ha) [D4: Coalesced wheat yield series: combined wheat (1896-1925) bridged to winter wheat (1926-1940) where NSI split winter/spring wheat] | — | 21 | `896.0`, `1182.0`, `713.0` |
 | `maize_kgha` | numeric | `scale` | `printed_agg_rate` | Зърнени храни (зърно)  /  царевица  /  килограми | Céréales (grain)  /  maïs | Yield per hectare, maize (kg/ha) | — | 21 | `1991.0`, `1939.0`, `1163.0` |
 | `oats_kgha` | numeric | `scale` | `printed_agg_rate` | Зърнени храни (зърно)  /  овесъ  /  килограми | Céréales (grain)  /  avoine | Yield per hectare, oats (kg/ha) | — | 21 | `898.0`, `1105.0`, `613.0` |
 | `tobacco_kgha` | numeric | `scale` | `printed_agg_rate` | Индустриални растения  /  тютюнъ  /  килограми | tabac | Yield per hectare, tobacco (kg/ha) | — | 21 | `737.0`, `987.0`, `775.0` |
 | `sugar_beet_kgha` | numeric | `scale` | `printed_agg_rate` | Индустриални растения  /  захарно цвекло  /  килограми | betteraves à sucre | Yield per hectare, sugar beet (kg/ha) | — | 22 | `12784.0`, `18777.0`, `12379.0` |
 | `sunflower_kgha` | numeric | `scale` | `printed_agg_rate` | Индустриални растения  /  слънчогледъ  /  килограми | tournesol | Yield per hectare, sunflower (kg/ha) | — | 41 | `644.0`, `635.0`, `720.0` |
-| `salt_kg_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Salt consumption per capita (kg) | — | 37 | `11.86`, `15.63`, `18.17` |
-| `tobacco_mfg_kg_pc` | numeric | `scale` | `printed_agg_rate` | Тютюнъ (фабрикуванъ) (per-capita panel not in top crop) | Tabac (fabriqué) (per-capita panel not in top crop) | Manufactured tobacco consumption per capita (kg) | — | 37 | `0.616`, `0.444`, `0.411` |
-| `sugar_kg_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Sugar consumption per capita (kg) | — | 37 | `4.41`, `2.35`, `3.22` |
-| `wine_L_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Wine consumption per capita (liters) | — | 37 | `12.62`, `12.44`, `12.26` |
-| `rakia_L_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Rakia consumption per capita (liters) | — | 37 | `1.43`, `1.52`, `1.57` |
-| `beer_L_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Beer consumption per capita (liters) | — | 37 | `4.59`, `1.66`, `0.25` |
-| `wheat_rye_maslin_kg_pc` | numeric | `scale` | `printed_agg_rate` | Пшеница, ръжь и смѣсь (per-capita panel not in top crop) | Froment, seigle et méteil (per-capita panel not in top crop) | Wheat, rye and maslin remainder for sowing/consumption per capita (kg) | — | 37 | `292.1`, `173.4`, `138.4` |
-| `maize_kg_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Maize remainder for sowing/consumption per capita (kg) | — | 37 | `96.8`, `79.7`, `39.2` |
+| `salt_kg_pc` | numeric | `scale` | `curator_derived` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Salt consumption per capita (kg) [D2: salt_cons_tons * 1000 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 37 | `11.86`, `15.63`, `18.17` |
+| `tobacco_mfg_kg_pc` | numeric | `scale` | `curator_derived` | Тютюнъ (фабрикуванъ) (per-capita panel not in top crop) | Tabac (fabriqué) (per-capita panel not in top crop) | Manufactured tobacco consumption per capita (kg) [D2: tobacco_mfg_cons_tons * 1000 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 37 | `0.616`, `0.444`, `0.411` |
+| `sugar_kg_pc` | numeric | `scale` | `curator_derived` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Sugar consumption per capita (kg) [D2: sugar_cons_tons * 1000 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 37 | `4.41`, `2.35`, `3.22` |
+| `wine_L_pc` | numeric | `scale` | `curator_derived` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Wine consumption per capita (liters) [D2: wine_cons_hl * 100 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 37 | `12.62`, `12.44`, `12.26` |
+| `rakia_L_pc` | numeric | `scale` | `curator_derived` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Rakia consumption per capita (liters) [D2: rakia_cons_hl * 100 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 37 | `1.43`, `1.52`, `1.57` |
+| `beer_L_pc` | numeric | `scale` | `curator_derived` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Beer consumption per capita (liters) [D2: beer_cons_hl * 100 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 37 | `4.59`, `1.66`, `0.25` |
+| `wheat_rye_maslin_kg_pc` | numeric | `scale` | `curator_derived` | Пшеница, ръжь и смѣсь (per-capita panel not in top crop) | Froment, seigle et méteil (per-capita panel not in top crop) | Wheat, rye and maslin remainder for sowing/consumption per capita (kg) [D2: wheat_rye_maslin_cons_tons * 1000 / pop_mid_total (numerator is Остатъкъ за посѣвъ и консумация — includes sowing; not printed per capita in SG 1942 pp. 600-601)] | — | 37 | `292.1`, `173.4`, `138.4` |
+| `maize_kg_pc` | numeric | `scale` | `curator_derived` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Maize remainder for sowing/consumption per capita (kg) [D2: maize_cons_tons * 1000 / pop_mid_total (numerator is Остатъкъ за посѣвъ и консумация — includes sowing; not printed per capita in SG 1942 pp. 600-601)] | — | 37 | `96.8`, `79.7`, `39.2` |
 | `crime_office_conv` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Crime office conv | — | 41 | `126.0`, `187.0`, `224.0` |
 | `crime_persons_conv` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Crime persons conv | — | 41 | `2888.0`, `3072.0`, `3968.0` |
 | `crime_property_conv` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Crime property conv | — | 41 | `7607.0`, `8272.0`, `9951.0` |
@@ -571,7 +577,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `edu_students_total` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Edu students total | — | 39 | `568629.0`, `702894.0`, `746329.0` |
 | `edu_teachers_total` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Edu teachers total | — | 39 | `14592.0`, `19843.0`, `21919.0` |
 | `edu_university_students` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Edu university students | — | 39 | `2380.0`, `5487.0`, `3509.0` |
-| `edu_students_per_teacher` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Edu students per teacher | — | 39 | `38.97`, `35.42`, `34.05` |
+| `edu_students_per_teacher` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Edu students per teacher [D2: edu_students_total / edu_teachers_total] | — | 39 | `38.97`, `35.42`, `34.05` |
 | `election_turnout_total_pct` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Election turnout total pct | — | 50 | `41.2`, `50.2`, `47.4` |
 | `election_turnout_urban_pct` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Election turnout urban pct | — | 50 | `43.7`, `46.4`, `38.7` |
 | `election_turnout_rural_pct` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Election turnout rural pct | — | 50 | `40.4`, `51.3`, `49.7` |
@@ -625,7 +631,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `health_dentists_n` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health dentists n | — | 56 | `1042.0`, `1105.0`, `1163.0` |
 | `health_feldshers_n` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health feldshers n | — | 56 | `1241.0`, `1247.0`, `1193.0` |
 | `health_midwives_n` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health midwives n | — | 56 | `877.0`, `937.0`, `925.0` |
-| `health_tb_beds_n` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health tb beds n | — | 57 | `2377.0`, `2479.0`, `2471.0` |
+| `health_tb_beds_n` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health tb beds n [D1: Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + surgical TB sanatoria + hospital TB wards + climatic stations)] | — | 57 | `2377.0`, `2479.0`, `2471.0` |
 | `health_contag_cases` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health contag cases | — | 56 | `35070.0`, `36458.0`, `27013.0` |
 | `health_contag_deaths` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health contag deaths | — | 56 | `2082.0`, `2072.0`, `1830.0` |
 | `infra_rail_km` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Infra rail km | — | 45 | `693.04`, `1934.166`, `2337.925` |
@@ -657,52 +663,52 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `fin_bankruptcies_n` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Fin bankruptcies n | — | 54 | `22.0`, `16.0`, `20.0` |
 | `accidents_work_n` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Accidents work n | — | 57 | `5880.0`, `7069.0`, `6994.0` |
 | `accidents_work_fatal` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Accidents work fatal | — | 57 | `146.0`, `154.0`, `147.0` |
-| `trade_imports_chf_pc` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Trade imports chf pc | — | 12 | `24.93`, `23.46`, `27.24` |
-| `trade_exports_chf_pc` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Trade exports chf pc | — | 12 | `21.78`, `22.65`, `27.41` |
-| `trade_total_chf_pc` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Trade total chf pc | — | 12 | `46.71`, `46.12`, `54.65` |
+| `trade_imports_chf_pc` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Trade imports chf pc [D2: (trade_imports_1000chf * 1000) / pop_mid_total] | — | 12 | `24.93`, `23.46`, `27.24` |
+| `trade_exports_chf_pc` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Trade exports chf pc [D2: (trade_exports_1000chf * 1000) / pop_mid_total] | — | 12 | `21.78`, `22.65`, `27.41` |
+| `trade_total_chf_pc` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Trade total chf pc [D2: ((trade_imports_1000chf + trade_exports_1000chf) * 1000) / pop_mid_total] | — | 12 | `46.71`, `46.12`, `54.65` |
 | `trade_balance_1000chf` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Trade balance 1000chf [D2: Revenue/exports minus expenditure/imports] | — | 11 | `-10283.0`, `-2663.0`, `596.0` |
-| `budget_war_to_edu_ratio` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Budget war to edu ratio | — | 55 | `2.05`, `1.87`, `2.44` |
-| `health_doctors_per_10k` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health doctors per 10k | — | 56 | `4.56`, `4.74`, `4.95` |
-| `health_dentists_per_10k` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health dentists per 10k | — | 56 | `1.69`, `1.78`, `1.86` |
-| `health_midwives_per_10k` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health midwives per 10k | — | 56 | `1.43`, `1.51`, `1.48` |
-| `health_tb_beds_per_100k` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health tb beds per 100k | — | 57 | `38.62`, `39.94`, `39.52` |
-| `infra_rail_km_per_1000km2` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Infra rail km per 1000km2 | — | 45 | `7.19`, `20.08`, `22.67` |
-| `infra_rail_km_per_100k_pop` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Infra rail km per 100k pop | — | 45 | `21.86`, `44.27`, `43.11` |
-| `infra_tel_per_10k_pop` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Infra tel per 10k pop | — | 50 | `30.41`, `30.3`, `31.3` |
-| `infra_letters_pc` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Infra letters pc | — | 51 | `6.04`, `2.83`, `2.45` |
-| `coop_members_pct_pop` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Coop members pct pop | — | 58 | `14.79`, `15.83`, `16.62` |
-| `edu_students_per_1000_pop` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Edu students per 1000 pop | — | 41 | `128.3`, `143.5`, `149.3` |
-| `uni_sofia_grad_female_pct` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Uni sofia grad female pct | — | 51 | `27.1`, `25.0`, `25.6` |
-| `urban_to_rural_birth_ratio` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Urban to rural birth ratio | — | 33 | `0.787`, `0.649`, `0.716` |
-| `urban_to_rural_imr_ratio` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Urban to rural imr ratio | — | 42 | `1.122`, `0.957`, `1.02` |
+| `budget_war_to_edu_ratio` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Budget war to edu ratio [D2: budget_exp_war_1000lv / budget_exp_edu_1000lv] | — | 55 | `2.05`, `1.87`, `2.44` |
+| `health_doctors_per_10k` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health doctors per 10k [D2: (health_doctors_n / pop_mid_total) * 10000] | — | 56 | `4.56`, `4.74`, `4.95` |
+| `health_dentists_per_10k` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health dentists per 10k [D2: (health_dentists_n / pop_mid_total) * 10000] | — | 56 | `1.69`, `1.78`, `1.86` |
+| `health_midwives_per_10k` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health midwives per 10k [D2: (health_midwives_n / pop_mid_total) * 10000] | — | 56 | `1.43`, `1.51`, `1.48` |
+| `health_tb_beds_per_100k` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health tb beds per 100k [D2: (health_tb_beds_n / pop_mid_total) * 100000 (1941 not reported)] | — | 57 | `38.62`, `39.94`, `39.52` |
+| `infra_rail_km_per_1000km2` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Infra rail km per 1000km2 [D2: (infra_rail_km / area_km2) * 1000 (pre-1941 scope only)] | — | 45 | `7.19`, `20.08`, `22.67` |
+| `infra_rail_km_per_100k_pop` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Infra rail km per 100k pop [D2: (infra_rail_km / pop_mid_total) * 100000 (pre-1941 scope only)] | — | 45 | `21.86`, `44.27`, `43.11` |
+| `infra_tel_per_10k_pop` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Infra tel per 10k pop [D2: (infra_tel_subscribers / pop_mid_total) * 10000; masked to NA in 1941 (WWII territories mismatch)] | — | 50 | `30.41`, `30.3`, `31.3` |
+| `infra_letters_pc` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Infra letters pc [D2: (infra_letters_1000 * 1000) / pop_mid_total; masked to NA in 1941 (WWII territories mismatch)] | — | 51 | `6.04`, `2.83`, `2.45` |
+| `coop_members_pct_pop` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Coop members pct pop [D2: (coop_members_total / pop_mid_total) * 100] | — | 58 | `14.79`, `15.83`, `16.62` |
+| `edu_students_per_1000_pop` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Edu students per 1000 pop [D2: (edu_students_total / pop_mid_total) * 1000; masked to NA in 1941-1942 (WWII territories mismatch)] | — | 41 | `128.3`, `143.5`, `149.3` |
+| `uni_sofia_grad_female_pct` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Uni sofia grad female pct [D2: (uni_sofia_grad_f / uni_sofia_grad_total) * 100] | — | 51 | `27.1`, `25.0`, `25.6` |
+| `urban_to_rural_birth_ratio` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Urban to rural birth ratio [D2: urban_birth_rate_per1000 / rural_birth_rate_per1000] | — | 33 | `0.787`, `0.649`, `0.716` |
+| `urban_to_rural_imr_ratio` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Urban to rural imr ratio [D2: urban_infant_mortality_per1000 / rural_infant_mortality_per1000] | — | 42 | `1.122`, `0.957`, `1.02` |
 | `money_banknotes_dec_1000lv` | integer | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Money banknotes dec 1000lv | — | 36 | `110788`, `1492768`, `2298619` |
 | `money_coins_dec_1000lv` | integer | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Money coins dec 1000lv | — | 48 | `136434`, `150735`, `233153` |
-| `money_currency_total_dec_1000lv` | integer | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Money currency total dec 1000lv | — | 48 | `4309451`, `3759378`, `3528667` |
+| `money_currency_total_dec_1000lv` | integer | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Money currency total dec 1000lv [D1: Total currency in circulation on Dec 31 = banknotes + coins (thousand leva)] | — | 48 | `4309451`, `3759378`, `3528667` |
 | `fx_chf_100_lv` | numeric | `scale` | `printed_agg_rate` | Швейцария — 100 франка | Suisse — 100 francs | BNB average selling exchange rate (devises): Switzerland, 100 francs (leva) | — | 31 | `100.4`, `100.6`, `103.5` |
 | `fx_usd_1_lv` | numeric | `scale` | `printed_agg_rate` | Съединени-щати — 1 доларъ | Etats-Unis — 1 dollar | BNB average selling exchange rate (devises): United States, 1 dollar (leva) | — | 33 | `5.4`, `5.7`, `6.8` |
 | `fx_gbp_1_lv` | numeric | `scale` | `printed_agg_rate` | Англия — 1 лира | Angleterre — 1 livre sterling | BNB average selling exchange rate (devises): England, 1 pound sterling (leva) | — | 31 | `25.4`, `26.2`, `27.9` |
 | `fx_rm_100_lv` | numeric | `scale` | `printed_agg_rate` | Германия — 100 зл. марки / reichsmarks | Allemagne — 100 reichsmarks | BNB average selling exchange rate (devises): Germany, 100 gold marks / reichsmarks (leva) | — | 31 | `123.9`, `127.9`, `136.3` |
 | `fx_frf_100_lv` | numeric | `scale` | `printed_agg_rate` | Франция — 100 франка | France — 100 francs | BNB average selling exchange rate (devises): France, 100 francs (leva) | — | 31 | `100.4`, `100.5`, `103.5` |
-| `wpi_general_1914` | integer | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1914 = 100): general index | — | 49 | `3304`, `2682`, `2211` |
+| `wpi_general_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Общъ индексъ | 1914 = 100 -> Indice général | Wholesale price index by commodity group (1914 = 100): general index | — | 49 | `3304`, `2682`, `2211` |
 | `wpi_export_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на едро -> Търговско гледище -> износни стоки (1934/35 = 100.0) | Prix de gros -> Point de vue du commerce -> marchandises d'exportation (1934/35 = 100.0) | Wholesale prices (commerce point of view): export goods, 1934/35 = 100.0 | — | 49 | `243.8`, `176.1`, `150.0` |
 | `wpi_import_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на едро -> Търговско гледище -> вносни стоки (1934/35 = 100.0) | Prix de gros -> Point de vue du commerce -> marchandises d'importation (1934/35 = 100.0) | Wholesale prices (commerce point of view): import goods, 1934/35 = 100.0 | — | 49 | `137.1`, `124.9`, `106.5` |
 | `terms_of_trade_export_import` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Terms of trade export import [D4: Curator harmonized/analytical variable (Terms of trade export import)] | — | 49 | `177.8`, `141.0`, `140.8` |
-| `rent_2room_12city_lv` | integer | `scale` | `printed_primary` | [Table 2 header below crop on p.585] | [Table 2 header below crop on p.585] | 2-room dwelling rent — 12-city average (leva) | — | 52 | `43`, `1040`, `792` |
+| `rent_2room_12city_lv` | integer | `scale` | `printed_primary` | Две стаи и кухня -> Общо въ 12-тѣ града -> срѣденъ наемъ (лева) | Deux chambres et une cuisine -> Ensemble des 12 villes -> loyer moyen (leva) | 2-room dwelling rent — 12-city average (leva) | — | 52 | `43`, `1040`, `792` |
 | `coal_grand_total_t` | integer | `scale` | `printed_primary` | Общо -> тона | Total général -> tonnes | Gross coal production: grand total (tonnes) | — | 18 | `76953`, `80645`, `104886` |
 | `elec_prod_total_1000kwh` | integer | `scale` | `printed_primary` | Производство отъ електроцентрали* -> всичко -> въ хиляди киловатчаса | Production des centrales électriques* -> total -> en milliers de kilowattheures | Production from power stations: total (thousand kWh) | — | 53 | `128454`, `138104`, `140350` |
 | `elec_capacity_kw` | integer | `scale` | `printed_primary` | Мощность на електропроизводителнитѣ машини въ всички електроцентрали -> к. в. | Puissance des machines productrices d'électricité dans toutes les centrales électriques -> k. w. | Capacity of electricity-producing machines in all power stations (kW) | — | 53 | `87170`, `99785`, `101718` |
 | `ind_wage_male_lv` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Ind wage male lv | — | 57 | `52.8`, `54.24`, `56.56` |
 | `ind_wage_female_lv` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Ind wage female lv | — | 57 | `38.96`, `42.24`, `42.88` |
-| `ind_wage_female_to_male_pct` | numeric | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Ind wage female to male pct | — | 57 | `73.79`, `77.88`, `75.81` |
+| `ind_wage_female_to_male_pct` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Ind wage female to male pct [D2: Female-to-male industrial daily wage ratio (%)] | — | 57 | `73.79`, `77.88`, `75.81` |
 | `welfare_ret_pensions_n` | integer | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Welfare ret pensions n | — | 47 | `27291`, `32837`, `36666` |
 | `welfare_state_pensions_n` | integer | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Welfare state pensions n | — | 47 | `102755`, `100994`, `105198` |
 | `welfare_socins_rev_1000lv` | integer | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Welfare socins rev 1000lv | — | 47 | `67999`, `68529`, `93962` |
 | `welfare_socins_exp_1000lv` | integer | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Welfare socins exp 1000lv | — | 47 | `40815`, `54257`, `66592` |
 | `cls_conscripts_total` | integer | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Cls conscripts total | — | 51 | `16320`, `16440`, `16605` |
 | `cls_workdays_state_total` | integer | `scale` | `printed_agg_rate` | — (Master Panel synthesis) | — (Master Panel synthesis) | Cls workdays state total | — | 52 | `1541736`, `1615157`, `1822284` |
-| `money_banknotes_per_capita_lv` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Money banknotes per capita lv | — | 37 | `25.36`, `295.52`, `450.67` |
-| `coal_kg_per_capita` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Coal kg per capita | — | 18 | `22.02`, `22.73`, `29.11` |
-| `elec_kwh_per_capita` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Elec kwh per capita | — | 53 | `21.55`, `22.87`, `23.0` |
+| `money_banknotes_per_capita_lv` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Money banknotes per capita lv [D2: Derived: banknotes_dec_1000_lv * 1000 / pop_mid_total (leva per capita)] | — | 37 | `25.36`, `295.52`, `450.67` |
+| `coal_kg_per_capita` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Coal kg per capita [D2: Derived: coal_grand_total_t * 1000 / pop_mid_total (kg coal per capita)] | — | 18 | `22.02`, `22.73`, `29.11` |
+| `elec_kwh_per_capita` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Elec kwh per capita [D2: Derived: elec_prod_total_1000kwh * 1000 / pop_mid_total (kWh per capita)] | — | 53 | `21.55`, `22.87`, `23.0` |
 
 ### 2. `datasets/01_national_time_series/tables/culture_01_periodicals_press_1938_1941.csv` (`164` rows × `10` columns)
 - **Standalone Codebook:** [`culture_01_periodicals_press_1938_1941_codebook.md`](codebooks/01_national_time_series/culture_01_periodicals_press_1938_1941_codebook.md) | **BG Title:** 3. Периодични издания по съдържание и цена (и таблици 2 и 4) | **FR Title:** Publications périodiques par matière et prix (avec tableaux 2 et 4)
@@ -1038,10 +1044,10 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `wine_hl_imp` | integer | `scale` | `printed_primary` | Вино  /  Вносъ  /  хектолитри | Vin  /  Importation  /  hectolitres | Wine: imports (hectoliters) | — | 0 | `164`, `85`, `131` |
 | `wine_hl_exp` | integer | `scale` | `printed_primary` | Вино  /  Износъ  /  хектолитри | Vin  /  Exportation  /  hectolitres | Wine: exports (hectoliters) | — | 0 | `5`, `75`, `1962` |
 | `wine_hl_cons` | integer | `scale` | `printed_agg_rate` | Вино  /  Остатъкъ за консумация  /  хектолитри | Vin  /  Reste pour consommation  /  hectolitres | Wine: remainder for consumption (hectoliters) | — | 0 | `551162`, `628301`, `625205` |
-| `rakia_hl_prod` | integer | `scale` | `printed_primary` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Rakia: production (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `62577`, `76733`, `80146` |
-| `rakia_hl_imp` | integer | `scale` | `printed_primary` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Rakia: imports (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `6`, `101`, `4` |
-| `rakia_hl_exp` | integer | `scale` | `printed_primary` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Rakia: exports (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `0`, `181`, `3` |
-| `rakia_hl_cons` | integer | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Rakia: remainder for consumption (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `62583`, `76653`, `80150` |
+| `rakia_hl_prod` | integer | `scale` | `printed_primary` | Ракия (33°)  /  Производство  /  хектолитри | Eau-de-vie (33°)  /  Production  /  hectolitres | Rakia: production (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `62577`, `76733`, `80146` |
+| `rakia_hl_imp` | integer | `scale` | `printed_primary` | Ракия (33°)  /  Вносъ  /  хектолитри | Eau-de-vie (33°)  /  Importation  /  hectolitres | Rakia: imports (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `6`, `101`, `4` |
+| `rakia_hl_exp` | integer | `scale` | `printed_primary` | Ракия (33°)  /  Износъ  /  хектолитри | Eau-de-vie (33°)  /  Exportation  /  hectolitres | Rakia: exports (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `0`, `181`, `3` |
+| `rakia_hl_cons` | integer | `scale` | `printed_agg_rate` | Ракия (33°)  /  Остатъкъ за консумация  /  хектолитри | Eau-de-vie (33°)  /  Reste pour consommation  /  hectolitres | Rakia: remainder for consumption (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `62583`, `76653`, `80150` |
 | `wheat_rye_maslin_t_prod` | integer | `scale` | `printed_primary` | Пшеница, ръжь и смѣсь  /  Производство  /  тона | Froment, seigle et méteil  /  Production  /  tonnes | Wheat, rye and maslin: production (tonnes) | — | 0 | `1653499`, `876932`, `699341` |
 | `wheat_rye_maslin_t_imp` | integer | `scale` | `printed_primary` | Пшеница, ръжь и смѣсь  /  Вносъ  /  тона | Froment, seigle et méteil  /  Importation  /  tonnes | Wheat, rye and maslin: imports (tonnes) | — | 0 | `334`, `1014`, `7337` |
 | `wheat_rye_maslin_t_exp` | integer | `scale` | `printed_primary` | Пшеница, ръжь и смѣсь  /  Износъ  /  тона | Froment, seigle et méteil  /  Exportation  /  tonnes | Wheat, rye and maslin: exports (tonnes) | — | 0 | `377626`, `1956`, `532` |
@@ -1050,27 +1056,27 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `maize_t_imp` | integer | `scale` | `printed_primary` | Царевица  /  Вносъ  /  тона | Maïs  /  Importation  /  tonnes | Maize: imports (tonnes) | — | 0 | `770`, `1218`, `4130` |
 | `maize_t_exp` | integer | `scale` | `printed_primary` | Царевица  /  Износъ  /  тона | Maïs  /  Exportation  /  tonnes | Maize: exports (tonnes) | — | 0 | `355116`, `958`, `76` |
 | `maize_t_cons` | integer | `scale` | `printed_agg_rate` | Царевица  /  Остатъкъ за посѣвъ и консумация  /  тона | Maïs  /  Reste pour ensemencement et consommation  /  tonnes | Maize: remainder for sowing and consumption (tonnes) | — | 0 | `422696`, `402447`, `199725` |
-| `beer_hl_prod` | integer | `scale` | `printed_primary` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Beer: production (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `220180`, `91381`, `12038` |
-| `beer_hl_local_fact` | integer | `scale` | `printed_primary` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Beer: shipped from factories for domestic consumption (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `199857`, `83328`, `12631` |
-| `beer_hl_imp` | integer | `scale` | `printed_primary` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Beer: imports (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `608`, `464`, `350` |
-| `beer_hl_cons` | integer | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Beer: total for consumption (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `200465`, `83792`, `12981` |
-| `spirit_hl_prod` | integer | `scale` | `printed_primary` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Spirit/alcohol: production (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `44891`, `10495`, `5900` |
-| `spirit_hl_local_fact` | integer | `scale` | `printed_primary` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Spirit/alcohol: shipped from factories for domestic consumption (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `41033`, `2180`, `4459` |
-| `spirit_hl_imp` | integer | `scale` | `printed_primary` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Spirit/alcohol: imports (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `1825`, `380`, `167` |
-| `spirit_hl_cons` | integer | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Spirit/alcohol: total for consumption (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `42858`, `2560`, `4626` |
+| `beer_hl_prod` | integer | `scale` | `printed_primary` | Бира  /  Производство  /  хектолитри | Bière  /  Production  /  hectolitres | Beer: production (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `220180`, `91381`, `12038` |
+| `beer_hl_local_fact` | integer | `scale` | `printed_primary` | Бира  /  Изнесена отъ фабрикитѣ за вѫтрѣшна консумация  /  хектолитри | Bière  /  Exportée par les fabriques pour la consommation locale  /  hectolitres | Beer: shipped from factories for domestic consumption (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `199857`, `83328`, `12631` |
+| `beer_hl_imp` | integer | `scale` | `printed_primary` | Бира  /  Вносъ  /  хектолитри | Bière  /  Importation  /  hectolitres | Beer: imports (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `608`, `464`, `350` |
+| `beer_hl_cons` | integer | `scale` | `printed_agg_rate` | Бира  /  Всичко за консумация  /  хектолитри | Bière  /  Total pour consommation  /  hectolitres | Beer: total for consumption (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `200465`, `83792`, `12981` |
+| `spirit_hl_prod` | integer | `scale` | `printed_primary` | Спиртъ  /  Производство  /  хектолитри | Alcool  /  Production  /  hectolitres | Spirit/alcohol: production (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `44891`, `10495`, `5900` |
+| `spirit_hl_local_fact` | integer | `scale` | `printed_primary` | Спиртъ  /  Изнесенъ отъ фабрикитѣ за вѫтрѣшна консумация  /  чистъ-рафине  /  хектолитри | Alcool  /  Exporté par les fabriques pour la consommation locale  /  pur-raffiné  /  hectolitres | Spirit/alcohol: shipped from factories for domestic consumption (hectoliters; lower panel of SG 1942 pp. 600–601) | Footnote 1) on SG 1942 p. 600: „Включително и изнесения спиртъ за произвеждане на оцетъ отъ една фабрика — Y compris l'alcool exporté par une fabrique en vue de la production de vinaigre.“  /  Selects the first printed subcolumn (чистъ-рафине / pur-raffiné). SG 1942 p. 600 fn. 1: includes alcohol sent out by one factory for vinegar production. | 0 | `41033`, `2180`, `4459` |
+| `spirit_hl_imp` | integer | `scale` | `printed_primary` | Спиртъ  /  Вносъ на чистъ спиртъ  /  хектолитри | Alcool  /  Importation d'alcool raffiné  /  hectolitres | Spirit/alcohol: imports (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `1825`, `380`, `167` |
+| `spirit_hl_cons` | integer | `scale` | `printed_agg_rate` | Спиртъ  /  Всичко за консумация на чистъ спиртъ  /  хектолитри | Alcool  /  Total pour consommation d'alcool raffiné  /  hectolitres | Spirit/alcohol: total for consumption (hectoliters; lower panel of SG 1942 pp. 600–601) | — | 0 | `42858`, `2560`, `4626` |
 | `sugar_t_prod` | integer | `scale` | `printed_primary` | Захаръ  /  Производство  /  тона | Sucre  /  Production  /  tonnes | Sugar: production (tonnes) | — | 0 | `5404`, `13795`, `3260` |
 | `sugar_t_factory_domestic_shipments` | integer | `scale` | `printed_primary` | Захаръ  /  Изнесено отъ фабрикитѣ за вѫтрешна консумация  /  тона | Sucre  /  Exporté par les fabriques pour la consommation locale  /  tonnes | Sugar: shipped out from factories for domestic consumption (tonnes) | — | 0 | `5326`, `10219`, `9568` |
 | `sugar_t_imp` | integer | `scale` | `printed_primary` | Захаръ  /  Вносъ  /  тона | Sucre  /  Importation  /  tonnes | Sugar: imports (tonnes) | — | 0 | `13942`, `1674`, `6869` |
 | `sugar_t_cons` | integer | `scale` | `printed_agg_rate` | Захаръ  /  Всичко за консумация  /  тона | Sucre  /  Tout pour consommation  /  tonnes | Sugar: total for consumption (tonnes) | — | 0 | `19268`, `11893`, `16437` |
 | `pop_mid_total` | integer | `scale` | `curator_derived` | — (lower panel or joined mid-year population) | — (lower panel or joined mid-year population) | Mid-year total population (used as per-capita denominator) [D4: Joined mid-year total population denominator from demography_01_population_1881_1942.csv] | — | 0 | `4368900`, `5051300`, `5100500` |
-| `salt_kg_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Salt consumption per capita (kg) | — | 0 | `11.86`, `15.63`, `18.17` |
-| `tobacco_mfg_kg_pc` | numeric | `scale` | `printed_agg_rate` | Тютюнъ (фабрикуванъ) (per-capita panel not in top crop) | Tabac (fabriqué) (per-capita panel not in top crop) | Manufactured tobacco consumption per capita (kg) | — | 0 | `0.616`, `0.444`, `0.411` |
-| `sugar_kg_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Sugar consumption per capita (kg) | — | 0 | `4.41`, `2.35`, `3.22` |
-| `wine_L_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Wine consumption per capita (liters) | — | 0 | `12.62`, `12.44`, `12.26` |
-| `rakia_L_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Rakia consumption per capita (liters) | — | 0 | `1.43`, `1.52`, `1.57` |
-| `beer_L_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Beer consumption per capita (liters) | — | 0 | `4.59`, `1.66`, `0.25` |
-| `wheat_rye_maslin_kg_pc` | numeric | `scale` | `printed_agg_rate` | Пшеница, ръжь и смѣсь (per-capita panel not in top crop) | Froment, seigle et méteil (per-capita panel not in top crop) | Wheat, rye and maslin remainder for sowing/consumption per capita (kg) | — | 0 | `292.1`, `173.4`, `138.4` |
-| `maize_kg_pc` | numeric | `scale` | `printed_agg_rate` | — (lower panel on pp. 600–601 not in top header crop) | — (lower panel on pp. 600–601 not in top header crop) | Maize remainder for sowing/consumption per capita (kg) | — | 0 | `96.8`, `79.7`, `39.2` |
+| `salt_kg_pc` | numeric | `scale` | `curator_derived` | Каменна и морска соль  /  Остатъкъ за консумация (изчислено на глава чрезъ pop_mid_total; нѣма отпечатана колона „на глава“ въ СГ 1942, стр. 600–601) | Sel gemme et sel marin  /  Reste pour consommation (calculé par habitant via pop_mid_total; aucune colonne imprimée «par habitant» dans SG 1942, pp. 600–601) | Rock and sea salt: remainder for consumption per capita (kg, derived) [D2: salt_cons_tons * 1000 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 0 | `11.86`, `15.63`, `18.17` |
+| `tobacco_mfg_kg_pc` | numeric | `scale` | `curator_derived` | Тютюнъ (фабрикуванъ) (per-capita panel not in top crop) | Tabac (fabriqué) (per-capita panel not in top crop) | Manufactured tobacco: consumption per capita (kg, derived) [D2: tobacco_mfg_cons_tons * 1000 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 0 | `0.616`, `0.444`, `0.411` |
+| `sugar_kg_pc` | numeric | `scale` | `curator_derived` | Захаръ  /  Всичко за консумация (изчислено на глава чрезъ pop_mid_total; нѣма отпечатана колона „на глава“ въ СГ 1942, стр. 600–601) | Sucre  /  Tout pour consommation (calculé par habitant via pop_mid_total; aucune colonne imprimée «par habitant» dans SG 1942, pp. 600–601) | Sugar: total for consumption per capita (kg, derived) [D2: sugar_cons_tons * 1000 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 0 | `4.41`, `2.35`, `3.22` |
+| `wine_L_pc` | numeric | `scale` | `curator_derived` | Вино  /  Остатъкъ за консумация (изчислено на глава чрезъ pop_mid_total; нѣма отпечатана колона „на глава“ въ СГ 1942, стр. 600–601) | Vin  /  Reste pour consommation (calculé par habitant via pop_mid_total; aucune colonne imprimée «par habitant» dans SG 1942, pp. 600–601) | Wine: remainder for consumption per capita (liters, derived) [D2: wine_cons_hl * 100 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 0 | `12.62`, `12.44`, `12.26` |
+| `rakia_L_pc` | numeric | `scale` | `curator_derived` | Ракия (33°)  /  Остатъкъ за консумация (изчислено на глава чрезъ pop_mid_total; нѣма отпечатана колона „на глава“ въ СГ 1942, стр. 600–601) | Eau-de-vie (33°)  /  Reste pour consommation (calculé par habitant via pop_mid_total; aucune colonne imprimée «par habitant» dans SG 1942, pp. 600–601) | Rakia (33 deg): remainder for consumption per capita (liters, derived) [D2: rakia_cons_hl * 100 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 0 | `1.43`, `1.52`, `1.57` |
+| `beer_L_pc` | numeric | `scale` | `curator_derived` | Бира  /  Всичко за консумация (изчислено на глава чрезъ pop_mid_total; нѣма отпечатана колона „на глава“ въ СГ 1942, стр. 600–601) | Bière  /  Total pour consommation (calculé par habitant via pop_mid_total; aucune colonne imprimée «par habitant» dans SG 1942, pp. 600–601) | Beer: total for consumption per capita (liters, derived) [D2: beer_cons_hl * 100 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)] | — | 0 | `4.59`, `1.66`, `0.25` |
+| `wheat_rye_maslin_kg_pc` | numeric | `scale` | `curator_derived` | Пшеница, ръжь и смѣсь (per-capita panel not in top crop) | Froment, seigle et méteil (per-capita panel not in top crop) | Wheat, rye and maslin: remainder for sowing and consumption per capita (kg, derived) [D2: wheat_rye_maslin_cons_tons * 1000 / pop_mid_total (numerator is Остатъкъ за посѣвъ и консумация — includes sowing; not printed per capita in SG 1942 pp. 600-601)] | — | 0 | `292.1`, `173.4`, `138.4` |
+| `maize_kg_pc` | numeric | `scale` | `curator_derived` | Царевица  /  Остатъкъ за посѣвъ и консумация (изчислено на глава чрезъ pop_mid_total; нѣма отпечатана колона „на глава“ въ СГ 1942, стр. 600–601) | Maïs  /  Reste pour ensemencement et consommation (calculé par habitant via pop_mid_total; aucune colonne imprimée «par habitant» dans SG 1942, pp. 600–601) | Maize: remainder for sowing and consumption per capita (kg, derived) [D2: maize_cons_tons * 1000 / pop_mid_total (numerator is Остатъкъ за посѣвъ и консумация — includes sowing; not printed per capita in SG 1942 pp. 600-601)] | — | 0 | `96.8`, `79.7`, `39.2` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source yearbook page reference | — | 0 | `SG_1942_p600-601_pdf622-623` |
 
 ### 16. `datasets/01_national_time_series/tables/economy_05_state_budget_1914_1941.csv` (`112` rows × `9` columns)
@@ -1157,8 +1163,8 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 |---|---|---|---|---|---|---|---|---:|---|
 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | 0 | `1911`, `1912`, `1913` |
 | `banknotes_dec_1000_lv` | integer | `scale` | `printed_primary` | Дек. (хиляди лева) — Банкноти | Décembre (milliers de leva) — Billets de banque | Banknotes in circulation at end of December (thousand leva) | — | 5 | `110788`, `1492768`, `2298619` |
-| `coins_dec_1000_lv` | integer | `scale` | `printed_primary` | Дек. (хиляди лева) — [Монети, below crop on p.605] | Décembre (milliers de leva) — [Monnaies, below crop on p.605] | Coins in circulation at end of December (thousand leva) | — | 17 | `136434`, `150735`, `233153` |
-| `currency_total_dec_1000_lv` | integer | `scale` | `printed_primary` | Дек. (хиляди лева) — [Всичко, below crop on p.605] | Décembre (milliers de leva) — [Total, below crop on p.605] | Total banknotes and coins in circulation at end of December (thousand leva) | — | 17 | `4309451`, `3759378`, `3528667` |
+| `coins_dec_1000_lv` | integer | `scale` | `printed_primary` | Монети -> Дек. (хиляди лева) | Monnaies -> Décembre (milliers de leva) | Coins in circulation at end of December (thousand leva) | — | 17 | `136434`, `150735`, `233153` |
+| `currency_total_dec_1000_lv` | integer | `scale` | `curator_derived` | Дек. (хиляди лева) — [Всичко, below crop on p.605] | Décembre (milliers de leva) — [Total, below crop on p.605] | Total currency in circulation at year-end (1,000 leva, derived sum) [D1: banknotes_dec_1000_lv + coins_dec_1000_lv (SG 1942 p. 605 Table 2 prints Banknotes and Coins separately)] | — | 17 | `4309451`, `3759378`, `3528667` |
 | `fx_gbp_1_lv` | numeric | `scale` | `printed_agg_rate` | Англия — 1 лира | Angleterre — 1 livre sterling | BNB average selling exchange rate (devises): England, 1 pound sterling (leva) | — | 0 | `25.4`, `26.2`, `27.9` |
 | `fx_bel_100_lv` | numeric | `scale` | `printed_agg_rate` | Белгия — 100 франка / белги | Belgique — 100 francs belges | BNB average selling exchange rate (devises): Belgium, 100 francs / belgas (leva) | — | 4 | `100.0`, `100.1`, `102.8` |
 | `fx_rm_100_lv` | numeric | `scale` | `printed_agg_rate` | Германия — 100 зл. марки / reichsmarks | Allemagne — 100 reichsmarks | BNB average selling exchange rate (devises): Germany, 100 gold marks / reichsmarks (leva) | — | 0 | `123.9`, `127.9`, `136.3` |
@@ -1181,20 +1187,20 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | Column | Type | Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Official Source Definition | Missing | Examples |
 |---|---|---|---|---|---|---|---|---:|---|
 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | 0 | `1914`, `1929`, `1930` |
-| `wpi_plant_food_1914` | integer | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1914 = 100): plant food | — | 1 | `3254`, `2377`, `1778` |
-| `wpi_animal_food_1914` | integer | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1914 = 100): animal food | — | 1 | `3944`, `2990`, `2382` |
-| `wpi_textiles_1914` | integer | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1914 = 100): textiles | — | 1 | `3230`, `2707`, `2261` |
-| `wpi_building_1914` | integer | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1914 = 100): building materials | — | 1 | `2502`, `2348`, `2048` |
-| `wpi_fuel_1914` | integer | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1914 = 100): fuel | — | 1 | `2811`, `2685`, `2471` |
-| `wpi_misc_1914` | integer | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1914 = 100): miscellaneous | — | 1 | `3772`, `3447`, `3155` |
-| `wpi_general_1914` | integer | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1914 = 100): general index | — | 1 | `3304`, `2682`, `2211` |
-| `wpi_plant_food_1929` | numeric | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1929 = 100): plant food | — | 1 | `100.0`, `73.0`, `54.6` |
-| `wpi_animal_food_1929` | numeric | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1929 = 100): animal food | — | 1 | `100.0`, `75.8`, `60.4` |
-| `wpi_textiles_1929` | numeric | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1929 = 100): textiles | — | 1 | `100.0`, `83.8`, `70.0` |
-| `wpi_building_1929` | numeric | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1929 = 100): building materials | — | 1 | `100.0`, `93.8`, `81.9` |
-| `wpi_fuel_1929` | numeric | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1929 = 100): fuel | — | 1 | `100.0`, `95.5`, `87.9` |
-| `wpi_misc_1929` | numeric | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1929 = 100): miscellaneous | — | 1 | `100.0`, `91.4`, `83.6` |
-| `wpi_general_1929` | numeric | `scale` | `printed_agg_rate` | [Table 8 header below crop on p.590] | [Table 8 header below crop on p.590] | Wholesale price index by commodity group (1929 = 100): general index | — | 1 | `100.0`, `81.2`, `66.9` |
+| `wpi_plant_food_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Храни отъ растителенъ произходъ | 1914 = 100 -> Aliments d'origine végétale | Wholesale price index by commodity group (1914 = 100): plant food | — | 1 | `3254`, `2377`, `1778` |
+| `wpi_animal_food_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Храни отъ животински произходъ | 1914 = 100 -> Aliments d'origine animale | Wholesale price index by commodity group (1914 = 100): animal food | — | 1 | `3944`, `2990`, `2382` |
+| `wpi_textiles_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Текстилни материали и произведения | 1914 = 100 -> Matières textiles et leurs produits | Wholesale price index by commodity group (1914 = 100): textiles | — | 1 | `3230`, `2707`, `2261` |
+| `wpi_building_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Строителни материали | 1914 = 100 -> Matériaux de construction | Wholesale price index by commodity group (1914 = 100): building materials | — | 1 | `2502`, `2348`, `2048` |
+| `wpi_fuel_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Гориво | 1914 = 100 -> Combustible | Wholesale price index by commodity group (1914 = 100): fuel | — | 1 | `2811`, `2685`, `2471` |
+| `wpi_misc_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Разни | 1914 = 100 -> Divers | Wholesale price index by commodity group (1914 = 100): miscellaneous | — | 1 | `3772`, `3447`, `3155` |
+| `wpi_general_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Общъ индексъ | 1914 = 100 -> Indice général | Wholesale price index by commodity group (1914 = 100): general index | — | 1 | `3304`, `2682`, `2211` |
+| `wpi_plant_food_1929` | numeric | `scale` | `printed_agg_rate` | 1929 = 100 -> Храни отъ растителенъ произходъ | 1929 = 100 -> Aliments d'origine végétale | Wholesale price index by commodity group (1929 = 100): plant food | — | 1 | `100.0`, `73.0`, `54.6` |
+| `wpi_animal_food_1929` | numeric | `scale` | `printed_agg_rate` | 1929 = 100 -> Храни отъ животински произходъ | 1929 = 100 -> Aliments d'origine animale | Wholesale price index by commodity group (1929 = 100): animal food | — | 1 | `100.0`, `75.8`, `60.4` |
+| `wpi_textiles_1929` | numeric | `scale` | `printed_agg_rate` | 1929 = 100 -> Текстилни материали и произведения | 1929 = 100 -> Matières textiles et leurs produits | Wholesale price index by commodity group (1929 = 100): textiles | — | 1 | `100.0`, `83.8`, `70.0` |
+| `wpi_building_1929` | numeric | `scale` | `printed_agg_rate` | 1929 = 100 -> Строителни материали | 1929 = 100 -> Matériaux de construction | Wholesale price index by commodity group (1929 = 100): building materials | — | 1 | `100.0`, `93.8`, `81.9` |
+| `wpi_fuel_1929` | numeric | `scale` | `printed_agg_rate` | 1929 = 100 -> Гориво | 1929 = 100 -> Combustible | Wholesale price index by commodity group (1929 = 100): fuel | — | 1 | `100.0`, `95.5`, `87.9` |
+| `wpi_misc_1929` | numeric | `scale` | `printed_agg_rate` | 1929 = 100 -> Разни | 1929 = 100 -> Divers | Wholesale price index by commodity group (1929 = 100): miscellaneous | — | 1 | `100.0`, `91.4`, `83.6` |
+| `wpi_general_1929` | numeric | `scale` | `printed_agg_rate` | 1929 = 100 -> Общъ индексъ | 1929 = 100 -> Indice général | Wholesale price index by commodity group (1929 = 100): general index | — | 1 | `100.0`, `81.2`, `66.9` |
 | `wpi_total_72_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на едро -> Общо — пъленъ стоковъ съставъ (72 стоки) (1934/35 = 100.0) | Prix de gros -> Total — composition de marchandises complète (72 marchandises) (1934/35 = 100.0) | Wholesale prices: Total — full commodity composition (72 commodities), 1934/35 = 100.0 | — | 1 | `182.6`, `148.3`, `122.2` |
 | `wpi_export_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на едро -> Търговско гледище -> износни стоки (1934/35 = 100.0) | Prix de gros -> Point de vue du commerce -> marchandises d'exportation (1934/35 = 100.0) | Wholesale prices (commerce point of view): export goods, 1934/35 = 100.0 | — | 1 | `243.8`, `176.1`, `150.0` |
 | `wpi_import_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на едро -> Търговско гледище -> вносни стоки (1934/35 = 100.0) | Prix de gros -> Point de vue du commerce -> marchandises d'importation (1934/35 = 100.0) | Wholesale prices (commerce point of view): import goods, 1934/35 = 100.0 | — | 1 | `137.1`, `124.9`, `106.5` |
@@ -1208,15 +1214,15 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `farm_exp_grain_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на дребно -> Разходи на земедѣлското стопанство -> зърнопроизводително съ излишъкъ (1934/35 = 100.0) | Prix de détail -> Dépenses des exploitations agricoles -> pour production de céréales avec excédent (1934/35 = 100.0) | Retail prices (expenditures of agricultural holdings): grain-producing with surplus, 1934/35 = 100.0 | — | 5 | `105.6`, `101.5`, `98.5` |
 | `farm_exp_tobacco_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на дребно -> Разходи на земедѣлското стопанство -> тютюнопроизводително (1934/35 = 100.0) | Prix de détail -> Dépenses des exploitations agricoles -> pour production de tabac (1934/35 = 100.0) | Retail prices (expenditures of agricultural holdings): tobacco-producing, 1934/35 = 100.0 | — | 5 | `100.3`, `101.6`, `98.4` |
 | `terms_of_trade_export_import_calc` | numeric | `scale` | `curator_derived` | — | — | Curator-derived ratio of export wholesale price index to import wholesale price index (× 100) [D2: 100 * wpi_export_goods / wpi_import_goods] | — | 1 | `177.8`, `141.0`, `140.8` |
-| `rent_1room_12city_lv` | integer | `scale` | `printed_primary` | [Table 2 header below crop on p.585] | [Table 2 header below crop on p.585] | 1-room dwelling rent — 12-city average (leva) | — | 4 | `22`, `484`, `381` |
-| `rent_1room_idx_1929` | numeric | `scale` | `printed_agg_rate` | [Table 2 header below crop on p.585] | [Table 2 header below crop on p.585] | 1-room dwelling rent index (1929 = 100) | — | 4 | `4.5`, `100.0`, `78.7` |
-| `rent_1room_sofia_lv` | integer | `scale` | `printed_primary` | [Table 2 header below crop on p.585] | [Table 2 header below crop on p.585] | 1-room dwelling rent — Sofia (leva) | — | 4 | `25`, `598`, `512` |
-| `rent_2room_12city_lv` | integer | `scale` | `printed_primary` | [Table 2 header below crop on p.585] | [Table 2 header below crop on p.585] | 2-room dwelling rent — 12-city average (leva) | — | 4 | `43`, `1040`, `792` |
-| `rent_2room_idx_1929` | numeric | `scale` | `printed_agg_rate` | [Table 2 header below crop on p.585] | [Table 2 header below crop on p.585] | 2-room dwelling rent index (1929 = 100) | — | 4 | `4.1`, `100.0`, `76.2` |
-| `rent_2room_sofia_lv` | integer | `scale` | `printed_primary` | [Table 2 header below crop on p.585] | [Table 2 header below crop on p.585] | 2-room dwelling rent — Sofia (leva) | — | 4 | `53`, `1395`, `1113` |
-| `rent_3room_12city_lv` | integer | `scale` | `printed_primary` | [Table 2 header below crop on p.585] | [Table 2 header below crop on p.585] | 3-room dwelling rent — 12-city average (leva) | — | 4 | `64`, `1785`, `1335` |
-| `rent_3room_idx_1929` | numeric | `scale` | `printed_agg_rate` | [Table 2 header below crop on p.585] | [Table 2 header below crop on p.585] | 3-room dwelling rent index (1929 = 100) | — | 4 | `3.6`, `100.0`, `74.8` |
-| `rent_3room_sofia_lv` | integer | `scale` | `printed_primary` | [Table 2 header below crop on p.585] | [Table 2 header below crop on p.585] | 3-room dwelling rent — Sofia (leva) | — | 4 | `78`, `2340`, `1775` |
+| `rent_1room_12city_lv` | integer | `scale` | `printed_primary` | Една стая и кухня -> Общо въ 12-тѣ града -> срѣденъ наемъ (лева) | Une chambre et une cuisine -> Ensemble des 12 villes -> loyer moyen (leva) | 1-room dwelling rent — 12-city average (leva) | — | 4 | `22`, `484`, `381` |
+| `rent_1room_idx_1929` | numeric | `scale` | `printed_agg_rate` | Една стая и кухня -> Общо въ 12-тѣ града -> индексъ 1929=100 | Une chambre et une cuisine -> Ensemble des 12 villes -> indice 1929=100 | 1-room dwelling rent index (1929 = 100) | — | 4 | `4.5`, `100.0`, `78.7` |
+| `rent_1room_sofia_lv` | integer | `scale` | `printed_primary` | Една стая и кухня -> Месечни наеми въ -> София (лева) | Une chambre et une cuisine -> Loyers mensuels à -> Sofia (leva) | 1-room dwelling rent — Sofia (leva) | — | 4 | `25`, `598`, `512` |
+| `rent_2room_12city_lv` | integer | `scale` | `printed_primary` | Две стаи и кухня -> Общо въ 12-тѣ града -> срѣденъ наемъ (лева) | Deux chambres et une cuisine -> Ensemble des 12 villes -> loyer moyen (leva) | 2-room dwelling rent — 12-city average (leva) | — | 4 | `43`, `1040`, `792` |
+| `rent_2room_idx_1929` | numeric | `scale` | `printed_agg_rate` | Две стаи и кухня -> Общо въ 12-тѣ града -> индексъ 1929=100 | Deux chambres et une cuisine -> Ensemble des 12 villes -> indice 1929=100 | 2-room dwelling rent index (1929 = 100) | — | 4 | `4.1`, `100.0`, `76.2` |
+| `rent_2room_sofia_lv` | integer | `scale` | `printed_primary` | Две стаи и кухня -> Месечни наеми въ -> София (лева) | Deux chambres et une cuisine -> Loyers mensuels à -> Sofia (leva) | 2-room dwelling rent — Sofia (leva) | — | 4 | `53`, `1395`, `1113` |
+| `rent_3room_12city_lv` | integer | `scale` | `printed_primary` | Три стаи и кухня -> Общо въ 12-тѣ града -> срѣденъ наемъ (лева) | Trois chambres et une cuisine -> Ensemble des 12 villes -> loyer moyen (leva) | 3-room dwelling rent — 12-city average (leva) | — | 4 | `64`, `1785`, `1335` |
+| `rent_3room_idx_1929` | numeric | `scale` | `printed_agg_rate` | Три стаи и кухня -> Общо въ 12-тѣ града -> индексъ 1929=100 | Trois chambres et une cuisine -> Ensemble des 12 villes -> indice 1929=100 | 3-room dwelling rent index (1929 = 100) | — | 4 | `3.6`, `100.0`, `74.8` |
+| `rent_3room_sofia_lv` | integer | `scale` | `printed_primary` | Три стаи и кухня -> Месечни наеми въ -> София (лева) | Trois chambres et une cuisine -> Loyers mensuels à -> Sofia (leva) | 3-room dwelling rent — Sofia (leva) | — | 4 | `78`, `2340`, `1775` |
 | `flag_currency_regime` | integer | `nominal` | `structural_key` | — | — | Curator currency regime flag | — | 0 | `1`, `3` |
 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator source note | — | 13 | `Original 1942 print quirk on...` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Curator source page reference | — | 0 | `SG_1942_p585_590-591_pdf607_...` |
@@ -1236,9 +1242,9 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `coal_anthracite_state_t` | integer | `scale` | `printed_primary` | Антрацитни -> отъ държавни мини -> тона | D'anthracite -> mines d'Etat -> tonnes | Gross coal production: anthracite from state mines (tonnes) | — | 2 | `0`, `72`, `80` |
 | `coal_anthracite_private_t` | integer | `scale` | `printed_primary` | Антрацитни -> отъ частни мини -> тона | D'anthracite -> mines privées -> tonnes | Gross coal production: anthracite from private mines (tonnes) | — | 2 | `0`, `470`, `675` |
 | `coal_anthracite_total_t` | integer | `scale` | `printed_primary` | Антрацитни -> всичко -> тона | D'anthracite -> total -> tonnes | Gross coal production: anthracite total (tonnes) | — | 2 | `0`, `72`, `470` |
-| `coal_briquettes_total_t` | integer | `scale` | `printed_primary` | [Table 5 below crop on p.154] | [Table 5 below crop on p.154] | Coal briquettes production total (tonnes) | — | 43 | `131509`, `189436`, `209794` |
-| `coal_coke_total_t` | integer | `scale` | `printed_primary` | [Table 5 below crop on p.154] | [Table 5 below crop on p.154] | Coke production total (tonnes) | — | 43 | `4594`, `4530`, `4758` |
-| `coal_slack_total_t` | integer | `scale` | `printed_primary` | [Table 5 below crop on p.154] | [Table 5 below crop on p.154] | Coal slack / waste production total (tonnes) | — | 43 | `77090`, `111056`, `120432` |
+| `coal_briquettes_total_t` | integer | `scale` | `printed_primary` | Брикети -> всичко -> тона | Briquettes -> total -> tonnes | Coal briquettes production total (tonnes) | — | 43 | `131509`, `189436`, `209794` |
+| `coal_coke_total_t` | integer | `scale` | `printed_primary` | Коксъ -> всичко -> тона | Coke -> total -> tonnes | Coke production total (tonnes) | — | 43 | `4594`, `4530`, `4758` |
+| `coal_slack_total_t` | integer | `scale` | `printed_primary` | Пляка -> всичко -> тона | Déchets de houille -> total -> tonnes | Coal slack / waste production total (tonnes) | — | 43 | `77090`, `111056`, `120432` |
 | `coal_grand_total_t` | integer | `scale` | `printed_primary` | Общо -> тона | Total général -> tonnes | Gross coal production: grand total (tonnes) | — | 2 | `76953`, `80645`, `104886` |
 | `elec_stations_total` | integer | `scale` | `printed_primary` | Електроцентрали -> всичко -> брой | Centrales électriques -> total -> nombre | Electric power stations — total (number) | — | 37 | `102`, `110`, `111` |
 | `elec_stations_active` | integer | `scale` | `printed_primary` | Електроцентрали -> отъ тѣхъ работили презъ месеца -> брой | Centrales électriques -> dont ayant fonctionné pendant le mois -> nombre | Electric power stations — of which having operated during the month/period (number) | — | 37 | `102`, `110`, `111` |
@@ -1328,9 +1334,9 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `enrolled_male` | integer | `scale` | `printed_primary` | Записани (за дветѣ полугодия) -> м | Etudiants inscrits pour les deux semestres -> h | Enrolled students for both semesters — male (number) | — | 44 | `790`, `390`, `1611` |
 | `enrolled_female` | integer | `scale` | `printed_primary` | Записани (за дветѣ полугодия) -> ж | Etudiants inscrits pour les deux semestres -> f | Enrolled students for both semesters — female (number) | — | 44 | `1020`, `308`, `333` |
 | `enrolled_total` | integer | `scale` | `printed_primary` | Записани (за дветѣ полугодия) -> об | Etudiants inscrits pour les deux semestres -> t | Enrolled students for both semesters — total (number) | — | 0 | `1810`, `698`, `1944` |
-| `graduated_male` | integer | `scale` | `printed_primary` | [Завършили below crop -> м] | [Diplômés below crop -> h] | Graduated students — male (number) | — | 44 | `52`, `57`, `160` |
-| `graduated_female` | integer | `scale` | `printed_primary` | [Завършили below crop -> ж] | [Diplômés below crop -> f] | Graduated students — female (number) | — | 44 | `81`, `56`, `12` |
-| `graduated_total` | integer | `scale` | `printed_primary` | [Завършили below crop -> об] | [Diplômés below crop -> t] | Graduated students — total (number) | — | 44 | `133`, `113`, `172` |
+| `graduated_male` | integer | `scale` | `printed_primary` | Свършили и получили дипломъ за завършенъ факултетъ -> м | Etudiants ayant terminé leurs études et obtenu un diplôme de fin de cours universitaire complet -> h | Graduated students — male (number) | — | 44 | `52`, `57`, `160` |
+| `graduated_female` | integer | `scale` | `printed_primary` | Свършили и получили дипломъ за завършенъ факултетъ -> ж | Etudiants ayant terminé leurs études et obtenu un diplôme de fin de cours universitaire complet -> f | Graduated students — female (number) | — | 44 | `81`, `56`, `12` |
+| `graduated_total` | integer | `scale` | `printed_primary` | Свършили и получили дипломъ за завършенъ факултетъ -> об | Etudiants ayant terminé leurs études et obtenu un diplôme de fin de cours universitaire complet -> t | Graduated students — total (number) | — | 44 | `133`, `113`, `172` |
 | `flag_preliminary` | integer | `nominal` | `structural_key` | 1941/42* | 1941/42* | Curator flag for preliminary 1941/42 figures marked with asterisk | — | 0 | `0`, `1` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Curator source page reference | — | 0 | `1942_G34_p750` |
 
@@ -1340,20 +1346,20 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | Column | Type | Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Official Source Definition | Missing | Examples |
 |---|---|---|---|---|---|---|---|---:|---|
 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | 0 | `1936`, `1937`, `1938` |
-| `doctors_state` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Doctors: state (number) | — | 0 | `1395`, `1376`, `1468` |
-| `doctors_municipal` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Doctors: municipal (number) | — | 0 | `221`, `233`, `246` |
-| `doctors_private` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Doctors: private (number) | — | 0 | `1193`, `1336`, `1384` |
-| `doctors_total` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Doctors: total (number) | — | 0 | `2809`, `2945`, `3098` |
-| `dentists_total` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Dentists: total (number) | — | 0 | `1042`, `1105`, `1163` |
-| `feldshers_state` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Feldshers (medical assistants): state (number) | — | 0 | `525`, `495`, `471` |
-| `feldshers_municipal` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Feldshers (medical assistants): municipal (number) | — | 0 | `179`, `208`, `182` |
-| `feldshers_private` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Feldshers (medical assistants): private (number) | — | 0 | `537`, `544`, `540` |
-| `feldshers_total` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Feldshers (medical assistants): total (number) | — | 0 | `1241`, `1247`, `1193` |
-| `midwives_state` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Midwives: state (number) | — | 0 | `174`, `167`, `192` |
-| `midwives_municipal` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Midwives: municipal (number) | — | 0 | `209`, `248`, `267` |
-| `midwives_private` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Midwives: private (number) | — | 0 | `494`, `522`, `466` |
-| `midwives_total` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Midwives: total (number) | — | 0 | `877`, `937`, `925` |
-| `tb_beds_total` | integer | `scale` | `printed_primary` | [Tuberculosis beds time series on p.150 / adjacent page] | [Tuberculosis beds time series on p.150 / adjacent page] | Beds for tuberculosis patients — total (number) | — | 1 | `2377`, `2479`, `2471` |
+| `doctors_state` | integer | `scale` | `printed_primary` | Медицински лѣкари -> на служба -> държавна | Médecins -> au service -> de l'Etat | Doctors: state (number) | — | 0 | `1395`, `1376`, `1468` |
+| `doctors_municipal` | integer | `scale` | `printed_primary` | Медицински лѣкари -> на служба -> общинска | Médecins -> au service -> communal | Doctors: municipal (number) | — | 0 | `221`, `233`, `246` |
+| `doctors_private` | integer | `scale` | `printed_primary` | Медицински лѣкари -> на частна практика* | Médecins -> en pratique privée* | Doctors: private (number) | — | 0 | `1193`, `1336`, `1384` |
+| `doctors_total` | integer | `scale` | `printed_primary` | Медицински лѣкари -> всичко | Médecins -> total | Doctors: total (number) | — | 0 | `2809`, `2945`, `3098` |
+| `dentists_total` | integer | `scale` | `printed_primary` | Зѫболѣкари | Dentistes | Dentists: total (number) | — | 0 | `1042`, `1105`, `1163` |
+| `feldshers_state` | integer | `scale` | `printed_primary` | Медицински фелдшери -> на служба -> държавна | Aides-médecins -> au service -> de l'Etat | Feldshers (medical assistants): state (number) | — | 0 | `525`, `495`, `471` |
+| `feldshers_municipal` | integer | `scale` | `printed_primary` | Медицински фелдшери -> на служба -> общинска | Aides-médecins -> au service -> communal | Feldshers (medical assistants): municipal (number) | — | 0 | `179`, `208`, `182` |
+| `feldshers_private` | integer | `scale` | `printed_primary` | Медицински фелдшери -> на частна практика* | Aides-médecins -> en pratique privée* | Feldshers (medical assistants): private (number) | — | 0 | `537`, `544`, `540` |
+| `feldshers_total` | integer | `scale` | `printed_primary` | Медицински фелдшери -> всичко | Aides-médecins -> total | Feldshers (medical assistants): total (number) | — | 0 | `1241`, `1247`, `1193` |
+| `midwives_state` | integer | `scale` | `printed_primary` | Акушерки -> на служба -> държавна | Sages-femmes -> au service -> de l'Etat | Midwives: state (number) | — | 0 | `174`, `167`, `192` |
+| `midwives_municipal` | integer | `scale` | `printed_primary` | Акушерки -> на служба -> общинска | Sages-femmes -> au service -> communal | Midwives: municipal (number) | — | 0 | `209`, `248`, `267` |
+| `midwives_private` | integer | `scale` | `printed_primary` | Акушерки -> на частна практика* | Sages-femmes -> en pratique privée* | Midwives: private (number) | — | 0 | `494`, `522`, `466` |
+| `midwives_total` | integer | `scale` | `printed_primary` | Акушерки -> всичко | Sages-femmes -> total | Midwives: total (number) | — | 0 | `877`, `937`, `925` |
+| `tb_beds_total` | integer | `scale` | `curator_derived` | [Tuberculosis beds time series on p.150 / adjacent page] | [Tuberculosis beds time series on p.150 / adjacent page] | Tuberculosis beds across sanatoria, wards and climatic stations: total (derived sum) [D1: Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + surgical TB sanatoria + hospital TB wards + climatic stations)] | — | 1 | `2377`, `2479`, `2471` |
 | `cases_typhus` | integer | `scale` | `printed_primary` | Заболѣли -> Петнисть тифъ | Malades -> Typhus exanthématique | Cases of acute contagious diseases: exanthematic typhus (number) | — | 0 | `207`, `160`, `91` |
 | `cases_typhoid_paratyphoid` | integer | `scale` | `printed_primary` | Заболѣли -> Коременъ тифъ и паратифъ | Malades -> Fièvre typhoïde et paratyphoïde | Cases of acute contagious diseases: typhoid fever and paratyphoid (number) | — | 0 | `7128`, `4509`, `2911` |
 | `cases_diphtheria` | integer | `scale` | `printed_primary` | Заболѣли -> Дифтерия | Malades -> Diphtérie | Cases of acute contagious diseases: diphtheria (number) | — | 0 | `10025`, `9208`, `5728` |
@@ -1387,18 +1393,18 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `post_stations` | integer | `scale` | `printed_primary` | Станции съ пощенска служба -> брой | Stations ayant un service postal -> nombre | Stations having a postal service (number) | — | 6 | `374`, `575`, `576` |
 | `post_boxes` | integer | `scale` | `printed_primary` | Пощенски кутии -> брой | Boîtes postales -> nombre | Post boxes (number) | — | 6 | `3333`, `3436`, `3824` |
 | `post_routes_km` | integer | `scale` | `printed_primary` | Пощенски пѫтища -> всичко -> километри | Voies postales -> total -> kilomètres | Postal routes — total (kilometres) | 1) Includes water postal routes (p.502: Включително воднитѣ пощенски пѫтища — Y compris les voies postales à eau) | 6 | `24910`, `21480`, `21551` |
-| `post_dom_letters_1000` | integer | `scale` | `printed_primary` | [Table 2/3 below/after p.502] | [Table 2/3 below/after p.502] | Domestic letters posted (thousands) | — | 6 | `26401`, `16431`, `14422` |
-| `post_dom_newspapers_1000` | integer | `scale` | `printed_primary` | [Table 2/3 below/after p.502] | [Table 2/3 below/after p.502] | Domestic newspapers and periodicals posted (thousands) | — | 6 | `23653`, `76775`, `75443` |
-| `tel_stations` | integer | `scale` | `printed_primary` | [Telephone table on p.504-505, not in crop] | [Telephone table on p.504-505, not in crop] | Telephone stations (number) | — | 4 | `34`, `442`, `443` |
-| `tel_subscribers` | integer | `scale` | `printed_primary` | [Telephone table on p.504-505, not in crop] | [Telephone table on p.504-505, not in crop] | Telephone subscribers (number) | — | 5 | `17212`, `17373`, `17598` |
-| `tel_wire_km` | integer | `scale` | `printed_primary` | [Telephone table on p.504-505, not in crop] | [Telephone table on p.504-505, not in crop] | Length of telephone wires (kilometres) | — | 4 | `11770`, `78732`, `89032` |
-| `tel_local_calls_1000` | integer | `scale` | `printed_primary` | [Telephone table on p.504-505, not in crop] | [Telephone table on p.504-505, not in crop] | Local telephone calls (thousands) | — | 4 | `7126`, `49211`, `52547` |
+| `post_dom_letters_1000` | integer | `scale` | `printed_primary` | Вѫтрешни прости -> писма (въ хиляди) | Correspondance intérieure simple -> lettres (en milliers) | Domestic letters posted (thousands) | — | 6 | `26401`, `16431`, `14422` |
+| `post_dom_newspapers_1000` | integer | `scale` | `printed_primary` | Вѫтрешни прости -> вестници (въ хиляди) | Correspondance intérieure simple -> journaux (en milliers) | Domestic newspapers and periodicals posted (thousands) | — | 6 | `23653`, `76775`, `75443` |
+| `tel_stations` | integer | `scale` | `printed_primary` | Станции съ телефонна служба (брой) | Stations ayant un service téléphonique (nombre) | Telephone stations (number) | — | 4 | `34`, `442`, `443` |
+| `tel_subscribers` | integer | `scale` | `printed_primary` | Абонатни постове (брой) | Postes d'abonnés (nombre) | Telephone subscribers (number) | — | 5 | `17212`, `17373`, `17598` |
+| `tel_wire_km` | integer | `scale` | `printed_primary` | Дължина на мрежитѣ -> Всичко -> жица (километри) | Longueur des réseaux -> Total -> fil conducteur (kilomètres) | Length of telephone wires (kilometres) | — | 4 | `11770`, `78732`, `89032` |
+| `tel_local_calls_1000` | integer | `scale` | `printed_primary` | Между абонати (въ хиляди) | Entre abonnés (en milliers) | Local telephone calls (thousands) | — | 4 | `7126`, `49211`, `52547` |
 | `tg_stations` | integer | `scale` | `printed_primary` | Станции съ телеграфна служба -> брой | Stations ayant un service télégraphique -> nombre | Stations having a telegraph service (number) | — | 6 | `374`, `512`, `509` |
 | `tg_dom_sent_1000` | integer | `scale` | `printed_primary` | Подадени вѫтрешни телеграми -> всичко -> въ хиляди | Télégrammes intérieurs expédiés -> total -> en milliers | Domestic telegrams sent — total (thousands) | — | 6 | `1794`, `2421`, `2109` |
 | `tg_intl_sent_1000` | integer | `scale` | `printed_primary` | Международни телеграми (включ. тия по радио) -> подадени -> всичко -> въ хиляди | Télégrammes internationaux (y compris ceux expédiés par radio) -> expédiés -> total -> en milliers | International telegrams (including radio) sent — total (thousands) | — | 6 | `207`, `177`, `137` |
 | `tg_intl_rec_1000` | integer | `scale` | `printed_primary` | Международни телеграми (включ. тия по радио) -> получени -> всичко -> въ хиляди | Télégrammes internationaux (y compris ceux expédiés par radio) -> reçus -> total -> en milliers | International telegrams (including radio) received — total (thousands) | — | 6 | `214`, `187`, `150` |
-| `radio_revenue_1000lv` | integer | `scale` | `printed_primary` | [Table 9 on p.506 below crop: Приходи отъ ... радиоразпръскване] | [Table 9 on p.506 below crop: Recettes des ... radio-diffusion] | Revenue from radio-broadcasting (thousand leva) | — | 12 | `6748`, `12170`, `15280` |
-| `radio_subscribers_end` | integer | `scale` | `printed_primary` | [Radio subscribers at end of year, 1941 = 109,367] | [Abonnés au radio à la fin de l'année] | Radio subscribers at end of year (number) | — | 17 | `109367` |
+| `radio_revenue_1000lv` | integer | `scale` | `printed_primary` | Приходи -> Радиоразпръскване (хиляди лева) | Recettes -> Radio-diffusion (milliers de leva) | Revenue from radio-broadcasting (thousand leva) | — | 12 | `6748`, `12170`, `15280` |
+| `radio_subscribers_end` | integer | `scale` | `printed_primary` | Абонати -> Всичко | Abonnés -> Total | Radio subscribers at end of year (number) | — | 17 | `109367` |
 | `flag_includes_wwii_territories` | integer | `nominal` | `structural_key` | * Даннитѣ се отнасятъ за Обединена България | * Les données se rapportent à la Bulgarie Unifiée | Curator flag for 1941 data referring to Unified Bulgaria | * Data refer to Unified Bulgaria (p.502, p.506) | 0 | `0`, `1` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Curator source page reference | — | 0 | `1942_G34_p487_502_504_506` |
 
@@ -1422,7 +1428,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `lag8_yr` | integer | `scale` | `printed_primary` | Отъ тѣхъ извършени -> презъ предшествуващитѣ години -> 8 | Dont perpétrés -> pendant les années précédentes -> 8 | Of those, perpetrated 8 preceding years earlier (number) | — | 50 | `39`, `54`, `41` |
 | `lag_other_yrs` | integer | `scale` | `printed_primary` | Отъ тѣхъ извършени -> други години | Dont perpétrés -> autres années | Of those, perpetrated in other years (number) | — | 0 | `118`, `109`, `220` |
 | `attempts` | integer | `scale` | `printed_primary` | Опити за престѫпления | Tentatives faites en vue de perpétrer des crimes et délits | Attempts made to perpetrate crimes and misdemeanors (number) | — | 0 | `5`, `7`, `10` |
-| `pop_mid_total` | integer | `scale` | `printed_primary` | — [not printed on pp.796-797] | — [not printed on pp.796-797] | Mid-year total population imported from demographic tables for rate denominator | — | 0 | `4897000`, `4998000`, `5101100` |
+| `pop_mid_total` | integer | `scale` | `curator_derived` | — [not printed on pp.796-797] | — [not printed on pp.796-797] | Mid-year total population denominator (joined from demography_01) [D4: Joined mid-year total population denominator from demography_01_population_1881_1942.csv (not printed on SG 1942 pp. 796-797)] | — | 0 | `4897000`, `4998000`, `5101100` |
 | `conv_rate_per100k` | numeric | `scale` | `curator_derived` | — | — | Curator-derived crimes by judgment year per 100,000 mid-year population [D2: 100000 * crimes_by_judgment_year / pop_mid_total] | — | 0 | `9.62`, `10.36`, `16.58` |
 | `perp_rate_per100k` | numeric | `scale` | `curator_derived` | — | — | Curator-derived crimes by perpetration year per 100,000 mid-year population [D2: 100000 * crimes_by_perpetration_year / pop_mid_total] | — | 0 | `18.22`, `24.65`, `24.21` |
 | `flag_right_censored_perp` | integer | `nominal` | `structural_key` | — | — | Curator flag for right-censored perpetration-year counts | — | 0 | `0`, `1` |
@@ -1526,13 +1532,13 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `wage_all_total_lv` | numeric | `scale` | `printed_agg_rate` | Общо за работници надъ и до 18 години -> м ж -> Срѣдна за януарий и юлий (лева) | Ensemble des ouvriers de plus et de moins de 18 ans -> h f -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): all workers over and up to 18 years, male and female total (leva) | — | 0 | `44.88`, `47.52`, `49.04` |
 | `wage_coal_time_male_lv` | numeric | `scale` | `printed_agg_rate` | Каменовжглени мини -> Плащани на време (за день) -> м -> Срѣдна за януарий и юлий (лева) | Mines de houille -> à l'unité de temps (par jour) -> h -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): coal mines, paid by time (per day), male (leva) | — | 0 | `54.8`, `56.24`, `63.92` |
 | `wage_coal_piece_male_lv` | numeric | `scale` | `printed_agg_rate` | Каменовжглени мини -> Плащани на парче (за день) -> м -> Срѣдна за януарий и юлий (лева) | Mines de houille -> à la tâche (par jour) -> h -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): coal mines, paid by piece (per day), male (leva) | — | 0 | `71.41`, `66.98`, `78.14` |
-| `wage_metallurgy_male_lv` | numeric | `scale` | `printed_agg_rate` | [Металургия on p.420-421 below crop -> м -> Срѣдна за януарий и юлий (лева)] | [Métallurgie on p.420-421 below crop -> h -> Moyenne pour janvier et juillet (leva)] | Gross average daily wage (Jan & Jul): metallurgy, male (leva) | — | 0 | `58.96`, `59.44`, `59.12` |
-| `wage_cotton_male_lv` | numeric | `scale` | `printed_agg_rate` | [Памучна индустрия below crop -> м -> Срѣдна за януарий и юлий (лева)] | [Industrie du coton below crop -> h -> Moyenne pour janvier et juillet (leva)] | Gross average daily wage (Jan & Jul): cotton industry, male (leva) | — | 0 | `50.24`, `53.36`, `55.28` |
-| `wage_cotton_female_lv` | numeric | `scale` | `printed_agg_rate` | [Памучна индустрия below crop -> ж -> Срѣдна за януарий и юлий (лева)] | [Industrie du coton below crop -> f -> Moyenne pour janvier et juillet (leva)] | Gross average daily wage (Jan & Jul): cotton industry, female (leva) | — | 0 | `35.44`, `40.16`, `39.84` |
-| `wage_cotton_total_lv` | numeric | `scale` | `printed_agg_rate` | [Памучна индустрия below crop -> м ж -> Срѣдна за януарий и юлий (лева)] | [Industrie du coton below crop -> h f -> Moyenne pour janvier et juillet (leva)] | Gross average daily wage (Jan & Jul): cotton industry, male and female total (leva) | — | 0 | `38.64`, `43.04`, `43.28` |
-| `wage_tobacco_wh_male_lv` | numeric | `scale` | `printed_agg_rate` | [Тютюневи складове on p.425 below crop -> м -> Срѣдна за януарий и юлий (лева)] | [Dépôts de tabac on p.425 below crop -> h -> Moyenne pour janvier et juillet (leva)] | Gross average daily wage (Jan & Jul): tobacco warehouses, male (leva) | — | 0 | `46.48`, `68.88`, `70.08` |
-| `wage_tobacco_wh_female_lv` | numeric | `scale` | `printed_agg_rate` | [Тютюневи складове on p.425 below crop -> ж -> Срѣдна за януарий и юлий (лева)] | [Dépôts de tabac on p.425 below crop -> f -> Moyenne pour janvier et juillet (leva)] | Gross average daily wage (Jan & Jul): tobacco warehouses, female (leva) | — | 0 | `47.76`, `51.44`, `53.36` |
-| `wage_tobacco_wh_total_lv` | numeric | `scale` | `printed_agg_rate` | [Тютюневи складове on p.425 below crop -> м ж -> Срѣдна за януарий и юлий (лева)] | [Dépôts de tabac on p.425 below crop -> h f -> Moyenne pour janvier et juillet (leva)] | Gross average daily wage (Jan & Jul): tobacco warehouses, male and female total (leva) | — | 0 | `52.4`, `56.16`, `58.72` |
+| `wage_metallurgy_male_lv` | numeric | `scale` | `printed_agg_rate` | Металургия, производство на метални издѣлия -> Работници надъ 18 години -> Общо -> м -> Срѣдно за януарий и юлий (лева) | Métallurgie, ouvrages en métaux -> Ouvriers de plus de 18 ans -> Total -> h -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): metallurgy, male (leva) | — | 0 | `58.96`, `59.44`, `59.12` |
+| `wage_cotton_male_lv` | numeric | `scale` | `printed_agg_rate` | Предене и тъкане на памукъ -> Общо за дветѣ възрастови групи -> м -> Срѣдна за януарий и юлий (лева) | Filature ou tissage du coton -> Ensemble des deux groupes d'âge -> h -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): cotton industry, male (leva) | — | 0 | `50.24`, `53.36`, `55.28` |
+| `wage_cotton_female_lv` | numeric | `scale` | `printed_agg_rate` | Предене и тъкане на памукъ -> Общо за дветѣ възрастови групи -> ж -> Срѣдна за януарий и юлий (лева) | Filature ou tissage du coton -> Ensemble des deux groupes d'âge -> f -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): cotton industry, female (leva) | — | 0 | `35.44`, `40.16`, `39.84` |
+| `wage_cotton_total_lv` | numeric | `scale` | `printed_agg_rate` | Предене и тъкане на памукъ -> Общо за дветѣ възрастови групи -> м ж -> Срѣдна за януарий и юлий (лева) | Filature ou tissage du coton -> Ensemble des deux groupes d'âge -> h f -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): cotton industry, male and female total (leva) | — | 0 | `38.64`, `43.04`, `43.28` |
+| `wage_tobacco_wh_male_lv` | numeric | `scale` | `printed_agg_rate` | Общо въ тютюневитѣ складове -> м -> Срѣдна за януарий и юлий (лева) | Ensemble des entrepôts de tabac -> h -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): tobacco warehouses, male (leva) | — | 0 | `46.48`, `68.88`, `70.08` |
+| `wage_tobacco_wh_female_lv` | numeric | `scale` | `printed_agg_rate` | Общо въ тютюневитѣ складове -> ж -> Срѣдна за януарий и юлий (лева) | Ensemble des entrepôts de tabac -> f -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): tobacco warehouses, female (leva) | — | 0 | `47.76`, `51.44`, `53.36` |
+| `wage_tobacco_wh_total_lv` | numeric | `scale` | `printed_agg_rate` | Общо въ тютюневитѣ складове -> м ж -> Срѣдна за януарий и юлий (лева) | Ensemble des entrepôts de tabac -> h f -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): tobacco warehouses, male and female total (leva) | — | 0 | `52.4`, `56.16`, `58.72` |
 | `female_to_male_wage_pct_all` | numeric | `scale` | `curator_derived` | — | — | Curator-derived female-to-male gross average daily wage ratio for all ages (percent) [D2: 100 * gross_daily_wage_female_all / gross_daily_wage_male_all] | — | 0 | `73.79`, `77.88`, `75.81` |
 | `female_to_male_wage_pct_over18` | numeric | `scale` | `curator_derived` | — | — | Curator-derived female-to-male gross average daily wage ratio for workers over 18 years (percent) [D2: 100 * gross_daily_wage_female_over18 / gross_daily_wage_male_over18] | — | 0 | `74.49`, `77.34`, `74.22` |
 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator source note | — | 3 | `Tobacco warehouses total (52...`, `July 1941 observed industria...` |
@@ -1600,16 +1606,16 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `socins_capital_interest_1000_lv` | integer | `scale` | `printed_primary` | Приходи на Фонда -> Лихви на капитала (хиляди лева) | Revenus du Fonds -> Intérêts du capital (milliers de leva) | Social Insurance Fund revenues: interest on capital (thousand leva) | — | 5 | `23985`, `29921`, `32709` |
 | `socins_other_rev_1000_lv` | integer | `scale` | `printed_primary` | Приходи на Фонда -> Други (хиляди лева) | Revenus du Fonds -> Autres (milliers de leva) | Social Insurance Fund revenues: other (thousand leva) | — | 1 | `2888`, `2405`, `2017` |
 | `socins_rev_total_1000_lv` | integer | `scale` | `printed_primary` | Приходи на Фонда -> Всичко * (хиляди лева) | Revenus du Fonds -> Total (milliers de leva) | Social Insurance Fund revenues: total (thousand leva) | — | 1 | `67999`, `68529`, `93962` |
-| `socins_exp_med_accident_1000_lv` | integer | `scale` | `printed_primary` | [3. Разходи на Фонда below crop on p.721 -> медицинска помощь злополука (хиляди лева)] | [3. Dépenses du Fonds below crop on p.721 -> secours médical accident (milliers de leva)] | Social Insurance Fund expenditures: medical aid for accident (thousand leva) | — | 1 | `874`, `933`, `1353` |
-| `socins_exp_med_illness_1000_lv` | integer | `scale` | `printed_primary` | [3. Разходи на Фонда below crop on p.721 -> медицинска помощь болесть и майчинство (хиляди лева)] | [3. Dépenses du Fonds below crop on p.721 -> secours médical maladies et maternité (milliers de leva)] | Social Insurance Fund expenditures: medical aid for illness and maternity (thousand leva) | — | 1 | `15463`, `22398`, `25206` |
-| `socins_exp_cash_accident_1000_lv` | integer | `scale` | `printed_primary` | [3. Разходи на Фонда below crop on p.721 -> парично обезщетение злополука (хиляди лева)] | [3. Dépenses du Fonds below crop on p.721 -> indemnité pécuniaire accident (milliers de leva)] | Social Insurance Fund expenditures: cash benefits for accident (thousand leva) | — | 1 | `1380`, `1777`, `1630` |
-| `socins_exp_cash_illness_1000_lv` | integer | `scale` | `printed_primary` | [3. Разходи на Фонда below crop on p.721 -> парично обезщетение болесть и майчинство (хиляди лева)] | [3. Dépenses du Fonds below crop on p.721 -> indemnité pécuniaire maladies et maternité (milliers de leva)] | Social Insurance Fund expenditures: cash benefits for illness and maternity (thousand leva) | — | 1 | `12802`, `17510`, `19845` |
-| `socins_exp_cash_unemployment_1000_lv` | integer | `scale` | `printed_primary` | [3. Разходи на Фонда below crop on p.721 -> парично обезщетение безработица (хиляди лева)] | [3. Dépenses du Fonds below crop on p.721 -> indemnité pécuniaire chômage (milliers de leva)] | Social Insurance Fund expenditures: cash benefits for unemployment (thousand leva) | — | 1 | `100`, `1120`, `1649` |
-| `socins_exp_pen_accident_1000_lv` | integer | `scale` | `printed_primary` | [3. Разходи на Фонда below crop on p.721 -> пенсии злополука (хиляди лева)] | [3. Dépenses du Fonds below crop on p.721 -> pensions accident (milliers de leva)] | Social Insurance Fund expenditures: accident pensions (thousand leva) | — | 1 | `2108`, `2618`, `3187` |
-| `socins_exp_pen_inv_oldage_1000_lv` | integer | `scale` | `printed_primary` | [3. Разходи на Фонда below crop on p.721 -> пенсии инвалидность и старость (хиляди лева)] | [3. Dépenses du Fonds below crop on p.721 -> pensions invalidité et vieillesse (milliers de leva)] | Social Insurance Fund expenditures: invalidity and old-age pensions (thousand leva) | — | 1 | `0`, `203`, `677` |
-| `socins_exp_admin_1000_lv` | integer | `scale` | `printed_primary` | [3. Разходи на Фонда below crop on p.721 -> административни разходи (хиляди лева)] | [3. Dépenses du Fonds below crop on p.721 -> frais d'administration (milliers de leva)] | Social Insurance Fund expenditures: administrative expenses (thousand leva) | — | 1 | `8088`, `7901`, `13722` |
-| `socins_exp_other_1000_lv` | integer | `scale` | `printed_primary` | [3. Разходи на Фонда below crop on p.721 -> други (хиляди лева)] | [3. Dépenses du Fonds below crop on p.721 -> autres (milliers de leva)] | Social Insurance Fund expenditures: other (thousand leva) | — | 1 | `0`, `1964`, `597` |
-| `socins_exp_total_1000_lv` | integer | `scale` | `printed_primary` | [3. Разходи на Фонда below crop on p.721 -> всичко (хиляди лева)] | [3. Dépenses du Fonds below crop on p.721 -> total (milliers de leva)] | Social Insurance Fund expenditures: total (thousand leva) | — | 1 | `40815`, `54257`, `66592` |
+| `socins_exp_med_accident_1000_lv` | integer | `scale` | `printed_primary` | 3. Разходи на Фонда -> Лѣкуване по осигуровки -> злополука (хиляди лева) | 3. Dépenses du Fonds -> Soins médicaux par assurances -> accident (milliers de leva) | Social Insurance Fund expenditures: medical aid for accident (thousand leva) | — | 1 | `874`, `933`, `1353` |
+| `socins_exp_med_illness_1000_lv` | integer | `scale` | `printed_primary` | 3. Разходи на Фонда -> Лѣкуване по осигуровки -> болесть и майчинство (хиляди лева) | 3. Dépenses du Fonds -> Soins médicaux par assurances -> maladie et maternité (milliers de leva) | Social Insurance Fund expenditures: medical aid for illness and maternity (thousand leva) | — | 1 | `15463`, `22398`, `25206` |
+| `socins_exp_cash_accident_1000_lv` | integer | `scale` | `printed_primary` | 3. Разходи на Фонда -> Парични помощи по осигуровки -> злополука (хиляди лева) | 3. Dépenses du Fonds -> Secours d'argent par assurances -> accident (milliers de leva) | Social Insurance Fund expenditures: cash benefits for accident (thousand leva) | — | 1 | `1380`, `1777`, `1630` |
+| `socins_exp_cash_illness_1000_lv` | integer | `scale` | `printed_primary` | 3. Разходи на Фонда -> Парични помощи по осигуровки -> болесть и майчинство (хиляди лева) | 3. Dépenses du Fonds -> Secours d'argent par assurances -> maladie et maternité (milliers de leva) | Social Insurance Fund expenditures: cash benefits for illness and maternity (thousand leva) | — | 1 | `12802`, `17510`, `19845` |
+| `socins_exp_cash_unemployment_1000_lv` | integer | `scale` | `printed_primary` | 3. Разходи на Фонда -> Парични помощи по осигуровки -> безработица (хиляди лева) | 3. Dépenses du Fonds -> Secours d'argent par assurances -> chômage (milliers de leva) | Social Insurance Fund expenditures: cash benefits for unemployment (thousand leva) | — | 1 | `100`, `1120`, `1649` |
+| `socins_exp_pen_accident_1000_lv` | integer | `scale` | `printed_primary` | 3. Разходи на Фонда -> Пенсии и еднократни обезщетения -> злополука (хиляди лева) | 3. Dépenses du Fonds -> Pensions et indemnités en une seule fois -> accident (milliers de leva) | Social Insurance Fund expenditures: accident pensions (thousand leva) | — | 1 | `2108`, `2618`, `3187` |
+| `socins_exp_pen_inv_oldage_1000_lv` | integer | `scale` | `printed_primary` | 3. Разходи на Фонда -> Пенсии и еднократни обезщетения -> инвалидность, старость и смърть (хиляди лева) | 3. Dépenses du Fonds -> Pensions et indemnités en une seule fois -> invalidité, vieillesse et décès (milliers de leva) | Social Insurance Fund expenditures: invalidity and old-age pensions (thousand leva) | — | 1 | `0`, `203`, `677` |
+| `socins_exp_admin_1000_lv` | integer | `scale` | `printed_primary` | 3. Разходи на Фонда -> Административни разходи (хиляди лева) | 3. Dépenses du Fonds -> Dépenses administratives (milliers de leva) | Social Insurance Fund expenditures: administrative expenses (thousand leva) | — | 1 | `8088`, `7901`, `13722` |
+| `socins_exp_other_1000_lv` | integer | `scale` | `printed_primary` | 3. Разходи на Фонда -> Други (хиляди лева) | 3. Dépenses du Fonds -> Autres (milliers de leva) | Social Insurance Fund expenditures: other (thousand leva) | — | 1 | `0`, `1964`, `597` |
+| `socins_exp_total_1000_lv` | integer | `scale` | `printed_primary` | 3. Разходи на Фонда -> Всичко (хиляди лева) | 3. Dépenses du Fonds -> Total (milliers de leva) | Social Insurance Fund expenditures: total (thousand leva) | — | 1 | `40815`, `54257`, `66592` |
 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator source note | — | 6 | `Social Insurance Fund revenu...`, `1934 Social Insurance Fund f...`, `1941 pension totals refer to...` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Curator source page reference | — | 0 | `SG_1942_p718_721_pdf740_743` |
 
@@ -1955,7 +1961,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `income_bracket` | string | `nominal` | `structural_key` | Домакинства, чийто годишенъ приходъ е лв. | Ménages dont le revenu annuel est de lévas | Households whose annual income is (leva, bracket identifier) | — | 0 | `under_36000`, `36000_48000`, `48000_60000` |
 | `income_bracket_bg` | string | `nominal` | `structural_key` | Домакинства, чийто годишенъ приходъ е лв.: по-малко отъ 36,000; 36,000—48,000; 48,000—60,000; 60,000—72,000; 72,000—84,000; 84,000—96,000; повече отъ 96,000 | Ménages dont le revenu annuel est de lévas: moins de 36,000; 36,000—48,000; 48,000—60,000; 60,000—72,000; 72,000—84,000; 84,000—96,000; plus de 96,000 | Households whose annual income is in leva (Bulgarian bracket header) | — | 0 | `По-малко от 36 000 лв.`, `36 000–48 000 лв.`, `48 000–60 000 лв.` |
 | `income_bracket_en` | string | `nominal` | `structural_key` | Домакинства, чийто годишенъ приходъ е лв. | Ménages dont le revenu annuel est de lévas | Households whose annual income is in leva (English rendering of bracket header) | — | 0 | `Under 36,000 leva`, `36,000–48,000 leva`, `48,000–60,000 leva` |
-| `n_households` | integer | `scale` | `printed_primary` | — (не е отпечатано въ заглавката; отъ бележка под линия) | — (non imprimé dans l'en-tête; d'après note en bas de page) | Number of households in income bracket (from footnote on pp. 346-349, not in column header crop) | — | 0 | `26`, `31`, `24` |
+| `n_households` | integer | `scale` | `printed_primary` | Заб. *): „Тия домакинства, въ зависимость отъ прихода, сѫ разпредѣлени, както следва: ... — [брой] дом.“ (СГ 1931, стр. 346, 348; не е отпечатано като колонен надпис) | Note *): «Ces ménages sont répartis, en dépendance du revenu, comme suit : ... — [nombre] ménages» (SG 1931, pp. 347, 349; non imprimé comme en-tête de colonne) | Number of households in income bracket (from footnote on pp. 346-349, not in column header crop) | Footnote *) on p. 346 (173 чиновнически домакинства: 26, 31, 24, 30, 18, 10, 34) and p. 348 (93 работнически домакинства: 39, 28, 17, 4, 3, 1, 1); also defines 1 консумативна единица = adult male >=25 yrs and 1 типово домакинство = 4 консумативни единици.  /  Values taken verbatim from printed footnote *) on SG 1931 pp. 346 and 348 (173 civil-servant households: 26,31,24,30,18,10,34; 93 worker households: 39,28,17,4,3,1,1). Note: French p. 347 misprints total as 180 vs Bulgarian p. 346 exact sum 173. | 0 | `26`, `31`, `24` |
 | `budget_side` | string | `nominal` | `structural_key` | Приходъ отъ: (и Разходъ) | Revenus de: (et Dépenses) | Budget side: Income from / Expenditure | — | 0 | `income`, `expenditure` |
 | `item_type` | string | `nominal` | `curator_derived` | — (структура на редоветѣ въ Пера на бюджета: редовни, Всичко редовни приходи, извънредни) | — (structure des lignes dans Chapitres du budget: ordinaires, Total des revenus ordin., extraordinaires) | Curator classification of budget stub row (regular item, printed regular subtotal, extraordinary item) [D4: Curator row-hierarchy classifier distinguishing regular budget items, printed subtotals, and grand totals for double-count prevention.] | — | 0 | `regular`, `subtotal_regular`, `extraordinary` |
 | `item_code` | string | `nominal` | `structural_key` | Пера на бюджета | Chapitres du budget | Budget item identifier (slug for printed stub chapter) | — | 0 | `inc_main_occ_head`, `inc_sec_occ_head`, `inc_main_occ_spouse` |
@@ -2108,8 +2114,8 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `dimension` | string | `nominal` | `structural_key` | Партии, къмъ които се числятъ народнитѣ прѣдставители / Професии / Образование | Partis auxquels sont attachés les députés / Professions / Instruction | Classification dimension (Party / Profession / Education) | — | 0 | `profession`, `education`, `party` |
 | `category` | string | `nominal` | `structural_key` | Партии, къмъ които се числятъ народнитѣ прѣдставители / Професии / Образование | Partis auxquels sont attachés les députés / Professions / Instruction | Stub category under party, profession, or education | — | 0 | `farmers_landowners`, `industrialists_artisans`, `merchants_bankers` |
 | `count` | integer | `scale` | `printed_primary` | а) Абсолютни числа | a) Nombres absolus | Absolute numbers of deputies | — | 0 | `17`, `35`, `42` |
-| `assembly_total` | integer | `scale` | `printed_primary` | — (редъ Всичко отдолу на таблицата, изрѣзанъ въ горнитѣ изрѣзки) | — (ligne Total au bas du tableau, hors des extraits supérieurs) | Total deputies in assembly (from bottom total row not shown in top header crops) | — | 0 | `169`, `167`, `189` |
-| `share_pct` | numeric | `scale` | `printed_agg_rate` | — (само 'а) Абсолютни числа' се вижда въ горнитѣ изрѣзки; 'б) На сто' или изчислено е извънъ изрѣзката) | — (seul 'a) Nombres absolus' est visible sur les extraits supérieurs; 'b) Pour cent' ou calculé est hors extrait) | Percentage share of assembly total (1 decimal; only section 'a) Absolute numbers' is visible in top crops) | — | 0 | `10.1`, `21.0`, `22.2` |
+| `assembly_total` | integer | `scale` | `printed_primary` | а) Абсолютни числа  /  Всичко (редъ въ края на таблицата) | a) Nombres absolus  /  Total (ligne au bas du tableau) | Total deputies in assembly (from bottom total row not shown in top header crops) | — | 0 | `169`, `167`, `189` |
+| `share_pct` | numeric | `scale` | `printed_agg_rate` | б) Относителни числа | b) Nombres relatifs | Percentage share of assembly total (1 decimal; only section 'a) Absolute numbers' is visible in top crops) | Printed directly under b) Относителни числа in Tables 4-5 (SG 1931 pp. 453-454); derived as count / assembly_total * 100 for Table 3 (dimension="party", p. 452) which prints absolute numbers only. | 0 | `10.1`, `21.0`, `22.2` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source yearbook and page reference | — | 0 | `SG_1931_p453_pdf480`, `SG_1931_p454_pdf481`, `SG_1931_p452_pdf479` |
 
 ### 64. `datasets/02_censuses_and_surveys/politics_03_parliament_elites_harmonized_1899_1940.csv` (`16` rows × `12` columns)

@@ -28,7 +28,7 @@ IS_DOI1 = os.path.exists(os.path.join(HERE, "exports", "gapminder"))
 IS_DOI3 = os.path.exists(os.path.join(HERE, "01_national_time_series", "prb_master_panel_1943_1991.csv"))
 
 
-DERIVATION_POLICY_BLOCK = """## Diplomatic Codebook Standard & 4-Class Derivation Policy (D1–D4)
+DERIVATION_POLICY_BLOCK = """## 2. Diplomatic Codebook Standard & 4-Class Derivation Policy (D1–D4)
 
 Every variable across all primary CSVs is governed by two strict archival standards enforced by `datasets/audit_integrity.py` and generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py):
 
@@ -121,11 +121,9 @@ def main():
     # 2. Regenerate consolidated datasets/CODEBOOK.md
     old_cb = open(CODEBOOK_MD, encoding="utf-8").read()
     if IS_DOI1:
-        marker = "## 7. Complete 1:1 Per-Table Variable Dictionary"
-    elif IS_DOI3:
-        marker = "## Complete 1:1 Per-Table Variable Dictionary"
+        marker = "## 6. Complete 1:1 Per-Table Variable Dictionary"
     else:
-        marker = "## 3. Complete Variable Inventory"
+        marker = "## 5. Complete 1:1 Per-Table Variable Dictionary"
 
     idx = old_cb.find(marker)
     if idx == -1:
@@ -133,7 +131,7 @@ def main():
     prefix = old_cb[:idx].rstrip()
 
     # Replace or insert Diplomatic Codebook Standard & 4-Class Derivation Policy cleanly
-    pol_marker = "## Diplomatic Codebook Standard & 4-Class Derivation Policy (D1–D4)"
+    pol_marker = "## 2. Diplomatic Codebook Standard & 4-Class Derivation Policy (D1–D4)"
     if pol_marker in prefix:
         p_start = prefix.find(pol_marker)
         # Find next ## heading after p_start
@@ -145,7 +143,7 @@ def main():
             prefix = prefix[:p_start].rstrip() + "\n\n" + DERIVATION_POLICY_BLOCK.strip()
     else:
         # Insert right after Variable Provenance Taxonomy table (before next ## )
-        vpt = prefix.find("## Variable Provenance Taxonomy")
+        vpt = prefix.find("## 1. Variable Provenance Taxonomy")
         if vpt != -1:
             m_next = re.search(r"\n## ", prefix[vpt + 10:])
             if m_next:
@@ -154,19 +152,19 @@ def main():
             else:
                 prefix = prefix + "\n\n" + DERIVATION_POLICY_BLOCK.strip()
 
-    # For DOI #1, also refresh Section 4 Master Panel table & Section 5 File Index if present
+    # For DOI #1, also refresh Section 5.1 Master Panel table & Section 5.2 File Index if present
     if IS_DOI1:
         mp_rel = "datasets/01_national_time_series/bulgaria_master_panel_1881_1942.csv"
         if mp_rel in by_table:
             mp_cols = by_table[mp_rel]
-            s4_start = prefix.find("## 4. Complete Master Panel Variable Dictionary")
-            s5_start = prefix.find("## 5. Exact File & Schema Index")
+            s4_start = prefix.find("### 5.1 Complete Master Panel Variable Dictionary")
+            s5_start = prefix.find("### 5.2 Exact File & Schema Index")
             if s4_start != -1 and s5_start != -1:
                 mp_full = os.path.join(REPO, mp_rel.replace("/", os.sep))
                 with open(mp_full, encoding="utf-8-sig", newline="") as cf:
                     mp_rows = list(csv.DictReader(cf))
                 s4_lines = [
-                    f"## 4. Complete Master Panel Variable Dictionary (`bulgaria_master_panel_1881_1942.csv`, {len(mp_rows)} × {len(mp_cols)})",
+                    f"### 5.1 Complete Master Panel Variable Dictionary (`bulgaria_master_panel_1881_1942.csv`, {len(mp_rows)} × {len(mp_cols)})",
                     "Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgaria_master_panel_1881_1942_codebook.md`](codebooks/01_national_time_series/bulgaria_master_panel_1881_1942_codebook.md), and native SPSS `.sav` DDI labels:",
                     "",
                     "| # | Variable Name | Origin | Literal EN Label / DDI Description | Non-Missing Years |",
@@ -180,12 +178,12 @@ def main():
                         f"| {c['col_order']} | `{cn}` | `{c['origin']}` | {md_esc(c['literal_label_en'])} | {yr_str} |"
                     )
                 prefix = prefix[:s4_start].rstrip() + "\n\n" + "\n".join(s4_lines) + "\n\n---\n\n" + prefix[s5_start:].lstrip()
-        # Also regenerate Section 5 Exact File & Schema Index directly from codebook_master.csv
-        s5_start = prefix.find("## 5. Exact File & Schema Index")
-        s6_start = prefix.find("## 6. License")
+        # Also regenerate Section 5.2 Exact File & Schema Index directly from codebook_master.csv
+        s5_start = prefix.find("### 5.2 Exact File & Schema Index")
+        s6_start = prefix.find("### 5.3 License")
         if s5_start != -1 and s6_start != -1:
             s5_lines = [
-                f"## 5. Exact File & Schema Index of All {len(by_table)} Primary CSVs (Auto-Verified)",
+                f"### 5.2 Exact File & Schema Index of All {len(by_table)} Primary CSVs (Auto-Verified)",
                 "",
                 "| # | File | Shape | First 8 Columns (exact `snake_case`) |",
                 "| :-: | :--- | :---: | :--- |",

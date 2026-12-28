@@ -1,4 +1,4 @@
-# Data Coverage Matrix (v8.0.0 — 82 Primary CSV Tables)
+# Data Coverage Matrix — DOI #1: Statistical Yearbooks of the Kingdom of Bulgaria (`1880–1942`, `v8.0.0-alpha.2`)
 
 Structured reference for **all 82 primary CSV tables** in the Kingdom of Bulgaria Statistical Yearbooks collection (`1880–1942`), organized into four unit-of-analysis layers: a 62-year National Master Panel (`62 × 245`) plus 35 annual thematic tables (`Layer 01`), 29 censuses and special surveys (`Layer 02`), 11 regional and urban tables covering 102 cities, 16 Okruzi, and 7/8 Oblasti (`Layer 03`), and 6 secondary League of Nations comparative tables (`Layer 04`). For the explicit registry of included and excluded sections across all 23 Yearbooks and the variable-level source map of all 245 Master Panel columns, see [`PROVENANCE_AND_EXCLUSIONS.md`](PROVENANCE_AND_EXCLUSIONS.md) and [`master_panel_provenance.csv`](master_panel_provenance.csv).
 

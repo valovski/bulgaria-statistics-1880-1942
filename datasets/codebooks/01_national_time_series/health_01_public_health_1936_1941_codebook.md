@@ -12,20 +12,20 @@
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | — | 0 | `1936`, `1937`, `1938` |
-| 2 | `doctors_state` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Doctors: state (number) | — | — | 0 | `1395`, `1376`, `1468` |
-| 3 | `doctors_municipal` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Doctors: municipal (number) | — | — | 0 | `221`, `233`, `246` |
-| 4 | `doctors_private` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Doctors: private (number) | — | — | 0 | `1193`, `1336`, `1384` |
-| 5 | `doctors_total` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Doctors: total (number) | — | — | 0 | `2809`, `2945`, `3098` |
-| 6 | `dentists_total` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Dentists: total (number) | — | — | 0 | `1042`, `1105`, `1163` |
-| 7 | `feldshers_state` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Feldshers (medical assistants): state (number) | — | — | 0 | `525`, `495`, `471` |
-| 8 | `feldshers_municipal` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Feldshers (medical assistants): municipal (number) | — | — | 0 | `179`, `208`, `182` |
-| 9 | `feldshers_private` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Feldshers (medical assistants): private (number) | — | — | 0 | `537`, `544`, `540` |
-| 10 | `feldshers_total` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Feldshers (medical assistants): total (number) | — | — | 0 | `1241`, `1247`, `1193` |
-| 11 | `midwives_state` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Midwives: state (number) | — | — | 0 | `174`, `167`, `192` |
-| 12 | `midwives_municipal` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Midwives: municipal (number) | — | — | 0 | `209`, `248`, `267` |
-| 13 | `midwives_private` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Midwives: private (number) | — | — | 0 | `494`, `522`, `466` |
-| 14 | `midwives_total` | integer | `scale` | `printed_primary` | [Table 2 below crop on p.142] | [Table 2 below crop on p.142] | Midwives: total (number) | — | — | 0 | `877`, `937`, `925` |
-| 15 | `tb_beds_total` | integer | `scale` | `printed_primary` | [Tuberculosis beds time series on p.150 / adjacent page] | [Tuberculosis beds time series on p.150 / adjacent page] | Beds for tuberculosis patients — total (number) | — | — | 1 | `2377`, `2479`, `2471` |
+| 2 | `doctors_state` | integer | `scale` | `printed_primary` | Медицински лѣкари -> на служба -> държавна | Médecins -> au service -> de l'Etat | Doctors: state (number) | — | — | 0 | `1395`, `1376`, `1468` |
+| 3 | `doctors_municipal` | integer | `scale` | `printed_primary` | Медицински лѣкари -> на служба -> общинска | Médecins -> au service -> communal | Doctors: municipal (number) | — | — | 0 | `221`, `233`, `246` |
+| 4 | `doctors_private` | integer | `scale` | `printed_primary` | Медицински лѣкари -> на частна практика* | Médecins -> en pratique privée* | Doctors: private (number) | — | — | 0 | `1193`, `1336`, `1384` |
+| 5 | `doctors_total` | integer | `scale` | `printed_primary` | Медицински лѣкари -> всичко | Médecins -> total | Doctors: total (number) | — | — | 0 | `2809`, `2945`, `3098` |
+| 6 | `dentists_total` | integer | `scale` | `printed_primary` | Зѫболѣкари | Dentistes | Dentists: total (number) | — | — | 0 | `1042`, `1105`, `1163` |
+| 7 | `feldshers_state` | integer | `scale` | `printed_primary` | Медицински фелдшери -> на служба -> държавна | Aides-médecins -> au service -> de l'Etat | Feldshers (medical assistants): state (number) | — | — | 0 | `525`, `495`, `471` |
+| 8 | `feldshers_municipal` | integer | `scale` | `printed_primary` | Медицински фелдшери -> на служба -> общинска | Aides-médecins -> au service -> communal | Feldshers (medical assistants): municipal (number) | — | — | 0 | `179`, `208`, `182` |
+| 9 | `feldshers_private` | integer | `scale` | `printed_primary` | Медицински фелдшери -> на частна практика* | Aides-médecins -> en pratique privée* | Feldshers (medical assistants): private (number) | — | — | 0 | `537`, `544`, `540` |
+| 10 | `feldshers_total` | integer | `scale` | `printed_primary` | Медицински фелдшери -> всичко | Aides-médecins -> total | Feldshers (medical assistants): total (number) | — | — | 0 | `1241`, `1247`, `1193` |
+| 11 | `midwives_state` | integer | `scale` | `printed_primary` | Акушерки -> на служба -> държавна | Sages-femmes -> au service -> de l'Etat | Midwives: state (number) | — | — | 0 | `174`, `167`, `192` |
+| 12 | `midwives_municipal` | integer | `scale` | `printed_primary` | Акушерки -> на служба -> общинска | Sages-femmes -> au service -> communal | Midwives: municipal (number) | — | — | 0 | `209`, `248`, `267` |
+| 13 | `midwives_private` | integer | `scale` | `printed_primary` | Акушерки -> на частна практика* | Sages-femmes -> en pratique privée* | Midwives: private (number) | — | — | 0 | `494`, `522`, `466` |
+| 14 | `midwives_total` | integer | `scale` | `printed_primary` | Акушерки -> всичко | Sages-femmes -> total | Midwives: total (number) | — | — | 0 | `877`, `937`, `925` |
+| 15 | `tb_beds_total` | integer | `scale` | `curator_derived` | [Tuberculosis beds time series on p.150 / adjacent page] | [Tuberculosis beds time series on p.150 / adjacent page] | Tuberculosis beds across sanatoria, wards and climatic stations: total (derived sum) | **D1:** Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + surgical TB sanatoria + hospital TB wards + climatic stations) | — | 1 | `2377`, `2479`, `2471` |
 | 16 | `cases_typhus` | integer | `scale` | `printed_primary` | Заболѣли -> Петнисть тифъ | Malades -> Typhus exanthématique | Cases of acute contagious diseases: exanthematic typhus (number) | — | — | 0 | `207`, `160`, `91` |
 | 17 | `cases_typhoid_paratyphoid` | integer | `scale` | `printed_primary` | Заболѣли -> Коременъ тифъ и паратифъ | Malades -> Fièvre typhoïde et paratyphoïde | Cases of acute contagious diseases: typhoid fever and paratyphoid (number) | — | — | 0 | `7128`, `4509`, `2911` |
 | 18 | `cases_diphtheria` | integer | `scale` | `printed_primary` | Заболѣли -> Дифтерия | Malades -> Diphtérie | Cases of acute contagious diseases: diphtheria (number) | — | — | 0 | `10025`, `9208`, `5728` |
@@ -50,5 +50,6 @@
 
 The following variables are computed deterministically by the curator rather than transcribed verbatim from a printed cell, and are automatically excluded from `datasets/audit/sample_blind_audit.py`:
 
+- **`tb_beds_total` (`D1`):** Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + surgical TB sanatoria + hospital TB wards + climatic stations)
 - **`cases_8_contagious_total` (`D1`):** Sum of printed cases across the 8 acute contagious diseases tabulated in the yearbook panel
 - **`deaths_8_contagious_total` (`D1`):** Sum of printed deaths across the 8 acute contagious diseases tabulated in the yearbook panel
