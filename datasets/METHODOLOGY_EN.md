@@ -68,6 +68,20 @@ Across all `82` primary CSVs, there is **exactly one** paired `*_printed` vs. `*
 ### 3.3. Transliteration standard (Bulgarian Cyrillic to Latin)
 All English-language geographic, administrative, and institutional transliterations (`*_en` columns, variable names, and documentation) follow the official **Bulgarian Law on Transliteration (2009); Standardized System (*Обтекаема система*)**, endorsed internationally by **UNGEGN Resolution X/6 (2012)** and **BGN/PCGN (2013)** (e.g., *Vratsa*, *Tarnovo*, *Shumen*, *Kyustendil*, *Kardzhali*, *Pazardzhik*, *Strumitsa*, *Gyumyurdzhina*, *okrug*, *oblast*, *chitalishta*). Original Bulgarian Cyrillic strings (`*_bg`)—and verbatim archival French spellings (`*_fr`) where printed in the bilingual NSI originals—are preserved intact alongside the standardized English columns.
 
+
+### 3.4. Eight explicit digitization and formatting standards
+
+| Standard | Binding Rule Across All Three Companion DOIs |
+| :--- | :--- |
+| **1. NSI Missing and Zero Symbols** | Printed `—` (zero/absent phenomenon) is stored as `0` where representing a true zero count and as an empty cell (`""`) where structurally inapplicable; `...` (data unavailable) and `.` (not applicable) are always stored as empty cells (`""`, zero literal dashes or `NA` strings). Printed numeric `0` and `0.0` are preserved verbatim. |
+| **2. Numerical Precision** | Printed (`printed_primary`, `printed_agg_rate`) cells keep exact printed precision without padding or rounding. Exact sums (`D1`) and lossless unit scalings (`÷10`, `×10`, `÷1,000`, `10:1`) retain exact mathematical digits. All curator-derived floating-point ratios (`D2` and `D3 *_calc` ratios) are rounded uniformly to **3 decimal places (`0.001`)**. |
+| **3. Split-Year Mapping** | Academic, agricultural, and fiscal split years (`YYYY/YY`) preserve the verbatim printed string (`school_year`, `ag_year`, `academic_year`, `fiscal_period`). Where joined to an integer `year` column: DOI #1 `economy_03` (harvest year `1896/97 -> 1897`), DOI #1 `education_01`/`01b`/`02` (academic end year `1931/32 -> 1932`), and DOI #1 `culture_03` map to the **end year**: DOI #1 `state_01`/`02` (fiscal year `1926/27 -> 1926`) and DOI #3 `education_01` (school year `1944/45 -> 1944`) map to the **start year**. Researchers merging DOI #1 and DOI #3 education series on integer `year` should align on the verbatim `school_year` string. |
+| **4. Latest Authoritative Edition and Zero Silent Corrections** | When multiple Yearbooks report the same year, the latest authoritative NSI/CSU edition takes precedence (`SG 1942 > 1941 > 1936 > 1931` in DOI #1; `SG 1992 > 1991 > 1985 > ...` in DOI #3). Preliminary (`*`) figures are flagged in `source_note` and `ARCHIVAL_FOOTNOTES.md`. Printed arithmetic or typographical errors are preserved verbatim without silent correction (documented in `ARCHIVAL_FOOTNOTES.md` or paired with a Rule 3 `*_calc` column). |
+| **5. Territorial Boundaries** | National series reflect contemporary official Bulgarian borders as published by NSI/CSU (1885 Eastern Rumelia union, 1913/1919 treaty borders, 1940 Southern Dobruja return, 1941–1944 wartime territorial footnotes), explicitly flagged via `territory_regime`, `territory_code`, and `flag_includes_wwii_territories` where applicable, never retroactively rescaled. |
+| **6. Transliteration and Historical Toponyms** | Geographic and administrative terms follow consistent standardized English spelling (`Sofia`, `Tarnovo`, `Okrug`, `Oblast`). Historical and communist-era city renamings (`Stanimaka`, `Gorna Dzhumaya`, `Stalin`, `Kolarovgrad`, `Tolbuhin`, `Mihaylovgrad`, `Dimitrovo`) are preserved verbatim where printed in contemporary sources and linked across waves via stable unit codes (`okrug_code`, `region_code`). |
+| **7. Master-Panel 1:1 Mirror Parity** | Every column mirrored into `bulgaria_master_panel_1881_1942.csv` (DOI #1) or `prb_master_panel_1943_1991.csv` (DOI #3) matches its layer-01 source table identically with zero re-rounding drift (verified across 100% of overlapping cells). |
+| **8. File Encoding and Delimiters** | All CSV files across all three repositories use **UTF-8 without BOM**, Unix `LF` (`
+`) line endings, comma (`,`) delimiters, and dot (`.`) decimals (enforced by CI). Native `.xlsx` workbooks and `.sav` files are provided separately for Excel and SPSS users. |
 ---
 
 ## 4. Verbatim codebook standard, semantic-drift audit and 4-class derivation policy (D1–D4)
@@ -96,6 +110,19 @@ No variable is derived ad hoc. Every `curator_derived` variable across all three
 
 [`codebook_master.csv`](codebook_master.csv) is the Single Source of Truth compiled deterministically via [`build_codebooks.py`](build_codebooks.py) into all standalone per-table codebooks (`datasets/codebooks/`) and consolidated [`CODEBOOK.md`](CODEBOOK.md), enforced on every commit by [`audit_integrity.py`](audit_integrity.py) (`0` auto-stubs, `100%` 1:1 column parity, mandatory D1–D4 class and formula on every `curator_derived` column).
 
+
+### 4.3. Four-rule derivation charter and exact cell-level manifest (`cell_derivation_manifest.csv`)
+
+The default rule for all substantive data columns is **no derivation**: estimation, interpolation, imputation, unweighted proxy averaging, and interpretive coding are forbidden. Any column containing even a single transformed or computed row is tagged `origin = curator_derived` at the column level (**One-Row-Contamination Rule**) so that blind printed-cell audits never sample a derived figure. At the cell level, [`datasets/cell_derivation_manifest.csv`](cell_derivation_manifest.csv) indexes every individually derived cell by exact coordinate (`csv_rel`, `csv_line`, `row_key`, `column_name`, `value`, `cell_origin`, `rule_id`, `derivation_class`, `exact_formula`, `source_citation`), preserving explicit printed-verbatim provenance for unchanged rows on hybrid columns:
+
+| Rule | Class | Permitted Scope | Policy and Precision |
+| :--- | :--- | :--- | :--- |
+| **Rule 1** | `D1` / `D3` / `D4` | Longitudinal unit and taxonomy continuity (`÷10`, `×10`, `÷1,000`, `×1,000`, `10:1` 1962 currency redenomination, sub-column alignment across editions, exact index chain-link, denominator join) | Lossless deterministic transformation; exact digits preserved |
+| **Rule 2** | `D1` | Exact algebraic margin closure (`A + B` or `Total − Subset`) strictly from printed cells on the same archival page | Exact integer or printed-input precision |
+| **Rule 3** | `D3` (`*_calc`) | Arithmetic verification counterpart paired beside an untouched printed figure when NSI/GDS printed an internal sum or index error | Untouched printed value preserved; `*_calc` ratios rounded to `0.001` |
+| **Rule 4** | `D2` | Denominator-safe analytical ratios, shares, per-capita rates, and net balances | Standardized to **3 decimal places (`0.001`)**; excluded from blind printed-cell audits |
+
+**Exact cell-level provenance for this collection (DOI #1, 1880–1942):** Out of **42,940** substantive non-key data cells across **82** tables, **37,188 (86.605%)** are transcribed verbatim from printed archival tables (including **215** verbatim printed cells within hybrid columns) and **5,752 (13.395%)** are logged individually in `datasets/cell_derivation_manifest.csv` (Rule 1: 1,366, Rule 2: 971, Rule 3: 1,254, Rule 4: 2,161).
 ---
 
 ## 5. Primary source methodological definitions, prefaces and verbatim sampling designs
@@ -215,39 +242,6 @@ In accordance with 2026 COPE, ICMJE, and *Scientific Data* AI transparency guide
 
 ### 10.2. Maintenance, versioning and errata policy (Datasheets for Datasets, Section 7)
 This repository is maintained by Vladimir Valovski (`valovski`); transcription discrepancies, newly verified NSI errata, or schema issues can be reported via GitHub Issues. Releases follow `MAJOR.MINOR.PATCH` semantic versioning (`-alpha` suffix prior to curator manual audit and prose rewrite), and every Zenodo version DOI is immutable and permanently resolvable—corrections are published as new numbered versions documented in [`../CHANGELOG.md`](../CHANGELOG.md) rather than silently overwriting prior releases. Under the verbatim errata rule, original NSI printed arithmetic quirks and official *Печатни грешки / Поправки* slips are visually audited against source PDFs and documented transparently via `[QUIRK]` flags and `source_note`.
-
----
-
-## 11. Standardized digitization, derivation, and encoding rules
-
-To ensure full reproducibility and eliminate undocumented editorial choices across all three companion collections (DOI #1 `1880–1942`, DOI #2 `1880–1944`, DOI #3 `1943–1991`), every table follows eight explicit rules enforced by automated CI checks (`datasets/audit_integrity.py` and `datasets/verify_all.py`):
-
-### 11.1. Four-rule derivation charter and exact cell-level manifest (`cell_derivation_manifest.csv`)
-
-The default rule for all substantive data columns is **no derivation**: estimation, interpolation, imputation, unweighted proxy averaging, and interpretive coding are forbidden. Any column containing even a single transformed or computed row is tagged `origin = curator_derived` at the column level (**One-Row-Contamination Rule**) so that blind printed-cell audits never sample a derived figure. At the cell level, [`datasets/cell_derivation_manifest.csv`](cell_derivation_manifest.csv) indexes every individually derived cell by exact coordinate (`csv_rel`, `csv_line`, `row_key`, `column_name`, `value`, `cell_origin`, `rule_id`, `derivation_class`, `exact_formula`, `source_citation`), preserving explicit printed-verbatim provenance for unchanged rows on hybrid columns:
-
-| Rule | Class | Permitted Scope | Policy and Precision |
-| :--- | :--- | :--- | :--- |
-| **Rule 1** | `D1` / `D3` / `D4` | Longitudinal unit and taxonomy continuity (`÷10`, `×10`, `÷1,000`, `×1,000`, `10:1` 1962 currency redenomination, sub-column alignment across editions, exact index chain-link, denominator join) | Lossless deterministic transformation; exact digits preserved |
-| **Rule 2** | `D1` | Exact algebraic margin closure (`A + B` or `Total − Subset`) strictly from printed cells on the same archival page | Exact integer or printed-input precision |
-| **Rule 3** | `D3` (`*_calc`) | Arithmetic verification counterpart paired beside an untouched printed figure when NSI/GDS printed an internal sum or index error | Untouched printed value preserved; `*_calc` ratios rounded to `0.001` |
-| **Rule 4** | `D2` | Denominator-safe analytical ratios, shares, per-capita rates, and net balances | Standardized to **3 decimal places (`0.001`)**; excluded from blind printed-cell audits |
-
-**Exact cell-level provenance for this collection (DOI #1, 1880–1942):** Out of **42,940** substantive non-key data cells across **82** tables, **37,188 (86.605%)** are transcribed verbatim from printed archival tables (including **215** verbatim printed cells within hybrid columns) and **5,752 (13.395%)** are logged individually in `datasets/cell_derivation_manifest.csv` (Rule 1: 1,366, Rule 2: 971, Rule 3: 1,254, Rule 4: 2,161).
-
-### 11.2. Eight explicit digitization and formatting standards
-
-| Standard | Binding Rule Across All Three Companion DOIs |
-| :--- | :--- |
-| **1. NSI Missing and Zero Symbols** | Printed `—` (zero/absent phenomenon) is stored as `0` where representing a true zero count and as an empty cell (`""`) where structurally inapplicable; `...` (data unavailable) and `.` (not applicable) are always stored as empty cells (`""`, zero literal dashes or `NA` strings). Printed numeric `0` and `0.0` are preserved verbatim. |
-| **2. Numerical Precision** | Printed (`printed_primary`, `printed_agg_rate`) cells keep exact printed precision without padding or rounding. Exact sums (`D1`) and lossless unit scalings (`÷10`, `×10`, `÷1,000`, `10:1`) retain exact mathematical digits. All curator-derived floating-point ratios (`D2` and `D3 *_calc` ratios) are rounded uniformly to **3 decimal places (`0.001`)**. |
-| **3. Split-Year Mapping** | Academic, agricultural, and fiscal split years (`YYYY/YY`) preserve the verbatim printed string (`school_year`, `ag_year`, `academic_year`, `fiscal_period`). Where joined to an integer `year` column: DOI #1 `economy_03` (harvest year `1896/97 -> 1897`), DOI #1 `education_01`/`01b`/`02` (academic end year `1931/32 -> 1932`), and DOI #1 `culture_03` map to the **end year**: DOI #1 `state_01`/`02` (fiscal year `1926/27 -> 1926`) and DOI #3 `education_01` (school year `1944/45 -> 1944`) map to the **start year**. Researchers merging DOI #1 and DOI #3 education series on integer `year` should align on the verbatim `school_year` string. |
-| **4. Latest Authoritative Edition and Zero Silent Corrections** | When multiple Yearbooks report the same year, the latest authoritative NSI/CSU edition takes precedence (`SG 1942 > 1941 > 1936 > 1931` in DOI #1; `SG 1992 > 1991 > 1985 > ...` in DOI #3). Preliminary (`*`) figures are flagged in `source_note` and `ARCHIVAL_FOOTNOTES.md`. Printed arithmetic or typographical errors are preserved verbatim without silent correction (documented in `ARCHIVAL_FOOTNOTES.md` or paired with a Rule 3 `*_calc` column). |
-| **5. Territorial Boundaries** | National series reflect contemporary official Bulgarian borders as published by NSI/CSU (1885 Eastern Rumelia union, 1913/1919 treaty borders, 1940 Southern Dobruja return, 1941–1944 wartime territorial footnotes), explicitly flagged via `territory_regime`, `territory_code`, and `flag_includes_wwii_territories` where applicable, never retroactively rescaled. |
-| **6. Transliteration and Historical Toponyms** | Geographic and administrative terms follow consistent standardized English spelling (`Sofia`, `Tarnovo`, `Okrug`, `Oblast`). Historical and communist-era city renamings (`Stanimaka`, `Gorna Dzhumaya`, `Stalin`, `Kolarovgrad`, `Tolbuhin`, `Mihaylovgrad`, `Dimitrovo`) are preserved verbatim where printed in contemporary sources and linked across waves via stable unit codes (`okrug_code`, `region_code`). |
-| **7. Master-Panel 1:1 Mirror Parity** | Every column mirrored into `bulgaria_master_panel_1881_1942.csv` (DOI #1) or `prb_master_panel_1943_1991.csv` (DOI #3) matches its layer-01 source table identically with zero re-rounding drift (verified across 100% of overlapping cells). |
-| **8. File Encoding and Delimiters** | All CSV files across all three repositories use **UTF-8 without BOM**, Unix `LF` (`
-`) line endings, comma (`,`) delimiters, and dot (`.`) decimals (enforced by CI). Native `.xlsx` workbooks and `.sav` files are provided separately for Excel and SPSS users. |
 
 ---
 
