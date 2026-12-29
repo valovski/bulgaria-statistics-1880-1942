@@ -13,7 +13,7 @@
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `academic_year` | string | `nominal` | `structural_key` | 1931/32 ... 1941/42* | 1931/32 ... 1941/42* | Academic year (printed as column headers) | — | — | 0 | `1931/32`, `1932/33`, `1933/34` |
 | 2 | `year_end` | integer | `scale` | `structural_key` | — | — | Ending calendar year of academic year | — | — | 0 | `1932`, `1933`, `1934` |
-| 3 | `section` | string | `nominal` | `structural_key` | Записани (за дветѣ полугодия) по факултети / [prior occupation section below crop] | Etudiants inscrits pour les deux semestres, par facultés / [prior occupation section below crop] | Table grouping section (by faculty or prior occupation) | — | — | 0 | `by_faculty`, `prior_occupation` |
+| 3 | `section` | string | `nominal` | `structural_key` | Записани по факултети / по занятие на родителитѣ (p.750) | Etudiants inscrits par facultés / d'après la profession des parents (p.750) | Table grouping section (by faculty or prior occupation) | — | — | 0 | `by_faculty`, `prior_occupation` |
 | 4 | `category_code` | string | `nominal` | `structural_key` | — | — | Curator code for faculty or prior occupation category | — | — | 0 | `hist_phil`, `phys_math`, `law` |
 | 5 | `category_bg` | string | `nominal` | `structural_key` | Студенти | Etudiants | Faculty or prior occupation category (Bulgarian) | — | — | 0 | `Историко-филологически`, `Физико-математически`, `Юридически` |
 | 6 | `category_en` | string | `nominal` | `structural_key` | Студенти | Etudiants | Faculty or prior occupation category (English) | — | — | 0 | `History and Philology`, `Physics and Mathematics`, `Law` |

@@ -359,6 +359,40 @@ for _r3, _d3, _f3 in os.walk(REPO):
             else:
                 ok()
 
+
+# 11. Hard Governance Gates: Zero Crop-Note Leaks & Zero Hidden Transformations
+_crop_leak_re = re.compile(
+    r"изрез|следващитѣ страници|не е на |съседна таблица|bottom cutoff|top crop|below crop|absent sur|absent des|not on inspected|not in printed|not on table|отъ pp\.|отъ sg",
+    re.I,
+)
+_hidden_tx_re = re.compile(
+    r"scaled\s*/|harmonized\s*10:1|chain-linked|not printed in|\(Лични \+ Наследствени\)|премащабиран",
+    re.I,
+)
+with open(_cm_path, encoding="utf-8-sig", newline="") as _cmf10:
+    for _r10 in csv.DictReader(_cmf10):
+        _k10 = f"{_r10['csv_rel']}::{_r10['column_name']}"
+        _vh_both = f"{_r10.get('verbatim_header_bg', '')} | {_r10.get('verbatim_header_fr', '')}"
+        if _crop_leak_re.search(_vh_both):
+            fail(f"Crop/workflow leak in verbatim header: {_k10} -> {_vh_both[:80]}")
+        else:
+            ok()
+        if _r10.get("origin") in ("printed_primary", "printed_agg_rate"):
+            _col10 = _r10["column_name"]
+            _vbg10 = _r10.get("verbatim_header_bg", "")
+            _vbl10 = _vbg10.lower()
+            _osd10 = _r10.get("official_source_definition", "")
+            if _hidden_tx_re.search(f"{_vbg10} | {_osd10}"):
+                fail(f"Hidden transformation in printed_* column (must be curator_derived): {_k10}")
+            elif (("_ths" in _col10 or "_1000" in _col10) and ("милион" in _vbl10 or "млн" in _vbl10) and "хил" not in _vbl10):
+                fail(f"Unit-scaling mismatch (mln -> ths) in printed_* column: {_k10}")
+            elif ("_mln" in _col10 and "хил" in _vbl10 and "млн" not in _vbl10 and "милион" not in _vbl10):
+                fail(f"Unit-scaling mismatch (ths -> mln) in printed_* column: {_k10}")
+            elif (("_ths_t" in _col10 or "_1000_t" in _col10) and ("(тона)" in _vbl10 or "— тона" in _vbl10) and "хил" not in _vbl10):
+                fail(f"Unit-scaling mismatch (tons -> ths_t) in printed_* column: {_k10}")
+            else:
+                ok()
+
 print("=" * 72)
 print(f"FINAL INTEGRITY TOTAL: {checks:,} checks executed | {len(errors)} ERRORS")
 print("=" * 72)
