@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `debt_class` | string | `nominal` | `structural_key` | Външни дългове / Вѫтрешни дългове (Консолидирани / Неконсолидирани) | Dettes extérieures / Dettes intérieures (Dettes consolidées / non consolidées) | Debt classification section (external/internal, consolidated/unconsolidated) | — | — | 0 | `external_consolidated`, `external_unconsolidated`, `internal_consolidated` |
 | 2 | `loan_name` | string | `nominal` | `structural_key` | Наименование на дълговетѣ | Désignation des dettes | Designation/name of debt or loan | — | — | 0 | `State Loan 6% 1892`, `State Loan 5% 1902`, `State Loan 5% 1904` |

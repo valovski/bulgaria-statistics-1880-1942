@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `branch` | string | `nominal` | `structural_key` | I. Войска (и Жандармерия / Гранична стража) | I. Armée (et Gendarmerie / Garde frontière) | Armed service branch (Army, Gendarmerie, Border Guard) | — | — | 0 | `Army`, `Gendarmerie`, `Border Guard` |
 | 2 | `unit_type` | string | `nominal` | `structural_key` | Части | Espèces d'armes | Units / Types of arms | — | — | 0 | `Royal Suite`, `Ministry of War`, `Military School` |

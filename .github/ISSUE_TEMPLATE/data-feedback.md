@@ -8,7 +8,7 @@ labels: feedback
 ### Affected File(s)
 <!-- e.g., datasets/01_national_time_series/tables/economy_01_wages_1895_1941.csv -->
 
-### Source Volume & Page (if applicable)
+### Source Volume and Page (if applicable)
 <!-- e.g., 1942_Г34, p. 427 -->
 
 ### Description

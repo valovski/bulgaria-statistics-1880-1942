@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | — | 0 | `1896`, `1897`, `1898` |
 | 2 | `coal_lignite_state_t` | integer | `scale` | `printed_primary` | Лигнитни -> отъ държавни мини -> тона | De lignite -> mines d'Etat -> tonnes | Gross coal production: lignite from state mines (tonnes) | — | Includes powder and coal waste (p.154: Включително прахъ и пляка — Y compris poudre et déchets de houille) | 2 | `76670`, `80316`, `104293` |

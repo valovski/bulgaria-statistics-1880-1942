@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | — | 0 | `1929`, `1930`, `1931` |
 | 2 | `col_food_1908_12` | integer | `scale` | `printed_agg_rate` | 1908–1912 = 100  /  Храна | 1908–1912 = 100  /  Vivres | Cost-of-living index, food (1908–1912 = 100) | — | — | 0 | `3367`, `2745`, `2153` |

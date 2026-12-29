@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `admin_system` | string | `nominal` | `structural_key` | Области | Régions administratives | Administrative system metadata (1941-1942 oblasts) | — | — | 0 | `oblast_1941_1942` |
 | 2 | `ethnicity_type` | string | `nominal` | `structural_key` | Видове читалища (Български и т.н.) | Espèces de salles de lecture (Bulgares etc.) | Kinds of reading rooms (section header: Bulgarian, Armenian, Jewish, etc.) | — | — | 0 | `bulgarian`, `armenian`, `jewish` |

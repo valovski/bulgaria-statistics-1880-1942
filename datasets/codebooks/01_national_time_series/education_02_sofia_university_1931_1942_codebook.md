@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `academic_year` | string | `nominal` | `structural_key` | 1931/32 ... 1941/42* | 1931/32 ... 1941/42* | Academic year (printed as column headers) | — | — | 0 | `1931/32`, `1932/33`, `1933/34` |
 | 2 | `year_end` | integer | `scale` | `structural_key` | — | — | Ending calendar year of academic year | — | — | 0 | `1932`, `1933`, `1934` |

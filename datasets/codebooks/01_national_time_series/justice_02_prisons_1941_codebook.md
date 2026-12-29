@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `snapshot_date` | string | `nominal` | `structural_key` | на 31. XII. 1941 | au 31. XII. 1941 | Snapshot date (31 December 1941) | — | — | 0 | `1941-12-31` |
 | 2 | `prison_code` | string | `nominal` | `structural_key` | — | — | Curator identifier for prison city | — | — | 0 | `burgas`, `varna`, `vidin` |

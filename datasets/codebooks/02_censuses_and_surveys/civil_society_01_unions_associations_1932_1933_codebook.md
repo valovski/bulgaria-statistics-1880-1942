@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `category_code` | string | `nominal` | `structural_key` | I, II, III, IV (заглавия на отдѣлитѣ) | I, II, III, IV (titres des sections) | Roman numeral section code of union/society group | — | — | 0 | `I`, `II`, `III` |
 | 2 | `category_en` | string | `nominal` | `structural_key` | I–IV. Съюзи / Дружества и съюзи... | I–IV. Unions / Sociétés et unions... | English label of union/society section heading | — | — | 0 | `Private-sector workers & emp...`, `State & municipal civil serv...`, `Liberal professions societie...` |

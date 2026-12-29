@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `city_bg` | string | `nominal` | `structural_key` | Градове | Villes | Towns (Bulgarian name) | — | — | 0 | `Айтос`, `Асеновград`, `Ахтопол` |
 | 2 | `city_fr` | string | `nominal` | `structural_key` | Градове | Villes | Towns (French name) | — | — | 0 | `Aïtos`, `Assénovgrade`, `Ahtopol` |

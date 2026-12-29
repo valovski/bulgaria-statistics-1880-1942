@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години / Периоди | Années / Périodes | Year / period | — | — | 0 | `1912`, `1923`, `1924` |
 | 2 | `area_type` | string | `nominal` | `structural_key` | Въ градоветѣ; (Въ селата; Общо) | Dans les villes; (Dans les villages; Ensemble) | Area section: towns/cities, villages, or total | — | — | 0 | `rural`, `total`, `urban` |

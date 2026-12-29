@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | 1926–1941 | 1926–1941 | Year (unpivoted from 1926–1941 columns) | — | — | 0 | `1926`, `1927`, `1928` |
 | 2 | `divorces_urban` | integer | `scale` | `printed_primary` | Въ градоветѣ | Dans les villes | Divorces in towns/cities (number) | — | SG 1942 p. 106 (PDF 128): (Само за населението отъ източно-православно вѣроизповѣдание — Seulement pour la population de religion gréco-orthodoxe) | 0 | `561`, `516`, `524` |

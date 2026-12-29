@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | — | 0 | `1914`, `1929`, `1930` |
 | 2 | `wpi_plant_food_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Храни отъ растителенъ произходъ | 1914 = 100 -> Aliments d'origine végétale | Wholesale price index by commodity group (1914 = 100): plant food | — | — | 1 | `3254`, `2377`, `1778` |

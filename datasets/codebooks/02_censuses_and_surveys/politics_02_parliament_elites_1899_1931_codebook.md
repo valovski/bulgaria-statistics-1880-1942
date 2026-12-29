@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `assembly` | string | `nominal` | `structural_key` | Народни представители — отъ X–XXIII Обикн. нар. събрание | Députés — X–XXIII Assemblée nation. ordinaire | Ordinary National Assembly Roman numeral (X to XXIII) | — | — | 0 | `X`, `XI`, `XII` |
 | 2 | `year` | integer | `scale` | `structural_key` | — (годинитѣ 1899, 1901, 1902 и т.н. не сѫ отпечатани въ заглавкитѣ на колонитѣ на стр. 452-454) | — (les années 1899, 1901, 1902 etc. ne sont pas imprimées dans les en-têtes des colonnes aux pp. 452-454) | Assembly election year assigned from external chronology (not printed in column headers on pp. 452-454) | — | — | 0 | `1899`, `1901`, `1902` |

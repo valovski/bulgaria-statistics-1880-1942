@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Срѣдна за януарий и юлий -> 1937..1941 | Moyenne pour janvier et juillet -> 1937..1941 | Year (column headers in source table) | — | — | 0 | `1937`, `1938`, `1939` |
 | 2 | `wage_over18_male_lv` | numeric | `scale` | `printed_agg_rate` | Работници надъ 18 години -> м -> Срѣдна за януарий и юлий (лева) | Ouvriers de plus de 18 ans -> h -> Moyenne pour janvier et juillet (leva) | Gross average daily wage (Jan & Jul): workers over 18 years, male (leva) | — | — | 0 | `54.88`, `56.48`, `58.64` |

@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `census_year` | integer | `scale` | `structural_key` | 1934 (отъ реда 'Всичко 1934') | 1934 (de la ligne 'Всичко 1934') | Census year (1934) | — | — | 0 | `1934` |
 | 2 | `residence` | string | `nominal` | `structural_key` | Въ градоветѣ / [Въ селата] | [Dans les villes / Dans les villages] | Residence section: in towns vs. in villages | — | — | 0 | `urban`, `rural` |

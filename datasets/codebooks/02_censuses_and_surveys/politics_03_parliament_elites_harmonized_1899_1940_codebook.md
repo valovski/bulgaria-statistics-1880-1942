@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `assembly` | string | `nominal` | `structural_key` | X–XXIII Обикн. нар. събрание / XXIV О. Н. С. | X–XXIII Assemblée nation. ordinaire / XXIV A. N. Ordinaire | Ordinary National Assembly Roman numeral | — | — | 0 | `X`, `XI`, `XII` |
 | 2 | `year` | integer | `scale` | `structural_key` | — (не е отпечатано за X–XXIII; '1939/40' въ заглавието на стр. 779) | — (non imprimé pour X–XXIII; '1939/40' dans le titre p. 779) | Election year (curator-supplied for X-XXIII; 1939/40 printed in title on p. 779) | — | — | 0 | `1899`, `1901`, `1902` |

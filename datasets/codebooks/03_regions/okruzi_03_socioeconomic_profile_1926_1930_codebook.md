@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `admin_system` | string | `nominal` | `structural_key` | — | — | Administrative system classification identifier | — | — | 0 | `okrug_1909_1933` |
 | 2 | `region_code` | string | `nominal` | `structural_key` | — | — | Standardized region identifier code | — | — | 0 | `OKR_BURGAS`, `OKR_VARNA`, `OKR_VIDIN` |

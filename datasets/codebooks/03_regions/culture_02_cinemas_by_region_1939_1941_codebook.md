@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `admin_system` | string | `nominal` | `structural_key` | Области | — | Administrative system metadata (1941-1942 oblasts / national total pre-1941) | — | — | 0 | `oblast_1941_1942`, `national_total_pre_1941` |
 | 2 | `year` | integer | `scale` | `structural_key` | презъ 1941 година / 1940 / 1939 (p.770) | en 1941 / 1940 / 1939 (p.770) | Year (1941 from title; 1939-1940 from lower comparative rows) | — | — | 0 | `1941`, `1940`, `1939` |

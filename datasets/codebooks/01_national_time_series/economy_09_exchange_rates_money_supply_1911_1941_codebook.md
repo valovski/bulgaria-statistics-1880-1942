@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | — | 0 | `1911`, `1912`, `1913` |
 | 2 | `banknotes_dec_1000_lv` | integer | `scale` | `printed_primary` | Дек. (хиляди лева) — Банкноти | Décembre (milliers de leva) — Billets de banque | Banknotes in circulation at end of December (thousand leva) | — | — | 5 | `110788`, `1492768`, `2298619` |

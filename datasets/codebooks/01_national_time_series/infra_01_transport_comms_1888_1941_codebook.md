@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | — | 0 | `1888`, `1911`, `1926` |
 | 2 | `rail_std_total_km` | numeric | `scale` | `printed_primary` | Дължина на желѣзопѫтнитѣ линии въ експлоатация -> нормална широчина -> общо -> километри | Longueur des lignes en exploitation -> écartement normal -> total -> kilomètres | Length of railway lines in operation: standard gauge — total (kilometres) | — | — | 1 | `693.04`, `1934.166`, `2337.925` |

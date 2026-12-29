@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `okrug_code_pre1934` | string | `nominal` | `structural_key` | — | — | Standardized pre-1934 okrug (department) code | — | — | 0 | `OKR_BURGAS`, `OKR_VIDIN`, `OKR_VRATSA` |
 | 2 | `okrug_bg` | string | `nominal` | `structural_key` | Околии и окрѫзи -> Окрѫгъ (SG 1931 p.22-23) | Arrondissements et départements -> Départ. (SG 1931 p.22-23) | Pre-1934 okrug (department) name in Bulgarian | — | — | 0 | `Бургас`, `Видин`, `Враца` |

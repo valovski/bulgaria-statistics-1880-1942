@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `season` | string | `nominal` | `structural_key` | Години | Années | Theatrical season / years (e.g. 1937/38) | — | — | 0 | `1937/38`, `1938/39`, `1939/40` |
 | 2 | `year_end` | integer | `scale` | `structural_key` | — | — | Ending calendar year extracted from season | — | — | 0 | `1938`, `1939`, `1940` |

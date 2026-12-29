@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | — | 0 | `1911`, `1917`, `1918` |
 | 2 | `salt_t_prod` | integer | `scale` | `printed_primary` | Каменна и морска соль  /  Производство  /  тона | Sel gemme et sel marin  /  Production  /  tonnes | Rock and sea salt: production (tonnes) | — | — | 0 | `16104`, `2599`, `5366` |

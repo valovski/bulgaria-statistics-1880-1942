@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `census_year` | integer | `scale` | `structural_key` | Години на преброяванията (Табл. 16) / Година на преброяването (Табл. 18) | Années de recensements (Tabl. 16) / Années des recensements (Tabl. 18) | Census year | — | — | 0 | `1887`, `1892`, `1900` |
 | 2 | `classification` | string | `nominal` | `structural_key` | Вѣроизповѣдание (Табл. 16) / Народность (Табл. 18) | Religion (Tabl. 16) / Nationalité ethnique (Tabl. 18) | Classification dimension: religion (Table 16) vs. ethnic nationality (Table 18) | — | — | 0 | `religion`, `nationality` |

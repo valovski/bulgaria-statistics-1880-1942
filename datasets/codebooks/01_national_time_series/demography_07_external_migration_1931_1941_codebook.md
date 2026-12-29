@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `flow_type` | string | `nominal` | `structural_key` | Емигранти; (Имигранти) | Emigrants; (Immigrants) | Migration flow section: emigrants or immigrants | — | — | 0 | `emigrants`, `immigrants` |
 | 2 | `period_type` | string | `nominal` | `structural_key` | — | — | Curator indicator for period granularity (monthly_1941, annual, five_year_avg) | — | — | 0 | `monthly_1941`, `annual`, `five_year_avg` |

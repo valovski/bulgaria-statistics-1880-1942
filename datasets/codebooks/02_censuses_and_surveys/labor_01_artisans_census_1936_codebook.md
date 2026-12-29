@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `census_date` | string | `nominal` | `structural_key` | — | — | Census reference date (1936-09-15) | — | — | 0 | `1936-09-15` |
 | 2 | `dimension` | string | `nominal` | `structural_key` | Народность / Образование (SG 1942 pp.72–73) | Nationalité / Instruction (SG 1942 pp.72–73) | Classification dimension (nationality visible on pp. 72-73; education from uncropped preceding table/page) | — | — | 0 | `education`, `nationality` |

@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `period` | string | `nominal` | `structural_key` | 1941 / 1940 / 1929-1941 срѣдно | 1941 / 1940 / 1929-1941 moyenne | Year or multi-year average period | — | — | 0 | `1941`, `1940`, `1929-1941_avg` |
 | 2 | `residence` | string | `nominal` | `structural_key` | Мѣстожителство на самоубилитѣ се: София / Другитѣ градове / Селата | Lieu de résidence des suicidés: Sofia / Autres villes / Villages | Place of residence of suicides: Sofia, other cities, or villages | — | — | 0 | `sofia`, `other_cities`, `villages` |

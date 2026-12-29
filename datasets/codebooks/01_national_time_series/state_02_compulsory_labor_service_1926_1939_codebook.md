@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години (Табл. 1, 3: календарни години; Табл. 5, 6: начални години на бюджетнитѣ периоди) | Années (Tabl. 1, 3: années civiles; Tabl. 5, 6: année de début de l'exercice) | Year (calendar year in Tables 1 & 3; starting year of fiscal period in Tables 5 & 6) | — | — | 0 | `1926`, `1927`, `1928` |
 | 2 | `budget_fiscal_period` | string | `nominal` | `structural_key` | Години (Табл. 5, 6) | Années (Tabl. 5, 6) | Fiscal/budget year printed in Tables 5 & 6 | — | — | 1 | `1926/27`, `1927/28`, `1928/29` |

@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `census_date` | string | `nominal` | `structural_key` | — | — | Census reference date (1936-06-01) | — | — | 0 | `1936-06-01` |
 | 2 | `role_code` | string | `nominal` | `structural_key` | видъ на службата: Общи служби / Служби присѫщи на заведението | l'espèce de l'emploi: Emplois généraux / Emplois inhérents à l'établissement | Kind of employment identifier (role subcolumn slug) | — | — | 0 | `office_managers`, `office_clerks`, `traveling_sales` |

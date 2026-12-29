@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `school_year` | string | `nominal` | `structural_key` | Учебни години / Години | Années scolaires / Années | School year | — | — | 0 | `1911/12`, `1920/21`, `1921/22` |
 | 2 | `year_end` | integer | `scale` | `structural_key` | — | — | Ending calendar year of school year | — | — | 0 | `1912`, `1921`, `1922` |

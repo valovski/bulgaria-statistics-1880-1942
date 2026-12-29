@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | 1938 / 1939 / 1940 / 1941* | 1938 / 1939 / 1940 / 1941* | Year (printed as column headers in source table) | — | — | 0 | `1938`, `1939`, `1940` |
 | 2 | `group_code` | string | `nominal` | `structural_key` | — | — | Curator short identifier for cooperative group | — | — | 0 | `production`, `commerce`, `credit` |

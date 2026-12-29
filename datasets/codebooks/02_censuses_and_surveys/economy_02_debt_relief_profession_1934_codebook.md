@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `filing_wave` | string | `nominal` | `structural_key` | а) Решени дѣла по молбитѣ подадени въ срока отъ 7. VIII. — 7. XII. 1934 / б) 1. V. — 1. IX. 1939 | а) Procès résolus sur les requêtes présentées dans le délai du 7. VIII. — 7. XII. 1934 / б) 1. V. — 1. IX. 1939 | Filing period wave for resolved cases (1934 deadline vs. 1939 deadline) | — | — | 0 | `1934_wave`, `1939_wave` |
 | 2 | `oblast` | string | `nominal` | `structural_key` | Области | Régions administratives | Administrative region (oblast) | — | — | 0 | `Burgas`, `Vratsa`, `Plovdiv` |

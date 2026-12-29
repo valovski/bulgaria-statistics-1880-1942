@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `period` | string | `nominal` | `structural_key` | Срѣдно годишно | Moyennes annuelles | Annual averages / year (stub period) | — | — | 0 | `1906-1910`, `1926-1930`, `1936-1940` |
 | 2 | `residence` | string | `nominal` | `structural_key` | Въ градоветѣ / Въ селата / Общо | Dans les villes / Dans les villages / Ensemble | Residence section: in towns, in villages, or total | — | — | 0 | `urban`, `rural`, `total` |

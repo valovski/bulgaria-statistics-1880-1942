@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `census_year` | integer | `scale` | `structural_key` | 1910 / 1920 / 1926 / 1934 | 1910 / 1920 / 1926 / 1934 | Census year (column super-header) | — | — | 0 | `1910`, `1920`, `1926` |
 | 2 | `age_scope` | string | `nominal` | `structural_key` | Цѣлото население / Безъ децата 0—7 години | Population totale / Non compris les enfants de 0—7 ans | Age scope: total population vs. excluding children aged 0–7 years | — | — | 0 | `all_ages`, `age_8plus` |

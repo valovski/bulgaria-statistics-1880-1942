@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години / Периоди | Années / Périodes | Year / period | — | — | 0 | `1890`, `1898`, `1899` |
 | 2 | `pop_mid_vital_scope` | integer | `scale` | `printed_primary` | Население къмъ срѣдата на годината | Population vers le milieu de l'année | Population toward the middle of the year | — | — | 0 | `3231600`, `3603000`, `3658900` |

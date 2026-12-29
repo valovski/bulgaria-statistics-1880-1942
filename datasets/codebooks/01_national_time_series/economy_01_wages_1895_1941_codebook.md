@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | — | 0 | `1895`, `1896`, `1897` |
 | 2 | `wage_ordinary_worker_leva` | numeric | `scale` | `printed_primary` | Обикновенъ работникъ  /  лева | Ouvrier manoeuvre  /  leva | Daily wage of an ordinary worker / unskilled laborer (leva) | — | — | 0 | `1.78`, `1.7`, `1.73` |

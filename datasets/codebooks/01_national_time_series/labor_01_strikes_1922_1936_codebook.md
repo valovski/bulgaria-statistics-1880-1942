@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | — [from annual table titles] | — [from annual table titles] | Year | — | — | 0 | `1922`, `1923`, `1924` |
 | 2 | `strikes_declared` | integer | `scale` | `printed_primary` | Обявени стачки -> брой | Grèves déclarées -> nombre | Strikes declared (number) | — | — | 0 | `190`, `59`, `0` |

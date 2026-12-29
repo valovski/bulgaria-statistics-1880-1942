@@ -10,15 +10,15 @@ Every dataset in this folder is provided in **two ready-to-load formats**:
 
 Select **Charts → New chart → Your own data → DDF folder** and choose one of these **8 official Gapminder DDF packages**:
 
-### National & International Longitudinal Packages
+### National and International Longitudinal Packages
 1. `ddf_bulgaria_national/` — **Bulgaria National (`1881–1942`, 219 indicators):** demography, real Swiss-franc trade per capita, FX/money supply, wholesale prices, coal/electricity, welfare/pensions, compulsory labor service, health, infrastructure, education, crime, and culture.
-2. `ddf_international_41_countries/` — **41 Countries Modernization & Demography (`1926–1939`, 16 indicators + `World Region` color):** all 16 indicators genuinely overlap on `1935–1939`.
+2. `ddf_international_41_countries/` — **41 Countries Modernization and Demography (`1926–1939`, 16 indicators + `World Region` color):** all 16 indicators genuinely overlap on `1935–1939`.
 3. `ddf_international_life_expectancy/` — **29 Countries Life Expectancy (`1870–1937`, 3 indicators):** dedicated comparative longevity trajectories (male, female, combined).
 
 ### Regional Longitudinal Packages (Strictly Time-Varying — Zero Back-Filling)
-4. `ddf_regions_16_okruzi_vital/` — **16 Okruzi Vital Rates (`1909–1928`, 4 indicators across 3 eras):** birth, death, natural increase rates & marriages.
+4. `ddf_regions_16_okruzi_vital/` — **16 Okruzi Vital Rates (`1909–1928`, 4 indicators across 3 eras):** birth, death, natural increase rates and marriages.
 5. `ddf_regions_oblasti_vital/` — **7/8 Oblasti Vital Rates (`1909–1941`, 4 indicators across 3 eras):** GDS-harmonized vital rates.
-6. `ddf_regions_oblasti_taxes_annual/` — **8 Oblasti Annual Taxes Panel (`1937–1941`, 7 indicators):** consecutive annual turnover & patente tax series.
+6. `ddf_regions_oblasti_taxes_annual/` — **8 Oblasti Annual Taxes Panel (`1937–1941`, 7 indicators):** consecutive annual turnover and patente tax series.
 
 ### Regional Cross-Sectional Bubble Matrices (Explicit Single-Year Snapshots — 100% Mixable)
 7. `ddf_regions_16_okruzi_profile/` — **16 Okruzi Interwar Profile (`1926–1930`, 13 indicators, `year = 1926`):** 100% mixable scatter/bubble matrix (population, density, growth, Orthodox urban %, vital rates, farms, agrarian labor, encouraged factories, departmental budgets, chitalishta, divorces, crime).
@@ -26,6 +26,6 @@ Select **Charts → New chart → Your own data → DDF folder** and choose one 
 
 ---
 
-## 2. Single-File Flat Exports & Indicator Dictionary
+## 2. Single-File Flat Exports and Indicator Dictionary
 
-All **8 flat `.xlsx` files** (and plain UTF-8 LF no-BOM `.csv` mirrors in `csv/`) follow Gapminder's **"Time goes down"** layout. Full catalog in [`GAPMINDER_INDICATOR_DESCRIPTIONS.xlsx`](./GAPMINDER_INDICATOR_DESCRIPTIONS.xlsx) (`279` indicators).
+All **8 flat `.xlsx` files** (and plain UTF-8 LF no-BOM `.csv` mirrors in `csv/`) follow Gapminder's **"Time goes down"** layout. Full catalog in [`GAPMINDER_INDICATOR_DESCRIPTIONS.xlsx`](./GAPMINDER_INDICATOR_DESCRIPTIONS.xlsx) (`276` indicators).

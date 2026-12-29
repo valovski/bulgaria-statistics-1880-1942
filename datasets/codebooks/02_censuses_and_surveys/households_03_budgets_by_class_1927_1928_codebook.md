@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `survey_period` | string | `nominal` | `structural_key` | презъ времето отъ 1. VI. 1927 до 31. V. 1928 г. | pour la période du 1. VI. 1927 au 31. V. 1928 | Survey period (1 June 1927 to 31 May 1928, from table title) | — | — | 0 | `1927-06-01/1928-05-31` |
 | 2 | `social_group` | string | `nominal` | `structural_key` | a) 173 чиновнически домакинства *) / b) 93 работнически домакинства *) | a) 173 ménages de fonctionnaires *) / b) 93 ménages d'ouvriers *) | Household social group identifier (civil servants' households / workers' households) | — | — | 0 | `civil_servants_173`, `workers_93` |

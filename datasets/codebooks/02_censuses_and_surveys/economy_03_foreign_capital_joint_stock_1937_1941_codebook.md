@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | 1941 (отъ заглавието) / 1941..1937 (въ реда 'Всичко') | 1941 (du titre) / 1941..1937 (dans la ligne 'Total') | Year (1941 for country breakdown; 1937–1941 for totals) | — | — | 0 | `1941`, `1940`, `1939` |
 | 2 | `record_type` | string | `nominal` | `structural_key` | — | — | Row type (foreign country, total foreign capital, or total Bulgarian capital) | — | — | 0 | `foreign_country`, `foreign_total`, `bulgarian_total` |

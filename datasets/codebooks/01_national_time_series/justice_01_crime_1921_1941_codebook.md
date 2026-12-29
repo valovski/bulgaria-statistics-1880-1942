@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | — | 0 | `1921`, `1922`, `1923` |
 | 2 | `crime_group` | string | `nominal` | `structural_key` | Общо по Наказателния законъ и по нарочнитѣ закони / Престѫпления противъ ... | Total général d'après le code pénal et les lois spéciales / Crimes et délits contre ... | Crime and misdemeanor group | — | — | 0 | `state`, `persons`, `property` |

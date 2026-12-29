@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | 1938; 1939; 1940; 1941 | 1938; 1939; 1940; 1941 | Year (unpivoted from 1938–1941 column groups) | — | — | 0 | `1881`, `1882`, `1883` |
 | 2 | `is_census_start` | integer | `nominal` | `structural_key` | * | * | Indicator derived from '*' marker on census-start years | — | — | 0 | `0`, `1` |
@@ -178,7 +178,7 @@
 | 165 | `health_dentists_n` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health dentists n | — | — | 56 | `1042.0`, `1105.0`, `1163.0` |
 | 166 | `health_feldshers_n` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health feldshers n | — | — | 56 | `1241.0`, `1247.0`, `1193.0` |
 | 167 | `health_midwives_n` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health midwives n | — | — | 56 | `877.0`, `937.0`, `925.0` |
-| 168 | `health_tb_beds_n` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health tb beds n | **D1:** Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + surgical TB sanatoria + hospital TB wards + climatic stations) | — | 57 | `2377.0`, `2479.0`, `2471.0` |
+| 168 | `health_tb_beds_n` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health tb beds n | **D1:** Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + targeted TB sanatoria + hospital TB wards + climatic stations) | — | 57 | `2377.0`, `2479.0`, `2471.0` |
 | 169 | `health_contag_cases` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health contag cases | — | — | 56 | `35070.0`, `36458.0`, `27013.0` |
 | 170 | `health_contag_deaths` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Health contag deaths | — | — | 56 | `2082.0`, `2072.0`, `1830.0` |
 | 171 | `infra_rail_km` | numeric | `scale` | `printed_primary` | — (Master Panel synthesis) | — (Master Panel synthesis) | Infra rail km | — | — | 45 | `693.04`, `1934.166`, `2337.925` |
@@ -280,7 +280,7 @@ The following variables are computed deterministically by the curator rather tha
 - **`wheat_rye_maslin_kg_pc` (`D2`):** wheat_rye_maslin_cons_tons * 1000 / pop_mid_total (numerator is Остатъкъ за посѣвъ и консумация — includes sowing; not printed per capita in SG 1942 pp. 600-601)
 - **`maize_kg_pc` (`D2`):** maize_cons_tons * 1000 / pop_mid_total (numerator is Остатъкъ за посѣвъ и консумация — includes sowing; not printed per capita in SG 1942 pp. 600-601)
 - **`edu_students_per_teacher` (`D2`):** edu_students_total / edu_teachers_total
-- **`health_tb_beds_n` (`D1`):** Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + surgical TB sanatoria + hospital TB wards + climatic stations)
+- **`health_tb_beds_n` (`D1`):** Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + targeted TB sanatoria + hospital TB wards + climatic stations)
 - **`trade_balance_1000lv` (`D2`):** Revenue/exports minus expenditure/imports
 - **`trade_imports_chf_pc` (`D2`):** (trade_imports_1000chf * 1000) / pop_mid_total
 - **`trade_exports_chf_pc` (`D2`):** (trade_exports_1000chf * 1000) / pop_mid_total

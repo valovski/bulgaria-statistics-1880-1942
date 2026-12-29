@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `budget_category` | string | `nominal` | `structural_key` | Министерства / Дирекции / Фондове (раздѣли въ таблицата) | Ministères / Directions / Fonds (sections du tableau) | Budget section (state budget, autonomous railways, autonomous funds) | — | — | 0 | `state_budget`, `autonomous_railways`, `autonomous_funds` |
 | 2 | `institution_en` | string | `nominal` | `structural_key` | Министерства / Дирекции / Фондове | Ministères / Directions / Fonds | Ministries / Directorates / Funds (English rendering) | — | — | 0 | `Supreme Government (Court, P...`, `General Directorate of Publi...`, `High & Regional Audit Courts...` |

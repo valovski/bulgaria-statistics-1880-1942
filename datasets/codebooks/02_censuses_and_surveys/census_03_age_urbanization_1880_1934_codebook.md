@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `census_year` | integer | `scale` | `structural_key` | Години (Табл. 1) / 1910, 1920, 1926, 1934 (Табл. 21) | Années (Tabl. 1) / 1910, 1920, 1926, 1934 (Tabl. 21) | Census year | — | — | 0 | `1880`, `1884`, `1887` |
 | 2 | `section` | string | `nominal` | `structural_key` | — | — | Table section identifier (urbanization Table 1 vs. age pyramid Table 21) | — | — | 0 | `urbanization`, `age_pyramid` |

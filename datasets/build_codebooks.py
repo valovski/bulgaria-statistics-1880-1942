@@ -3,8 +3,8 @@
 Deterministic Verbatim Codebook Generator (Zero External Dependencies)
 Reads datasets/codebook_master.csv (Single Source of Truth) and generates:
   1. Standalone per-table Markdown codebooks in datasets/codebooks/<layer>/<table_stem>_codebook.md
-     (100% 1:1 column parity with every primary CSV: verbatim BG & FR printed headers,
-      strictly literal EN labels, 4-type Origin provenance, D1-D4 derivation class & formula,
+     (100% 1:1 column parity with every primary CSV: verbatim BG and FR printed headers,
+      strictly literal EN labels, 4-type Origin provenance, D1-D4 derivation class and formula,
       official NSI source definitions where printed in the volume, and source page locations).
   2. Clean consolidated datasets/CODEBOOK.md preserving introductory methodology, flags,
      and archival quirks while regenerating the Per-Table Variable Dictionary with zero
@@ -28,13 +28,13 @@ IS_DOI1 = os.path.exists(os.path.join(HERE, "exports", "gapminder"))
 IS_DOI3 = os.path.exists(os.path.join(HERE, "01_national_time_series", "prb_master_panel_1943_1991.csv"))
 
 
-DERIVATION_POLICY_BLOCK = """## 2. Verbatim Codebook Standard & 4-Rule Derivation Charter (Rules 1–4 / Classes D1–D4)
+DERIVATION_POLICY_BLOCK = """## 2. Verbatim Codebook Standard and 4-Rule Derivation Charter (Rules 1–4 / Classes D1–D4)
 
 Every column in this collection carries explicit provenance in [`codebook_master.csv`](codebook_master.csv), and every individually derived or unit-scaled cell is indexed by exact coordinate (`csv_rel`, `csv_line`, `row_key`, `column_name`) in [`cell_derivation_manifest.csv`](cell_derivation_manifest.csv):
 
-1. **Verbatim Archival Header & Footnote Alignment:** Each non-key column records its printed Bulgarian (`verbatim_header_bg`) and French (`verbatim_header_fr`) header from the cited NSI/GDS source, an exact literal English translation (`literal_label_en`), and any archival footnote or coverage note (`official_source_definition`, `ARCHIVAL_FOOTNOTES.md`).
+1. **Verbatim Archival Header and Footnote Alignment:** Each non-key column records its printed Bulgarian (`verbatim_header_bg`) and French (`verbatim_header_fr`) header from the cited NSI/GDS source, an exact literal English translation (`literal_label_en`), and any archival footnote or coverage note (`official_source_definition`, `ARCHIVAL_FOOTNOTES.md`).
 2. **4-Rule Derivation Charter (Default = Forbidden):** No column or cell is derived ad hoc. Estimation, interpolation, imputation, unweighted proxy averaging, and interpretive recoding are prohibited. Under the **One-Row-Contamination Rule**, if even a single row in a column is summed, unit-scaled, or computed, the entire column is classified as `curator_derived` at the column level (excluding it from blind printed-cell audits), while `cell_derivation_manifest.csv` distinguishes the exact derived cells from verbatim printed rows on hybrid columns:
-   - **Rule 1 (`D1` / `D3` / `D4`) — Longitudinal Unit & Taxonomy Continuity:** Deterministic, lossless unit scaling (`÷10`, `×10`, `÷1,000`, `×1,000`), `10:1` currency redenomination (1962 leva), sub-column alignment where NSI merged or split categories across editions, exact index chain-linking, or cross-table denominator joins.
+   - **Rule 1 (`D1` / `D3` / `D4`) — Longitudinal Unit and Taxonomy Continuity:** Deterministic, lossless unit scaling (`÷10`, `×10`, `÷1,000`, `×1,000`), `10:1` currency redenomination (1962 leva), sub-column alignment where NSI merged or split categories across editions, exact index chain-linking, or cross-table denominator joins.
    - **Rule 2 (`D1`) — Exact Algebraic Margin Closure:** `A + B` or `Total − Subset` reconstructed strictly from printed cells on the same archival page when NSI printed component counts without a combined total.
    - **Rule 3 (`D3` `*_calc`) — Arithmetic Verification Counterpart:** Recalculated total, index, or share paired beside an untouched printed figure when the archival source contains a printer's arithmetic error (zero silent corrections).
    - **Rule 4 (`D2`) — Standardized Analytical Ratios:** Denominator-safe rates, shares, per-capita indicators, and net balances rounded uniformly to **3 decimal places (`0.001`)**, excluded from blind printed-cell audits and validated by deterministic arithmetic CI checks.
@@ -89,7 +89,7 @@ def main():
             "",
             "## Variable Dictionary (1:1 Archival Column Mapping)",
             "",
-            "| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |",
+            "| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |",
             "|---:|---|---|---|---:|---|---|---|---|---|---:|---|",
         ]
         derived_cols = []
@@ -134,8 +134,8 @@ def main():
         raise RuntimeError(f"Could not find section marker {marker!r} in {CODEBOOK_MD}")
     prefix = old_cb[:idx].rstrip()
 
-    # Replace or insert Verbatim Codebook Standard & 4-Class Derivation Policy cleanly
-    pol_marker = "## 2. Verbatim Codebook Standard & 4-Rule Derivation Charter (Rules 1–4 / Classes D1–D4)"
+    # Replace or insert Verbatim Codebook Standard and 4-Class Derivation Policy cleanly
+    pol_marker = "## 2. Verbatim Codebook Standard and 4-Rule Derivation Charter (Rules 1–4 / Classes D1–D4)"
     if pol_marker in prefix:
         p_start = prefix.find(pol_marker)
         # Find next ## heading after p_start
@@ -156,13 +156,13 @@ def main():
             else:
                 prefix = prefix + "\n\n" + DERIVATION_POLICY_BLOCK.strip()
 
-    # For DOI #1, also refresh Section 5.1 Master Panel table & Section 5.2 File Index if present
+    # For DOI #1, also refresh Section 5.1 Master Panel table and Section 5.2 File Index if present
     if IS_DOI1:
         mp_rel = "datasets/01_national_time_series/bulgaria_master_panel_1881_1942.csv"
         if mp_rel in by_table:
             mp_cols = by_table[mp_rel]
             s4_start = prefix.find("### 5.1 Complete Master Panel Variable Dictionary")
-            s5_start = prefix.find("### 5.2 Exact File & Schema Index")
+            s5_start = prefix.find("### 5.2 Exact File and Schema Index")
             if s4_start != -1 and s5_start != -1:
                 mp_full = os.path.join(REPO, mp_rel.replace("/", os.sep))
                 with open(mp_full, encoding="utf-8-sig", newline="") as cf:
@@ -182,12 +182,12 @@ def main():
                         f"| {c['col_order']} | `{cn}` | `{c['origin']}` | {md_esc(c['literal_label_en'])} | {yr_str} |"
                     )
                 prefix = prefix[:s4_start].rstrip() + "\n\n" + "\n".join(s4_lines) + "\n\n---\n\n" + prefix[s5_start:].lstrip()
-        # Also regenerate Section 5.2 Exact File & Schema Index directly from codebook_master.csv
-        s5_start = prefix.find("### 5.2 Exact File & Schema Index")
+        # Also regenerate Section 5.2 Exact File and Schema Index directly from codebook_master.csv
+        s5_start = prefix.find("### 5.2 Exact File and Schema Index")
         s6_start = prefix.find("### 5.3 License")
         if s5_start != -1 and s6_start != -1:
             s5_lines = [
-                f"### 5.2 Exact File & Schema Index of All {len(by_table)} Primary CSVs (Auto-Verified)",
+                f"### 5.2 Exact File and Schema Index of All {len(by_table)} Primary CSVs (Auto-Verified)",
                 "",
                 "| # | File | Shape | First 8 Columns (exact `snake_case`) |",
                 "| :-: | :--- | :---: | :--- |",

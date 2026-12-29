@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `ag_year` | string | `nominal` | `structural_key` | Земедѣлски години | Années agricoles | Agricultural year (e.g. 1896/97) | — | — | 0 | `1896/97`, `1897/98`, `1898/99` |
 | 2 | `year` | integer | `scale` | `structural_key` | — | — | Harvest calendar year extracted from agricultural year | — | — | 0 | `1897`, `1898`, `1899` |

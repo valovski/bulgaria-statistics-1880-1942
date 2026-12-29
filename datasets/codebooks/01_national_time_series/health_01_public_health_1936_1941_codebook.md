@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `year` | integer | `scale` | `structural_key` | Години | Années | Year | — | — | 0 | `1936`, `1937`, `1938` |
 | 2 | `doctors_state` | integer | `scale` | `printed_primary` | Медицински лѣкари -> на служба -> държавна | Médecins -> au service -> de l'Etat | Doctors: state (number) | — | — | 0 | `1395`, `1376`, `1468` |
@@ -25,7 +25,7 @@
 | 12 | `midwives_municipal` | integer | `scale` | `printed_primary` | Акушерки -> на служба -> общинска | Sages-femmes -> au service -> communal | Midwives: municipal (number) | — | — | 0 | `209`, `248`, `267` |
 | 13 | `midwives_private` | integer | `scale` | `printed_primary` | Акушерки -> на частна практика* | Sages-femmes -> en pratique privée* | Midwives: private (number) | — | — | 0 | `494`, `522`, `466` |
 | 14 | `midwives_total` | integer | `scale` | `printed_primary` | Акушерки -> всичко | Sages-femmes -> total | Midwives: total (number) | — | — | 0 | `877`, `937`, `925` |
-| 15 | `tb_beds_total` | integer | `scale` | `curator_derived` | [Tuberculosis beds time series on p.150 / adjacent page] | [Tuberculosis beds time series on p.150 / adjacent page] | Tuberculosis beds across sanatoria, wards and climatic stations: total (derived sum) | **D1:** Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + surgical TB sanatoria + hospital TB wards + climatic stations) | — | 1 | `2377`, `2479`, `2471` |
+| 15 | `tb_beds_total` | integer | `scale` | `curator_derived` | [Tuberculosis beds time series on p.150 / adjacent page] | [Tuberculosis beds time series on p.150 / adjacent page] | Tuberculosis beds across sanatoria, wards and climatic stations: total (derived sum) | **D1:** Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + targeted TB sanatoria + hospital TB wards + climatic stations) | — | 1 | `2377`, `2479`, `2471` |
 | 16 | `cases_typhus` | integer | `scale` | `printed_primary` | Заболѣли -> Петнисть тифъ | Malades -> Typhus exanthématique | Cases of acute contagious diseases: exanthematic typhus (number) | — | — | 0 | `207`, `160`, `91` |
 | 17 | `cases_typhoid_paratyphoid` | integer | `scale` | `printed_primary` | Заболѣли -> Коременъ тифъ и паратифъ | Malades -> Fièvre typhoïde et paratyphoïde | Cases of acute contagious diseases: typhoid fever and paratyphoid (number) | — | — | 0 | `7128`, `4509`, `2911` |
 | 18 | `cases_diphtheria` | integer | `scale` | `printed_primary` | Заболѣли -> Дифтерия | Malades -> Diphtérie | Cases of acute contagious diseases: diphtheria (number) | — | — | 0 | `10025`, `9208`, `5728` |
@@ -50,6 +50,6 @@
 
 The following variables are computed deterministically by the curator rather than transcribed verbatim from a printed cell, and are automatically excluded from `datasets/audit/sample_blind_audit.py`:
 
-- **`tb_beds_total` (`D1`):** Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + surgical TB sanatoria + hospital TB wards + climatic stations)
+- **`tb_beds_total` (`D1`):** Sum of the 5 printed tuberculosis bed columns on SG 1942 p. 142 Table 2 (state + private pulmonary sanatoria + targeted TB sanatoria + hospital TB wards + climatic stations)
 - **`cases_8_contagious_total` (`D1`):** Sum of printed cases across the 8 acute contagious diseases tabulated in the yearbook panel
 - **`deaths_8_contagious_total` (`D1`):** Sum of printed deaths across the 8 acute contagious diseases tabulated in the yearbook panel

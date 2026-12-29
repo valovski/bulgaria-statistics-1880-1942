@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `sex` | string | `nominal` | `structural_key` | Мѫже (и Жени) | Hommes (et Femmes) | Men / Women (section header) | — | — | 0 | `male`, `female` |
 | 2 | `monthly_salary_bracket_lv` | string | `nominal` | `structural_key` | Месечна заплата (лева) | Traitement mensuel (leva) | Monthly salary (leva, bracket stub) | — | — | 0 | `up_to_1000`, `1001_1500`, `1501_2000` |

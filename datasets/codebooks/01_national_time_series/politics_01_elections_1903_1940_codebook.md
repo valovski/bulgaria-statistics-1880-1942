@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `election_date` | string | `nominal` | `structural_key` | Дата на изборитѣ | Date des élections | Date of elections | — | — | 0 | `19.X.1903`, `25.V.1908`, `5.VI.1911` |
 | 2 | `year` | integer | `scale` | `structural_key` | — | — | Election year | — | — | 0 | `1903`, `1908`, `1911` |

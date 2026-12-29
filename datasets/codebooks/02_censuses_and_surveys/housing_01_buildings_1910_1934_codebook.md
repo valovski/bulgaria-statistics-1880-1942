@@ -9,7 +9,7 @@
 
 ## Variable Dictionary (1:1 Archival Column Mapping)
 
-| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
+| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `census_year` | integer | `scale` | `structural_key` | 1910 / 1920 / 1926 / 1934 | 1910 / 1920 / 1926 / 1934 | Year (1910, 1920, 1926, 1934 column spanners) | — | — | 0 | `1910`, `1920`, `1926` |
 | 2 | `usage_group` | string | `nominal` | `structural_key` | Само за живѣене / За живѣене и за други цели | Pour habitation seulement / Pour habitation et autres buts | Mode of use group identifier (for dwelling only / for dwelling and other purposes / non-dwelling) | — | — | 0 | `dwelling_only`, `mixed_dwelling_other`, `non_dwelling_only` |
