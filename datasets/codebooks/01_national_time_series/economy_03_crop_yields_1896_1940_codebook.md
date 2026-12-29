@@ -3,7 +3,7 @@
 - **Primary CSV:** [`datasets/01_national_time_series/tables/economy_03_crop_yields_1896_1940.csv`](../../01_national_time_series/tables/economy_03_crop_yields_1896_1940.csv) (`41` rows × `28` columns)
 - **Layer:** `01_national_time_series`
 - **Printed Title (BG):** 4. Добивъ отъ хектаръ по култури и години
-- **Printed Title (FR):** — (French title on facing p. 265, not in p. 264 crop)
+- **Printed Title (FR):** Rendement d'un hectare, par cultures et par années
 - **Source Volume / Pages:** SG_1942_p264_pdf286
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
