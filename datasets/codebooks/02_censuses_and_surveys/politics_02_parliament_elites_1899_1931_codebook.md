@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `politics_02_parliament_elites_1899_1931.csv`
+# Per-Table Codebook: `politics_02_parliament_elites_1899_1931.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/politics_02_parliament_elites_1899_1931.csv`](../../02_censuses_and_surveys/politics_02_parliament_elites_1899_1931.csv) (`882` rows × `8` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1931_p453_pdf480; SG_1931_p454_pdf481; SG_1931_p452_pdf479
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

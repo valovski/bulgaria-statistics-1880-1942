@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `economy_06b_foreign_trade_partners_1937_1941.csv`
+# Per-Table Codebook: `economy_06b_foreign_trade_partners_1937_1941.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/economy_06b_foreign_trade_partners_1937_1941.csv`](../../01_national_time_series/tables/economy_06b_foreign_trade_partners_1937_1941.csv) (`70` rows × `9` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1942_G34_p514-515
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

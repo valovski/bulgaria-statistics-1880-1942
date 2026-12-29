@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `state_02_compulsory_labor_service_1926_1939.csv`
+# Per-Table Codebook: `state_02_compulsory_labor_service_1926_1939.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/state_02_compulsory_labor_service_1926_1939.csv`](../../01_national_time_series/tables/state_02_compulsory_labor_service_1926_1939.csv) (`14` rows × `26` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1942_p450-452_pdf472-474
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

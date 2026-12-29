@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Deterministic Diplomatic Codebook Generator (Zero External Dependencies)
+Deterministic Verbatim Codebook Generator (Zero External Dependencies)
 Reads datasets/codebook_master.csv (Single Source of Truth) and generates:
   1. Standalone per-table Markdown codebooks in datasets/codebooks/<layer>/<table_stem>_codebook.md
      (100% 1:1 column parity with every primary CSV: verbatim BG & FR printed headers,
@@ -28,17 +28,21 @@ IS_DOI1 = os.path.exists(os.path.join(HERE, "exports", "gapminder"))
 IS_DOI3 = os.path.exists(os.path.join(HERE, "01_national_time_series", "prb_master_panel_1943_1991.csv"))
 
 
-DERIVATION_POLICY_BLOCK = """## 2. Diplomatic Codebook Standard & 4-Class Derivation Policy (D1–D4)
+DERIVATION_POLICY_BLOCK = """## 2. Verbatim Codebook Standard & 4-Rule Derivation Charter (Rules 1–4 / Classes D1–D4)
 
-Every variable across all primary CSVs is governed by two strict archival standards enforced by `datasets/audit_integrity.py` and generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py):
+Every column in this collection carries explicit provenance in [`codebook_master.csv`](codebook_master.csv), and every individually derived or unit-scaled cell is indexed by exact coordinate (`csv_rel`, `csv_line`, `row_key`, `column_name`) in [`cell_derivation_manifest.csv`](cell_derivation_manifest.csv):
 
-1. **Zero-Semantic-Imputation Rule:** Variable names (`snake_case`) and `Literal EN Label` strings translate the verbatim Bulgarian (`Verbatim BG Header`) and French (`Verbatim FR Header`) printed column headers without injecting modern economic/sociological glosses or editorial operational definitions. The `Official Source Definition` field records a definition **only** where explicitly printed in the NSI volume preface, table header, or footnote (`—` otherwise).
-2. **4-Class Exhaustive Derivation Policy (D1–D4):** No variable is derived ad hoc. Every `curator_derived` column belongs strictly to one of four explicit classes, carries its exact formula in [`codebook_master.csv`](codebook_master.csv) and its standalone per-table codebook (`codebooks/<layer>/<table_stem>_codebook.md`), never overwrites a printed NSI value, and is **100% excluded** from `datasets/audit/sample_blind_audit.py`:
-   - **Class D1 — Exact Archival Margin Reconstruction (`A + B` or `Total − Subset`):** Reconstructs an unprinted exhaustive complement or sub-sector sum solely from printed cells on the same scan (e.g., `literate_female = total − male`, `urban = kingdom − rural`, `hospital_beds + sanatoria_beds`).
-   - **Class D2 — Denominator-Safe Comparative Rate, Ratio, Share, or Index:** Computes standardized rates, shares, trade balances, or ratios from printed numerators and matching-scope denominators (never dividing WWII-territories counts `flag_includes_wwii_territories = 1` by pre-WWII `flag = 0` population).
-   - **Class D3 — Diplomatic Verification Counterpart (`*_calc`):** Paired beside a printed NSI total, percentage, or index when authentic printer typos or rounding differences exist, preserving the original printed value verbatim.
-   - **Class D4 — Analytical Typology, Multi-Period Bridge, or Denominator Join:** Explicit scholarly harmonizations across changing historical classifications (e.g., `party_family`, `wheat_primary_kgha`, `useful_area_m2` 1956 bridge, or joined mid-year population denominators).
-"""
+1. **Verbatim Archival Header & Footnote Alignment:** Each non-key column records its printed Bulgarian (`verbatim_header_bg`) and French (`verbatim_header_fr`) header from the cited NSI/GDS source, an exact literal English translation (`literal_label_en`), and any archival footnote or coverage note (`official_source_definition`, `ARCHIVAL_FOOTNOTES.md`).
+2. **4-Rule Derivation Charter (Default = Forbidden):** No column or cell is derived ad hoc. Estimation, interpolation, imputation, unweighted proxy averaging, and interpretive recoding are prohibited. Under the **One-Row-Contamination Rule**, if even a single row in a column is summed, unit-scaled, or computed, the entire column is classified as `curator_derived` at the column level (excluding it from blind printed-cell audits), while `cell_derivation_manifest.csv` distinguishes the exact derived cells from verbatim printed rows on hybrid columns:
+   - **Rule 1 (`D1` / `D3` / `D4`) — Longitudinal Unit & Taxonomy Continuity:** Deterministic, lossless unit scaling (`÷10`, `×10`, `÷1,000`, `×1,000`), `10:1` currency redenomination (1962 leva), sub-column alignment where NSI merged or split categories across editions, exact index chain-linking, or cross-table denominator joins.
+   - **Rule 2 (`D1`) — Exact Algebraic Margin Closure:** `A + B` or `Total − Subset` reconstructed strictly from printed cells on the same archival page when NSI printed component counts without a combined total.
+   - **Rule 3 (`D3` `*_calc`) — Arithmetic Verification Counterpart:** Recalculated total, index, or share paired beside an untouched printed figure when the archival source contains a printer's arithmetic error (zero silent corrections).
+   - **Rule 4 (`D2`) — Standardized Analytical Ratios:** Denominator-safe rates, shares, per-capita indicators, and net balances rounded uniformly to **3 decimal places (`0.001`)**, excluded from blind printed-cell audits and validated by deterministic arithmetic CI checks.
+3. **Strict Column-Origin Separation (`origin`):**
+   - `structural_key`: Identifiers, temporal/geographic keys, and source-citation metadata.
+   - `printed_primary`: Single verbatim printed archival count, amount, or measurement (`1:1` cell match).
+   - `printed_agg_rate`: Single verbatim printed archival total, subtotal, percentage, rate, or index (`1:1` cell match).
+   - `curator_derived`: Any column with one or more derived/transformed cells under Rules 1–4 (exact cell coordinates logged in `cell_derivation_manifest.csv`)."""
 
 
 def md_esc(s):
@@ -74,7 +78,7 @@ def main():
         rel_to_csv = os.path.relpath(full_csv, out_dir).replace("\\", "/")
 
         lines = [
-            f"# Per-Table Diplomatic Codebook: `{os.path.basename(csv_rel)}`",
+            f"# Per-Table Codebook: `{os.path.basename(csv_rel)}`",
             "",
             f"- **Primary CSV:** [`{csv_rel}`]({rel_to_csv}) (`{n_rows}` rows × `{len(cols)}` columns)",
             f"- **Layer:** `{layer}`",
@@ -83,7 +87,7 @@ def main():
             f"- **Source Volume / Pages:** {md_esc(src_loc)}",
             "- **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)",
             "",
-            "## Variable Dictionary (1:1 Diplomatic Column Mapping)",
+            "## Variable Dictionary (1:1 Archival Column Mapping)",
             "",
             "| # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |",
             "|---:|---|---|---|---:|---|---|---|---|---|---:|---|",
@@ -131,7 +135,7 @@ def main():
     prefix = old_cb[:idx].rstrip()
 
     # Replace or insert Diplomatic Codebook Standard & 4-Class Derivation Policy cleanly
-    pol_marker = "## 2. Diplomatic Codebook Standard & 4-Class Derivation Policy (D1–D4)"
+    pol_marker = "## 2. Verbatim Codebook Standard & 4-Rule Derivation Charter (Rules 1–4 / Classes D1–D4)"
     if pol_marker in prefix:
         p_start = prefix.find(pol_marker)
         # Find next ## heading after p_start

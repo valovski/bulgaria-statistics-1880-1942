@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `census_01b_literacy_by_nationality_1910_1926.csv`
+# Per-Table Codebook: `census_01b_literacy_by_nationality_1910_1926.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/census_01b_literacy_by_nationality_1910_1926.csv`](../../02_censuses_and_surveys/census_01b_literacy_by_nationality_1910_1926.csv) (`33` rows × `24` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1936_G28_p30
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `culture_03_theaters_1937_1942.csv`
+# Per-Table Codebook: `culture_03_theaters_1937_1942.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/culture_03_theaters_1937_1942.csv`](../../01_national_time_series/tables/culture_03_theaters_1937_1942.csv) (`33` rows × `25` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1942_G34_p769
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

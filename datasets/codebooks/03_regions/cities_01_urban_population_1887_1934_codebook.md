@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `cities_01_urban_population_1887_1934.csv`
+# Per-Table Codebook: `cities_01_urban_population_1887_1934.csv`
 
 - **Primary CSV:** [`datasets/03_regions/cities_01_urban_population_1887_1934.csv`](../../03_regions/cities_01_urban_population_1887_1934.csv) (`102` rows × `12` columns)
 - **Layer:** `03_regions`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1942_p27-28_pdf49-50
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

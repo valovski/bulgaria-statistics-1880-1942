@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `labor_01_strikes_1922_1936.csv`
+# Per-Table Codebook: `labor_01_strikes_1922_1936.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/labor_01_strikes_1922_1936.csv`](../../01_national_time_series/tables/labor_01_strikes_1922_1936.csv) (`15` rows × `28` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1931_G23_p252-253; 1931_G23_p252_fn18; 1935_G27_p180-181; 1942_G34_p436-437
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

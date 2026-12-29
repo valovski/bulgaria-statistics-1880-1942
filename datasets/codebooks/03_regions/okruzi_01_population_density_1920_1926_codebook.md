@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `okruzi_01_population_density_1920_1926.csv`
+# Per-Table Codebook: `okruzi_01_population_density_1920_1926.csv`
 
 - **Primary CSV:** [`datasets/03_regions/okruzi_01_population_density_1920_1926.csv`](../../03_regions/okruzi_01_population_density_1920_1926.csv) (`16` rows × `13` columns)
 - **Layer:** `03_regions`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1931_G23_p22-23
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

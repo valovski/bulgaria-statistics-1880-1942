@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `bulgaria_master_panel_1881_1942.csv`
+# Per-Table Codebook: `bulgaria_master_panel_1881_1942.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/bulgaria_master_panel_1881_1942.csv`](../../01_national_time_series/bulgaria_master_panel_1881_1942.csv) (`62` rows × `245` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** Synthesized from Layer 01 national tables (see master_panel_provenance.csv)
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
@@ -239,7 +239,7 @@
 | 226 | `wpi_general_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Общъ индексъ | 1914 = 100 -> Indice général | Wholesale price index by commodity group (1914 = 100): general index | — | — | 49 | `3304`, `2682`, `2211` |
 | 227 | `wpi_export_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на едро -> Търговско гледище -> износни стоки (1934/35 = 100.0) | Prix de gros -> Point de vue du commerce -> marchandises d'exportation (1934/35 = 100.0) | Wholesale prices (commerce point of view): export goods, 1934/35 = 100.0 | — | — | 49 | `243.8`, `176.1`, `150.0` |
 | 228 | `wpi_import_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на едро -> Търговско гледище -> вносни стоки (1934/35 = 100.0) | Prix de gros -> Point de vue du commerce -> marchandises d'importation (1934/35 = 100.0) | Wholesale prices (commerce point of view): import goods, 1934/35 = 100.0 | — | — | 49 | `137.1`, `124.9`, `106.5` |
-| 229 | `terms_of_trade_export_import` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Terms of trade export import | **D4:** Curator harmonized/analytical variable (Terms of trade export import) | — | 49 | `177.8`, `141.0`, `140.8` |
+| 229 | `terms_of_trade_export_import` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Terms of trade export import | **D2:** 100 * wpi_export_goods / wpi_import_goods (Rule 4 standardized 3-decimal ratio; mirrors economy_10_wholesale_prices_rents_1914_1941.csv) | — | 49 | `177.8`, `141.0`, `140.8` |
 | 230 | `rent_2room_12city_lv` | integer | `scale` | `printed_primary` | Две стаи и кухня -> Общо въ 12-тѣ града -> срѣденъ наемъ (лева) | Deux chambres et une cuisine -> Ensemble des 12 villes -> loyer moyen (leva) | 2-room dwelling rent — 12-city average (leva) | — | — | 52 | `43`, `1040`, `792` |
 | 231 | `coal_grand_total_t` | integer | `scale` | `printed_primary` | Общо -> тона | Total général -> tonnes | Gross coal production: grand total (tonnes) | — | — | 18 | `76953`, `80645`, `104886` |
 | 232 | `elec_prod_total_1000kwh` | integer | `scale` | `printed_primary` | Производство отъ електроцентрали* -> всичко -> въ хиляди киловатчаса | Production des centrales électriques* -> total -> en milliers de kilowattheures | Production from power stations: total (thousand kWh) | — | — | 53 | `128454`, `138104`, `140350` |
@@ -301,7 +301,7 @@ The following variables are computed deterministically by the curator rather tha
 - **`urban_to_rural_birth_ratio` (`D2`):** urban_birth_rate_per1000 / rural_birth_rate_per1000
 - **`urban_to_rural_imr_ratio` (`D2`):** urban_infant_mortality_per1000 / rural_infant_mortality_per1000
 - **`money_currency_total_dec_1000lv` (`D1`):** Total currency in circulation on Dec 31 = banknotes + coins (thousand leva)
-- **`terms_of_trade_export_import` (`D4`):** Curator harmonized/analytical variable (Terms of trade export import)
+- **`terms_of_trade_export_import` (`D2`):** 100 * wpi_export_goods / wpi_import_goods (Rule 4 standardized 3-decimal ratio; mirrors economy_10_wholesale_prices_rents_1914_1941.csv)
 - **`ind_wage_female_to_male_pct` (`D2`):** Female-to-male industrial daily wage ratio (%)
 - **`money_banknotes_per_capita_lv` (`D2`):** Derived: banknotes_dec_1000_lv * 1000 / pop_mid_total (leva per capita)
 - **`coal_kg_per_capita` (`D2`):** Derived: coal_grand_total_t * 1000 / pop_mid_total (kg coal per capita)

@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `intl_03_active_pop_sectors_1910_1934.csv`
+# Per-Table Codebook: `intl_03_active_pop_sectors_1910_1934.csv`
 
 - **Primary CSV:** [`datasets/04_international/intl_03_active_pop_sectors_1910_1934.csv`](../../04_international/intl_03_active_pop_sectors_1910_1934.csv) (`57` rows × `19` columns)
 - **Layer:** `04_international`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1941_G33_p829
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

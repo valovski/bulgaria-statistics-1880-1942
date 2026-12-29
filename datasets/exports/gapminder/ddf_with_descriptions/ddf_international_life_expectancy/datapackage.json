@@ -67,27 +67,6 @@
       }
     },
     {
-      "name": "ddf--datapoints--life_exp_both_approx--by--geo--time",
-      "path": "ddf--datapoints--life_exp_both_approx--by--geo--time.csv",
-      "schema": {
-        "fields": [
-          {
-            "name": "geo"
-          },
-          {
-            "name": "time"
-          },
-          {
-            "name": "life_exp_both_approx"
-          }
-        ],
-        "primaryKey": [
-          "geo",
-          "time"
-        ]
-      }
-    },
-    {
       "name": "ddf--datapoints--life_exp_male--by--geo--time",
       "path": "ddf--datapoints--life_exp_male--by--geo--time.csv",
       "schema": {
@@ -217,16 +196,6 @@
       }
     ],
     "datapoints": [
-      {
-        "primaryKey": [
-          "geo",
-          "time"
-        ],
-        "value": "life_exp_both_approx",
-        "resources": [
-          "ddf--datapoints--life_exp_both_approx--by--geo--time"
-        ]
-      },
       {
         "primaryKey": [
           "geo",

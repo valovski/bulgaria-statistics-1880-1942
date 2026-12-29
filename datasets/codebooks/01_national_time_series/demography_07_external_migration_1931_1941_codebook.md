@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `demography_07_external_migration_1931_1941.csv`
+# Per-Table Codebook: `demography_07_external_migration_1931_1941.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/demography_07_external_migration_1931_1941.csv`](../../01_national_time_series/tables/demography_07_external_migration_1931_1941.csv) (`456` rows × `11` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1942_G34_p136
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
@@ -19,6 +19,12 @@
 | 6 | `destination_origin_en` | string | `nominal` | `structural_key` | — | — | English translation of printed country or continent header | — | — | 0 | `Germany`, `Greece`, `European Turkey` |
 | 7 | `male` | integer | `scale` | `printed_primary` | м | h | Migrants: male | — | — | 0 | `304`, `0`, `121` |
 | 8 | `female` | integer | `scale` | `printed_primary` | ж | f | Migrants: female | — | — | 0 | `4`, `0`, `101` |
-| 9 | `total` | integer | `scale` | `printed_agg_rate` | Всичко об (брой) | Total t (nm.) | Migrants: total | — | — | 0 | `308`, `0`, `222` |
+| 9 | `total` | integer | `scale` | `curator_derived` | Всичко об (брой) | Total t (nm.) | Migrants: total | **D1:** Rule 2 hybrid sum: male + female on 418 individual country/region rows (SG 1942 p. 136 prints м and ж only per destination/origin); directly printed 1:1 on 38 Всичко/Total rows | — | 0 | `308`, `0`, `222` |
 | 10 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source yearbook page reference | — | — | 0 | `1942_G34_p136` |
 | 11 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator note on territorial/country scope changes | — | — | 304 | `1940-1941 include Austria an...`, `1940-1941 Slovakia only; ear...`, `Up to March 1941 Yugoslavia;...` |
+
+## Curator-Derived Variables in This Table (4-Class Policy D1–D4)
+
+The following variables are computed deterministically by the curator rather than transcribed verbatim from a printed cell, and are automatically excluded from `datasets/audit/sample_blind_audit.py`:
+
+- **`total` (`D1`):** Rule 2 hybrid sum: male + female on 418 individual country/region rows (SG 1942 p. 136 prints м and ж only per destination/origin); directly printed 1:1 on 38 Всичко/Total rows

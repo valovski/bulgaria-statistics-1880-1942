@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `intl_04_radios_motor_vehicles_1936_1938.csv`
+# Per-Table Codebook: `intl_04_radios_motor_vehicles_1936_1938.csv`
 
 - **Primary CSV:** [`datasets/04_international/intl_04_radios_motor_vehicles_1936_1938.csv`](../../04_international/intl_04_radios_motor_vehicles_1936_1938.csv) (`45` rows × `21` columns)
 - **Layer:** `04_international`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1941_G33_p850_853
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

@@ -8,6 +8,5 @@ source_url,string,Source URL,Source URL,Official NSI Digital Library provenance 
 indicator_url,string,Indicator URL,Indicator URL,Official NSI Digital Library provenance link.,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
 domain,string,Domain,Domain,Entity domain reference.,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
 color,string,Color,Color,Color palette specification.,https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
-life_exp_both_approx,measure,Life Expectancy at Birth - Both Sexes Avg (years),Life Expectancy at Birth - Both Sexes Avg (years),"Approximate life expectancy at birth across 3 eras (1870s, 1900s, 1930s; time = midpoint year). GSB 1941 p.835.",https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
 life_exp_male,measure,Life Expectancy at Birth - Male (years),Life Expectancy at Birth - Male (years),"Male life expectancy at birth (years, 1870-1937). GSB 1941 p.835.",https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,
 life_exp_female,measure,Life Expectancy at Birth - Female (years),Life Expectancy at Birth - Female (years),"Female life expectancy at birth (years, 1870-1937). GSB 1941 p.835.",https://statlib.nsi.bg/bg,https://statlib.nsi.bg/bg,,

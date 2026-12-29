@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `education_01b_schools_historical_1911_1931.csv`
+# Per-Table Codebook: `education_01b_schools_historical_1911_1931.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/education_01b_schools_historical_1911_1931.csv`](../../01_national_time_series/tables/education_01b_schools_historical_1911_1931.csv) (`12` rows × `33` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1931_G23_p457; 1935_G27_p416
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

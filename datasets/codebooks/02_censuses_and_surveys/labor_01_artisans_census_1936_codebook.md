@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `labor_01_artisans_census_1936.csv`
+# Per-Table Codebook: `labor_01_artisans_census_1936.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/labor_01_artisans_census_1936.csv`](../../02_censuses_and_surveys/labor_01_artisans_census_1936.csv) (`26` rows × `8` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1942_G34_p72-73
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

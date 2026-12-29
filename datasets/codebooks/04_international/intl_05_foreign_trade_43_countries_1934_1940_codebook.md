@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `intl_05_foreign_trade_43_countries_1934_1940.csv`
+# Per-Table Codebook: `intl_05_foreign_trade_43_countries_1934_1940.csv`
 
 - **Primary CSV:** [`datasets/04_international/intl_05_foreign_trade_43_countries_1934_1940.csv`](../../04_international/intl_05_foreign_trade_43_countries_1934_1940.csv) (`43` rows × `22` columns)
 - **Layer:** `04_international`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1941_p861_pdf881
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

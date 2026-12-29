@@ -393,6 +393,81 @@ with open(_cm_path, encoding="utf-8-sig", newline="") as _cmf10:
             else:
                 ok()
 
+
+# ---------------------------------------------------------------------------
+# Gate C: Cell-Level Derivation Manifest & UTF-8 no-BOM / LF Enforcement
+# ---------------------------------------------------------------------------
+_manifest_path = os.path.join(os.path.dirname(_cm_path), "cell_derivation_manifest.csv")
+_repo_root_c = os.path.dirname(os.path.dirname(_cm_path))
+if not os.path.exists(_manifest_path):
+    fail("Missing datasets/cell_derivation_manifest.csv")
+else:
+    ok()
+    _valid_rules = {"Rule 1", "Rule 2", "Rule 3", "Rule 4"}
+    _cm_origins = {}
+    with open(_cm_path, encoding="utf-8-sig", newline="") as _cmfc:
+        for _rc in csv.DictReader(_cmfc):
+            _cm_origins[(_rc["csv_rel"].replace("\\", "/"), _rc["column_name"])] = _rc.get("origin", "")
+    _derived_cols_seen = set()
+    _csv_cache = {}
+    with open(_manifest_path, encoding="utf-8", newline="") as _mf:
+        _mr = csv.DictReader(_mf)
+        _req_cols = ["csv_rel", "csv_line", "row_key", "column_name", "value", "cell_origin", "rule_id", "derivation_class", "exact_formula", "source_citation"]
+        if list(_mr.fieldnames or []) != _req_cols:
+            fail(f"cell_derivation_manifest.csv schema mismatch: {_mr.fieldnames}")
+        else:
+            ok()
+        _m_checked = 0
+        for _mrow in _mr:
+            _rel = _mrow["csv_rel"].replace("\\", "/")
+            _col = _mrow["column_name"]
+            _line = int(_mrow["csv_line"])
+            _rule = _mrow["rule_id"]
+            if _rule not in _valid_rules:
+                fail(f"Invalid rule_id in cell_derivation_manifest.csv: {_rel}:{_line}:{_col} -> {_rule}")
+                continue
+            if _cm_origins.get((_rel, _col)) != "curator_derived":
+                fail(f"Manifest cell column not tagged curator_derived in codebook_master.csv: {_rel}::{_col}")
+                continue
+            _derived_cols_seen.add((_rel, _col))
+            if _rel not in _csv_cache:
+                _fp = os.path.join(_repo_root_c, _rel)
+                with open(_fp, encoding="utf-8", newline="") as _df:
+                    _csv_cache[_rel] = list(csv.DictReader(_df))
+            _drows = _csv_cache[_rel]
+            _idx = _line - 2
+            if _idx < 0 or _idx >= len(_drows):
+                fail(f"Manifest line out of range: {_rel}:{_line}")
+                continue
+            _live_val = (_drows[_idx].get(_col) or "").strip()
+            if _live_val != _mrow["value"].strip():
+                fail(f"Manifest value drift: {_rel}:{_line}:{_col} manifest={_mrow['value']!r} live={_live_val!r}")
+            else:
+                _m_checked += 1
+        if _m_checked > 0:
+            ok()
+    # Every curator_derived column in codebook_master.csv must have >= 1 cell in manifest (unless all cells empty)
+    for (_rel, _col), _orig in _cm_origins.items():
+        if _orig == "curator_derived" and (_rel, _col) not in _derived_cols_seen:
+            fail(f"curator_derived column missing from cell_derivation_manifest.csv: {_rel}::{_col}")
+        elif _orig == "curator_derived":
+            ok()
+
+# UTF-8 without BOM + LF enforcement on all CSVs in datasets/ and root
+for _walk_root, _dirs, _files in os.walk(_repo_root_c):
+    _dirs[:] = [d for d in _dirs if d != ".git"]
+    for _fn in _files:
+        if _fn.endswith(".csv"):
+            _fp = os.path.join(_walk_root, _fn)
+            with open(_fp, "rb") as _bf:
+                _raw = _bf.read()
+            if _raw.startswith(b"\xef\xbb\xbf"):
+                fail(f"CSV has UTF-8 BOM (standard is UTF-8 no-BOM): {os.path.relpath(_fp, _repo_root_c)}")
+            elif b"\r\n" in _raw:
+                fail(f"CSV has CRLF line endings (standard is LF): {os.path.relpath(_fp, _repo_root_c)}")
+            else:
+                ok()
+
 print("=" * 72)
 print(f"FINAL INTEGRITY TOTAL: {checks:,} checks executed | {len(errors)} ERRORS")
 print("=" * 72)

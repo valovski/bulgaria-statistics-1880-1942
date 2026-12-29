@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `military_01_army_gendarmerie_1930.csv`
+# Per-Table Codebook: `military_01_army_gendarmerie_1930.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/military_01_army_gendarmerie_1930.csv`](../../02_censuses_and_surveys/military_01_army_gendarmerie_1930.csv) (`12` rows × `9` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1931_p445_pdf482
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

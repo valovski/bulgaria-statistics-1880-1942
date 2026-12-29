@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `census_03_age_urbanization_1880_1934.csv`
+# Per-Table Codebook: `census_03_age_urbanization_1880_1934.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/census_03_age_urbanization_1880_1934.csv`](../../02_censuses_and_surveys/census_03_age_urbanization_1880_1934.csv) (`90` rows × `15` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1942_G34_p20; 1942_G34_p42
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

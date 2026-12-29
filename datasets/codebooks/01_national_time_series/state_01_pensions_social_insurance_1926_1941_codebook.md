@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `state_01_pensions_social_insurance_1926_1941.csv`
+# Per-Table Codebook: `state_01_pensions_social_insurance_1926_1941.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/state_01_pensions_social_insurance_1926_1941.csv`](../../01_national_time_series/tables/state_01_pensions_social_insurance_1926_1941.csv) (`16` rows × `41` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1942_p718_721_pdf740_743
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

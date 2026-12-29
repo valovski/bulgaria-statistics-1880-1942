@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `intl_01_vital_stats_41_countries_1935_1939.csv`
+# Per-Table Codebook: `intl_01_vital_stats_41_countries_1935_1939.csv`
 
 - **Primary CSV:** [`datasets/04_international/intl_01_vital_stats_41_countries_1935_1939.csv`](../../04_international/intl_01_vital_stats_41_countries_1935_1939.csv) (`123` rows × `23` columns)
 - **Layer:** `04_international`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1941_G33_p830-833
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

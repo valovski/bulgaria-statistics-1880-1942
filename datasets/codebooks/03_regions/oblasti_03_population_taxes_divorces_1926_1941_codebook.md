@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `oblasti_03_population_taxes_divorces_1926_1941.csv`
+# Per-Table Codebook: `oblasti_03_population_taxes_divorces_1926_1941.csv`
 
 - **Primary CSV:** [`datasets/03_regions/oblasti_03_population_taxes_divorces_1926_1941.csv`](../../03_regions/oblasti_03_population_taxes_divorces_1926_1941.csv) (`8` rows × `47` columns)
 - **Layer:** `03_regions`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1936_G28_p18-19 + 1942_G34_p106_142_150_667_668_761_770_777_799
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

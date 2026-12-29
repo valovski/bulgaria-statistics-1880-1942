@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `civil_society_01_unions_associations_1932_1933.csv`
+# Per-Table Codebook: `civil_society_01_unions_associations_1932_1933.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/civil_society_01_unions_associations_1932_1933.csv`](../../02_censuses_and_surveys/civil_society_01_unions_associations_1932_1933.csv) (`156` rows × `17` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1934_p372-377_pdf394-399
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

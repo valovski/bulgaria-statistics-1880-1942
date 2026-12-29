@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `economy_08_bankruptcies_protests_1927_1941.csv`
+# Per-Table Codebook: `economy_08_bankruptcies_protests_1927_1941.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/economy_08_bankruptcies_protests_1927_1941.csv`](../../01_national_time_series/tables/economy_08_bankruptcies_protests_1927_1941.csv) (`15` rows × `7` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1942_G34_p792-793
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

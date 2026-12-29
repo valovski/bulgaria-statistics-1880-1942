@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `economy_03_crop_yields_1896_1940.csv`
+# Per-Table Codebook: `economy_03_crop_yields_1896_1940.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/economy_03_crop_yields_1896_1940.csv`](../../01_national_time_series/tables/economy_03_crop_yields_1896_1940.csv) (`41` rows × `28` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1942_p264_pdf286
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

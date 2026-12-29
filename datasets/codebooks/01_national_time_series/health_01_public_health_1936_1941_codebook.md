@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `health_01_public_health_1936_1941.csv`
+# Per-Table Codebook: `health_01_public_health_1936_1941.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/health_01_public_health_1936_1941.csv`](../../01_national_time_series/tables/health_01_public_health_1936_1941.csv) (`6` rows × `34` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1942_G34_p142_143_150
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

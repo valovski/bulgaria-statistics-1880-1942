@@ -48,6 +48,17 @@ IS_DOI1 = os.path.exists(os.path.join(DATASETS_DIR, "exports", "gapminder"))
 CODEBOOK_MASTER = os.path.join(DATASETS_DIR, "codebook_master.csv")
 
 
+
+def load_derived_cells_set():
+    """Load exact (csv_rel, csv_line, column_name) coordinates from datasets/cell_derivation_manifest.csv."""
+    mp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cell_derivation_manifest.csv")
+    dset = set()
+    if os.path.exists(mp):
+        with open(mp, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                dset.add((r["csv_rel"].replace("\\", "/"), int(r["csv_line"]), r["column_name"]))
+    return dset
+
 def load_origin_map():
     """Load (csv_rel, column_name) -> origin from datasets/codebook_master.csv."""
     omap = {}
@@ -93,9 +104,12 @@ def is_total_row(row):
     return False
 
 
-def extract_candidate_cells(csv_path, repo_root, origin_map=None):
+def extract_candidate_cells(csv_path, repo_root, origin_map=None, derived_cells=None):
     if origin_map is None:
         origin_map = load_origin_map()
+    derived_cells = load_derived_cells_set()
+    if derived_cells is None:
+        derived_cells = load_derived_cells_set()
     rel = os.path.relpath(csv_path, repo_root).replace("\\", "/")
     m_l = re.search(r"/(0[1-4]_[^/]+)/", "/" + rel)
     layer = m_l.group(1) if m_l else "other"
@@ -170,12 +184,13 @@ def extract_candidate_cells(csv_path, repo_root, origin_map=None):
 def sample_stratified(csv_paths, repo_root, n_target=N_SAMPLE, seed=SEED):
     rng = random.Random(seed)
     origin_map = load_origin_map()
+    derived_cells = load_derived_cells_set()
     by_file = {}
     for p in sorted(csv_paths):
         bn = os.path.basename(p).lower()
         if "master_panel" in bn or "crosswalk" in bn or bn == "catalog.csv":
             continue
-        layer, cands = extract_candidate_cells(p, repo_root, origin_map=origin_map)
+        layer, cands = extract_candidate_cells(p, repo_root, origin_map=origin_map, derived_cells=derived_cells)
         if cands:
             by_file[p] = (layer, cands)
 

@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `economy_10_wholesale_prices_rents_1914_1941.csv`
+# Per-Table Codebook: `economy_10_wholesale_prices_rents_1914_1941.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/economy_10_wholesale_prices_rents_1914_1941.csv`](../../01_national_time_series/tables/economy_10_wholesale_prices_rents_1914_1941.csv) (`14` rows × `40` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1942_p585_590-591_pdf607_612-613
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

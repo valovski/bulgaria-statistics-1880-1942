@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `households_03_budgets_by_class_1927_1928.csv`
+# Per-Table Codebook: `households_03_budgets_by_class_1927_1928.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/households_03_budgets_by_class_1927_1928.csv`](../../02_censuses_and_surveys/households_03_budgets_by_class_1927_1928.csv) (`1056` rows × `17` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1931_G23_p346-347; 1931_G23_p348-349
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

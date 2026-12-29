@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `state_01_civil_service_ministries_1941_1942.csv`
+# Per-Table Codebook: `state_01_civil_service_ministries_1941_1942.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/state_01_civil_service_ministries_1941_1942.csv`](../../02_censuses_and_surveys/state_01_civil_service_ministries_1941_1942.csv) (`19` rows × `9` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1942_p650-651_pdf672-673
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

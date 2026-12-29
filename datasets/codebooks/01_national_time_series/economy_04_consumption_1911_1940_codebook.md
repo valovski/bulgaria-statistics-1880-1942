@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `economy_04_consumption_1911_1940.csv`
+# Per-Table Codebook: `economy_04_consumption_1911_1940.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/economy_04_consumption_1911_1940.csv`](../../01_national_time_series/tables/economy_04_consumption_1911_1940.csv) (`25` rows × `47` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1942_p600-601_pdf622-623
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

@@ -1,6 +1,6 @@
-# Diplomatic Codebook & Variable Dictionary — DOI #1: Statistical Yearbooks of the Kingdom of Bulgaria (`1880–1942`, `v8.0.0-alpha.2`)
+# Verbatim Codebook & Variable Dictionary — DOI #1: Statistical Yearbooks of the Kingdom of Bulgaria (`1880–1942`, `v8.0.0-alpha.2`)
 
-> **ALPHA PRE-RELEASE NOTICE (`v8.0.0-alpha.2` — AI-ASSISTED / UNAUDITED):** Per-table variable schemas and notes in this codebook are generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py) (primary visual transcription: **Google Gemini Neon**, `High`, Dec 2026; `100%` visual printed-header audit: **Google Gemini Hydrogen**, Dec 2026). All `82` primary CSV tables passed `verify_all.py` (`3,400` checks, `0` errors) and `audit_integrity.py` (`13,400+` checks, `0` errors), and all `81/81` source CSVs underwent an exhaustive front/back preface and cell-level footnote audit (documented in [`METHODOLOGY_EN.md`](METHODOLOGY_EN.md) and [`METHODOLOGY_BG.md`](METHODOLOGY_BG.md)). However, narrative prose is AI-drafted and the curator's independent stratified blind visual audit (`n = 150` / DOI [`450` pooled], `seed = 2026`, Clopper–Pearson 95% CI) and manual line-by-line review/rewrite have **not yet been completed** ahead of the frozen `v8.0.0` release.
+> **ALPHA PRE-RELEASE NOTICE (`v8.0.0-alpha.2` — AI-ASSISTED / UNAUDITED):** Per-table variable schemas and notes in this codebook are generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py) (primary visual transcription: **Google Gemini Neon**, `High`, Dec 2026; `100%` visual printed-header audit: **Google Gemini Hydrogen**, Dec 2026). All `82` primary CSV tables passed `verify_all.py` (`3,400` checks, `0` errors) and `audit_integrity.py` (`13,400+` checks, `0` errors), and all `81/81` source CSVs underwent an complete front/back preface and cell-level footnote audit (documented in [`METHODOLOGY_EN.md`](METHODOLOGY_EN.md) and [`METHODOLOGY_BG.md`](METHODOLOGY_BG.md)). However, narrative prose is AI-drafted and the curator's independent stratified blind visual audit (`n = 150` / DOI [`450` pooled], `seed = 2026`, Clopper–Pearson 95% CI) and manual line-by-line review/rewrite have **not yet been completed** ahead of the frozen `v8.0.0` release.
 
 This codebook documents the global data standards, missing-value semantics, analytical/geographic flags, all **245 Master Panel variables** (auto-synced with SPSS `.sav` DDI labels; variable-level source pages, formulas, and missing-year maps in [`master_panel_provenance.csv`](master_panel_provenance.csv) and [`PROVENANCE_AND_EXCLUSIONS.md`](PROVENANCE_AND_EXCLUSIONS.md)), the exact schema index of all **82 primary CSV tables**, and all **13 documented original primary-source print quirks**.
 
@@ -19,16 +19,21 @@ Every variable documented below carries an explicit `Origin` classification so z
 | `curator_derived` | Deterministic analytical variable computed by the curator from primary columns (e.g., `*_calc`, `trade_balance_*`, `enp_*`); never overwrites a printed NSI value. | Formula documented explicitly + verified in `verify_all.py` |
 | `structural_key` | Curator-constructed or source-identifying key, flag, date/period plotting key (e.g., exact midpoint `period_midyear = (start + end) / 2`, `year_end`, `lower_leva`/`upper_leva`), or metadata citation. | Enforced by `audit_integrity.py` & documented with explicit rules |
 
-## 2. Diplomatic Codebook Standard & 4-Class Derivation Policy (D1–D4)
+## 2. Verbatim Codebook Standard & 4-Rule Derivation Charter (Rules 1–4 / Classes D1–D4)
 
-Every variable across all primary CSVs is governed by two strict archival standards enforced by `datasets/audit_integrity.py` and generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py):
+Every column in this collection carries explicit provenance in [`codebook_master.csv`](codebook_master.csv), and every individually derived or unit-scaled cell is indexed by exact coordinate (`csv_rel`, `csv_line`, `row_key`, `column_name`) in [`cell_derivation_manifest.csv`](cell_derivation_manifest.csv):
 
-1. **Zero-Semantic-Imputation Rule:** Variable names (`snake_case`) and `Literal EN Label` strings translate the verbatim Bulgarian (`Verbatim BG Header`) and French (`Verbatim FR Header`) printed column headers without injecting modern economic/sociological glosses or editorial operational definitions. The `Official Source Definition` field records a definition **only** where explicitly printed in the NSI volume preface, table header, or footnote (`—` otherwise).
-2. **4-Class Exhaustive Derivation Policy (D1–D4):** No variable is derived ad hoc. Every `curator_derived` column belongs strictly to one of four explicit classes, carries its exact formula in [`codebook_master.csv`](codebook_master.csv) and its standalone per-table codebook (`codebooks/<layer>/<table_stem>_codebook.md`), never overwrites a printed NSI value, and is **100% excluded** from `datasets/audit/sample_blind_audit.py`:
-   - **Class D1 — Exact Archival Margin Reconstruction (`A + B` or `Total − Subset`):** Reconstructs an unprinted exhaustive complement or sub-sector sum solely from printed cells on the same scan (e.g., `literate_female = total − male`, `urban = kingdom − rural`, `hospital_beds + sanatoria_beds`).
-   - **Class D2 — Denominator-Safe Comparative Rate, Ratio, Share, or Index:** Computes standardized rates, shares, trade balances, or ratios from printed numerators and matching-scope denominators (never dividing WWII-territories counts `flag_includes_wwii_territories = 1` by pre-WWII `flag = 0` population).
-   - **Class D3 — Diplomatic Verification Counterpart (`*_calc`):** Paired beside a printed NSI total, percentage, or index when authentic printer typos or rounding differences exist, preserving the original printed value verbatim.
-   - **Class D4 — Analytical Typology, Multi-Period Bridge, or Denominator Join:** Explicit scholarly harmonizations across changing historical classifications (e.g., `party_family`, `wheat_primary_kgha`, `useful_area_m2` 1956 bridge, or joined mid-year population denominators).
+1. **Verbatim Archival Header & Footnote Alignment:** Each non-key column records its printed Bulgarian (`verbatim_header_bg`) and French (`verbatim_header_fr`) header from the cited NSI/GDS source, an exact literal English translation (`literal_label_en`), and any archival footnote or coverage note (`official_source_definition`, `ARCHIVAL_FOOTNOTES.md`).
+2. **4-Rule Derivation Charter (Default = Forbidden):** No column or cell is derived ad hoc. Estimation, interpolation, imputation, unweighted proxy averaging, and interpretive recoding are prohibited. Under the **One-Row-Contamination Rule**, if even a single row in a column is summed, unit-scaled, or computed, the entire column is classified as `curator_derived` at the column level (excluding it from blind printed-cell audits), while `cell_derivation_manifest.csv` distinguishes the exact derived cells from verbatim printed rows on hybrid columns:
+   - **Rule 1 (`D1` / `D3` / `D4`) — Longitudinal Unit & Taxonomy Continuity:** Deterministic, lossless unit scaling (`÷10`, `×10`, `÷1,000`, `×1,000`), `10:1` currency redenomination (1962 leva), sub-column alignment where NSI merged or split categories across editions, exact index chain-linking, or cross-table denominator joins.
+   - **Rule 2 (`D1`) — Exact Algebraic Margin Closure:** `A + B` or `Total − Subset` reconstructed strictly from printed cells on the same archival page when NSI printed component counts without a combined total.
+   - **Rule 3 (`D3` `*_calc`) — Arithmetic Verification Counterpart:** Recalculated total, index, or share paired beside an untouched printed figure when the archival source contains a printer's arithmetic error (zero silent corrections).
+   - **Rule 4 (`D2`) — Standardized Analytical Ratios:** Denominator-safe rates, shares, per-capita indicators, and net balances rounded uniformly to **3 decimal places (`0.001`)**, excluded from blind printed-cell audits and validated by deterministic arithmetic CI checks.
+3. **Strict Column-Origin Separation (`origin`):**
+   - `structural_key`: Identifiers, temporal/geographic keys, and source-citation metadata.
+   - `printed_primary`: Single verbatim printed archival count, amount, or measurement (`1:1` cell match).
+   - `printed_agg_rate`: Single verbatim printed archival total, subtotal, percentage, rate, or index (`1:1` cell match).
+   - `curator_derived`: Any column with one or more derived/transformed cells under Rules 1–4 (exact cell coordinates logged in `cell_derivation_manifest.csv`).
 
 ## 3. Missingness, Zero-Value & Flag Conventions
 
@@ -59,7 +64,7 @@ Every variable across all primary CSVs is governed by two strict archival standa
 ## 4. Confirmed Original NSI Print Quirks (`[QUIRK]`) & Double-Count Prevention
 
 ### 4.1 Documented Original Primary-Source Print Quirks (Preserved Faithfully)
-Following the international **Diplomatic Transcription Standard (ICPSR / IPUMS / Clio Infra)**, authentic printer typos in the original GSB Yearbooks are **never silently altered**; they are preserved exactly as printed and documented below:
+Following the international **Verbatim Transcription Standard (ICPSR / IPUMS / Clio Infra)**, authentic printer typos in the original GSB Yearbooks are **never silently altered**; they are preserved exactly as printed and documented below:
 
 | # | Dataset | Source Page | Printed Value vs. Mathematical Identity | Notes |
 | :-: | :--- | :--- | :--- | :--- |
@@ -410,7 +415,7 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 | 75 | `03_regions/okruzi_03_socioeconomic_profile_1926_1930.csv` | 16 × 45 | `admin_system`, `region_code`, `region_bg`, `region_en`, `flag_includes_wwii_territories`, `area_km2`, `pop_1920_total`, `pop_1926_total` ... |
 | 76 | `03_regions/region_crosswalk_okruzi_to_oblasti.csv` | 19 × 11 | `okrug_code_pre1934`, `okrug_bg`, `okrug_en`, `oblast_code_1934_1940`, `oblast_bg_note`, `oblast_en_note`, `oblast_code_1941_1942`, `mapping_type` ... |
 | 77 | `04_international/intl_01_vital_stats_41_countries_1935_1939.csv` | 123 × 23 | `region`, `country_code_iso3`, `country_bg`, `country_en`, `year`, `pop_midyear`, `marriages`, `marriage_rate_per_1000` ... |
-| 78 | `04_international/intl_02_life_expectancy_29_countries_1870_1937.csv` | 66 × 12 | `country_code_iso3`, `country_bg`, `country_en`, `era_slot`, `period`, `period_midyear`, `life_exp_male`, `life_exp_female` ... |
+| 78 | `04_international/intl_02_life_expectancy_29_countries_1870_1937.csv` | 66 × 11 | `country_code_iso3`, `country_bg`, `country_en`, `era_slot`, `period`, `period_midyear`, `life_exp_male`, `life_exp_female` ... |
 | 79 | `04_international/intl_03_active_pop_sectors_1910_1934.csv` | 57 × 19 | `country_code_iso3`, `country_bg`, `country_en`, `census_year`, `agriculture_forestry_fishing_1000`, `industry_mining_1000`, `commerce_communications_1000`, `army_navy_1000` ... |
 | 80 | `04_international/intl_04_radios_motor_vehicles_1936_1938.csv` | 45 × 21 | `region`, `country_code_iso3`, `country_bg`, `country_en`, `radios_1936`, `radios_1937`, `radios_1938`, `radios_per_1000_pop` ... |
 | 81 | `04_international/intl_05_foreign_trade_43_countries_1934_1940.csv` | 43 × 22 | `region`, `country_code_iso3`, `country_bg`, `country_en`, `currency_millions`, `imports_1934`, `imports_1935`, `imports_1936` ... |
@@ -439,7 +444,7 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 - **Layer 02 (`9` new structural/survey tables):** `civil_society_01_unions_associations_1932_1933.csv` (`156` named organizations pre-May 19, 1934 ban, `SG_1934_p372-377`), `demography_03_suicides_religion_nationality_1941.csv` (`SG_1942_p830`), `demography_04_newlywed_literacy_1906_1941.csv` (`SG_1942_p104`), `economy_02_debt_relief_profession_1934.csv` (`SG_1942_p626`), `economy_03_foreign_capital_joint_stock_1937_1941.csv` (`SG_1942_p647`), `economy_04_public_debt_schedule_1911_1942.csv` (`SG_1942_p684-687`), `labor_03_civil_servants_pension_census_1937.csv` (`N=138,126`, `SG_1942_p79`), `state_01_civil_service_ministries_1941_1942.csv` (`SG_1942_p650-651`), and `military_01_army_gendarmerie_1930.csv` (`SG_1931_p445`).
 - **Layer 03 (`1` new urban-history table):** `cities_01_urban_population_1887_1934.csv` (`102` Bulgarian cities across 6 censuses `1887–1934`, plus Jan 31, 1941 South Dobrudzha census, `SG_1942_p27-28`).
 - **Layer 04 (`2` new secondary-compiled international macro tables):** `intl_05_foreign_trade_43_countries_1934_1940.csv` (`SG_1941_p861`) and `intl_06_public_debt_39_countries_1938_1940.csv` (`SG_1941_p871`).
-- **5 Additional Confirmed Original Primary-Source Print Quirks (preserved diplomatically, total `13` across DOI #1):**
+- **5 Additional Confirmed Original Primary-Source Print Quirks (preserved verbatimally, total `13` across DOI #1):**
   1. `economy_10` (`SG_1942_p590` Table 8, `1940`): `wpi_general_1929` printed as `84.8` vs `2520/3304*100 = 76.3`.
   2. `economy_11` (`SG_1942_p154` Table 5, `1938`): lignite state (`1,297,583`) + private (`265,681`) = `1,563,264` vs printed total `1,563,263` (`-1 t`).
   3. `state_02` (`SG_1942_p452` Table 6, `1926/27`): `162,292 - 146,548 = 15,744k lv` vs printed surplus `15,740k lv` (`-4k lv`).
@@ -451,7 +456,7 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 
 ### 5.5 Summary / Total Rows Mixed with Breakdowns (Double-Count Prevention)
 
-Five tables in this collection retain published aggregate/subtotal rows alongside category breakdowns for diplomatic fidelity (`culture_02_books_1939_1941.csv`, `demography_07_external_migration_1931_1941.csv`, `economy_06b_foreign_trade_partners_1937_1941.csv`, `economy_07_cooperatives_1938_1941.csv`, and `education_02_sofia_university_1931_1942.csv`). Always filter out summary/total rows before summing across categories (see `exports/spss/README_SPSS.md`).
+Five tables in this collection retain published aggregate/subtotal rows alongside category breakdowns for verbatim fidelity (`culture_02_books_1939_1941.csv`, `demography_07_external_migration_1931_1941.csv`, `economy_06b_foreign_trade_partners_1937_1941.csv`, `economy_07_cooperatives_1938_1941.csv`, and `education_02_sofia_university_1931_1942.csv`). Always filter out summary/total rows before summing across categories (see `exports/spss/README_SPSS.md`).
 
 ---
 
@@ -692,7 +697,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `wpi_general_1914` | integer | `scale` | `printed_agg_rate` | 1914 = 100 -> Общъ индексъ | 1914 = 100 -> Indice général | Wholesale price index by commodity group (1914 = 100): general index | — | 49 | `3304`, `2682`, `2211` |
 | `wpi_export_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на едро -> Търговско гледище -> износни стоки (1934/35 = 100.0) | Prix de gros -> Point de vue du commerce -> marchandises d'exportation (1934/35 = 100.0) | Wholesale prices (commerce point of view): export goods, 1934/35 = 100.0 | — | 49 | `243.8`, `176.1`, `150.0` |
 | `wpi_import_1934_35` | numeric | `scale` | `printed_agg_rate` | Цени на едро -> Търговско гледище -> вносни стоки (1934/35 = 100.0) | Prix de gros -> Point de vue du commerce -> marchandises d'importation (1934/35 = 100.0) | Wholesale prices (commerce point of view): import goods, 1934/35 = 100.0 | — | 49 | `137.1`, `124.9`, `106.5` |
-| `terms_of_trade_export_import` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Terms of trade export import [D4: Curator harmonized/analytical variable (Terms of trade export import)] | — | 49 | `177.8`, `141.0`, `140.8` |
+| `terms_of_trade_export_import` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Terms of trade export import [D2: 100 * wpi_export_goods / wpi_import_goods (Rule 4 standardized 3-decimal ratio; mirrors economy_10_wholesale_prices_rents_1914_1941.csv)] | — | 49 | `177.8`, `141.0`, `140.8` |
 | `rent_2room_12city_lv` | integer | `scale` | `printed_primary` | Две стаи и кухня -> Общо въ 12-тѣ града -> срѣденъ наемъ (лева) | Deux chambres et une cuisine -> Ensemble des 12 villes -> loyer moyen (leva) | 2-room dwelling rent — 12-city average (leva) | — | 52 | `43`, `1040`, `792` |
 | `coal_grand_total_t` | integer | `scale` | `printed_primary` | Общо -> тона | Total général -> tonnes | Gross coal production: grand total (tonnes) | — | 18 | `76953`, `80645`, `104886` |
 | `elec_prod_total_1000kwh` | integer | `scale` | `printed_primary` | Производство отъ електроцентрали* -> всичко -> въ хиляди киловатчаса | Production des centrales électriques* -> total -> en milliers de kilowattheures | Production from power stations: total (thousand kWh) | — | 53 | `128454`, `138104`, `140350` |
@@ -945,7 +950,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `destination_origin_en` | string | `nominal` | `structural_key` | — | — | English translation of printed country or continent header | — | 0 | `Germany`, `Greece`, `European Turkey` |
 | `male` | integer | `scale` | `printed_primary` | м | h | Migrants: male | — | 0 | `304`, `0`, `121` |
 | `female` | integer | `scale` | `printed_primary` | ж | f | Migrants: female | — | 0 | `4`, `0`, `101` |
-| `total` | integer | `scale` | `printed_agg_rate` | Всичко об (брой) | Total t (nm.) | Migrants: total | — | 0 | `308`, `0`, `222` |
+| `total` | integer | `scale` | `curator_derived` | Всичко об (брой) | Total t (nm.) | Migrants: total [D1: Rule 2 hybrid sum: male + female on 418 individual country/region rows (SG 1942 p. 136 prints м and ж only per destination/origin); directly printed 1:1 on 38 Всичко/Total rows] | — | 0 | `308`, `0`, `222` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source yearbook page reference | — | 0 | `1942_G34_p136` |
 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator note on territorial/country scope changes | — | 304 | `1940-1941 include Austria an...`, `1940-1941 Slovakia only; ear...`, `Up to March 1941 Yugoslavia;...` |
 
@@ -1333,10 +1338,10 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `category_en` | string | `nominal` | `structural_key` | Студенти | Etudiants | Faculty or prior occupation category (English) | — | 0 | `History and Philology`, `Physics and Mathematics`, `Law` |
 | `enrolled_male` | integer | `scale` | `printed_primary` | Записани (за дветѣ полугодия) -> м | Etudiants inscrits pour les deux semestres -> h | Enrolled students for both semesters — male (number) | — | 44 | `790`, `390`, `1611` |
 | `enrolled_female` | integer | `scale` | `printed_primary` | Записани (за дветѣ полугодия) -> ж | Etudiants inscrits pour les deux semestres -> f | Enrolled students for both semesters — female (number) | — | 44 | `1020`, `308`, `333` |
-| `enrolled_total` | integer | `scale` | `printed_primary` | Записани (за дветѣ полугодия) -> об | Etudiants inscrits pour les deux semestres -> t | Enrolled students for both semesters — total (number) | — | 0 | `1810`, `698`, `1944` |
+| `enrolled_total` | integer | `scale` | `curator_derived` | Записани (за дветѣ полугодия) -> об | Etudiants inscrits pour les deux semestres -> t | Enrolled students for both semesters — total (number) [D1: Rule 2 hybrid sum: enrolled_male + enrolled_female on 77 per-faculty rows (SG 1942 p. 750 prints м and ж only per faculty); directly printed 1:1 on 11 Всичко/Total rows and 44 prior_occupation rows] | — | 0 | `1810`, `698`, `1944` |
 | `graduated_male` | integer | `scale` | `printed_primary` | Свършили и получили дипломъ за завършенъ факултетъ -> м | Etudiants ayant terminé leurs études et obtenu un diplôme de fin de cours universitaire complet -> h | Graduated students — male (number) | — | 44 | `52`, `57`, `160` |
 | `graduated_female` | integer | `scale` | `printed_primary` | Свършили и получили дипломъ за завършенъ факултетъ -> ж | Etudiants ayant terminé leurs études et obtenu un diplôme de fin de cours universitaire complet -> f | Graduated students — female (number) | — | 44 | `81`, `56`, `12` |
-| `graduated_total` | integer | `scale` | `printed_primary` | Свършили и получили дипломъ за завършенъ факултетъ -> об | Etudiants ayant terminé leurs études et obtenu un diplôme de fin de cours universitaire complet -> t | Graduated students — total (number) | — | 44 | `133`, `113`, `172` |
+| `graduated_total` | integer | `scale` | `curator_derived` | Свършили и получили дипломъ за завършенъ факултетъ -> об | Etudiants ayant terminé leurs études et obtenu un diplôme de fin de cours universitaire complet -> t | Graduated students — total (number) [D1: Rule 2 hybrid sum: graduated_male + graduated_female on 77 per-faculty rows (SG 1942 p. 750 prints м and ж only per faculty); directly printed 1:1 on 11 Всичко/Total rows] | — | 44 | `133`, `113`, `172` |
 | `flag_preliminary` | integer | `nominal` | `structural_key` | 1941/42* | 1941/42* | Curator flag for preliminary 1941/42 figures marked with asterisk | — | 0 | `0`, `1` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Curator source page reference | — | 0 | `1942_G34_p750` |
 
@@ -2507,7 +2512,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `data_tier` | string | `nominal` | `structural_key` | — | — | Source provenance and compilation tier label | — | 0 | `secondary_compiled (League o...` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source volume and page reference string | — | 0 | `1941_G33_p830-833` |
 
-### 78. `datasets/04_international/intl_02_life_expectancy_29_countries_1870_1937.csv` (`66` rows × `12` columns)
+### 78. `datasets/04_international/intl_02_life_expectancy_29_countries_1870_1937.csv` (`66` rows × `11` columns)
 - **Standalone Codebook:** [`intl_02_life_expectancy_29_countries_1870_1937_codebook.md`](codebooks/04_international/intl_02_life_expectancy_29_countries_1870_1937_codebook.md) | **BG Title:** 9. Срѣдна продължителность на живота | **FR Title:** 9. Vie moyenne
 
 | Column | Type | Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Official Source Definition | Missing | Examples |
@@ -2520,7 +2525,6 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `period_midyear` | numeric | `scale` | `structural_key` | — | — | Midpoint year of observation period | — | 0 | `1875.5`, `1905.5`, `1934` |
 | `life_exp_male` | numeric | `scale` | `printed_agg_rate` | Срѣдна продължителность -> мѫже | Durée moyenne -> hommes | Average duration of life (life expectancy), males | — | 0 | `41.35`, `48.53`, `59.65` |
 | `life_exp_female` | numeric | `scale` | `printed_agg_rate` | Срѣдна продължителность -> жени | Durée moyenne -> femmes | Average duration of life (life expectancy), females | — | 1 | `44.62`, `52.38`, `63.63` |
-| `life_exp_both_approx` | numeric | `scale` | `curator_derived` | — | — | Approximate arithmetic mean of male and female life expectancy [D4: (life_exp_male + life_exp_female) / 2 (unweighted arithmetic mean of printed sex-specific life expectancies)] | — | 0 | `42.98`, `50.45`, `61.64` |
 | `data_tier` | string | `nominal` | `structural_key` | — | — | Source provenance and compilation tier label | — | 0 | `secondary_compiled (League o...` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source volume and page reference string | — | 0 | `1941_G33_p835` |
 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator editorial and source footnote text | — | 56 | `ORIGINAL_1941_PRINT_QUIRK: 1...`, `ORIGINAL_1941_PRINT_QUIRK: 3...`, `Fn.1: 42.28 refers to both s...` |

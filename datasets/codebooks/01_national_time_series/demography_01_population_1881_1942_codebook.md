@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `demography_01_population_1881_1942.csv`
+# Per-Table Codebook: `demography_01_population_1881_1942.csv`
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/demography_01_population_1881_1942.csv`](../../01_national_time_series/tables/demography_01_population_1881_1942.csv) (`62` rows × `16` columns)
 - **Layer:** `01_national_time_series`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1942_p21_pdf43
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

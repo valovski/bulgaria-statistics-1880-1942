@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `economy_03_foreign_capital_joint_stock_1937_1941.csv`
+# Per-Table Codebook: `economy_03_foreign_capital_joint_stock_1937_1941.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv`](../../02_censuses_and_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv) (`24` rows × `18` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1942_p647_pdf669
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

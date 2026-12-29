@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `demography_04_newlywed_literacy_1906_1941.csv`
+# Per-Table Codebook: `demography_04_newlywed_literacy_1906_1941.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/demography_04_newlywed_literacy_1906_1941.csv`](../../02_censuses_and_surveys/demography_04_newlywed_literacy_1906_1941.csv) (`12` rows × `14` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1942_p104_pdf126
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

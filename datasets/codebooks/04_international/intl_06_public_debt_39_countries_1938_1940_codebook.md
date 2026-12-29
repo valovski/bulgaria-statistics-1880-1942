@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `intl_06_public_debt_39_countries_1938_1940.csv`
+# Per-Table Codebook: `intl_06_public_debt_39_countries_1938_1940.csv`
 
 - **Primary CSV:** [`datasets/04_international/intl_06_public_debt_39_countries_1938_1940.csv`](../../04_international/intl_06_public_debt_39_countries_1938_1940.csv) (`39` rows × `15` columns)
 - **Layer:** `04_international`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** SG_1941_p871_pdf891
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

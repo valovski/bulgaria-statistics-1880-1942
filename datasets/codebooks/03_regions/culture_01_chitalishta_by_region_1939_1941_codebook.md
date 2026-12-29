@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `culture_01_chitalishta_by_region_1939_1941.csv`
+# Per-Table Codebook: `culture_01_chitalishta_by_region_1939_1941.csv`
 
 - **Primary CSV:** [`datasets/03_regions/culture_01_chitalishta_by_region_1939_1941.csv`](../../03_regions/culture_01_chitalishta_by_region_1939_1941.csv) (`28` rows × `31` columns)
 - **Layer:** `03_regions`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1942_G34_p761
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

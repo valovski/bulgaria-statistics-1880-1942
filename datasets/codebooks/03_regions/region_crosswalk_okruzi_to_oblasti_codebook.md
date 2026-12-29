@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `region_crosswalk_okruzi_to_oblasti.csv`
+# Per-Table Codebook: `region_crosswalk_okruzi_to_oblasti.csv`
 
 - **Primary CSV:** [`datasets/03_regions/region_crosswalk_okruzi_to_oblasti.csv`](../../03_regions/region_crosswalk_okruzi_to_oblasti.csv) (`19` rows × `11` columns)
 - **Layer:** `03_regions`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1931_G23_p22-23 + 1942_G34_p22-23
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

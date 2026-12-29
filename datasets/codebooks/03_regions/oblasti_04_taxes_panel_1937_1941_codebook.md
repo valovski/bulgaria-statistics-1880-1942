@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `oblasti_04_taxes_panel_1937_1941.csv`
+# Per-Table Codebook: `oblasti_04_taxes_panel_1937_1941.csv`
 
 - **Primary CSV:** [`datasets/03_regions/oblasti_04_taxes_panel_1937_1941.csv`](../../03_regions/oblasti_04_taxes_panel_1937_1941.csv) (`41` rows × `19` columns)
 - **Layer:** `03_regions`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1942_G34_p667_668
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|

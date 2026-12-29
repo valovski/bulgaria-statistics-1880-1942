@@ -1,4 +1,4 @@
-# Per-Table Diplomatic Codebook: `census_02_ethnicity_religion_1887_1926.csv`
+# Per-Table Codebook: `census_02_ethnicity_religion_1887_1926.csv`
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/census_02_ethnicity_religion_1887_1926.csv`](../../02_censuses_and_surveys/census_02_ethnicity_religion_1887_1926.csv) (`100` rows × `12` columns)
 - **Layer:** `02_censuses_and_surveys`
@@ -7,7 +7,7 @@
 - **Source Volume / Pages:** 1931_G23_p32; 1931_G23_p34
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 
-## Variable Dictionary (1:1 Diplomatic Column Mapping)
+## Variable Dictionary (1:1 Archival Column Mapping)
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
