@@ -12,7 +12,7 @@ The 111-year Bulgarian statistical dataset collection is intentionally distribut
 
 ---
 
-## Domain-by-Domain 111-Year Bridge Table
+## Domain-by-Domain 111-Year bridge table
 
 | Research Domain | DOI #1 (`1880–1942`) | DOI #2 (`1880–1944`) | DOI #3 (`1943–1991`) | Key Bridging Caveats |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ The 111-year Bulgarian statistical dataset collection is intentionally distribut
 
 ---
 
-## Verified Archival Definition and Structural Break Registry (1880–1991)
+## Verified archival definition and structural break registry (1880–1991)
 
 Audited front-to-back from `SG 1942` methodological appendix (`PDF pp. 855–865`), DOI #2 bilingual volume prefaces, and `SG 1980` / `SG 1992` chapter-opening methodological notes:
 
@@ -54,11 +54,11 @@ Audited front-to-back from `SG 1942` methodological appendix (`PDF pp. 855–865
 | **DOI #3** | Prices and Pensions (`economy_01`, `labor_02`) | **`1948–1991` formulas and compensations** | State RPI uses the **Paasche formula** with current-period weights (`NSI010003289 pp. 8–9`); cooperative market price index covers `46` cities (`≤1957`) → `66` cities (`1958+`); `1948–1953` combine old-age and disability pensions; `1990` average pension (`1,588` vs. `1,680` lv) excludes indexations and `1991` (`2,011` vs. `5,157` lv) excludes inflation compensations (`NSI010004437 p. 55`); female employment excludes TKZS through `1975` (`NSI010003535 p. 109`). |
 | **DOI #3** | Health, Education and Crime (`health_01/02`, `education_01`, `justice_01`) | **`1962`, `1980`, `1988`, `1990/91`** | Physician exclusion of staff working abroad begins in **`1962`** (`1960` includes them, `SG 1963 p. 363`, `SG 1980 p. 456`); causes of death adopt **ICD-9 (1975 rev.)** from `1980` (`NSI010003627 p. XVI`); `1988` Penal Code expands homicides (+Arts. `119–121`) and robbery (+Art. `200`, `NSI010004197 p. 19`); `1990/91` higher education (`30→38`) adds Theological Academy and MNO/MVR/GUSV/Transport academies (`NSI010004437 p. 252`). |
 
-## Cross-DOI Temporal Indexing and Join Rules (Zero Silent Bridging)
+## Cross-DOI temporal indexing and join Rules (zero silent bridging)
 
 All three companion collections preserve verbatim printed time spans alongside machine-readable numeric keys without fabricating interpolated calendar values:
 
-1. **Multi-year spans (`period` / `period_label`, e.g., `1909-1912`, `1956-1957`):** Indexed uniformly across DOI #1 and DOI #3 by the exact arithmetic midpoint float `period_midyear = (start_year + end_year) / 2` (`1910.5`, `1956.5`; integer for odd-length spans and single years). *(Note: Gapminder Offline exports require integer `time` and document that plotting requirement explicitly.)*
+1. **Multi-year spans (`period` / `period_label`, e.g., `1909-1912`, `1956-1957`):** Indexed uniformly across DOI #1 and DOI #3 by the exact arithmetic midpoint float `period_midyear = (start_year + end_year) / 2` (`1910.5`, `1956.5`: integer for odd-length spans and single years). *(Note: Gapminder Offline exports require integer `time` and document that plotting requirement explicitly.)*
 2. **Split 12-month operational years (`YYYY/YY`):**
    - **Agricultural / crop years (`ag_year`, DOI #1 `economy_03`):** Indexed by harvest/ending year (`1896/97` → `1897`, standard FAO/economic-history convention).
    - **Kingdom fiscal years (`budget_fiscal_period`, Apr–Mar, DOI #1 `state_01` / `state_02`):** Indexed by starting calendar year (`1926/27` → `1926`, standard IMF GFS majority-months convention).

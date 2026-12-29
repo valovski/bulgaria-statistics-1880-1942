@@ -12,7 +12,7 @@ This repository contains structured, machine-readable statistical datasets digit
 
 ---
 
-## 1. Collection at a Glance
+## 1. Collection at a glance
 
 | Metric | Value |
 | :--- | :--- |
@@ -28,7 +28,7 @@ This repository contains structured, machine-readable statistical datasets digit
 
 ---
 
-## 2. Companion Collections (`1880–1991`)
+## 2. Companion collections (`1880–1991`)
 
 To preserve strict institutional and methodological separation across political-economic regimes (avoiding silent splicing of Kingdom gold/paper leva into socialist leva or MPS Net Material Product into SNA GDP), the 111-year statistical archive is distributed as three companion repositories in Zenodo Community [`bulgaria-statistics`](https://zenodo.org/communities/bulgaria-statistics):
 
@@ -42,13 +42,13 @@ See [`CROSS_DOI_GUIDE.md`](CROSS_DOI_GUIDE.md) for the domain-by-domain table ma
 
 ---
 
-## 3. Repository Structure (By Unit of Analysis)
+## 3. Repository structure (by unit of analysis)
 
 All **82 primary CSV tables** are strictly separated by **Unit of Analysis** into four layers inside `datasets/`:
 
 | Layer | Directory | Tables | Unit of Analysis | Core Domains |
 | :---: | :--- | :---: | :--- | :--- |
-| **01** | [`datasets/01_national_time_series/`](datasets/01_national_time_series/) | **36** | `Bulgaria × Year` | 62-year × 245-variable Master Panel (`bulgaria_master_panel_1881_1942.csv`, 1:1 provenance in [`master_panel_provenance.csv`](datasets/master_panel_provenance.csv)) + 35 annual series: population, vital stats, infant mortality, suicides, divorces, migration, health, transport/comms, wages, cost of living, wholesale prices and rents, FX and money supply, coal and electricity, crops, consumption, budgets, pensions, labor service, foreign trade (leva and CHF), cooperatives, bankruptcies, strikes, accidents, education, Sofia University, press, books, theaters, elections, crime and prisons |
+| **01** | [`datasets/01_national_time_series/`](datasets/01_national_time_series/) | **36** | `Bulgaria × Year` | 62-year by 245-variable Master Panel (`bulgaria_master_panel_1881_1942.csv`, 1:1 provenance in [`master_panel_provenance.csv`](datasets/master_panel_provenance.csv)) + 35 annual series: population, vital stats, infant mortality, suicides, divorces, migration, health, transport/comms, wages, cost of living, wholesale prices and rents, FX and money supply, coal and electricity, crops, consumption, budgets, pensions, labor service, foreign trade (leva and CHF), cooperatives, bankruptcies, strikes, accidents, education, Sofia University, press, books, theaters, elections, crime and prisons |
 | **02** | [`datasets/02_censuses_and_surveys/`](datasets/02_censuses_and_surveys/) | **29** | `Subgroup Cell / Survey` | Historical censuses (`1880–1934`), literacy by sex/residence and 11 nationalities, ethnicity and religion (`1887–1926`), newlywed literacy, 1934 farm-size distribution (`N = 884,869`), debt relief, foreign capital, public debt (`1911–1942`), household stratification (`1934`) and budgets (`1927–1928`), artisans and private employees (`1936`), 1937 Civil Servants Pension Census (`N = 138,126`), ministries (`1941–1942`), civil society (`1932–1933`), 1930 Army/Gendarmerie, buildings, radio subscribers, parliamentary elites (`1899–1940`), convicted persons and suicides (`1941`) |
 | **03** | [`datasets/03_regions/`](datasets/03_regions/) | **11** | `Okrug / Oblast / City × Period` | `102` Bulgarian cities across 6 censuses (`1887–1934`), pre-1934 Okruzi (`16` regions, `1909–1930`), post-1934 Oblasti (`7/8` regions, `1909–1941`, incl. `1937–1941` annual tax panel and per-capita profiles), and [`region_crosswalk_okruzi_to_oblasti.csv`](datasets/03_regions/region_crosswalk_okruzi_to_oblasti.csv) |
 | **04** | [`datasets/04_international/`](datasets/04_international/) | **6** | `Country × Year/Period` | `secondary_compiled` League of Nations comparative tables reproduced in `1941_Г33`: vital stats (`41` countries), life expectancy (`29`), active population by sector (`31`), radios and vehicles (`45`), foreign trade (`43`), and public debt (`39`) |
@@ -62,7 +62,7 @@ Because DOI #1 spans **82 individual CSV tables**, the complete table-by-table i
 
 ---
 
-## 4. Distribution Formats and Quick Start
+## 4. Distribution formats and quick start
 
 Ready-to-use distribution packages are located in [`datasets/exports/`](datasets/exports/):
 - **SPSS:** `82` `.sav` files (native DDI variable labels and `scale`/`nominal` measurement levels) and `.sps` syntax ([`README_SPSS.md`](datasets/exports/spss/README_SPSS.md)).
@@ -94,7 +94,7 @@ source("datasets/exports/excel/load_datasets.R")
 
 ---
 
-## 5. Documentation and Verbatim Codebooks
+## 5. Documentation and verbatim codebooks
 
 | Document | Purpose | Link |
 | :--- | :--- | :--- |
@@ -106,16 +106,16 @@ source("datasets/exports/excel/load_datasets.R")
 
 ---
 
-## 6. Key Analytical and Archival Notes
+## 6. Key analytical and archival notes
 
 1. **Territorial scopes in `1942_Г34`:** Demographic tables cover `110,842 km²` (`flag_includes_wwii_territories = 0`), while 1941–1942 cultural, postal/telephone, school, and prison tables include territories administered during WWII (`flag_includes_wwii_territories = 1`). Derived per-capita ratios in the national panel are left empty (`NA`) where scopes diverge.
 2. **Missingness vs. true zeros:** Original printed `—` (zero/absent phenomenon) is encoded as `0` where representing a true zero count and as an empty cell (`""`) where structurally inapplicable; `.` / `...` (unavailable/not applicable) are always encoded as empty cells (`""` in CSV, blank `None` in Excel, `SYSMIS` in SPSS, `NA`/`NaN` in R/Python).`/`...`/blank cells are encoded as `""` (CSV), true blank `None` (Excel), `SYSMIS` keeping the row intact (SPSS), and `NA`/`NaN` (R/Python).
-3. **SPSS weighting and slice filtering:** Frequency crosstabs (`02_` prefix) require `WEIGHT BY count.` (and slice filtering on multi-slice files such as `02_census_literacy_1910_1934.sav`, where `age_scope = 'all_ages'` prevents double-counting 1934); Layer 01, 03, and 04 files should not be weighted.
+3. **SPSS weighting and slice filtering:** Frequency crosstabs (`02_` prefix) require `WEIGHT BY count.` (and slice filtering on multi-slice files such as `02_census_literacy_1910_1934.sav`, where `age_scope = 'all_ages'` prevents double-counting 1934): Layer 01, 03, and 04 files should not be weighted.
 4. **Confirmed original NSI print quirks:** Thirteen confirmed typographical/arithmetic errors in the original 1931–1942 printings are preserved verbatim as printed and documented in [`datasets/CODEBOOK.md`](datasets/CODEBOOK.md) and [`datasets/ARCHIVAL_FOOTNOTES.md`](datasets/ARCHIVAL_FOOTNOTES.md).
 
 ---
 
-## 7. Citation and License
+## 7. Citation and license
 
 Curated datasets, schemas, code, and documentation are licensed under [CC BY 4.0](LICENSE). Primary official statistics (`1909–1942`) published by the General Directorate of Statistics of the Kingdom of Bulgaria are official public-domain publications (Bulgarian Copyright Act Art. 4; `https://statlib.nsi.bg/bg`). Zero third-party NSI scan images are redistributed. Machine-readable citation metadata is provided in [`CITATION.cff`](CITATION.cff).
 
