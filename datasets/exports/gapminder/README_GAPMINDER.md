@@ -1,5 +1,7 @@
 # Gapminder Tools Offline — User Guide — DOI #1 (`v8.0.0-alpha.2`, 8 Datasets · 276 Indicators)
 
+> **Derivative visualization export notice:** All files in this directory are secondary, visualization-ready exports derived from the authoritative primary CSV tables in `datasets/`. For exact verbatim archival values, cell-level derivation provenance, and source page citations, always reference the primary CSVs, `datasets/codebook_master.csv`, and `datasets/cell_derivation_manifest.csv`.
+
 > **Temporal Honesty Policy:** Static cross-sectional values are **never** back-filled or cloned onto earlier years. Longitudinal packages contain strictly time-varying observations for each exact year/period, while multi-indicator regional cross-sections are provided as explicit single-year bubble matrices with the exact measurement year embedded in every indicator name.
 
 Every dataset in this folder is provided in **two ready-to-load formats**:

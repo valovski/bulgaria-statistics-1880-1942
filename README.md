@@ -64,6 +64,8 @@ Because DOI #1 spans **82 individual CSV tables**, the complete table-by-table i
 
 ## 4. Distribution formats and quick start
 
+> **Authoritative core vs. derivative exports:** The primary UTF-8 CSV tables in `datasets/`, together with `codebook_master.csv`, `cell_derivation_manifest.csv`, and `datapackage.json`, constitute the authoritative archival release. The SPSS (`.sav`), Excel (`.xlsx`), and OWID/Gapminder packages below are convenience derivative exports compiled from those primary CSVs for ready-to-use analysis and visualization.
+
 Ready-to-use distribution packages are located in [`datasets/exports/`](datasets/exports/):
 - **SPSS:** `82` `.sav` files (native DDI variable labels and `scale`/`nominal` measurement levels) and `.sps` syntax ([`README_SPSS.md`](datasets/exports/spss/README_SPSS.md)).
 - **Excel, R and Python:** `4` multi-sheet `.xlsx` workbooks covering all 82 tables plus starter loaders [`load_datasets.R`](datasets/exports/excel/load_datasets.R) and [`load_datasets.py`](datasets/exports/excel/load_datasets.py) ([`README_EXCEL_R_PYTHON.md`](datasets/exports/excel/README_EXCEL_R_PYTHON.md)).
