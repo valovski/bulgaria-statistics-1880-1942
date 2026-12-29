@@ -1,4 +1,4 @@
-# Gapminder Tools Offline — User Guide — DOI #1 (`v8.0.0-alpha.2`, 8 Datasets · 279 Indicators)
+# Gapminder Tools Offline — User Guide — DOI #1 (`v8.0.0-alpha.2`, 8 Datasets · 276 Indicators)
 
 > **Temporal Honesty Policy:** Static cross-sectional values are **never** back-filled or cloned onto earlier years. Longitudinal packages contain strictly time-varying observations for each exact year/period, while multi-indicator regional cross-sections are provided as explicit single-year bubble matrices with the exact measurement year embedded in every indicator name.
 
