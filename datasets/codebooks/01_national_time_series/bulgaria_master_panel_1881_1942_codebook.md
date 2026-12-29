@@ -92,7 +92,7 @@
 | 79 | `col_total_1929` | numeric | `scale` | `printed_agg_rate` | 1929 = 100  /  Общо | 1929 = 100  /  Total | Cost-of-living index, total (1929 = 100) | — | — | 49 | `100.0`, `91.5`, `79.9` |
 | 80 | `real_wage_worker_idx1929` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Real wage worker idx1929 | **D2:** wage_ordinary_worker_idx1929_calc / col_total_1929 * 100 (uses calculated 66.3 for 1933, not inverted-digit print typo 96.3) | — | 49 | `100.0`, `98.8`, `100.8` |
 | 81 | `real_wage_mason_idx1929` | numeric | `scale` | `curator_derived` | — (Master Panel synthesis) | — (Master Panel synthesis) | Real wage mason idx1929 | **D2:** wage_mason_idx1929_printed / col_total_1929 * 100 | — | 49 | `100.0`, `100.3`, `100.4` |
-| 82 | `wheat_primary_kgha` | numeric | `scale` | `curator_derived` | — | — | Curator-derived primary wheat yield per hectare coalescing combined (1896–1899) and winter wheat series (kg/ha) | **D4:** Coalesced wheat yield series: combined wheat (1896-1925) bridged to winter wheat (1926-1940) where NSI split winter/spring wheat | — | 21 | `896.0`, `1182.0`, `713.0` |
+| 82 | `wheat_primary_kgha` | numeric | `scale` | `curator_derived` | — | — | Primary wheat yield per hectare coalescing combined wheat (1896/97–1898/99, 1936/37–1939/40) and winter wheat (1902/03–1935/36) (kg/ha) | **D4:** wheat_combined_kgha for 1896/97-1898/99 & 1936/37-1939/40 where NSI printed a single combined column; wheat_winter_kgha for 1902/03-1935/36 where NSI split winter/spring wheat | — | 21 | `896.0`, `1182.0`, `713.0` |
 | 83 | `maize_kgha` | numeric | `scale` | `printed_agg_rate` | Зърнени храни (зърно)  /  царевица  /  килограми | Céréales (grain)  /  maïs | Yield per hectare, maize (kg/ha) | — | — | 21 | `1991.0`, `1939.0`, `1163.0` |
 | 84 | `oats_kgha` | numeric | `scale` | `printed_agg_rate` | Зърнени храни (зърно)  /  овесъ  /  килограми | Céréales (grain)  /  avoine | Yield per hectare, oats (kg/ha) | — | — | 21 | `898.0`, `1105.0`, `613.0` |
 | 85 | `tobacco_kgha` | numeric | `scale` | `printed_agg_rate` | Индустриални растения  /  тютюнъ  /  килограми | tabac | Yield per hectare, tobacco (kg/ha) | — | — | 21 | `737.0`, `987.0`, `775.0` |
@@ -270,7 +270,7 @@ The following variables are computed deterministically by the curator rather tha
 - **`skill_premium_mason_to_worker` (`D2`):** wage_mason_leva / wage_ordinary_worker_leva
 - **`real_wage_worker_idx1929` (`D2`):** wage_ordinary_worker_idx1929_calc / col_total_1929 * 100 (uses calculated 66.3 for 1933, not inverted-digit print typo 96.3)
 - **`real_wage_mason_idx1929` (`D2`):** wage_mason_idx1929_printed / col_total_1929 * 100
-- **`wheat_primary_kgha` (`D4`):** Coalesced wheat yield series: combined wheat (1896-1925) bridged to winter wheat (1926-1940) where NSI split winter/spring wheat
+- **`wheat_primary_kgha` (`D4`):** wheat_combined_kgha for 1896/97-1898/99 & 1936/37-1939/40 where NSI printed a single combined column; wheat_winter_kgha for 1902/03-1935/36 where NSI split winter/spring wheat
 - **`salt_kg_pc` (`D2`):** salt_cons_tons * 1000 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)
 - **`tobacco_mfg_kg_pc` (`D2`):** tobacco_mfg_cons_tons * 1000 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)
 - **`sugar_kg_pc` (`D2`):** sugar_cons_tons * 1000 / pop_mid_total (not printed per capita in SG 1942 pp. 600-601)

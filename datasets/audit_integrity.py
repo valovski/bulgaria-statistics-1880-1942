@@ -362,7 +362,7 @@ for _r3, _d3, _f3 in os.walk(REPO):
 
 # 11. Hard Governance Gates: Zero Crop-Note Leaks & Zero Hidden Transformations
 _crop_leak_re = re.compile(
-    r"изрез|следващитѣ страници|не е на |съседна таблица|bottom cutoff|top crop|below crop|absent sur|absent des|not on inspected|not in printed|not on table|отъ pp\.|отъ sg",
+    r"изрез|следващитѣ страници|не е на |съседна таблица|bottom cutoff|top crop|below crop|absent sur|absent des|not on inspected|not in printed|not on table|отъ pp\.|отъ sg|header crop|not in crop",
     re.I,
 )
 _hidden_tx_re = re.compile(
@@ -372,9 +372,9 @@ _hidden_tx_re = re.compile(
 with open(_cm_path, encoding="utf-8-sig", newline="") as _cmf10:
     for _r10 in csv.DictReader(_cmf10):
         _k10 = f"{_r10['csv_rel']}::{_r10['column_name']}"
-        _vh_both = f"{_r10.get('verbatim_header_bg', '')} | {_r10.get('verbatim_header_fr', '')}"
+        _vh_both = " | ".join(_r10.get(_f10, "") for _f10 in ("table_title_bg", "table_title_fr", "verbatim_header_bg", "verbatim_header_fr", "literal_label_en", "official_source_definition", "derivation_formula"))
         if _crop_leak_re.search(_vh_both):
-            fail(f"Crop/workflow leak in verbatim header: {_k10} -> {_vh_both[:80]}")
+            fail(f"Crop/workflow leak in codebook_master.csv: {_k10} -> {_crop_leak_re.search(_vh_both).group(0)}")
         else:
             ok()
         if _r10.get("origin") in ("printed_primary", "printed_agg_rate"):

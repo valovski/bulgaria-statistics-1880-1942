@@ -2,7 +2,7 @@
 
 - **Primary CSV:** [`datasets/01_national_time_series/tables/health_01_public_health_1936_1941.csv`](../../01_national_time_series/tables/health_01_public_health_1936_1941.csv) (`6` rows × `34` columns)
 - **Layer:** `01_national_time_series`
-- **Printed Title (BG):** 1. Здравни служби и аптеки въ края на 1941 година по области (p.142; 1936-1941 time series from Table 2 below crop); 3. Заболѣли и умрѣли отъ остри заразни болести (p.143); 7. Лѣчебни и профилактични заведения и институти презъ 1940 година (p.150)
+- **Printed Title (BG):** 1. Здравни служби и аптеки въ края на 1941 година по области (p.142; 1936-1941 time series from Table 2); 3. Заболѣли и умрѣли отъ остри заразни болести (p.143); 7. Лѣчебни и профилактични заведения и институти презъ 1940 година (p.150)
 - **Printed Title (FR):** 1. Services hygiéniques et pharmacies à la fin de 1941, par régions administratives (p.142); 3. Malades et décédés à la suite de maladies contagieuses aiguës (p.143); 7. Etablissements médicaux et prophylactiques et instituts en 1940 (p.150)
 - **Source Volume / Pages:** 1942_G34_p142_143_150
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
