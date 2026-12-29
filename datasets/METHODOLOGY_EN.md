@@ -65,14 +65,14 @@ Across all `82` primary CSVs, there is **exactly one** paired `*_printed` vs. `*
 
 `0` always denotes a verified zero count; empty cells denote uncollected, wartime-interrupted (`1913–1918`), or structurally inapplicable values and must never be imputed as zero. No literal placeholder strings (`"NA"`, `"N/A"`, `"null"`, `"-"`, `"..."`) are permitted in primary CSVs.
 
-### 3.3. Transliteration standard (Bulgarian cyrillic to latin)
+### 3.3. Transliteration standard (Bulgarian Cyrillic to Latin)
 All English-language geographic, administrative, and institutional transliterations (`*_en` columns, variable names, and documentation) follow the official **Bulgarian Law on Transliteration (2009); Standardized System (*Обтекаема система*)**, endorsed internationally by **UNGEGN Resolution X/6 (2012)** and **BGN/PCGN (2013)** (e.g., *Vratsa*, *Tarnovo*, *Shumen*, *Kyustendil*, *Kardzhali*, *Pazardzhik*, *Strumitsa*, *Gyumyurdzhina*, *okrug*, *oblast*, *chitalishta*). Original Bulgarian Cyrillic strings (`*_bg`)—and verbatim archival French spellings (`*_fr`) where printed in the bilingual NSI originals—are preserved intact alongside the standardized English columns.
 
 ---
 
-## 4. Verbatim codebook standard, semantic-drift audit and 4-Class derivation policy (D1–D4)
+## 4. Verbatim codebook standard, semantic-drift audit and 4-class derivation policy (D1–D4)
 
-### 4.1. Zero-Semantic-Imputation standard and pre-fix drift audit
+### 4.1. Zero-semantic-imputation standard and pre-fix drift audit
 To guarantee strict terminology fidelity between original NSI printed headers and machine-readable schemas, all `135` primary source tables across the 3-DOI collection (`81` in DOI #1, `27` in DOI #2, `27` in DOI #3; `2,768` source columns total) underwent a `100%` visual header-crop audit against original archival scans (assisted by **Google Gemini Hydrogen**, December 2026, complementing primary visual transcription and engineering performed with **Google Gemini Neon**, `High` thinking level; initially designated `Gemini 4 Neon`, December 2026).
 
 Under the **Zero-Semantic-Imputation Standard**, every `snake_case` variable name and `Literal EN Label` translates the verbatim printed Bulgarian (`Verbatim BG Header`) and French (`Verbatim FR Header`) headings without injecting modern editorial glosses or unprinted operational definitions. The `Official Source Definition` field records a definition **only** where printed explicitly in the NSI volume preface, table header, or footnote (`—` otherwise).
@@ -84,7 +84,7 @@ Under the **Zero-Semantic-Imputation Standard**, every `snake_case` variable nam
 | **DOI #3 (`1943–1991`)** | `27` | `10` (`37.0%`) | `50 / 590` (`8.47%`) | `46` literal renames (incl. `cons_bread_bakery_kg`; `*_mln_valuta_leva` guarded) |
 | **Pooled 3-DOI Archive** | **`135`** | **`37` (`27.4%`)** | **`151 / 2,768` (`5.46%`)** | **`145` literal column renames + `413` `*_en` fixes + `100.0%` (`2,073/2,073`) verbatim BG/FR headers** |
 
-### 4.2. Complete 4-Class derivation policy (D1–D4) and CI enforcement
+### 4.2. Complete 4-class derivation policy (D1–D4) and CI enforcement
 No variable is derived ad hoc. Every `curator_derived` variable across all three DOIs belongs to one of four complete classes, carries its exact mathematical formula in [`codebook_master.csv`](codebook_master.csv) and its standalone per-table codebook (`codebooks/<layer>/<table_stem>_codebook.md`), never overwrites a printed NSI cell, and is **100% excluded** from [`audit/sample_blind_audit.py`](audit/sample_blind_audit.py):
 
 - **Class D1; Exact Archival Margin Reconstruction (`A + B` or `Total − Subset`):** Complete complement or sub-sector sum reconstructed solely from printed cells on the same scan (e.g., `literate_female = total − male`, `urban = kingdom − rural`, `hospital_beds + sanatoria_beds`).
@@ -100,7 +100,7 @@ No variable is derived ad hoc. Every `curator_derived` variable across all three
 
 ## 5. Primary source methodological definitions, prefaces and verbatim sampling designs
 
-### 5.1. Verified primary-volume methodological Rules and chapter notes
+### 5.1. Verified primary-volume methodological rules and chapter notes
 Critical cross-cutting statistical definitions documented in the official *Methodological Notes* (*Методологични бележки / Notes méthodologiques*) appendix at the end of `SG 1942` (pp. 833–867) and across all `23/23` front prefaces (`1909–1942`):
 
 - **General Territorial, Urban/Rural and Age Rules (`SG 1942`, p. 833 / PDF p. 855):** (1) Pre-war tables reflect the Kingdom's contemporaneous borders (except p. 87 Table 3, restricted to the unchanged core territory): (2) urban/rural splits reflect each settlement's **de facto administrative status in that year** (not retroactively reclassified): (3) all age distributions report **completed years** (`навършени години`).
@@ -137,7 +137,7 @@ Key source footnotes and classification breaks visually verified directly agains
 ### 6.1. Complete table- and cell-level footnote registry
 Every cited source page across all `81/81` source CSVs (`150` unique printed pages in `SG 1931`, `1934`, `1935`, `1936`, `1941`, and `1942`) was visually audited for table- and cell-level footnotes, source quirks, and scope exceptions. The complete verbatim registry—grouped by CSV filename for rapid lookup—is maintained separately in **[`ARCHIVAL_FOOTNOTES.md`](ARCHIVAL_FOOTNOTES.md)**.
 
-### 6.2. Cross-Edition seam harmonization and denominator guards
+### 6.2. Cross-edition seam harmonization and denominator guards
 - **`education_01b_schools_historical_1911_1931.csv` (Pedagogical Schools Reclassification Seam Fixed):** Visual verification of `SG 1931` (`p. 457`, `p. 476`) vs. `SG 1935` (`p. 416` fn. 2) revealed that following the post-1932/33 closure of state pedagogical schools, `SG 1935` retroactively transferred grades IV–VIII of state pedagogical schools from `Специални учебни заведения` into `Непълни и пълни гимназии` (an exact zero-sum transfer leaving grand totals 100% invariant: on overlapping `1925/26`, `±12` schools, `±297` regular teachers, `±3,174` students; on `1911/12`, `±6` schools, `±135` teachers, `±510` students). To eliminate a double-sandwich (`SG 1935 -> SG 1931 -> SG 1935`), `1911/12` is aligned to `SG 1931 p. 457` (`schools_gymnasia=108, schools_special=26, teachers_gymnasia=1219, teachers_special=246, students_gymnasia=28185, students_special=2393`), so `1911/12–1924/25` is continuously on `SG 1931` taxonomy and `1925/26–1930/31` connects continuously on `SG 1935` taxonomy into `education_01_schools_1931_1942.csv`.
 - **`bulgaria_master_panel_1881_1942.csv` (`1941` Territorial Denominator Guard):** Per Acting Chief Director Ya. Grudev's `SG 1942` Preface (PDF p. 5 verbatim), `1941` figures in seven chapters; *Railways, Foreign Trade, Money and Credit, State Finance, Social Insurance, Education, and Literature/Cultural Institutions*; include the newly annexed wartime territories (Macedonia, Moravsko, Aegean Thrace/Belomorie), whereas `pop_mid_total` (`6,705,200`) covers strictly the Old Kingdom + Southern Dobruja (`110,842.0 km²`). Consequently, **all** Master Panel per-capita ratios whose `1941` numerator falls in those chapters (`trade_imports_chf_pc`, `trade_exports_chf_pc`, `trade_total_chf_pc`, `money_banknotes_per_capita_lv`, alongside already-blank `infra_*` and `edu_students_per_1000_pop`) are set to **blank (`NA`) for `1941`** to prevent a ~25% territorial-denominator distortion.
 
@@ -213,16 +213,16 @@ In accordance with 2026 COPE, ICMJE, and *Scientific Data* AI transparency guide
 
 **Human Accountability:** The named curator; Vladimir Valovski, Sofia University "St. Kliment Ohridski" (ORCID: `0009-0000-6215-0707`; ROR: `https://ror.org/02jv3hz03`); defined the corpus scope, resolved all historical and methodological breaks, performs the independent blind visual audit, and accepts sole scholarly responsibility for all datasets and documentation; AI tools are not credited as co-authors.
 
-### 10.2. Maintenance, versioning and errata policy (datasheets for datasets, section 7)
+### 10.2. Maintenance, versioning and errata policy (Datasheets for Datasets, Section 7)
 This repository is maintained by Vladimir Valovski (`valovski`); transcription discrepancies, newly verified NSI errata, or schema issues can be reported via GitHub Issues. Releases follow `MAJOR.MINOR.PATCH` semantic versioning (`-alpha` suffix prior to curator manual audit and prose rewrite), and every Zenodo version DOI is immutable and permanently resolvable—corrections are published as new numbered versions documented in [`../CHANGELOG.md`](../CHANGELOG.md) rather than silently overwriting prior releases. Under the verbatim errata rule, original NSI printed arithmetic quirks and official *Печатни грешки / Поправки* slips are visually audited against source PDFs and documented transparently via `[QUIRK]` flags and `source_note`.
 
 ---
 
-## 11. Standardized digitization, derivation, and encoding Rules
+## 11. Standardized digitization, derivation, and encoding rules
 
 To ensure full reproducibility and eliminate undocumented editorial choices across all three companion collections (DOI #1 `1880–1942`, DOI #2 `1880–1944`, DOI #3 `1943–1991`), every table follows eight explicit rules enforced by automated CI checks (`datasets/audit_integrity.py` and `datasets/verify_all.py`):
 
-### 11.1 Four-Rule derivation charter and exact cell-level manifest (`cell_derivation_manifest.csv`)
+### 11.1. Four-rule derivation charter and exact cell-level manifest (`cell_derivation_manifest.csv`)
 
 The default rule for all substantive data columns is **no derivation**: estimation, interpolation, imputation, unweighted proxy averaging, and interpretive coding are forbidden. Any column containing even a single transformed or computed row is tagged `origin = curator_derived` at the column level (**One-Row-Contamination Rule**) so that blind printed-cell audits never sample a derived figure. At the cell level, [`datasets/cell_derivation_manifest.csv`](cell_derivation_manifest.csv) indexes every individually derived cell by exact coordinate (`csv_rel`, `csv_line`, `row_key`, `column_name`, `value`, `cell_origin`, `rule_id`, `derivation_class`, `exact_formula`, `source_citation`), preserving explicit printed-verbatim provenance for unchanged rows on hybrid columns:
 
@@ -235,7 +235,7 @@ The default rule for all substantive data columns is **no derivation**: estimati
 
 **Exact cell-level provenance for this collection (DOI #1, 1880–1942):** Out of **42,940** substantive non-key data cells across **82** tables, **37,188 (86.605%)** are transcribed verbatim from printed archival tables (including **215** verbatim printed cells within hybrid columns) and **5,752 (13.395%)** are logged individually in `datasets/cell_derivation_manifest.csv` (Rule 1: 1,366, Rule 2: 971, Rule 3: 1,254, Rule 4: 2,161).
 
-### 11.2 Eight explicit digitization and formatting standards
+### 11.2. Eight explicit digitization and formatting standards
 
 | Standard | Binding Rule Across All Three Companion DOIs |
 | :--- | :--- |
