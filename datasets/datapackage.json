@@ -9649,58 +9649,6 @@
           }
         ]
       }
-    },
-    {
-      "name": "cell_derivation_manifest",
-      "path": "cell_derivation_manifest.csv",
-      "profile": "tabular-data-resource",
-      "format": "csv",
-      "encoding": "utf-8",
-      "description": "Exact cell-level provenance manifest indexing every derived or unit-scaled cell (csv_rel, csv_line, row_key, column_name, value, rule_id, derivation_class, exact_formula, source_citation).",
-      "schema": {
-        "fields": [
-          {
-            "name": "csv_rel",
-            "type": "string"
-          },
-          {
-            "name": "csv_line",
-            "type": "integer"
-          },
-          {
-            "name": "row_key",
-            "type": "string"
-          },
-          {
-            "name": "column_name",
-            "type": "string"
-          },
-          {
-            "name": "value",
-            "type": "string"
-          },
-          {
-            "name": "cell_origin",
-            "type": "string"
-          },
-          {
-            "name": "rule_id",
-            "type": "string"
-          },
-          {
-            "name": "derivation_class",
-            "type": "string"
-          },
-          {
-            "name": "exact_formula",
-            "type": "string"
-          },
-          {
-            "name": "source_citation",
-            "type": "string"
-          }
-        ]
-      }
     }
   ]
 }
