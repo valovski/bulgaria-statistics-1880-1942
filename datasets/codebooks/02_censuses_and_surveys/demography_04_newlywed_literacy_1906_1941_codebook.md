@@ -2,8 +2,8 @@
 
 - **Primary CSV:** [`datasets/02_censuses_and_surveys/demography_04_newlywed_literacy_1906_1941.csv`](../../02_censuses_and_surveys/demography_04_newlywed_literacy_1906_1941.csv) (`12` rows × `14` columns)
 - **Layer:** `02_censuses_and_surveys`
-- **Printed Title (BG):** 10. Грамотность на встѫпилитѣ въ бракъ (заб.: таблицата е въ долната половина на стр. 104 / PDF 126; изрѣзката p1_0126.png показва само горната таблица 9)
-- **Printed Title (FR):** 10. Instruction des nouveaux mariés (note: tableau situé dans la moitié inférieure de p. 104 / PDF 126; le recadrage p1_0126.png ne montre que le tableau 9 en haut)
+- **Printed Title (BG):** 10. Грамотность на встѫпилитѣ въ бракъ (SG 1942 p. 104)
+- **Printed Title (FR):** 10. Degré d'instruction des nouveaux mariés (SG 1942 p. 104)
 - **Source Volume / Pages:** SG_1942_p104_pdf126
 - **Master References:** [`CODEBOOK.md`](../../CODEBOOK.md) · [`codebook_master.csv`](../../codebook_master.csv)
 

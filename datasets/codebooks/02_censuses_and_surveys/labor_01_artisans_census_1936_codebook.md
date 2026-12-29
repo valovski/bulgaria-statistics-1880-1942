@@ -11,7 +11,7 @@
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
-| 1 | `census_date` | string | `nominal` | `structural_key` | — (не се вижда на изрѣзкитѣ отъ стр. 72-73) | — (non visible sur les extraits des pp. 72-73) | Census reference date (1936-09-15) | — | — | 0 | `1936-09-15` |
+| 1 | `census_date` | string | `nominal` | `structural_key` | — | — | Census reference date (1936-09-15) | — | — | 0 | `1936-09-15` |
 | 2 | `dimension` | string | `nominal` | `structural_key` | Народность / Образование (SG 1942 pp.72–73) | Nationalité / Instruction (SG 1942 pp.72–73) | Classification dimension (nationality visible on pp. 72-73; education from uncropped preceding table/page) | — | — | 0 | `education`, `nationality` |
 | 3 | `category_code` | string | `nominal` | `structural_key` | Българи / Турци / Цигани / Арменци / Евреи / Други и непоказани; степени на образование (pp.72–73) | Bulgares / Turcs / Tsiganes / Arméniens / Juifs / Autres et non déclarés; degrés d'instruction (pp.72–73) | Category identifier (nationality columns on pp. 72-73; education levels from uncropped page) | — | — | 0 | `primary_incomplete`, `primary_complete`, `secondary_incomplete` |
 | 4 | `category_bg` | string | `nominal` | `structural_key` | Българи / Турци / Цигани / Арменци / Евреи / Други и непоказани (на стр. 72-73) | Bulgares / Turcs / Tzigans / Arméniens / Juifs / Autres et non déclarés (pp. 72-73) | Category label in Bulgarian (nationality headers on pp. 72-73; education categories from uncropped page) | — | — | 0 | `Основно незавършено`, `Основно завършено`, `Средно незавършено` |

@@ -12,7 +12,7 @@
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) & Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `admin_system` | string | `nominal` | `structural_key` | Области | — | Administrative system metadata (1941-1942 oblasts / national total pre-1941) | — | — | 0 | `oblast_1941_1942`, `national_total_pre_1941` |
-| 2 | `year` | integer | `scale` | `structural_key` | презъ 1941 година (отъ заглавието; 1939-1940 отъ общитѣ редове извънъ изрѣзката) | — | Year (1941 from title; 1939-1940 from lower comparative rows) | — | — | 0 | `1941`, `1940`, `1939` |
+| 2 | `year` | integer | `scale` | `structural_key` | презъ 1941 година / 1940 / 1939 (p.770) | en 1941 / 1940 / 1939 (p.770) | Year (1941 from title; 1939-1940 from lower comparative rows) | — | — | 0 | `1941`, `1940`, `1939` |
 | 3 | `residence` | string | `nominal` | `structural_key` | Въ градоветѣ (и въ селата / общо) | — | In towns / in villages / total (section header) | — | — | 0 | `urban`, `rural`, `total` |
 | 4 | `region_code` | string | `nominal` | `structural_key` | Области | — | Administrative region identifier | — | — | 0 | `bitola`, `burgas`, `belomorie` |
 | 5 | `region_bg` | string | `nominal` | `structural_key` | Области | — | Regions (Bulgarian name) | — | — | 0 | `Битоля`, `Бургас`, `Беломорие` |

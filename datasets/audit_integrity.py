@@ -362,7 +362,7 @@ for _r3, _d3, _f3 in os.walk(REPO):
 
 # 11. Hard Governance Gates: Zero Crop-Note Leaks & Zero Hidden Transformations
 _crop_leak_re = re.compile(
-    r"изрез|следващитѣ страници|не е на |съседна таблица|bottom cutoff|top crop|below crop|absent sur|absent des|not on inspected|not in printed|not on table|отъ pp\.|отъ sg|header crop|not in crop",
+    r"изрез|следващитѣ страници|не е на |съседна таблица|bottom cutoff|top crop|below crop|absent sur|absent des|not on inspected|not in printed|not on table|отъ pp\.|отъ sg|header crop|not in crop|изрѣз|извънъ|\.png\b|раздел Просвета",
     re.I,
 )
 _hidden_tx_re = re.compile(
