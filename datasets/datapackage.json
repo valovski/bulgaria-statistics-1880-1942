@@ -36,15 +36,15 @@
   ],
   "sources": [
     {
-      "title": "NSI Digital Library — 22 volumes (1909–1924, 1926–1942)",
+      "title": "NSI Digital Library: 22 volumes (1909–1924, 1926–1942)",
       "path": "https://statlib.nsi.bg/bg"
     },
     {
-      "title": "NSI Publications Portal — 1925 Yearbook (Vol. XVII)",
+      "title": "NSI Publications Portal: 1925 Yearbook (Vol. XVII)",
       "path": "https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192"
     },
     {
-      "title": "Direct PDF — 1925 Yearbook (Vol. XVII)",
+      "title": "Direct PDF: 1925 Yearbook (Vol. XVII)",
       "path": "https://www.nsi.bg/file/17371/God1925.pdf"
     }
   ],
@@ -57,9 +57,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 53633,
+      "bytes": 54174,
       "rows": 62,
-      "hash": "sha256:fca3248343fc8521740e875afc593946042f8106e86e6fc044973274d830df3e",
+      "hash": "sha256:c65a5f746f64d69066fd4fdafd4d939ecadd208ca2906d6219abec06508ed203",
       "schema": {
         "fields": [
           {
@@ -2017,9 +2017,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 6921,
+      "bytes": 7040,
       "rows": 60,
-      "hash": "sha256:d73438d87450c6fe6f74d723cdfbc992715e3eb289aeec73dc9ddbefaf79bb71",
+      "hash": "sha256:395a6d18191982b23e13fd551f4ba57f841889987e8542d80192e0c1b65fe216",
       "schema": {
         "fields": [
           {
@@ -2342,9 +2342,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 3101,
+      "bytes": 3181,
       "rows": 47,
-      "hash": "sha256:38ed824080e5cae847182d175effd5006d54eeb2d8c57ca3a92c4b34bfa9ae6a",
+      "hash": "sha256:c86cbd2ed018d1e55d210f93138d5dae49438886818c7ce7798ff623abb36d8d",
       "schema": {
         "fields": [
           {
@@ -2932,9 +2932,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 18589,
+      "bytes": 18675,
       "rows": 112,
-      "hash": "sha256:1dc75c6a93982d24a060d00a442cea97e967405a37b225b05da0aa334ef53abe",
+      "hash": "sha256:dc5a919f9d0256e501fe967eecc83f548915b9d215395cf3072c9ed0cc38d0ee",
       "schema": {
         "fields": [
           {
@@ -3352,9 +3352,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 3935,
+      "bytes": 3961,
       "rows": 14,
-      "hash": "sha256:339faad5e99c84f3c102bd914755b6570c667d9356e40a678d67c9b6c72e38ae",
+      "hash": "sha256:41af21329a5eaa5f4a484a1ffa8dfb4b8877d561ef158efb89f032d465653a86",
       "schema": {
         "fields": [
           {
@@ -6282,9 +6282,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 3812,
+      "bytes": 3873,
       "rows": 32,
-      "hash": "sha256:7b14690aeb8303a7ceaea4e8d23acd3afcc624bb89abeceb250626e037a0e54a",
+      "hash": "sha256:c8afbdce52ab1e010d731b1ffcd87d4de8c4d2911589c81577c8fc15bd6400f8",
       "schema": {
         "fields": [
           {
@@ -6727,9 +6727,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 340128,
+      "bytes": 340595,
       "rows": 1056,
-      "hash": "sha256:b79003773fd6029028eb85e176d4c85de8e8fe0b4b8d0448dd27e20bbd0c27f4",
+      "hash": "sha256:3b89651e645e44cfafba4d5cd408dca83d401a0cc286de5e9f5ae5bc6a77fcd1",
       "schema": {
         "fields": [
           {
@@ -7407,9 +7407,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 1150,
+      "bytes": 1153,
       "rows": 16,
-      "hash": "sha256:d1d54570a62911243730a9e1b3272db304c3149c4ea52bc38c50674b3d970893",
+      "hash": "sha256:8f63c15f1c3fa1c941566c9d566cf8d0801008ce478e8bd377654006b1e2b0a0",
       "schema": {
         "fields": [
           {
@@ -8147,9 +8147,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 5119,
+      "bytes": 5189,
       "rows": 8,
-      "hash": "sha256:69ca1497aa75051de1f05c8d83f27c3792977cd6db3bdd669ac801733466e321",
+      "hash": "sha256:76b711cc1a11e60f6ae8ba2642716a98657dbc9b3c770b72278a925e322156e2",
       "schema": {
         "fields": [
           {
@@ -8702,9 +8702,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 8697,
+      "bytes": 8713,
       "rows": 16,
-      "hash": "sha256:364783d57bb04f34b18c35ac54976b46842a0692618663b712eacfbab444d171",
+      "hash": "sha256:61df0a8c61d44aef14c18ef1595ed9aa635b2a6d5cf3a2a1b28b95070b8ffc5d",
       "schema": {
         "fields": [
           {
@@ -9142,9 +9142,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 10496,
+      "bytes": 10090,
       "rows": 66,
-      "hash": "sha256:57a72fe91aa96242fb099db9420e3d8bc21e651df85807402aa94f535dba23f1",
+      "hash": "sha256:9b024db88e11f7b8e53142425a94758407516fa748313630b4d074bb3c66448c",
       "schema": {
         "fields": [
           {
@@ -9322,9 +9322,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 9359,
+      "bytes": 9379,
       "rows": 45,
-      "hash": "sha256:9db505857e23c0d3649f5e3dd7720951d2c7e9a309bc523eba717c1aae9712fe",
+      "hash": "sha256:56ff1267077ca821935a90e35b3c52ad4b41bf92d214b241d57db5539c131b33",
       "schema": {
         "fields": [
           {

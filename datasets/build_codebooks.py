@@ -134,7 +134,7 @@ def main():
         raise RuntimeError(f"Could not find section marker {marker!r} in {CODEBOOK_MD}")
     prefix = old_cb[:idx].rstrip()
 
-    # Replace or insert Diplomatic Codebook Standard & 4-Class Derivation Policy cleanly
+    # Replace or insert Verbatim Codebook Standard & 4-Class Derivation Policy cleanly
     pol_marker = "## 2. Verbatim Codebook Standard & 4-Rule Derivation Charter (Rules 1–4 / Classes D1–D4)"
     if pol_marker in prefix:
         p_start = prefix.find(pol_marker)
@@ -204,7 +204,7 @@ def main():
     sec_lines = [
         f"{marker} (All {len(by_table)} Primary CSVs)",
         "",
-        f"*(Generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py). Every table also has a standalone diplomatic codebook under `datasets/codebooks/<layer>/<table_stem>_codebook.md` with full source-page locations and D1–D4 derivation formulas. Zero auto-generated placeholder stubs.)*",
+        f"*(Generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py). Every table also has a standalone verbatim codebook under `datasets/codebooks/<layer>/<table_stem>_codebook.md` with full source-page locations and D1–D4 derivation formulas. Zero auto-generated placeholder stubs.)*",
         "",
     ]
 

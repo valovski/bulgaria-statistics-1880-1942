@@ -462,7 +462,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 
 ## 6. Complete 1:1 Per-Table Variable Dictionary (All 82 Primary CSVs)
 
-*(Generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py). Every table also has a standalone diplomatic codebook under `datasets/codebooks/<layer>/<table_stem>_codebook.md` with full source-page locations and D1–D4 derivation formulas. Zero auto-generated placeholder stubs.)*
+*(Generated deterministically from [`codebook_master.csv`](codebook_master.csv) via [`build_codebooks.py`](build_codebooks.py). Every table also has a standalone verbatim codebook under `datasets/codebooks/<layer>/<table_stem>_codebook.md` with full source-page locations and D1–D4 derivation formulas. Zero auto-generated placeholder stubs.)*
 
 ### 1. `datasets/01_national_time_series/bulgaria_master_panel_1881_1942.csv` (`62` rows × `245` columns)
 - **Standalone Codebook:** [`bulgaria_master_panel_1881_1942_codebook.md`](codebooks/01_national_time_series/bulgaria_master_panel_1881_1942_codebook.md) | **BG Title:** Обобщен национален панел на Царство България (1881–1942) | **FR Title:** Panel national synthétique du Royaume de Bulgarie (1881–1942)
