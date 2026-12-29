@@ -4,9 +4,9 @@
 
 > **[Българска версия / Bulgarian Overview (`README_BG.md`)](README_BG.md)** · **[Пълна методология на български (`METHODOLOGY_BG.md`)](datasets/METHODOLOGY_BG.md)**
 
-> **ALPHA PRE-RELEASE NOTICE (`v8.0.0-alpha.2`; AI-ASSISTED / UNAUDITED):** All `82` primary CSV tables (`23` Statistical Yearbook volumes, `15,582` pages) were visually transcribed (**0% raw OCR for numeric cells**) via an AI-assisted multimodal vision workflow (primary visual transcription & engineering: **Google Gemini Neon**, `High` thinking level; initially designated `Gemini 4 Neon`, Dec 2026; visual printed-header & semantic-drift audit: **Google Gemini Hydrogen**, Dec 2026; full AI transparency matrix in [`datasets/METHODOLOGY_EN.md`](datasets/METHODOLOGY_EN.md)) and passed **`3,400` deterministic arithmetic/structural checks (`verify_all.py`, `0` errors)** plus **`13,400+` cross-artifact integrity checks (`audit_integrity.py`, `0` errors)**, alongside an complete front/back preface and table/cell-level footnote audit across all 23 Yearbooks (`81/81` source CSVs). However, **prose documentation is AI-drafted and the curator's independent stratified blind visual audit (`n = 150` / DOI [`450` pooled across DOIs #1–#3], `seed = 2026`, exact Clopper–Pearson 95% CI + Horvitz–Thompson weighting) and manual line-by-line review/rewrite have NOT yet been completed.** Published transparently as a versioned Alpha pre-release (`v8.0.0-alpha.2`): researchers using this pre-release should cite this exact version and cross-check critical values against the cited primary NSI pages ahead of the frozen, manually audited `v8.0.0` release.
+> **ALPHA PRE-RELEASE NOTICE (`v8.0.0-alpha.2`; AI-ASSISTED / UNAUDITED):** All `82` primary CSV tables (`23` Statistical Yearbook volumes, `15,582` pages) were visually transcribed (**0% raw OCR for numeric cells**) via an AI-assisted multimodal vision workflow (primary visual transcription & engineering: **Google Gemini Neon**, `High` thinking level; initially designated `Gemini 4 Neon`, Dec 2026; visual printed-header & semantic-drift audit: **Google Gemini Hydrogen**, Dec 2026; full AI transparency matrix in [`datasets/METHODOLOGY_EN.md`](datasets/METHODOLOGY_EN.md)) and passed **`3,400` deterministic arithmetic/structural checks (`verify_all.py`, `0` errors)** plus **`13,982` cross-artifact integrity checks (`audit_integrity.py`, `0` errors)**, alongside a complete front/back preface and table/cell-level footnote audit across all 23 Yearbooks (`81/81` source CSVs). However, **prose documentation is AI-drafted and the curator's independent stratified blind visual audit (`n = 150` / DOI [`450` pooled across DOIs #1–#3], `seed = 2026`, exact Clopper–Pearson 95% CI + Horvitz–Thompson weighting) and manual line-by-line review/rewrite have NOT yet been completed.** Published transparently as a versioned Alpha pre-release (`v8.0.0-alpha.2`): researchers using this pre-release should cite this exact version and cross-check critical values against the cited primary NSI pages ahead of the frozen, manually audited `v8.0.0` release.
 
-This repository contains structured, machine-readable statistical datasets digitized from the complete 23-volume corpus of the *Statistical Yearbooks of the Kingdom of Bulgaria* (*Статистически годишник на Българското царство / Annuaire statistique du Royaume de Bulgarie*, Vols. I–XXXIV, `1909–1942`; `15,582` pages), originally published by the General Directorate of Statistics in Sofia and preserved by the National Statistical Institute of Bulgaria (NSI). Original NSI archival PDFs and scanned page images are **not** redistributed here; bibliographic metadata and official NSI source URLs for all 23 volumes are recorded in [`catalog.csv`](catalog.csv) ([NSI Digital Library](https://statlib.nsi.bg/bg) and [Vol. XVII, 1925](https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192)).
+This repository contains structured, machine-readable statistical datasets digitized from the complete 23-volume corpus of the *Statistical Yearbooks of the Kingdom of Bulgaria* (*Статистически годишник на Българското царство / Annuaire statistique du Royaume de Bulgarie*, Vols. I–XXXIV, `1909–1942`; `15,582` pages), originally published by the General Directorate of Statistics in Sofia and preserved by the National Statistical Institute of Bulgaria (NSI). Original NSI archival PDFs and scanned page images are **not** redistributed here; bibliographic metadata and official NSI source URLs for all 23 volumes are recorded in [`catalog.csv`](catalog.csv) / [`catalog.json`](catalog.json) ([NSI Digital Library](https://statlib.nsi.bg/bg) and [Vol. XVII, 1925](https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192)).
 
 **Curator:** Vladimir Valovski, Sofia University "St. Kliment Ohridski" ([ORCID: 0009-0000-6215-0707](https://orcid.org/0009-0000-6215-0707))
 
@@ -18,11 +18,11 @@ This repository contains structured, machine-readable statistical datasets digit
 | :--- | :--- |
 | **Time Span** | `1880–1942` (Principality and Kingdom of Bulgaria, across six territorial regimes) |
 | **Primary CSV Tables** | **82** UTF-8 (no BOM, LF) CSVs across **4 Unit-of-Analysis layers** |
-| **Total Structured Data** | **7,310** data rows · **108,788** cells · **1,675** documented variables |
-| **Primary Source Volumes** | **23** official Statistical Yearbooks (`1909–1942`, `15,582` pages) indexed in [`catalog.csv`](catalog.csv) |
-| **Deterministic Verification** | **`3,400`** arithmetic/structural checks ([`verify_all.py`](datasets/verify_all.py)) + **`13,400+`** integrity checks ([`audit_integrity.py`](datasets/audit_integrity.py)): **`0` errors** |
-| **Confirmed Source Quirks** | **13** original 1931–1942 NSI typographical/addition errors preserved diplomatically & documented |
-| **Distribution Formats** | Primary CSV · 4 multi-sheet Excel `.xlsx` · 82 DDI-labeled SPSS `.sav` · 8 Gapminder DDF/flat packages (`279` indicators) · Frictionless [`datapackage.json`](datasets/datapackage.json) |
+| **Total Structured Data** | **7,310** data rows · **108,722** cells · **1,674** documented variables |
+| **Primary Source Volumes** | **23** official Statistical Yearbooks (`1909–1942`, `15,582` pages) indexed in [`catalog.csv`](catalog.csv) / [`catalog.json`](catalog.json) |
+| **Deterministic Verification** | **`3,400`** arithmetic/structural checks ([`verify_all.py`](datasets/verify_all.py)) + **`13,982`** integrity checks ([`audit_integrity.py`](datasets/audit_integrity.py)): **`0` errors** |
+| **Confirmed Source Quirks** | **13** original 1931–1942 NSI typographical/addition errors preserved verbatim & documented |
+| **Distribution Formats** | Primary CSV · 4 multi-sheet Excel `.xlsx` · 82 DDI-labeled SPSS `.sav` · 8 Gapminder DDF/flat packages (`276` indicators) · Frictionless [`datapackage.json`](datasets/datapackage.json) |
 | **Release Version & DOI** | **`v8.0.0-alpha.2`** · Concept DOI [`10.5281/zenodo.24783494`](https://doi.org/10.5281/zenodo.24783494) |
 | **License** | **CC BY 4.0** (curated datasets, schemas, scripts & docs; original NSI volumes remain public domain under Bulgarian Copyright Act Art. 4) |
 
@@ -67,7 +67,7 @@ Because DOI #1 spans **82 individual CSV tables**, the complete table-by-table i
 Ready-to-use distribution packages are located in [`datasets/exports/`](datasets/exports/):
 - **SPSS:** `82` `.sav` files (native DDI variable labels & `scale`/`nominal` measurement levels) and `.sps` syntax ([`README_SPSS.md`](datasets/exports/spss/README_SPSS.md)).
 - **Excel, R & Python:** `4` multi-sheet `.xlsx` workbooks covering all 82 tables plus starter loaders [`load_datasets.R`](datasets/exports/excel/load_datasets.R) and [`load_datasets.py`](datasets/exports/excel/load_datasets.py) ([`README_EXCEL_R_PYTHON.md`](datasets/exports/excel/README_EXCEL_R_PYTHON.md)).
-- **Gapminder:** `8` native DDF folders (`279` indicators with descriptions) and flat `.xlsx`/`.csv` files ([`README_GAPMINDER.md`](datasets/exports/gapminder/README_GAPMINDER.md)).
+- **Gapminder:** `8` native DDF folders (`276` indicators with descriptions) and flat `.xlsx`/`.csv` files ([`README_GAPMINDER.md`](datasets/exports/gapminder/README_GAPMINDER.md)).
 - **Frictionless Data Package & Checksums:** [`datasets/datapackage.json`](datasets/datapackage.json) and [`datasets/SHA256SUMS.txt`](datasets/SHA256SUMS.txt).
 
 **CLI Verification (Python 3 standard library only):**
@@ -82,7 +82,7 @@ python datasets/audit/sample_blind_audit.py
 import pandas as pd
 master = pd.read_csv(
     "datasets/01_national_time_series/bulgaria_master_panel_1881_1942.csv",
-    encoding="utf-8-sig",
+    encoding="utf-8",
 )
 # Or run the full starter loader: python datasets/exports/excel/load_datasets.py
 ```
@@ -98,7 +98,7 @@ source("datasets/exports/excel/load_datasets.R")
 
 | Document | Purpose | Link |
 | :--- | :--- | :--- |
-| **Verbatim Codebooks** | 1:1 variable dictionary with verbatim printed BG/FR headers, literal EN labels, `Origin` tags & `D1–D4` derivation formulas (`build_codebooks.py` from `codebook_master.csv` + `82` standalone per-table codebooks in `datasets/codebooks/`) | [`datasets/CODEBOOK.md`](datasets/CODEBOOK.md) · [`codebook_master.csv`](datasets/codebook_master.csv) |
+| **Verbatim Codebooks** | 1:1 variable dictionary with verbatim printed BG/FR headers, literal EN labels, `Origin` tags & `D1–D4` derivation formulas (`build_codebooks.py` from `codebook_master.csv` + `82` standalone per-table codebooks in `datasets/codebooks/`) | [`datasets/CODEBOOK.md`](datasets/CODEBOOK.md) · [`codebook_master.csv`](datasets/codebook_master.csv) · [`cell_derivation_manifest.csv`](datasets/cell_derivation_manifest.csv) |
 | **Methodology (EN & BG)** | Full archival provenance, digitization/verification protocol, official NSI definitions, seam audits, epistemology, CARE ethics & 2026 AI disclosure matrix | [`datasets/METHODOLOGY_EN.md`](datasets/METHODOLOGY_EN.md) · [`datasets/METHODOLOGY_BG.md`](datasets/METHODOLOGY_BG.md) |
 | **Provenance, Coverage & Footnotes** | Volume/table inclusion & exclusion registry (`11,461` TOC entries), Master Panel lineage, coverage matrix & table/cell-level archival footnotes | [`PROVENANCE_AND_EXCLUSIONS.md`](datasets/PROVENANCE_AND_EXCLUSIONS.md) · [`DATA_COVERAGE_MATRIX.md`](datasets/DATA_COVERAGE_MATRIX.md) · [`ARCHIVAL_FOOTNOTES.md`](datasets/ARCHIVAL_FOOTNOTES.md) |
 | **Blind Visual Audit Protocol** | Reproducible stratified random audit (`seed = 2026`, `n = 150 / DOI`, Clopper–Pearson 95% CI + Horvitz–Thompson weighting; zero NSI scans redistributed) | [`datasets/audit/README.md`](datasets/audit/README.md) |
@@ -109,7 +109,7 @@ source("datasets/exports/excel/load_datasets.R")
 ## 6. Key Analytical & Archival Notes
 
 1. **Territorial scopes in `1942_Г34`:** Demographic tables cover `110,842 km²` (`flag_includes_wwii_territories = 0`), while 1941–1942 cultural, postal/telephone, school, and prison tables include territories administered during WWII (`flag_includes_wwii_territories = 1`). Derived per-capita ratios in the national panel are left empty (`NA`) where scopes diverge.
-2. **Missingness vs. true zeros:** Original printed `—` (em-dash) is encoded as `0`; printed `.`/`...`/blank cells are encoded as `""` (CSV), true blank `None` (Excel), `SYSMIS` keeping the row intact (SPSS), and `NA`/`NaN` (R/Python).
+2. **Missingness vs. true zeros:** Original printed `—` (zero/absent phenomenon) is encoded as `0` where representing a true zero count and as an empty cell (`""`) where structurally inapplicable; `.` / `...` (unavailable/not applicable) are always encoded as empty cells (`""` in CSV, blank `None` in Excel, `SYSMIS` in SPSS, `NA`/`NaN` in R/Python).`/`...`/blank cells are encoded as `""` (CSV), true blank `None` (Excel), `SYSMIS` keeping the row intact (SPSS), and `NA`/`NaN` (R/Python).
 3. **SPSS weighting & slice filtering:** Frequency crosstabs (`02_` prefix) require `WEIGHT BY count.` (and slice filtering on multi-slice files such as `02_census_literacy_1910_1934.sav`, where `age_scope = 'all_ages'` prevents double-counting 1934); Layer 01, 03, and 04 files should not be weighted.
 4. **Confirmed original NSI print quirks:** Thirteen confirmed typographical/arithmetic errors in the original 1931–1942 printings are preserved verbatim as printed and documented in [`datasets/CODEBOOK.md`](datasets/CODEBOOK.md) and [`datasets/ARCHIVAL_FOOTNOTES.md`](datasets/ARCHIVAL_FOOTNOTES.md).
 
