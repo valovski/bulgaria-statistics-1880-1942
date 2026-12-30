@@ -53,7 +53,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "bulgaria_master_panel_1881_1942",
-      "path": "01_national_time_series/bulgaria_master_panel_1881_1942.csv",
+      "path": "datasets/01_national_time_series/bulgaria_master_panel_1881_1942.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -1293,7 +1293,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "culture_01_periodicals_press_1938_1941",
-      "path": "01_national_time_series/tables/culture_01_periodicals_press_1938_1941.csv",
+      "path": "datasets/01_national_time_series/tables/culture_01_periodicals_press_1938_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -1358,7 +1358,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "culture_02_books_1939_1941",
-      "path": "01_national_time_series/tables/culture_02_books_1939_1941.csv",
+      "path": "datasets/01_national_time_series/tables/culture_02_books_1939_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -1523,7 +1523,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "culture_03_theaters_1937_1942",
-      "path": "01_national_time_series/tables/culture_03_theaters_1937_1942.csv",
+      "path": "datasets/01_national_time_series/tables/culture_03_theaters_1937_1942.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -1663,7 +1663,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_01_population_1881_1942",
-      "path": "01_national_time_series/tables/demography_01_population_1881_1942.csv",
+      "path": "datasets/01_national_time_series/tables/demography_01_population_1881_1942.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -1758,7 +1758,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_02_vital_stats_national_1890_1941",
-      "path": "01_national_time_series/tables/demography_02_vital_stats_national_1890_1941.csv",
+      "path": "datasets/01_national_time_series/tables/demography_02_vital_stats_national_1890_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -1923,7 +1923,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_03_vital_stats_urban_rural_1913_1941",
-      "path": "01_national_time_series/tables/demography_03_vital_stats_urban_rural_1913_1941.csv",
+      "path": "datasets/01_national_time_series/tables/demography_03_vital_stats_urban_rural_1913_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -2013,7 +2013,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_04_infant_mortality_1912_1941",
-      "path": "01_national_time_series/tables/demography_04_infant_mortality_1912_1941.csv",
+      "path": "datasets/01_national_time_series/tables/demography_04_infant_mortality_1912_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -2113,7 +2113,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_05_suicides_1900_1941",
-      "path": "01_national_time_series/tables/demography_05_suicides_1900_1941.csv",
+      "path": "datasets/01_national_time_series/tables/demography_05_suicides_1900_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -2208,7 +2208,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_06_divorces_orthodox_1926_1941",
-      "path": "01_national_time_series/tables/demography_06_divorces_orthodox_1926_1941.csv",
+      "path": "datasets/01_national_time_series/tables/demography_06_divorces_orthodox_1926_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -2268,7 +2268,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_07_external_migration_1931_1941",
-      "path": "01_national_time_series/tables/demography_07_external_migration_1931_1941.csv",
+      "path": "datasets/01_national_time_series/tables/demography_07_external_migration_1931_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -2338,7 +2338,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_01_wages_1895_1941",
-      "path": "01_national_time_series/tables/economy_01_wages_1895_1941.csv",
+      "path": "datasets/01_national_time_series/tables/economy_01_wages_1895_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -2403,7 +2403,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_02_cost_of_living_1929_1941",
-      "path": "01_national_time_series/tables/economy_02_cost_of_living_1929_1941.csv",
+      "path": "datasets/01_national_time_series/tables/economy_02_cost_of_living_1929_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -2523,7 +2523,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_03_crop_yields_1896_1940",
-      "path": "01_national_time_series/tables/economy_03_crop_yields_1896_1940.csv",
+      "path": "datasets/01_national_time_series/tables/economy_03_crop_yields_1896_1940.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -2678,7 +2678,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_04_consumption_1911_1940",
-      "path": "01_national_time_series/tables/economy_04_consumption_1911_1940.csv",
+      "path": "datasets/01_national_time_series/tables/economy_04_consumption_1911_1940.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -2928,7 +2928,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_05_state_budget_1914_1941",
-      "path": "01_national_time_series/tables/economy_05_state_budget_1914_1941.csv",
+      "path": "datasets/01_national_time_series/tables/economy_05_state_budget_1914_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -2988,7 +2988,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_06_foreign_trade_1891_1941",
-      "path": "01_national_time_series/tables/economy_06_foreign_trade_1891_1941.csv",
+      "path": "datasets/01_national_time_series/tables/economy_06_foreign_trade_1891_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -3068,7 +3068,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_06b_foreign_trade_partners_1937_1941",
-      "path": "01_national_time_series/tables/economy_06b_foreign_trade_partners_1937_1941.csv",
+      "path": "datasets/01_national_time_series/tables/economy_06b_foreign_trade_partners_1937_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -3128,7 +3128,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_07_cooperatives_1938_1941",
-      "path": "01_national_time_series/tables/economy_07_cooperatives_1938_1941.csv",
+      "path": "datasets/01_national_time_series/tables/economy_07_cooperatives_1938_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -3188,7 +3188,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_08_bankruptcies_protests_1927_1941",
-      "path": "01_national_time_series/tables/economy_08_bankruptcies_protests_1927_1941.csv",
+      "path": "datasets/01_national_time_series/tables/economy_08_bankruptcies_protests_1927_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -3238,7 +3238,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_09_exchange_rates_money_supply_1911_1941",
-      "path": "01_national_time_series/tables/economy_09_exchange_rates_money_supply_1911_1941.csv",
+      "path": "datasets/01_national_time_series/tables/economy_09_exchange_rates_money_supply_1911_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -3348,7 +3348,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_10_wholesale_prices_rents_1914_1941",
-      "path": "01_national_time_series/tables/economy_10_wholesale_prices_rents_1914_1941.csv",
+      "path": "datasets/01_national_time_series/tables/economy_10_wholesale_prices_rents_1914_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -3563,7 +3563,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_11_coal_electricity_1896_1941",
-      "path": "01_national_time_series/tables/economy_11_coal_electricity_1896_1941.csv",
+      "path": "datasets/01_national_time_series/tables/economy_11_coal_electricity_1896_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -3713,7 +3713,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "education_01_schools_1931_1942",
-      "path": "01_national_time_series/tables/education_01_schools_1931_1942.csv",
+      "path": "datasets/01_national_time_series/tables/education_01_schools_1931_1942.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -3803,7 +3803,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "education_01b_schools_historical_1911_1931",
-      "path": "01_national_time_series/tables/education_01b_schools_historical_1911_1931.csv",
+      "path": "datasets/01_national_time_series/tables/education_01b_schools_historical_1911_1931.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -3983,7 +3983,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "education_02_sofia_university_1931_1942",
-      "path": "01_national_time_series/tables/education_02_sofia_university_1931_1942.csv",
+      "path": "datasets/01_national_time_series/tables/education_02_sofia_university_1931_1942.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -4068,7 +4068,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "health_01_public_health_1936_1941",
-      "path": "01_national_time_series/tables/health_01_public_health_1936_1941.csv",
+      "path": "datasets/01_national_time_series/tables/health_01_public_health_1936_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -4253,7 +4253,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "infra_01_transport_comms_1888_1941",
-      "path": "01_national_time_series/tables/infra_01_transport_comms_1888_1941.csv",
+      "path": "datasets/01_national_time_series/tables/infra_01_transport_comms_1888_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -4378,7 +4378,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "justice_01_crime_1921_1941",
-      "path": "01_national_time_series/tables/justice_01_crime_1921_1941.csv",
+      "path": "datasets/01_national_time_series/tables/justice_01_crime_1921_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -4503,7 +4503,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "justice_02_prisons_1941",
-      "path": "01_national_time_series/tables/justice_02_prisons_1941.csv",
+      "path": "datasets/01_national_time_series/tables/justice_02_prisons_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -4608,7 +4608,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "labor_01_strikes_1922_1936",
-      "path": "01_national_time_series/tables/labor_01_strikes_1922_1936.csv",
+      "path": "datasets/01_national_time_series/tables/labor_01_strikes_1922_1936.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -4763,7 +4763,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "labor_02_work_accidents_1937_1941",
-      "path": "01_national_time_series/tables/labor_02_work_accidents_1937_1941.csv",
+      "path": "datasets/01_national_time_series/tables/labor_02_work_accidents_1937_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -4853,7 +4853,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "labor_03_industrial_wages_sex_age_1937_1941",
-      "path": "01_national_time_series/tables/labor_03_industrial_wages_sex_age_1937_1941.csv",
+      "path": "datasets/01_national_time_series/tables/labor_03_industrial_wages_sex_age_1937_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -4983,7 +4983,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "politics_01_elections_1903_1940",
-      "path": "01_national_time_series/tables/politics_01_elections_1903_1940.csv",
+      "path": "datasets/01_national_time_series/tables/politics_01_elections_1903_1940.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -5108,7 +5108,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "state_01_pensions_social_insurance_1926_1941",
-      "path": "01_national_time_series/tables/state_01_pensions_social_insurance_1926_1941.csv",
+      "path": "datasets/01_national_time_series/tables/state_01_pensions_social_insurance_1926_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -5328,7 +5328,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "state_02_compulsory_labor_service_1926_1939",
-      "path": "01_national_time_series/tables/state_02_compulsory_labor_service_1926_1939.csv",
+      "path": "datasets/01_national_time_series/tables/state_02_compulsory_labor_service_1926_1939.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -5473,7 +5473,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "census_01_literacy_1910_1934",
-      "path": "02_censuses_and_surveys/census_01_literacy_1910_1934.csv",
+      "path": "datasets/02_censuses_and_surveys/census_01_literacy_1910_1934.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -5523,7 +5523,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "census_01b_literacy_by_nationality_1910_1926",
-      "path": "02_censuses_and_surveys/census_01b_literacy_by_nationality_1910_1926.csv",
+      "path": "datasets/02_censuses_and_surveys/census_01b_literacy_by_nationality_1910_1926.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -5658,7 +5658,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "census_02_ethnicity_religion_1887_1926",
-      "path": "02_censuses_and_surveys/census_02_ethnicity_religion_1887_1926.csv",
+      "path": "datasets/02_censuses_and_surveys/census_02_ethnicity_religion_1887_1926.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -5733,7 +5733,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "census_03_age_urbanization_1880_1934",
-      "path": "02_censuses_and_surveys/census_03_age_urbanization_1880_1934.csv",
+      "path": "datasets/02_censuses_and_surveys/census_03_age_urbanization_1880_1934.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -5823,7 +5823,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "civil_society_01_unions_associations_1932_1933",
-      "path": "02_censuses_and_surveys/civil_society_01_unions_associations_1932_1933.csv",
+      "path": "datasets/02_censuses_and_surveys/civil_society_01_unions_associations_1932_1933.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -5923,7 +5923,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "culture_01_radio_subscribers_class_1941",
-      "path": "02_censuses_and_surveys/culture_01_radio_subscribers_class_1941.csv",
+      "path": "datasets/02_censuses_and_surveys/culture_01_radio_subscribers_class_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -5983,7 +5983,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_01_suicides_cause_residence_1941",
-      "path": "02_censuses_and_surveys/demography_01_suicides_cause_residence_1941.csv",
+      "path": "datasets/02_censuses_and_surveys/demography_01_suicides_cause_residence_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6033,7 +6033,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_02_suicides_cause_marital_1941",
-      "path": "02_censuses_and_surveys/demography_02_suicides_cause_marital_1941.csv",
+      "path": "datasets/02_censuses_and_surveys/demography_02_suicides_cause_marital_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6083,7 +6083,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_03_suicides_religion_nationality_1941",
-      "path": "02_censuses_and_surveys/demography_03_suicides_religion_nationality_1941.csv",
+      "path": "datasets/02_censuses_and_surveys/demography_03_suicides_religion_nationality_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6193,7 +6193,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "demography_04_newlywed_literacy_1906_1941",
-      "path": "02_censuses_and_surveys/demography_04_newlywed_literacy_1906_1941.csv",
+      "path": "datasets/02_censuses_and_surveys/demography_04_newlywed_literacy_1906_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6278,7 +6278,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_01_land_inequality_farms_1934",
-      "path": "02_censuses_and_surveys/economy_01_land_inequality_farms_1934.csv",
+      "path": "datasets/02_censuses_and_surveys/economy_01_land_inequality_farms_1934.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6353,7 +6353,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_02_debt_relief_profession_1934",
-      "path": "02_censuses_and_surveys/economy_02_debt_relief_profession_1934.csv",
+      "path": "datasets/02_censuses_and_surveys/economy_02_debt_relief_profession_1934.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6428,7 +6428,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_03_foreign_capital_joint_stock_1937_1941",
-      "path": "02_censuses_and_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv",
+      "path": "datasets/02_censuses_and_surveys/economy_03_foreign_capital_joint_stock_1937_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6533,7 +6533,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "economy_04_public_debt_schedule_1911_1942",
-      "path": "02_censuses_and_surveys/economy_04_public_debt_schedule_1911_1942.csv",
+      "path": "datasets/02_censuses_and_surveys/economy_04_public_debt_schedule_1911_1942.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6618,7 +6618,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "households_01_size_by_class_1934",
-      "path": "02_censuses_and_surveys/households_01_size_by_class_1934.csv",
+      "path": "datasets/02_censuses_and_surveys/households_01_size_by_class_1934.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6673,7 +6673,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "households_02_children_by_class_1934",
-      "path": "02_censuses_and_surveys/households_02_children_by_class_1934.csv",
+      "path": "datasets/02_censuses_and_surveys/households_02_children_by_class_1934.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6723,7 +6723,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "households_03_budgets_by_class_1927_1928",
-      "path": "02_censuses_and_surveys/households_03_budgets_by_class_1927_1928.csv",
+      "path": "datasets/02_censuses_and_surveys/households_03_budgets_by_class_1927_1928.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6823,7 +6823,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "housing_01_buildings_1910_1934",
-      "path": "02_censuses_and_surveys/housing_01_buildings_1910_1934.csv",
+      "path": "datasets/02_censuses_and_surveys/housing_01_buildings_1910_1934.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6878,7 +6878,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "justice_01_convicted_occupation_1941",
-      "path": "02_censuses_and_surveys/justice_01_convicted_occupation_1941.csv",
+      "path": "datasets/02_censuses_and_surveys/justice_01_convicted_occupation_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6928,7 +6928,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "justice_02_convicted_nationality_1941",
-      "path": "02_censuses_and_surveys/justice_02_convicted_nationality_1941.csv",
+      "path": "datasets/02_censuses_and_surveys/justice_02_convicted_nationality_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -6978,7 +6978,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "justice_03_convicted_recidivism_1941",
-      "path": "02_censuses_and_surveys/justice_03_convicted_recidivism_1941.csv",
+      "path": "datasets/02_censuses_and_surveys/justice_03_convicted_recidivism_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7038,7 +7038,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "labor_01_artisans_census_1936",
-      "path": "02_censuses_and_surveys/labor_01_artisans_census_1936.csv",
+      "path": "datasets/02_censuses_and_surveys/labor_01_artisans_census_1936.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7093,7 +7093,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "labor_02_private_employees_1936",
-      "path": "02_censuses_and_surveys/labor_02_private_employees_1936.csv",
+      "path": "datasets/02_censuses_and_surveys/labor_02_private_employees_1936.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7158,7 +7158,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "labor_03_civil_servants_pension_census_1937",
-      "path": "02_censuses_and_surveys/labor_03_civil_servants_pension_census_1937.csv",
+      "path": "datasets/02_censuses_and_surveys/labor_03_civil_servants_pension_census_1937.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7238,7 +7238,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "military_01_army_gendarmerie_1930",
-      "path": "02_censuses_and_surveys/military_01_army_gendarmerie_1930.csv",
+      "path": "datasets/02_censuses_and_surveys/military_01_army_gendarmerie_1930.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7298,7 +7298,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "politics_01_parliament_elite_1939_1940",
-      "path": "02_censuses_and_surveys/politics_01_parliament_elite_1939_1940.csv",
+      "path": "datasets/02_censuses_and_surveys/politics_01_parliament_elite_1939_1940.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7348,7 +7348,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "politics_02_parliament_elites_1899_1931",
-      "path": "02_censuses_and_surveys/politics_02_parliament_elites_1899_1931.csv",
+      "path": "datasets/02_censuses_and_surveys/politics_02_parliament_elites_1899_1931.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7403,7 +7403,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "politics_03_parliament_elites_harmonized_1899_1940",
-      "path": "02_censuses_and_surveys/politics_03_parliament_elites_harmonized_1899_1940.csv",
+      "path": "datasets/02_censuses_and_surveys/politics_03_parliament_elites_harmonized_1899_1940.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7478,7 +7478,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "state_01_civil_service_ministries_1941_1942",
-      "path": "02_censuses_and_surveys/state_01_civil_service_ministries_1941_1942.csv",
+      "path": "datasets/02_censuses_and_surveys/state_01_civil_service_ministries_1941_1942.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7538,7 +7538,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "cities_01_urban_population_1887_1934",
-      "path": "03_regions/cities_01_urban_population_1887_1934.csv",
+      "path": "datasets/03_regions/cities_01_urban_population_1887_1934.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7613,7 +7613,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "culture_01_chitalishta_by_region_1939_1941",
-      "path": "03_regions/culture_01_chitalishta_by_region_1939_1941.csv",
+      "path": "datasets/03_regions/culture_01_chitalishta_by_region_1939_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7783,7 +7783,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "culture_02_cinemas_by_region_1939_1941",
-      "path": "03_regions/culture_02_cinemas_by_region_1939_1941.csv",
+      "path": "datasets/03_regions/culture_02_cinemas_by_region_1939_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -7913,7 +7913,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "oblasti_01_vital_stats_harmonized_1909_1941",
-      "path": "03_regions/oblasti_01_vital_stats_harmonized_1909_1941.csv",
+      "path": "datasets/03_regions/oblasti_01_vital_stats_harmonized_1909_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -8023,7 +8023,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "oblasti_02_health_elections_crime_1939_1941",
-      "path": "03_regions/oblasti_02_health_elections_crime_1939_1941.csv",
+      "path": "datasets/03_regions/oblasti_02_health_elections_crime_1939_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -8143,7 +8143,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "oblasti_03_population_taxes_divorces_1926_1941",
-      "path": "03_regions/oblasti_03_population_taxes_divorces_1926_1941.csv",
+      "path": "datasets/03_regions/oblasti_03_population_taxes_divorces_1926_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -8393,7 +8393,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "oblasti_04_taxes_panel_1937_1941",
-      "path": "03_regions/oblasti_04_taxes_panel_1937_1941.csv",
+      "path": "datasets/03_regions/oblasti_04_taxes_panel_1937_1941.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -8503,7 +8503,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "okruzi_01_population_density_1920_1926",
-      "path": "03_regions/okruzi_01_population_density_1920_1926.csv",
+      "path": "datasets/03_regions/okruzi_01_population_density_1920_1926.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -8583,7 +8583,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "okruzi_02_vital_stats_1909_1928",
-      "path": "03_regions/okruzi_02_vital_stats_1909_1928.csv",
+      "path": "datasets/03_regions/okruzi_02_vital_stats_1909_1928.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -8698,7 +8698,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "okruzi_03_socioeconomic_profile_1926_1930",
-      "path": "03_regions/okruzi_03_socioeconomic_profile_1926_1930.csv",
+      "path": "datasets/03_regions/okruzi_03_socioeconomic_profile_1926_1930.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -8938,7 +8938,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "region_crosswalk_okruzi_to_oblasti",
-      "path": "03_regions/region_crosswalk_okruzi_to_oblasti.csv",
+      "path": "datasets/03_regions/region_crosswalk_okruzi_to_oblasti.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -9008,7 +9008,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "intl_01_vital_stats_41_countries_1935_1939",
-      "path": "04_international/intl_01_vital_stats_41_countries_1935_1939.csv",
+      "path": "datasets/04_international/intl_01_vital_stats_41_countries_1935_1939.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -9138,7 +9138,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "intl_02_life_expectancy_29_countries_1870_1937",
-      "path": "04_international/intl_02_life_expectancy_29_countries_1870_1937.csv",
+      "path": "datasets/04_international/intl_02_life_expectancy_29_countries_1870_1937.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -9208,7 +9208,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "intl_03_active_pop_sectors_1910_1934",
-      "path": "04_international/intl_03_active_pop_sectors_1910_1934.csv",
+      "path": "datasets/04_international/intl_03_active_pop_sectors_1910_1934.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -9318,7 +9318,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "intl_04_radios_motor_vehicles_1936_1938",
-      "path": "04_international/intl_04_radios_motor_vehicles_1936_1938.csv",
+      "path": "datasets/04_international/intl_04_radios_motor_vehicles_1936_1938.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -9438,7 +9438,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "intl_05_foreign_trade_43_countries_1934_1940",
-      "path": "04_international/intl_05_foreign_trade_43_countries_1934_1940.csv",
+      "path": "datasets/04_international/intl_05_foreign_trade_43_countries_1934_1940.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
@@ -9563,7 +9563,7 @@
     {
       "profile": "tabular-data-resource",
       "name": "intl_06_public_debt_39_countries_1938_1940",
-      "path": "04_international/intl_06_public_debt_39_countries_1938_1940.csv",
+      "path": "datasets/04_international/intl_06_public_debt_39_countries_1938_1940.csv",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",

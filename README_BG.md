@@ -22,7 +22,7 @@
 | **Първични архивни томове** | **23** официални Статистически годишника (`1909–1942`, `15 582` страници), индексирани в [`catalog.csv`](catalog.csv) / [`catalog.json`](catalog.json) |
 | **Детерминистична верификация** | **`3 400`** аритметични/структурни проверки ([`verify_all.py`](datasets/verify_all.py)) + **`14 010`** проверки за цялост ([`audit_integrity.py`](datasets/audit_integrity.py)): **`0` грешки** |
 | **Потвърдени печатни особености** | **13** оригинални печатни/аритметични грешки в изданията на ГДС (`1931–1942`), запазени дословно и документирани |
-| **Формати за разпространение** | Основни CSV · 4 многолистови Excel `.xlsx` · 82 DDI-етикетирани SPSS `.sav` · 8 Gapminder DDF/плоски пакета (`276` показателя) · Frictionless [`datapackage.json`](datasets/datapackage.json) |
+| **Формати за разпространение** | Основни CSV · 4 многолистови Excel `.xlsx` · 82 DDI-етикетирани SPSS `.sav` · 8 Gapminder DDF/плоски пакета (`276` показателя) · Frictionless [`datapackage.json`](datapackage.json) |
 | **Версия и DOI** | **`v8.0.0-alpha.2`** · Concept DOI [`10.5281/zenodo.24783494`](https://doi.org/10.5281/zenodo.24783494) |
 | **Лиценз** | **CC BY 4.0** (курирани данни, схеми, скриптове и документация; оригиналните издания на НСИ/ГДС са публично достояние по чл. 4 от ЗАПСП) |
 
@@ -68,9 +68,9 @@
 
 Готовите пакети за анализ се намират в [`datasets/exports/`](datasets/exports/):
 - **SPSS:** `82` `.sav` файла (вградени DDI етикети на променливите и нива на измерване `scale`/`nominal`) и `.sps` синтаксис ([`README_SPSS.md`](datasets/exports/spss/README_SPSS.md)).
-- **Excel, R и Python:** `4` многолистови `.xlsx` книги, покриващи всички 82 таблици, плюс готови скриптове за зареждане [`load_datasets.R`](datasets/exports/excel/load_datasets.R) и [`load_datasets.py`](datasets/exports/excel/load_datasets.py) ([`README_EXCEL_R_PYTHON.md`](datasets/exports/excel/README_EXCEL_R_PYTHON.md)).
+- **Excel, R и Python:** `4` многолистови `.xlsx` книги, покриващи всички 82 таблици, плюс готови скриптове за зареждане [`load_datasets.R`](load_datasets.R) и [`load_datasets.py`](load_datasets.py) ([`README_EXCEL_R_PYTHON.md`](datasets/exports/excel/README_EXCEL_R_PYTHON.md)).
 - **Gapminder:** `8` DDF пакета (`276` показателя с описания) и плоски `.xlsx`/`.csv` файлове ([`README_GAPMINDER.md`](datasets/exports/gapminder/README_GAPMINDER.md)).
-- **Frictionless Data Package и контролни суми:** [`datasets/datapackage.json`](datasets/datapackage.json) и [`datasets/SHA256SUMS.txt`](datasets/SHA256SUMS.txt).
+- **Frictionless Data Package и контролни суми:** [`datapackage.json`](datapackage.json) и [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
 **Верификация от команден ред (само стандартна библиотека на Python 3):**
 ```bash
@@ -86,12 +86,12 @@ master = pd.read_csv(
     "datasets/01_national_time_series/bulgaria_master_panel_1881_1942.csv",
     encoding="utf-8",
 )
-# Или пълният скрипт за зареждане: python datasets/exports/excel/load_datasets.py
+# Или пълният скрипт за зареждане: python load_datasets.py
 ```
 
 **R:**
 ```r
-source("datasets/exports/excel/load_datasets.R")
+source("load_datasets.R")
 ```
 
 ---

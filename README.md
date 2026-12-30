@@ -22,7 +22,7 @@ This repository contains structured, machine-readable statistical datasets digit
 | **Primary Source Volumes** | **23** official Statistical Yearbooks (`1909–1942`, `15,582` pages) indexed in [`catalog.csv`](catalog.csv) / [`catalog.json`](catalog.json) |
 | **Deterministic Verification** | **`3,400`** arithmetic/structural checks ([`verify_all.py`](datasets/verify_all.py)) + **`14,010`** integrity checks ([`audit_integrity.py`](datasets/audit_integrity.py)): **`0` errors** |
 | **Confirmed Source Quirks** | **13** original 1931–1942 NSI typographical/addition errors preserved verbatim and documented |
-| **Distribution Formats** | Primary CSV · 4 multi-sheet Excel `.xlsx` · 82 DDI-labeled SPSS `.sav` · 8 Gapminder DDF/flat packages (`276` indicators) · Frictionless [`datapackage.json`](datasets/datapackage.json) |
+| **Distribution Formats** | Primary CSV · 4 multi-sheet Excel `.xlsx` · 82 DDI-labeled SPSS `.sav` · 8 Gapminder DDF/flat packages (`276` indicators) · Frictionless [`datapackage.json`](datapackage.json) |
 | **Release Version and DOI** | **`v8.0.0-alpha.2`** · Concept DOI [`10.5281/zenodo.24783494`](https://doi.org/10.5281/zenodo.24783494) |
 | **License** | **CC BY 4.0** (curated datasets, schemas, scripts and docs; original NSI volumes remain public domain under Bulgarian Copyright Act Art. 4) |
 
@@ -68,9 +68,9 @@ Because DOI #1 spans **82 individual CSV tables**, the complete table-by-table i
 
 Ready-to-use distribution packages are located in [`datasets/exports/`](datasets/exports/):
 - **SPSS:** `82` `.sav` files (native DDI variable labels and `scale`/`nominal` measurement levels) and `.sps` syntax ([`README_SPSS.md`](datasets/exports/spss/README_SPSS.md)).
-- **Excel, R and Python:** `4` multi-sheet `.xlsx` workbooks covering all 82 tables plus starter loaders [`load_datasets.R`](datasets/exports/excel/load_datasets.R) and [`load_datasets.py`](datasets/exports/excel/load_datasets.py) ([`README_EXCEL_R_PYTHON.md`](datasets/exports/excel/README_EXCEL_R_PYTHON.md)).
+- **Excel, R and Python:** `4` multi-sheet `.xlsx` workbooks covering all 82 tables plus starter loaders [`load_datasets.R`](load_datasets.R) and [`load_datasets.py`](load_datasets.py) ([`README_EXCEL_R_PYTHON.md`](datasets/exports/excel/README_EXCEL_R_PYTHON.md)).
 - **Gapminder:** `8` native DDF folders (`276` indicators with descriptions) and flat `.xlsx`/`.csv` files ([`README_GAPMINDER.md`](datasets/exports/gapminder/README_GAPMINDER.md)).
-- **Frictionless Data Package and Checksums:** [`datasets/datapackage.json`](datasets/datapackage.json) and [`datasets/SHA256SUMS.txt`](datasets/SHA256SUMS.txt).
+- **Frictionless Data Package and Checksums:** [`datapackage.json`](datapackage.json) and [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
 **CLI Verification (Python 3 standard library only):**
 ```bash
@@ -86,12 +86,12 @@ master = pd.read_csv(
     "datasets/01_national_time_series/bulgaria_master_panel_1881_1942.csv",
     encoding="utf-8",
 )
-# Or run the full starter loader: python datasets/exports/excel/load_datasets.py
+# Or run the full starter loader: python load_datasets.py
 ```
 
 **R:**
 ```r
-source("datasets/exports/excel/load_datasets.R")
+source("load_datasets.R")
 ```
 
 ---

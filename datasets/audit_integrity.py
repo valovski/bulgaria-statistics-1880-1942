@@ -40,8 +40,8 @@ def fail(msg):
 if IS_DOI1:
     primary_csvs = sorted(glob.glob(os.path.join(HERE, "0*", "**", "*.csv"), recursive=True))
     gm_dir = os.path.join(HERE, "exports", "gapminder", "csv")
-    sha_base, sha_file = HERE, os.path.join(HERE, "SHA256SUMS.txt")
-    r_loaders = [os.path.join(HERE, "exports", "excel", "load_datasets.R")]
+    sha_base, sha_file = REPO, os.path.join(REPO, "SHA256SUMS.txt")
+    r_loaders = [os.path.join(REPO, "load_datasets.R")]
 else:
     primary_csvs = sorted(glob.glob(os.path.join(HERE, "0*", "tables", "*.csv")))
     gm_dir = os.path.join(REPO, "exports", "owid_gapminder")

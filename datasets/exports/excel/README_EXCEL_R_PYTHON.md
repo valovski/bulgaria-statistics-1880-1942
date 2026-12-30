@@ -29,7 +29,7 @@ Open the pre-formatted multi-sheet `.xlsx` workbooks directly in this folder:
 
 ## 3. Python (`load_datasets.py`, Pandas and `pyreadstat`)
 
-Run the starter script [`load_datasets.py`](./load_datasets.py) from the repository root, or load directly:
+Run the starter script [`load_datasets.py`](../../../load_datasets.py) from the repository root, or load directly:
 
 ```python
 import pandas as pd
@@ -48,7 +48,7 @@ intl = pd.read_csv(
 
 ## 4. R (`load_datasets.R`, Tidyverse and `haven`)
 
-Run the starter script [`load_datasets.R`](./load_datasets.R) from the repository root, or load directly:
+Run the starter script [`load_datasets.R`](../../../load_datasets.R) from the repository root, or load directly:
 
 ```r
 library(readr)
@@ -72,8 +72,8 @@ chisq.test(xtabs(count ~ occupational_status + hh_size, data = hh))
 
 ## 5. Frictionless Data Package (`datapackage.json`), Verification and Checksums (`SHA256SUMS.txt`)
 
-- [`../../datapackage.json`](../../datapackage.json) follows **Frictionless Data Package 1.0**, declaring exact field types, `missingValues: [""]`, exact byte sizes, SHA-256 hashes, CC BY 4.0 license, and creator ORCID for all `82` primary CSVs.
-- [`../../SHA256SUMS.txt`](../../SHA256SUMS.txt) provides Unix-LF cryptographic SHA-256 checksums for all distributed data and metadata artifacts.
+- [`../../../datapackage.json`](../../../datapackage.json) follows **Frictionless Data Package 1.0**, declaring exact field types, `missingValues: [""]`, exact byte sizes, SHA-256 hashes, CC BY 4.0 license, and creator ORCID for all `82` primary CSVs.
+- [`../../../SHA256SUMS.txt`](../../../SHA256SUMS.txt) provides Unix-LF cryptographic SHA-256 checksums for all distributed data and metadata artifacts.
 - From the repository root (Python 3 standard library only):
 ```bash
 python datasets/verify_all.py

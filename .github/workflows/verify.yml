@@ -29,12 +29,12 @@ jobs:
           import csv, glob, json, os
 
           # 1. Validate Frictionless datapackage.json (all 82 primary CSVs)
-          with open("datasets/datapackage.json", encoding="utf-8") as f:
+          with open("datapackage.json", encoding="utf-8") as f:
               dp = json.load(f)
           assert dp["total_resources"] == 82, f"Expected 82 resources, got {dp['total_resources']}"
           assert len(dp["resources"]) == 82
           for res in dp["resources"]:
-              path = os.path.join("datasets", res["path"])
+              path = res["path"]
               assert os.path.exists(path), f"Missing CSV: {path}"
               with open(path, encoding="utf-8-sig", newline="") as cf:
                   reader = csv.reader(cf)
@@ -67,6 +67,9 @@ jobs:
           print("[OK] All 82 CSV schemas, 8 Gapminder DDF packages, 82 SPSS .sav, 4 Excel workbooks & clean audit registry verified!")
           EOF
 
+      - name: Verify cryptographic SHA256SUMS.txt
+        run: sha256sum -c SHA256SUMS.txt
+
       - name: Run permanent hostile-reviewer integrity audit
         run: python datasets/audit_integrity.py
 
@@ -83,7 +86,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends r-base-core r-cran-readr r-cran-dplyr r-cran-haven
 
       - name: Run load_datasets.R end-to-end
-        run: Rscript datasets/exports/excel/load_datasets.R
+        run: Rscript load_datasets.R
 
       - name: Verify haven::read_sav() loads all 82 SPSS .sav files cleanly
         run: |

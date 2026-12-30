@@ -21,8 +21,6 @@ datasets/
 ├── DATA_COVERAGE_MATRIX.md            ← Complete 82-table map: indicators × years × gaps × verification status
 ├── CODEBOOK.md                        ← Unified DDI-Codebook 2.5 reference (all 245 Master vars + 82 CSV schemas + quirks)
 ├── CITATION.cff                       ← Machine-readable citation metadata (GitHub / Zenodo)
-├── datapackage.json                   ← Frictionless Data Package v8.0.0 (all 82 primary CSV schemas & hashes)
-├── SHA256SUMS.txt                     ← Cryptographic SHA-256 integrity manifest for every file
 ├── verify_all.py                      ← Zero-dependency Python 3 verifier (run: python datasets/verify_all.py)
 │
 ├── 01_national_time_series/           ← Unit: Bulgaria × Year (primary_national; 36 CSVs)
@@ -42,7 +40,7 @@ datasets/
 ├── exports/                           ← Software-ready packages with dedicated usage guides
 │   ├── spss/                          (61 native .sav files with DDI labels & scale/nominal measures + .sps syntax + README_SPSS.md)
 │   ├── gapminder/                     (6 clean .xlsx + csv/ + 8 official DDF folders [276 indicators] + README_GAPMINDER.md)
-│   └── excel/                         (4 multi-sheet .xlsx workbooks covering all 82 CSVs + load_datasets.R + load_datasets.py)
+│   └── excel/                         (4 multi-sheet .xlsx workbooks covering all 82 CSVs; starter loaders live at repo root `load_datasets.py` / `load_datasets.R`)
 │
 └── audit/                             ← Pure-text verification protocol & blind-audit registry (zero redistributed NSI scan images)
 ```
