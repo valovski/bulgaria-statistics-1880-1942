@@ -34,10 +34,10 @@ The package adheres to **Frictionless Data Package 1.0** (`datapackage.json`), *
 
 ---
 
-## 2. Digitization, verification and blind visual audit protocol (0% raw OCR for numbers)
+## 2. Digitization, verification and blind visual audit protocol (0% raw OCR for data, headers and labels)
 
 ### 2.1. Visual transcription and deterministic verification pipeline
-Embedded OCR layers fail systematically on pre-1945 Bulgarian Cyrillic orthography (`ѣ`, `ѫ`, trailing `ъ`/`ь`), hairline em-dashes, and dense multi-span grids. Accordingly, **zero numerical values in `datasets/` were extracted via OCR** *(French-column OCR from the bilingual `Table des matières` was used solely for the non-numerical finding aid `../archive_toc_inventory.csv`)*. Every table passed four verification stages:
+Embedded OCR layers fail systematically on pre-1945 Bulgarian Cyrillic orthography (`ѣ`, `ѫ`, trailing `ъ`/`ь`), hairline em-dashes, and dense multi-span grids. Accordingly, **zero numerical values, table headers, category labels, or archival footnotes in `datasets/` were extracted via raw OCR** *(French-column OCR from the bilingual `Table des matières` was used solely for the non-numerical finding aid `../archive_toc_inventory.csv`)*. Every table passed four verification stages:
 
 1. **High-Resolution Visual Transcription:** Primary PDF pages were rendered at `240–400 DPI` PNG images via PyMuPDF (`fitz`) and transcribed visually using an AI-assisted multimodal vision workflow (**Google Gemini Neon**, `High` thinking level; initially designated `Gemini 4 Neon`, December 2026), cross-checking Bulgarian and French column headings throughout.
 2. **Deterministic Mathematical Verification ([`verify_all.py`](verify_all.py)):** Every primary CSV and the 245-variable provenance file is validated by a zero-dependency Python 3 script executing **`3,400` independent arithmetic, horizontal/vertical sum, growth-rate, cross-table, denominator-hygiene, and provenance checks** (`0` errors).
@@ -68,6 +68,8 @@ Across all `82` primary CSVs, there is **exactly one** paired `*_printed` vs. `*
 ### 3.3. Transliteration standard (Bulgarian Cyrillic to Latin)
 All English-language geographic, administrative, and institutional transliterations (`*_en` columns, variable names, and documentation) follow the official **Bulgarian Law on Transliteration (2009); Standardized System (*Обтекаема система*)**, endorsed internationally by **UNGEGN Resolution X/6 (2012)** and **BGN/PCGN (2013)** (e.g., *Vratsa*, *Tarnovo*, *Shumen*, *Kyustendil*, *Kardzhali*, *Pazardzhik*, *Strumitsa*, *Gyumyurdzhina*, *okrug*, *oblast*, *chitalishta*). Original Bulgarian Cyrillic strings (`*_bg`)—and verbatim archival French spellings (`*_fr`) where printed in the bilingual NSI originals—are preserved intact alongside the standardized English columns.
 
+
+**English translation standard for category labels and variable descriptions (`*_en`, `literal_label_en`):** All Bulgarian row categories (`*_bg`), table titles, column hierarchies (`verbatim_header_bg`), and archival footnotes were visually transcribed directly from rendered `200–400 DPI` archival scans (not raw OCR) alongside official printed French equivalents (`*_fr`, `verbatim_header_fr`) wherever published in bilingual Kingdom volumes. English translations (`*_en`, `literal_label_en`) follow a strict **Zero-Semantic-Imputation literal standard**, cross-anchored against both the Bulgarian text and the contemporary official French translation where available: domain-specific historical and institutional terms (*okrug*, *okoliya*, *oblast*, *chitalishta*, *feldsher*, *patente* tax, *TKZS*, *DZS*, *valuta leva*) are preserved rather than anachronistically modernized (while non-derogatory English equivalents such as *Romani* are used in `*_en` under CARE principles alongside verbatim archival Bulgarian strings in `*_bg`). Where machine-readable CSV headers use compact `snake_case` identifiers, the complete, untruncated multi-level Bulgarian and French printed wording and literal English description are stored 1:1 in [`codebook_master.csv`](codebook_master.csv), standalone per-table codebooks (`codebooks/`), [`CODEBOOK.md`](CODEBOOK.md), root `datapackage.json`, and SPSS `.sav` DDI variable labels.
 
 ### 3.4. Eight explicit digitization and formatting standards
 
