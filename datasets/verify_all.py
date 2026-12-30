@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Unified Zero-Dependency Mathematical Verification Suite (v7.2.0)
+Unified Zero-Dependency Mathematical Verification Suite (v8.0.0-alpha.2)
 Kingdom of Bulgaria Statistical Yearbooks Dataset Collection (1880-1942)
 
 Runs with Python 3 standard library only (no pandas/numpy required).
