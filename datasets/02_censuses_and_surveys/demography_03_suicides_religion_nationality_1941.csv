@@ -1,4 +1,4 @@
-period,residence,outcome,sex,nat_bulgarians,nat_turks,nat_gypsies,nat_jews,nat_other,total_by_nationality,rel_orthodox,rel_catholic,rel_protestant,rel_armenian_gregorian,rel_muslim,rel_israelite,total_by_religion,source_note,source_ref
+period,residence,outcome,sex,nat_bulgarians,nat_turks,nat_gypsies,nat_jews,nat_other,total_by_nationality,rel_orthodox,rel_catholic,rel_protestant,rel_armenian_gregorian,rel_mohammedan,rel_israelite,total_by_religion,source_note,source_ref
 1941,sofia,suicide,male,25,0,0,1,1,27,26,0,0,0,0,1,27,,SG_1942_p830_pdf852
 1941,sofia,suicide,female,17,0,0,6,0,23,18,0,0,0,0,5,23,,SG_1942_p830_pdf852
 1941,other_cities,suicide,male,118,4,2,4,7,135,120,1,1,3,6,4,135,,SG_1942_p830_pdf852

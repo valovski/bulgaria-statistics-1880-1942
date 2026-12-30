@@ -3315,7 +3315,7 @@
           {
             "name": "fx_nlg_100_lv",
             "type": "number",
-            "description": "BNB average selling exchange rate (devises): Netherlands, 100 florins (leva)"
+            "description": "BNB average selling exchange rate (devises): Holland, 100 florins (leva)"
           },
           {
             "name": "fx_sek_100_lv",
@@ -6087,9 +6087,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 1885,
+      "bytes": 1889,
       "rows": 20,
-      "hash": "fceb414c918b67522f2f5f888b02484e914dcd39ac5dde2f883ea8265b4059b2",
+      "hash": "9d376ebe8b01b7c8e564880cc357fe946bca57bb6bb66d5fd142907c7342ad39",
       "schema": {
         "fields": [
           {
@@ -6163,9 +6163,9 @@
             "description": "Religion: Armenian-Gregorians (count)"
           },
           {
-            "name": "rel_muslim",
+            "name": "rel_mohammedan",
             "type": "integer",
-            "description": "Religion: Mohammedans / Muslims (count)"
+            "description": "Religion: Mohammedans (count)"
           },
           {
             "name": "rel_israelite",

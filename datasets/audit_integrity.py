@@ -498,6 +498,87 @@ else:
             else:
                 fail(f"category_value_dictionary.csv orphan value: {_crel}::{_ccol}({_cdim})={_cval!r}")
 
+# ---------------------------------------------------------------------------
+# Gate E: Zero-Anachronism & Anti-Ideological-Modernization Guard
+# Enforces 100% literal archival English translation across all primary CSV
+# headers, cell values, codebook_master.csv, and category_value_dictionary.csv.
+# ---------------------------------------------------------------------------
+_ANACHRONISM_GLOBAL_RE = re.compile(
+    r"\b(roma|romani|aromanians?|hearing impaired|visually impaired|intellectual disabilit|mentally handicapped|speech-impaired|differently abled|persons? with disabilit|substance abuse|substance use|out of wedlock|domestic worker|sex work|unhoused|unsheltered)\b|\(historical term\)",
+    re.I,
+)
+_ANACHRONISM_COL_RE = re.compile(r"(?:^|_)(roma|romani|aromanians?)(?:_|$)", re.I)
+
+def _check_bg_en_pair(ctx_label, bg_txt, en_txt):
+    bgl = (bg_txt or "").lower()
+    enl = (en_txt or "").lower()
+    if not enl:
+        return
+    if _ANACHRONISM_GLOBAL_RE.search(enl):
+        fail(f"Gate E anachronism/euphemism in {ctx_label}: {_ANACHRONISM_GLOBAL_RE.search(enl).group(0)!r} ({en_txt!r})")
+    elif "мохамед" in bgl and re.search(r"\bmuslims?\b", enl):
+        fail(f"Gate E BG->EN drift (Мохамедан* -> Muslim) in {ctx_label}: BG={bg_txt!r} EN={en_txt!r}")
+    elif "израилт" in bgl and re.search(r"\bjew(s|ish)?\b", enl):
+        fail(f"Gate E BG->EN drift (Израилтян* -> Jew/Jewish) in {ctx_label}: BG={bg_txt!r} EN={en_txt!r}")
+    elif "холандия" in bgl and re.search(r"\bnetherlands\b", enl):
+        fail(f"Gate E BG->EN drift (Холандия -> Netherlands) in {ctx_label}: BG={bg_txt!r} EN={en_txt!r}")
+    elif ("англия" in bgl or "великобритания" in bgl) and re.search(r"\bunited kingdom\b", enl):
+        fail(f"Gate E BG->EN drift (Англия/Великобритания -> United Kingdom) in {ctx_label}: BG={bg_txt!r} EN={en_txt!r}")
+    elif "пиянство" in bgl and re.search(r"\balcoholism\b", enl):
+        fail(f"Gate E BG->EN drift (Пиянство -> alcoholism) in {ctx_label}: BG={bg_txt!r} EN={en_txt!r}")
+    else:
+        ok()
+
+# E1. Scan codebook_master.csv headers & literal_label_en
+with open(_cm_path, encoding="utf-8", newline="") as _cmfe:
+    for _re_row in csv.DictReader(_cmfe):
+        _ek = f"codebook_master::{_re_row['table_stem']}::{_re_row['column_name']}"
+        if _ANACHRONISM_COL_RE.search(_re_row["column_name"]):
+            fail(f"Gate E anachronistic column name in {_ek}")
+        else:
+            ok()
+        _check_bg_en_pair(_ek, _re_row.get("verbatim_header_bg", ""), _re_row.get("literal_label_en", ""))
+
+# E2. Scan category_value_dictionary.csv
+if os.path.exists(_cat_dict_path):
+    with open(_cat_dict_path, encoding="utf-8", newline="") as _cdfe:
+        for _cde in csv.DictReader(_cdfe):
+            _ek = f"cat_dict::{_cde['table_stem']}::{_cde['column_name']}={_cde['csv_value']}"
+            _check_bg_en_pair(_ek, _cde.get("verbatim_bg", ""), f"{_cde.get('csv_value', '')} | {_cde.get('literal_en', '')}")
+
+# E3. Scan ALL primary CSV headers and every non-metadata cell
+for _cp_e in primary_csvs:
+    _rel_e = os.path.relpath(_cp_e, REPO).replace("\\", "/")
+    with open(_cp_e, encoding="utf-8", newline="") as _fe:
+        _rdr_e = csv.DictReader(_fe)
+        _cols_e = list(_rdr_e.fieldnames or [])
+        for _ce in _cols_e:
+            if _ANACHRONISM_COL_RE.search(_ce):
+                fail(f"Gate E anachronistic CSV column header: {_rel_e}::{_ce}")
+            else:
+                ok()
+        _bg_cols_e = [c for c in _cols_e if c.endswith("_bg")]
+        _seen_e = set()
+        for _row_e in _rdr_e:
+            for _bc in _bg_cols_e:
+                _ec = _bc[:-3] + "_en"
+                if _ec in _cols_e:
+                    _bv = (_row_e.get(_bc) or "").strip()
+                    _ev = (_row_e.get(_ec) or "").strip()
+                    _pk = (_bc, _bv, _ev)
+                    if _pk not in _seen_e:
+                        _seen_e.add(_pk)
+                        _check_bg_en_pair(f"{_rel_e}::{_bc}/{_ec}", _bv, _ev)
+            for _c_e in _cols_e:
+                if _c_e.startswith("source_") or _c_e in ("note", "notes", "scope_note") or _c_e.endswith("_bg"):
+                    continue
+                _v_e = (_row_e.get(_c_e) or "").strip()
+                if _v_e and _ANACHRONISM_GLOBAL_RE.search(_v_e):
+                    _pk2 = (_c_e, _v_e)
+                    if _pk2 not in _seen_e:
+                        _seen_e.add(_pk2)
+                        fail(f"Gate E anachronism/euphemism in {_rel_e}::{_c_e} = {_v_e!r}")
+
 print("=" * 72)
 print(f"FINAL INTEGRITY TOTAL: {checks:,} checks executed | {len(errors)} ERRORS")
 print("=" * 72)

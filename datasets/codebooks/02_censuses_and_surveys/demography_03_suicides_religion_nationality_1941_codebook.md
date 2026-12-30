@@ -25,7 +25,7 @@
 | 12 | `rel_catholic` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Католици | Religion: Catholiques | Religion: Catholics (count) | — | — | 0 | `0`, `1`, `4` |
 | 13 | `rel_protestant` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Протестанти | Religion: Protestants | Religion: Protestants (count) | — | — | 0 | `0`, `1`, `3` |
 | 14 | `rel_armenian_gregorian` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Армено-григоряни | Religion: Arméno-grégoriens | Religion: Armenian-Gregorians (count) | — | — | 0 | `0`, `3`, `2` |
-| 15 | `rel_muslim` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Мохамедани | Religion: Mahométans | Religion: Mohammedans / Muslims (count) | — | — | 0 | `0`, `6`, `1` |
+| 15 | `rel_mohammedan` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Мохамедани | Religion: Mahométans | Religion: Mohammedans (count) | — | — | 0 | `0`, `6`, `1` |
 | 16 | `rel_israelite` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Израилтяни | Religion: Israélites | Religion: Israelites (count) | — | — | 0 | `1`, `5`, `4` |
 | 17 | `total_by_religion` | integer | `scale` | `printed_agg_rate` | Вѣроизповѣдание: Всичко | Religion: Total | Total by religion (count) | — | — | 0 | `27`, `23`, `135` |
 | 18 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator editorial note | — | — | 20 | — |

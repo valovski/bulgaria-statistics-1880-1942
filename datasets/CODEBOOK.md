@@ -1179,7 +1179,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `fx_usd_1_lv` | numeric | `scale` | `printed_agg_rate` | Съединени-щати — 1 доларъ | Etats-Unis — 1 dollar | BNB average selling exchange rate (devises): United States, 1 dollar (leva) | — | 2 | `5.4`, `5.7`, `6.8` |
 | `fx_try_1_lv` | numeric | `scale` | `printed_agg_rate` | Турция — 1 лира | Turquie — 1 livre turque | BNB average selling exchange rate (devises): Turkey, 1 Turkish lira (leva) | — | 0 | `23.1`, `23.8`, `25.2` |
 | `fx_frf_100_lv` | numeric | `scale` | `printed_agg_rate` | Франция — 100 франка | France — 100 francs | BNB average selling exchange rate (devises): France, 100 francs (leva) | — | 0 | `100.4`, `100.5`, `103.5` |
-| `fx_nlg_100_lv` | numeric | `scale` | `printed_agg_rate` | Холандия — 100 флорини | Hollande — 100 florins | BNB average selling exchange rate (devises): Netherlands, 100 florins (leva) | — | 0 | `209.9`, `210.7`, `216.0` |
+| `fx_nlg_100_lv` | numeric | `scale` | `printed_agg_rate` | Холандия — 100 флорини | Hollande — 100 florins | BNB average selling exchange rate (devises): Holland, 100 florins (leva) | — | 0 | `209.9`, `210.7`, `216.0` |
 | `fx_sek_100_lv` | numeric | `scale` | `printed_agg_rate` | Швеция — 100 крони | Suède — 100 couronnes | BNB average selling exchange rate (devises): Sweden, 100 kronor (leva) | — | 4 | `183.8`, `204.1`, `265.8` |
 | `fx_chf_100_lv` | numeric | `scale` | `printed_agg_rate` | Швейцария — 100 франка | Suisse — 100 francs | BNB average selling exchange rate (devises): Switzerland, 100 francs (leva) | — | 0 | `100.4`, `100.6`, `103.5` |
 | `fx_yud_100_lv` | numeric | `scale` | `printed_agg_rate` | Югославия — 100 динара | Yougoslavie — 100 dinars | BNB average selling exchange rate (devises): Yugoslavia, 100 dinars (leva) | — | 9 | `229.4`, `248.2`, `205.5` |
@@ -1821,7 +1821,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `rel_catholic` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Католици | Religion: Catholiques | Religion: Catholics (count) | — | 0 | `0`, `1`, `4` |
 | `rel_protestant` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Протестанти | Religion: Protestants | Religion: Protestants (count) | — | 0 | `0`, `1`, `3` |
 | `rel_armenian_gregorian` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Армено-григоряни | Religion: Arméno-grégoriens | Religion: Armenian-Gregorians (count) | — | 0 | `0`, `3`, `2` |
-| `rel_muslim` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Мохамедани | Religion: Mahométans | Religion: Mohammedans / Muslims (count) | — | 0 | `0`, `6`, `1` |
+| `rel_mohammedan` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Мохамедани | Religion: Mahométans | Religion: Mohammedans (count) | — | 0 | `0`, `6`, `1` |
 | `rel_israelite` | integer | `scale` | `printed_primary` | Вѣроизповѣдание: Израилтяни | Religion: Israélites | Religion: Israelites (count) | — | 0 | `1`, `5`, `4` |
 | `total_by_religion` | integer | `scale` | `printed_agg_rate` | Вѣроизповѣдание: Всичко | Religion: Total | Total by religion (count) | — | 0 | `27`, `23`, `135` |
 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator editorial note | — | 20 | — |

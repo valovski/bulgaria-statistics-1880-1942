@@ -604,7 +604,7 @@ d03 = load_csv("02_censuses_and_surveys/demography_03_suicides_religion_national
 ok() if len(d03) == 20 else fail(f"d03 rows={len(d03)}")
 for r in d03:
     nt = sum(to_int(r[c]) for c in ("nat_bulgarians","nat_turks","nat_gypsies","nat_jews","nat_other"))
-    rt = sum(to_int(r[c]) for c in ("rel_orthodox","rel_catholic","rel_protestant","rel_armenian_gregorian","rel_muslim","rel_israelite"))
+    rt = sum(to_int(r[c]) for c in ("rel_orthodox","rel_catholic","rel_protestant","rel_armenian_gregorian","rel_mohammedan","rel_israelite"))
     ok() if nt == to_int(r["total_by_nationality"]) == rt == to_int(r["total_by_religion"]) else fail(f"d03 sum {r['period']} {r['residence']} {r['outcome']} {r['sex']}")
 
 # 9.8 Newlywed literacy (1906-1941)
