@@ -21,6 +21,6 @@
 | 8 | `edu_higher_complete` | integer | `scale` | `printed_primary` | Образование — висше — завършено | Instruction — supérieure — achevée | Education — higher — complete | — | — | 0 | `19`, `114`, `359` |
 | 9 | `edu_illiterate` | integer | `scale` | `printed_primary` | неграмотни | illettrés | Illiterate | — | — | 0 | `116`, `282`, `82` |
 | 10 | `edu_self_taught` | integer | `scale` | `printed_primary` | самоуци | autodidactes | Self-taught | — | — | 0 | `38`, `64`, `37` |
-| 11 | `total_fund_participants` | integer | `scale` | `printed_primary` | Всичко (Участвуващи лица въ фонда) | Total (Personnes participant au fonds) | Total (persons participating in the fund) | — | — | 0 | `9224`, `27369`, `27592` |
+| 11 | `total_fund_participants` | integer | `scale` | `printed_agg_rate` | Всичко (Участвуващи лица въ фонда) | Total (Personnes participant au fonds) | Total (persons participating in the fund) | — | — | 0 | `9224`, `27369`, `27592` |
 | 12 | `source_note` | string | `nominal` | `structural_key` | — | — | Editorial/source note | — | — | 16 | `1937 State Pension Fund Cens...` |
 | 13 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source yearbook and page reference | — | — | 0 | `SG_1942_p79_pdf101` |

@@ -161,6 +161,12 @@ def extract_candidate_cells(csv_path, repo_root, origin_map=None, derived_cells=
         c for c in hybrid_cols
         if not any(k in c.lower() for k in ("pct", "rate", "ratio", "index", "share", "per_"))
     ]
+    hybrid_non_total = [
+        c for c in hybrid_primary_cols
+        if not re.search(r"(^total$|_total$|_total_[mf]$|^total_)", c.lower())
+    ]
+    if hybrid_non_total:
+        hybrid_primary_cols = hybrid_non_total
 
     if strict_cols:
         tier = "primary_raw"

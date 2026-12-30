@@ -17,14 +17,14 @@
 | 4 | `deputies` | integer | `scale` | `printed_primary` | Народни представители | Députés | Deputies (number) | — | — | 0 | `189`, `203`, `426` |
 | 5 | `voters_urban` | integer | `scale` | `printed_primary` | Гласували лица -> въ градскитѣ общини | Votants -> des communes urbaines | Persons who voted — in urban communes (number) | — | — | 0 | `81875`, `96097`, `100589` |
 | 6 | `voters_rural` | integer | `scale` | `printed_primary` | Гласували лица -> въ селскитѣ общини | Votants -> des communes rurales | Persons who voted — in rural communes (number) | — | — | 0 | `263807`, `371510`, `456193` |
-| 7 | `voters_total` | integer | `scale` | `printed_primary` | Гласували лица -> всичко | Votants -> total | Persons who voted — total (number) | — | — | 0 | `345682`, `467607`, `556782` |
+| 7 | `voters_total` | integer | `scale` | `printed_agg_rate` | Гласували лица -> всичко | Votants -> total | Persons who voted — total (number) | — | — | 0 | `345682`, `467607`, `556782` |
 | 8 | `electors_urban` | integer | `scale` | `printed_primary` | Избиратели -> въ градскитѣ общини | Electeurs -> des communes urbaines | Electors — in urban communes (number) | — | — | 0 | `187235`, `207302`, `222768` |
 | 9 | `electors_rural` | integer | `scale` | `printed_primary` | Избиратели -> въ селскитѣ общини | Electeurs -> des communes rurales | Electors — in rural communes (number) | — | — | 0 | `652370`, `724331`, `808042` |
-| 10 | `electors_total` | integer | `scale` | `printed_primary` | Избиратели -> всичко | Electeurs -> total | Electors — total (number) | — | — | 0 | `839605`, `931633`, `1030810` |
+| 10 | `electors_total` | integer | `scale` | `printed_agg_rate` | Избиратели -> всичко | Electeurs -> total | Electors — total (number) | — | — | 0 | `839605`, `931633`, `1030810` |
 | 11 | `sections` | integer | `scale` | `printed_primary` | Избирателни секции | Sections électorales | Electoral sections (number) | — | — | 0 | `374`, `399`, `2252` |
 | 12 | `pop_urban` | integer | `scale` | `printed_primary` | Население -> въ градскитѣ общини | Population -> des communes urbaines | Population — in urban communes (number) | — | — | 0 | `780440`, `822998`, `883728` |
 | 13 | `pop_rural` | integer | `scale` | `printed_primary` | Население -> въ селскитѣ общини | Population -> des communes rurales | Population — in rural communes (number) | — | — | 0 | `3081810`, `3341439`, `3500731` |
-| 14 | `pop_total` | integer | `scale` | `printed_primary` | Население -> всичко | Population -> total | Population — total (number) | — | — | 0 | `3862250`, `4164437`, `4384459` |
+| 14 | `pop_total` | integer | `scale` | `printed_agg_rate` | Население -> всичко | Population -> total | Population — total (number) | — | — | 0 | `3862250`, `4164437`, `4384459` |
 | 15 | `electors_per_deputy` | integer | `scale` | `printed_agg_rate` | Избиратели срѣдно на единъ народенъ представитель | Electeurs en moyenne par député | Electors on average per deputy | — | — | 0 | `4442`, `4589`, `2420` |
 | 16 | `turnout_urban_pct` | numeric | `scale` | `printed_agg_rate` | Гласували на 100 избиратели voir a) -> въ градскитѣ общини | Votants sur 100 électeurs -> des communes urbaines | Voters per 100 electors — in urban communes | — | — | 0 | `43.7`, `46.4`, `45.2` |
 | 17 | `turnout_rural_pct` | numeric | `scale` | `printed_agg_rate` | Гласували на 100 избиратели voir a) -> въ селскитѣ общини | Votants sur 100 électeurs -> des communes rurales | Voters per 100 electors — in rural communes | — | — | 0 | `40.4`, `51.3`, `56.5` |
