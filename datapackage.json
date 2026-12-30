@@ -470,7 +470,7 @@
           {
             "name": "wheat_primary_kgha",
             "type": "number",
-            "description": "Curator-derived primary wheat yield per hectare coalescing combined (1896–1899) and winter wheat series (kg/ha)"
+            "description": "Primary wheat yield per hectare coalescing combined wheat (1896/97–1898/99, 1936/37–1939/40) and winter wheat (1902/03–1935/36) (kg/ha)"
           },
           {
             "name": "maize_kgha",
@@ -1545,12 +1545,12 @@
           {
             "name": "ownership",
             "type": "string",
-            "description": "Theater ownership group (state, regional, municipal). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Theater ownership group (state, regional, municipal)"
           },
           {
             "name": "theater_type",
             "type": "string",
-            "description": "Theater institution / type subheader. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Theater institution / type subheader"
           },
           {
             "name": "theaters_n",
@@ -2880,42 +2880,42 @@
           {
             "name": "salt_kg_pc",
             "type": "number",
-            "description": "Salt consumption per capita (kg)"
+            "description": "Rock and sea salt: remainder for consumption per capita (kg, derived)"
           },
           {
             "name": "tobacco_mfg_kg_pc",
             "type": "number",
-            "description": "Manufactured tobacco consumption per capita (kg)"
+            "description": "Manufactured tobacco: consumption per capita (kg, derived)"
           },
           {
             "name": "sugar_kg_pc",
             "type": "number",
-            "description": "Sugar consumption per capita (kg)"
+            "description": "Sugar: total for consumption per capita (kg, derived)"
           },
           {
             "name": "wine_L_pc",
             "type": "number",
-            "description": "Wine consumption per capita (liters)"
+            "description": "Wine: remainder for consumption per capita (liters, derived)"
           },
           {
             "name": "rakia_L_pc",
             "type": "number",
-            "description": "Rakia consumption per capita (liters)"
+            "description": "Rakia (33 deg): remainder for consumption per capita (liters, derived)"
           },
           {
             "name": "beer_L_pc",
             "type": "number",
-            "description": "Beer consumption per capita (liters)"
+            "description": "Beer: total for consumption per capita (liters, derived)"
           },
           {
             "name": "wheat_rye_maslin_kg_pc",
             "type": "number",
-            "description": "Wheat, rye and maslin remainder for sowing/consumption per capita (kg)"
+            "description": "Wheat, rye and maslin: remainder for sowing and consumption per capita (kg, derived)"
           },
           {
             "name": "maize_kg_pc",
             "type": "number",
-            "description": "Maize remainder for sowing/consumption per capita (kg)"
+            "description": "Maize: remainder for sowing and consumption per capita (kg, derived)"
           },
           {
             "name": "source_ref",
@@ -3265,7 +3265,7 @@
           {
             "name": "currency_total_dec_1000_lv",
             "type": "integer",
-            "description": "Total banknotes and coins in circulation at end of December (thousand leva)"
+            "description": "Total currency in circulation at year-end (1,000 leva, derived sum)"
           },
           {
             "name": "fx_gbp_1_lv",
@@ -4150,7 +4150,7 @@
           {
             "name": "tb_beds_total",
             "type": "integer",
-            "description": "Beds for tuberculosis patients — total (number)"
+            "description": "Tuberculosis beds across sanatoria, wards and climatic stations: total (derived sum)"
           },
           {
             "name": "cases_typhus",
@@ -4395,7 +4395,7 @@
           {
             "name": "crime_group",
             "type": "string",
-            "description": "Crime and misdemeanor group. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Crime and misdemeanor group"
           },
           {
             "name": "crimes_by_perp_year",
@@ -4465,7 +4465,7 @@
           {
             "name": "pop_mid_total",
             "type": "integer",
-            "description": "Mid-year total population imported from demographic tables for rate denominator"
+            "description": "Mid-year total population denominator (joined from demography_01)"
           },
           {
             "name": "conv_rate_per100k",
@@ -5840,7 +5840,7 @@
           {
             "name": "category_en",
             "type": "string",
-            "description": "English label of union/society section heading. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "English label of union/society section heading"
           },
           {
             "name": "item_no",
@@ -6015,7 +6015,7 @@
           {
             "name": "cause",
             "type": "string",
-            "description": "Probable cause of suicide or attempt (unpivoted column header). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Probable cause of suicide or attempt (unpivoted column header)"
           },
           {
             "name": "count",
@@ -6060,12 +6060,12 @@
           {
             "name": "cause",
             "type": "string",
-            "description": "Probable cause of suicide or attempt (stub category). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Probable cause of suicide or attempt (stub category)"
           },
           {
             "name": "marital_status",
             "type": "string",
-            "description": "Marital status (unpivoted column header). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Marital status (unpivoted column header)"
           },
           {
             "name": "count",
@@ -6125,7 +6125,7 @@
           {
             "name": "nat_gypsies",
             "type": "integer",
-            "description": "Nationality: Gypsies | BG: Народность: Цигани | FR: Nationalité: Tsiganes"
+            "description": "Nationality: Gypsies"
           },
           {
             "name": "nat_jews",
@@ -6450,7 +6450,7 @@
           {
             "name": "origin_country",
             "type": "string",
-            "description": "Country of capital origin (or total row label). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Country of capital origin (or total row label)"
           },
           {
             "name": "credit_foundation_mln_lv",
@@ -6545,12 +6545,12 @@
           {
             "name": "debt_class",
             "type": "string",
-            "description": "Debt classification section (external/internal, consolidated/unconsolidated). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Debt classification section (external/internal, consolidated/unconsolidated)"
           },
           {
             "name": "loan_name",
             "type": "string",
-            "description": "Designation/name of debt or loan. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Designation/name of debt or loan"
           },
           {
             "name": "currency",
@@ -6635,12 +6635,12 @@
           {
             "name": "sector",
             "type": "string",
-            "description": "Domain of economic activity of household head. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Domain of economic activity of household head"
           },
           {
             "name": "occupational_status",
             "type": "string",
-            "description": "Status/position in occupation of household head. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Status/position in occupation of household head"
           },
           {
             "name": "hh_size",
@@ -6690,12 +6690,12 @@
           {
             "name": "sector",
             "type": "string",
-            "description": "Domain of economic activity of household head. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Domain of economic activity of household head"
           },
           {
             "name": "occupational_status",
             "type": "string",
-            "description": "Status/position in occupation of household head. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Status/position in occupation of household head"
           },
           {
             "name": "children_up_to_14",
@@ -6770,7 +6770,7 @@
           {
             "name": "n_households",
             "type": "integer",
-            "description": "Number of households in income bracket (from footnote on pp. 346-349, not in column header crop)"
+            "description": "Number of households in income bracket (from footnote *) on SG 1931 pp. 346–349)"
           },
           {
             "name": "budget_side",
@@ -6840,12 +6840,12 @@
           {
             "name": "usage_group",
             "type": "string",
-            "description": "Mode of use group identifier (for dwelling only / for dwelling and other purposes / non-dwelling). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Mode of use group identifier (for dwelling only / for dwelling and other purposes / non-dwelling)"
           },
           {
             "name": "building_type",
             "type": "string",
-            "description": "Categories of buildings (slug). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Categories of buildings (slug)"
           },
           {
             "name": "type_bg",
@@ -6905,12 +6905,12 @@
           {
             "name": "crime_group",
             "type": "string",
-            "description": "Groups of crimes and offences. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Groups of crimes and offences"
           },
           {
             "name": "occupation",
             "type": "string",
-            "description": "Domains of economic activity (table title: by occupations/professions). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Domains of economic activity (table title: by occupations/professions)"
           },
           {
             "name": "count",
@@ -6955,12 +6955,12 @@
           {
             "name": "crime_group",
             "type": "string",
-            "description": "Groups of crimes and offences. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Groups of crimes and offences"
           },
           {
             "name": "nationality",
             "type": "string",
-            "description": "Nationality. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Nationality"
           },
           {
             "name": "count",
@@ -7050,7 +7050,7 @@
           {
             "name": "census_date",
             "type": "string",
-            "description": "Census date (1936-09-15; not printed on pp. 72-73 header crops)"
+            "description": "Census reference date (1936-09-15)"
           },
           {
             "name": "dimension",
@@ -7105,7 +7105,7 @@
           {
             "name": "census_date",
             "type": "string",
-            "description": "Census date (1936-06-01; not visible on pp. 90-91 header crops)"
+            "description": "Census reference date (1936-06-01)"
           },
           {
             "name": "role_code",
@@ -7250,12 +7250,12 @@
           {
             "name": "branch",
             "type": "string",
-            "description": "Armed service branch (Army, Gendarmerie, Border Guard). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Armed service branch (Army, Gendarmerie, Border Guard)"
           },
           {
             "name": "unit_type",
             "type": "string",
-            "description": "Units / Types of arms. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Units / Types of arms"
           },
           {
             "name": "officers",
@@ -7320,7 +7320,7 @@
           {
             "name": "category",
             "type": "string",
-            "description": "Stub category under Age or Instruction. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Stub category under Age or Instruction"
           },
           {
             "name": "status",
@@ -7375,7 +7375,7 @@
           {
             "name": "category",
             "type": "string",
-            "description": "Stub category under party, profession, or education. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Stub category under party, profession, or education"
           },
           {
             "name": "count",
@@ -7385,12 +7385,12 @@
           {
             "name": "assembly_total",
             "type": "integer",
-            "description": "Total deputies in assembly (from bottom total row not shown in top header crops)"
+            "description": "Total deputies in assembly (printed bottom total row on SG 1931 pp. 452–454)"
           },
           {
             "name": "share_pct",
             "type": "number",
-            "description": "Percentage share of assembly total (1 decimal; only section 'a) Absolute numbers' is visible in top crops)"
+            "description": "Percentage share of assembly total (1 decimal, printed section b) Относителни числа)"
           },
           {
             "name": "source_ref",
@@ -7490,12 +7490,12 @@
           {
             "name": "budget_category",
             "type": "string",
-            "description": "Budget section (state budget, autonomous railways, autonomous funds). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Budget section (state budget, autonomous railways, autonomous funds)"
           },
           {
             "name": "institution_en",
             "type": "string",
-            "description": "Ministries / Directorates / Funds (English rendering). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
+            "description": "Ministries / Directorates / Funds (English rendering)"
           },
           {
             "name": "staff_1941",
