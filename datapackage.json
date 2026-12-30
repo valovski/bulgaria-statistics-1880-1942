@@ -4870,77 +4870,77 @@
           {
             "name": "wage_over18_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): workers over 18 years, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all industries, workers over 18 years, paid by time (per day), male (leva)"
           },
           {
             "name": "wage_over18_female_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): workers over 18 years, female (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all industries, workers over 18 years, paid by time (per day), female (leva)"
           },
           {
             "name": "wage_over18_total_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): workers over 18 years, male and female total (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all industries, workers over 18 years, paid by time (per day), male and female total (leva)"
           },
           {
             "name": "wage_18_and_under_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): workers up to 18 years inclusive, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all industries, workers up to 18 years inclusive, paid by time (per day), male (leva)"
           },
           {
             "name": "wage_18_and_under_female_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): workers up to 18 years inclusive, female (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all industries, workers up to 18 years inclusive, paid by time (per day), female (leva)"
           },
           {
             "name": "wage_18_and_under_total_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): workers up to 18 years inclusive, male and female total (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all industries, workers up to 18 years inclusive, paid by time (per day), male and female total (leva)"
           },
           {
             "name": "wage_all_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): all workers over and up to 18 years, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all industries, both age groups, paid by time (per day), male (leva)"
           },
           {
             "name": "wage_all_female_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): all workers over and up to 18 years, female (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all industries, both age groups, paid by time (per day), female (leva)"
           },
           {
             "name": "wage_all_total_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): all workers over and up to 18 years, male and female total (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all industries, both age groups, paid by time (per day), male and female total (leva)"
           },
           {
             "name": "wage_coal_time_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): coal mines, paid by time (per day), male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): coal mines (over 18, underground and surface total), paid by time (per day), male (leva)"
           },
           {
             "name": "wage_coal_piece_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): coal mines, paid by piece (per day), male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): coal mines (over 18, underground and surface total), paid by piece (per day), male (leva)"
           },
           {
             "name": "wage_metallurgy_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): metallurgy, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): metallurgy (over 18), paid by time (per day), male (leva)"
           },
           {
             "name": "wage_cotton_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): cotton industry, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): cotton spinning and weaving, both age groups, paid by time (per day), male (leva)"
           },
           {
             "name": "wage_cotton_female_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): cotton industry, female (leva)"
+            "description": "Gross average daily wage (Jan and Jul): cotton spinning and weaving, both age groups, paid by time (per day), female (leva)"
           },
           {
             "name": "wage_cotton_total_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan and Jul): cotton industry, male and female total (leva)"
+            "description": "Gross average daily wage (Jan and Jul): cotton spinning and weaving, both age groups, paid by time (per day), male and female total (leva)"
           },
           {
             "name": "wage_tobacco_wh_male_lv",
