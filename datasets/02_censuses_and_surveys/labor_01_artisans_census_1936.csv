@@ -17,8 +17,8 @@ census_date,dimension,category_code,category_bg,category_en,sex,count,source_ref
 1936-09-15,nationality,bulgarians,Българи,Bulgarians,female,3169,1942_G34_p72-73
 1936-09-15,nationality,turks,Турци,Turks,male,3185,1942_G34_p72-73
 1936-09-15,nationality,turks,Турци,Turks,female,11,1942_G34_p72-73
-1936-09-15,nationality,roma,Цигани,Roma,male,622,1942_G34_p72-73
-1936-09-15,nationality,roma,Цигани,Roma,female,1,1942_G34_p72-73
+1936-09-15,nationality,gypsies,Цигани,Gypsies,male,622,1942_G34_p72-73
+1936-09-15,nationality,gypsies,Цигани,Gypsies,female,1,1942_G34_p72-73
 1936-09-15,nationality,armenians,Арменци,Armenians,male,1266,1942_G34_p72-73
 1936-09-15,nationality,armenians,Арменци,Armenians,female,61,1942_G34_p72-73
 1936-09-15,nationality,jews,Евреи,Jews,male,968,1942_G34_p72-73

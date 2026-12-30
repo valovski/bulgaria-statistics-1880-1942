@@ -3072,9 +3072,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 6012,
+      "bytes": 5977,
       "rows": 70,
-      "hash": "f6ce5e1d005b2270b385afd0e13e7510673efa3c5ba15600dfacc2f512311b04",
+      "hash": "0fbc42dda9979f467c0e9e8aa7a1e681cfb10f9d3334a66efa9b98d257978180",
       "schema": {
         "fields": [
           {
@@ -5527,9 +5527,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 8294,
+      "bytes": 8342,
       "rows": 33,
-      "hash": "68304742e7b12bcfaee8b815058b139fc1fd95501bf3820e043c7689d4faa8fa",
+      "hash": "2c599e86575a9d68d501c901cd8c98d24dc050198418b0e1ca0908bb302eb835",
       "schema": {
         "fields": [
           {
@@ -5662,9 +5662,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 12340,
+      "bytes": 12186,
       "rows": 100,
-      "hash": "fd7784c082a65eb774390d391f7c62206377c02fb152cc9055666c14a6aa544f",
+      "hash": "34e0116065ef5d6958744ffdb1da86ebcc645a37f88c2519d59bf5c34a4f7b0f",
       "schema": {
         "fields": [
           {
@@ -6087,9 +6087,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 1882,
+      "bytes": 1885,
       "rows": 20,
-      "hash": "1b1b5d92b5dd849bdb3b555da5b19b1d31afdcf9ec29f638c9f447dba980a7ff",
+      "hash": "fceb414c918b67522f2f5f888b02484e914dcd39ac5dde2f883ea8265b4059b2",
       "schema": {
         "fields": [
           {
@@ -6123,9 +6123,9 @@
             "description": "Nationality: Turks (count)"
           },
           {
-            "name": "nat_roma",
+            "name": "nat_gypsies",
             "type": "integer",
-            "description": "Nationality: Tsiganes (count)"
+            "description": "Nationality: Gypsies | BG: Народность: Цигани | FR: Nationalité: Tsiganes"
           },
           {
             "name": "nat_jews",
@@ -6432,9 +6432,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 5064,
+      "bytes": 5053,
       "rows": 24,
-      "hash": "c88213464bed499eff99184dde9b06663f6a69a3201ea5a2ddf8e8d376850de8",
+      "hash": "fcab2890b7653b6d4060eff00a514eb75825781d5a9ea24b912aa5d506a5be8f",
       "schema": {
         "fields": [
           {
@@ -6932,9 +6932,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 5975,
+      "bytes": 6011,
       "rows": 96,
-      "hash": "cc540a3440242bc3091c01e6f161a01a371ea021642db050f2c7493cfb19b323",
+      "hash": "1c69efaa62e4a1503b44e46a897b7a69b5cb95b3062773d4eeea52f90e0cb5a3",
       "schema": {
         "fields": [
           {
@@ -7042,9 +7042,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 2665,
+      "bytes": 2677,
       "rows": 26,
-      "hash": "4cde57001cc9e695f2e9f055d544a6a89b9dd5fce75cde378d674ecdf84a0f96",
+      "hash": "cdbaa247c93c1c83adb4f7d78d647009f46b321ea901e087ef3ded0490dde0e6",
       "schema": {
         "fields": [
           {
@@ -9012,9 +9012,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 25830,
+      "bytes": 25818,
       "rows": 123,
-      "hash": "b933636a385d39be4936766f0b6a77088f523e9ef374c5bf4d3ed1b63f0c90a3",
+      "hash": "c3195a3c39fa2d31b9fd6802481d3fcc15fcb77de46963598fafdb8e75b0f585",
       "schema": {
         "fields": [
           {
@@ -9142,9 +9142,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 10090,
+      "bytes": 10078,
       "rows": 66,
-      "hash": "9b024db88e11f7b8e53142425a94758407516fa748313630b4d074bb3c66448c",
+      "hash": "8f10ce77c1029254879d7074cbb61919c2243b6375107e89c8ae8540395e98c1",
       "schema": {
         "fields": [
           {
@@ -9212,9 +9212,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 10446,
+      "bytes": 10438,
       "rows": 57,
-      "hash": "d236ab8fada0083104dd959d824ecfcc79aeada28d6ff51fc130d4c7dd754ff5",
+      "hash": "505535f0fc501b942761cc5c314221a3421577246a47de99355e0c4ecdee13ce",
       "schema": {
         "fields": [
           {
@@ -9322,9 +9322,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 9379,
+      "bytes": 9375,
       "rows": 45,
-      "hash": "56ff1267077ca821935a90e35b3c52ad4b41bf92d214b241d57db5539c131b33",
+      "hash": "6fcadccf0ba03096f09b9b5d9964d66ee505be55acfb8f95f2598b742ed236ab",
       "schema": {
         "fields": [
           {
@@ -9442,9 +9442,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 8635,
+      "bytes": 8651,
       "rows": 43,
-      "hash": "527839e34ffa4d2db5fc065ead821191739cdca507c8b91839b7438df963acb5",
+      "hash": "d2aae0c2a1679276b5191c9cef580d54c6a0f901e1a4f14d0324448ea59cc8f2",
       "schema": {
         "fields": [
           {
@@ -9567,9 +9567,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 6521,
+      "bytes": 6516,
       "rows": 39,
-      "hash": "2edf0421c2dc915e8012bbc534697a1c3b247b3a19c441807a428a75f09002fd",
+      "hash": "9e9a9ab1b2cef468f0228112d3aca871e9e561087c45f4364ee3508b150d6ab9",
       "schema": {
         "fields": [
           {

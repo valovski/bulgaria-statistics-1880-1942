@@ -382,7 +382,7 @@ Auto-verified 1:1 against [`codebook_master.csv`](codebook_master.csv), [`bulgar
 | 42 | `02_censuses_and_surveys/culture_01_radio_subscribers_class_1941.csv` | 108 × 9 | `year`, `city_code`, `city_bg`, `city_en`, `subscriber_category`, `subscriber_category_bg`, `subscriber_category_en`, `count` ... |
 | 43 | `02_censuses_and_surveys/demography_01_suicides_cause_residence_1941.csv` | 156 × 7 | `year`, `residence`, `outcome`, `sex`, `cause`, `count`, `source_ref` |
 | 44 | `02_censuses_and_surveys/demography_02_suicides_cause_marital_1941.csv` | 208 × 7 | `year`, `outcome`, `sex`, `cause`, `marital_status`, `count`, `source_ref` |
-| 45 | `02_censuses_and_surveys/demography_03_suicides_religion_nationality_1941.csv` | 20 × 19 | `period`, `residence`, `outcome`, `sex`, `nat_bulgarians`, `nat_turks`, `nat_roma`, `nat_jews` ... |
+| 45 | `02_censuses_and_surveys/demography_03_suicides_religion_nationality_1941.csv` | 20 × 19 | `period`, `residence`, `outcome`, `sex`, `nat_bulgarians`, `nat_turks`, `nat_gypsies`, `nat_jews` ... |
 | 46 | `02_censuses_and_surveys/demography_04_newlywed_literacy_1906_1941.csv` | 12 × 14 | `period`, `residence`, `newlyweds_male`, `newlyweds_female`, `newlyweds_total`, `literate_male`, `literate_female`, `literate_total` ... |
 | 47 | `02_censuses_and_surveys/economy_01_land_inequality_farms_1934.csv` | 32 × 12 | `census_year`, `residence`, `size_bracket`, `size_bg`, `size_en`, `farms_n`, `parcels_n`, `avg_parcels_per_farm` ... |
 | 48 | `02_censuses_and_surveys/economy_02_debt_relief_profession_1934.csv` | 14 × 12 | `filing_wave`, `oblast`, `farmers_debtors_n`, `farmers_debt_1000_lv`, `artisans_debtors_n`, `artisans_debt_1000_lv`, `merchants_debtors_n`, `merchants_debt_1000_lv` ... |
@@ -1813,7 +1813,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `sex` | string | `nominal` | `structural_key` | Полъ: м / ж | Sexe: h / f | Sex: male (h) vs. female (f) | — | 0 | `male`, `female` |
 | `nat_bulgarians` | integer | `scale` | `printed_primary` | Народность: Българи | Nationalité: Bulgares | Nationality: Bulgarians (count) | — | 0 | `25`, `17`, `118` |
 | `nat_turks` | integer | `scale` | `printed_primary` | Народность: Турци | Nationalité: Turcs | Nationality: Turks (count) | — | 0 | `0`, `4`, `1` |
-| `nat_roma` | integer | `scale` | `printed_primary` | Народность: Цигани | Nationalité: Tsiganes | Nationality: Tsiganes (count) | — | 0 | `0`, `2`, `1` |
+| `nat_gypsies` | integer | `scale` | `printed_primary` | Народность: Цигани | Nationalité: Tsiganes | Nationality: Gypsies | — | 0 | `0`, `2`, `1` |
 | `nat_jews` | integer | `scale` | `printed_primary` | Народность: Евреи | Nationalité: Juifs | Nationality: Jews (count) | — | 0 | `1`, `6`, `4` |
 | `nat_other` | integer | `scale` | `printed_primary` | Народность: Други | Nationalité: Autres | Nationality: other (count) | — | 0 | `1`, `0`, `7` |
 | `total_by_nationality` | integer | `scale` | `printed_agg_rate` | Народность: Всичко | Nationalité: Total | Total by nationality (count) | — | 0 | `27`, `23`, `135` |

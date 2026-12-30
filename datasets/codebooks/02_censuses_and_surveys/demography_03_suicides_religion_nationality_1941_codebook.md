@@ -17,7 +17,7 @@
 | 4 | `sex` | string | `nominal` | `structural_key` | Полъ: м / ж | Sexe: h / f | Sex: male (h) vs. female (f) | — | — | 0 | `male`, `female` |
 | 5 | `nat_bulgarians` | integer | `scale` | `printed_primary` | Народность: Българи | Nationalité: Bulgares | Nationality: Bulgarians (count) | — | — | 0 | `25`, `17`, `118` |
 | 6 | `nat_turks` | integer | `scale` | `printed_primary` | Народность: Турци | Nationalité: Turcs | Nationality: Turks (count) | — | — | 0 | `0`, `4`, `1` |
-| 7 | `nat_roma` | integer | `scale` | `printed_primary` | Народность: Цигани | Nationalité: Tsiganes | Nationality: Tsiganes (count) | — | — | 0 | `0`, `2`, `1` |
+| 7 | `nat_gypsies` | integer | `scale` | `printed_primary` | Народность: Цигани | Nationalité: Tsiganes | Nationality: Gypsies | — | — | 0 | `0`, `2`, `1` |
 | 8 | `nat_jews` | integer | `scale` | `printed_primary` | Народность: Евреи | Nationalité: Juifs | Nationality: Jews (count) | — | — | 0 | `1`, `6`, `4` |
 | 9 | `nat_other` | integer | `scale` | `printed_primary` | Народность: Други | Nationalité: Autres | Nationality: other (count) | — | — | 0 | `1`, `0`, `7` |
 | 10 | `total_by_nationality` | integer | `scale` | `printed_agg_rate` | Народность: Всичко | Nationalité: Total | Total by nationality (count) | — | — | 0 | `27`, `23`, `135` |

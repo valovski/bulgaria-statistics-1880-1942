@@ -6,13 +6,13 @@ census_year,classification,category_code,category_bg,category_en,urban,rural,mal
 1910,religion,orthodox,Източноправославно,Greek-Orthodox,,,1849240,1793870,3643110,1931_G23_p32,
 1920,religion,orthodox,Източноправославно,Greek-Orthodox,,,2027344,2034485,4061829,1931_G23_p32,
 1926,religion,orthodox,Източноправославно,Greek-Orthodox,,,2285547,2283226,4568773,1931_G23_p32,
-1887,religion,muslim,Мохамеданско,Muslim,,,344556,331659,676215,1931_G23_p32,
-1892,religion,muslim,Мохамеданско,Muslim,,,329657,313601,643258,1931_G23_p32,
-1900,religion,muslim,Мохамеданско,Muslim,,,328645,314655,643300,1931_G23_p32,
-1905,religion,muslim,Мохамеданско,Muslim,,,309304,294563,603867,1931_G23_p32,
-1910,religion,muslim,Мохамеданско,Muslim,,,310502,291576,602078,1931_G23_p32,
-1920,religion,muslim,Мохамеданско,Muslim,,,346840,343894,690734,1931_G23_p32,
-1926,religion,muslim,Мохамеданско,Muslim,,,397688,391608,789296,1931_G23_p32,
+1887,religion,mohammedan,Мохамеданско,Mohammedan,,,344556,331659,676215,1931_G23_p32,
+1892,religion,mohammedan,Мохамеданско,Mohammedan,,,329657,313601,643258,1931_G23_p32,
+1900,religion,mohammedan,Мохамеданско,Mohammedan,,,328645,314655,643300,1931_G23_p32,
+1905,religion,mohammedan,Мохамеданско,Mohammedan,,,309304,294563,603867,1931_G23_p32,
+1910,religion,mohammedan,Мохамеданско,Mohammedan,,,310502,291576,602078,1931_G23_p32,
+1920,religion,mohammedan,Мохамеданско,Mohammedan,,,346840,343894,690734,1931_G23_p32,
+1926,religion,mohammedan,Мохамеданско,Mohammedan,,,397688,391608,789296,1931_G23_p32,
 1887,religion,catholic,Католическо,Catholic,,,9623,8882,18505,1931_G23_p32,
 1892,religion,catholic,Католическо,Catholic,,,11637,10980,22617,1931_G23_p32,
 1900,religion,catholic,Католическо,Catholic,,,14312,14257,28569,1931_G23_p32,
@@ -27,13 +27,13 @@ census_year,classification,category_code,category_bg,category_en,urban,rural,mal
 1910,religion,protestant,Протестантско,Protestant,,,3259,3076,6335,1931_G23_p32,
 1920,religion,protestant,Протестантско,Protestant,,,2780,2837,5617,1931_G23_p32,
 1926,religion,protestant,Протестантско,Protestant,,,3326,3409,6735,1931_G23_p32,
-1887,religion,jewish,Израилтянско,Jewish (Israelite),,,12083,12269,24352,1931_G23_p32,
-1892,religion,jewish,Израилтянско,Jewish (Israelite),,,14038,14269,28307,1931_G23_p32,
-1900,religion,jewish,Израилтянско,Jewish (Israelite),,,16607,17056,33663,1931_G23_p32,
-1905,religion,jewish,Израилтянско,Jewish (Israelite),,,18753,18903,37656,1931_G23_p32,
-1910,religion,jewish,Израилтянско,Jewish (Israelite),,,19990,20077,40067,1931_G23_p32,
-1920,religion,jewish,Израилтянско,Jewish (Israelite),,,21117,22115,43232,1931_G23_p32,
-1926,religion,jewish,Израилтянско,Jewish (Israelite),,,22735,23696,46431,1931_G23_p32,
+1887,religion,israelite,Израилтянско,Israelite,,,12083,12269,24352,1931_G23_p32,
+1892,religion,israelite,Израилтянско,Israelite,,,14038,14269,28307,1931_G23_p32,
+1900,religion,israelite,Израилтянско,Israelite,,,16607,17056,33663,1931_G23_p32,
+1905,religion,israelite,Израилтянско,Israelite,,,18753,18903,37656,1931_G23_p32,
+1910,religion,israelite,Израилтянско,Israelite,,,19990,20077,40067,1931_G23_p32,
+1920,religion,israelite,Израилтянско,Israelite,,,21117,22115,43232,1931_G23_p32,
+1926,religion,israelite,Израилтянско,Israelite,,,22735,23696,46431,1931_G23_p32,
 1887,religion,armenian_gregorian,Армено-григорианско,Armenian-Gregorian,,,0,0,0,1931_G23_p32,In 1887 Armenian-Gregorians were included in other_unspecified
 1892,religion,armenian_gregorian,Армено-григорианско,Armenian-Gregorian,,,3482,3161,6643,1931_G23_p32,
 1900,religion,armenian_gregorian,Армено-григорианско,Armenian-Gregorian,,,8010,5799,13809,1931_G23_p32,
@@ -51,9 +51,9 @@ census_year,classification,category_code,category_bg,category_en,urban,rural,mal
 1910,nationality,bulgarians,Българи,Bulgarians,626154,2871459,1775201,1722412,3497613,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
 1920,nationality,bulgarians,Българи,Bulgarians,769148,3178509,1968900,1978757,3947657,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
 1926,nationality,bulgarians,Българи,Bulgarians,914074,3541281,2224101,2231254,4455355,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
-1910,nationality,pomaks,Помаци,Pomaks (Bulgarian Muslims),121,21022,10741,10402,21143,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
-1920,nationality,pomaks,Помаци,Pomaks (Bulgarian Muslims),5391,83008,41954,46445,88399,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
-1926,nationality,pomaks,Помаци,Pomaks (Bulgarian Muslims),5799,96552,49574,52777,102351,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
+1910,nationality,pomaks,Помаци,Pomaks,121,21022,10741,10402,21143,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
+1920,nationality,pomaks,Помаци,Pomaks,5391,83008,41954,46445,88399,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
+1926,nationality,pomaks,Помаци,Pomaks,5799,96552,49574,52777,102351,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
 1910,nationality,russians,Руси,Russians,744,1761,1278,1227,2505,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
 1920,nationality,russians,Руси,Russians,7133,1947,6618,2462,9080,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
 1926,nationality,russians,Руси,Russians,12424,7282,15120,4586,19706,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
@@ -87,12 +87,12 @@ census_year,classification,category_code,category_bg,category_en,urban,rural,mal
 1910,nationality,turks,Турци,Turks,71613,394028,239699,225942,465641,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
 1920,nationality,turks,Турци,Turks,70326,450013,262760,257579,520339,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
 1926,nationality,turks,Турци,Turks,70223,507329,291588,285964,577552,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
-1910,nationality,roma,Цигани,Roma (historical term: Tzigani),28486,93810,63045,59251,122296,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
-1920,nationality,roma,Цигани,Roma (historical term: Tzigani),25050,73401,49972,48479,98451,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
-1926,nationality,roma,Цигани,Roma (historical term: Tzigani),32101,102743,68833,66011,134844,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
-1910,nationality,aromanians,Цинцари,Aromanians (Tzintzares),1320,523,993,850,1843,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
-1920,nationality,aromanians,Цинцари,Aromanians (Tzintzares),1149,330,725,754,1479,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
-1926,nationality,aromanians,Цинцари,Aromanians (Tzintzares),1059,492,768,783,1551,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
+1910,nationality,gypsies,Цигани,Gypsies,28486,93810,63045,59251,122296,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
+1920,nationality,gypsies,Цигани,Gypsies,25050,73401,49972,48479,98451,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
+1926,nationality,gypsies,Цигани,Gypsies,32101,102743,68833,66011,134844,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
+1910,nationality,tzintzars,Цинцари,Tzintzars,1320,523,993,850,1843,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
+1920,nationality,tzintzars,Цинцари,Tzintzars,1149,330,725,754,1479,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
+1926,nationality,tzintzars,Цинцари,Tzintzars,1059,492,768,783,1551,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
 1910,nationality,other_non_slavs,Други неславяни,Other non-Slavs,4184,7903,6850,5237,12087,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
 1920,nationality,other_non_slavs,Други неславяни,Other non-Slavs,4115,6580,5773,4922,10695,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria
 1926,nationality,other_non_slavs,Други неславяни,Other non-Slavs,5524,6978,6931,5571,12502,1931_G23_p34,State ethnic taxonomy of Kingdom of Bulgaria

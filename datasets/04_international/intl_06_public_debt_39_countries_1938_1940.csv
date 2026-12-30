@@ -1,7 +1,7 @@
 region,country_code_iso3,country_bg,country_en,currency_millions,reference_date,internal_consolidated_mln,internal_floating_mln,internal_total_mln,external_total_mln,debt_total_mln,fiscal_year,data_tier,source_ref,source_note
 Europe,BEL,Белгия,Belgium,Franc,1939-12-31,35888,4430,40318,19000,59318,1940,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,BGR,България,Bulgaria,Lev,1939-12-31,5943,4230,10173,12691,22864,1940,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,"Corrected per official SG 1941 Errata slip (PDF p.925, p.871): printed debt_total_mln=28864 corrected to 22864 (matches internal 10173 + external 12691 = 22864 exact)."
-Europe,GBR,Великобритания,United Kingdom,GBP,1940-03-31,6410,1489,7899,1032,8931,1940/41,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
+Europe,GBR,Великобритания,Great Britain,GBP,1940-03-31,6410,1489,7899,1032,8931,1940/41,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,DEU,Германия,Germany,Mark,1940-06-30,32373,22780,55153,1273,56426,1940/41,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,GRC,Гърция,Greece,Drachma,1940-01-31,15051,450,15501,37373,52874,1939/40,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,DNK,Дания,Denmark,Krone,1939-03-31,509,58,567,671,1238,1939/40,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
@@ -19,7 +19,7 @@ Europe,TUR,Турция,Turkey,Turkish Pound,1939-05-31,182,213,395,224,619,1939
 Europe,HUN,Унгария,Hungary,Pengo,1938-06-30,103,389,492,1106,1598,1938/39,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,FIN,Финландия,Finland,Markka,1939-09-30,2811,223,3034,,,1939,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,FRA,Франция,France,Franc,1939-08-31,352210,80424,432634,,,1940,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
-Europe,NLD,Холандия,Netherlands,Gulden,1939-06-30,3151,761,3912,0,3912,1940,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
+Europe,NLD,Холандия,Holland,Gulden,1939-06-30,3151,761,3912,0,3912,1940,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,CSK,Чехословашко,Czechoslovakia,Koruna,1938-09-30,30583,12949,43532,9418,52950,,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,CHE,Швейцария,Switzerland,Franc,1939-12-31,2238,487,2725,0,2725,1940,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,
 Europe,SWE,Швеция,Sweden,Krona,1940-06-30,2906,719,3625,0,3625,1940/41,secondary_compiled (League of Nations via GSB 1941),SG_1941_p871_pdf891,

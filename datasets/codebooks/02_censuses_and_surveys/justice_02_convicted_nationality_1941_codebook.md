@@ -35,6 +35,6 @@ Every English-only category slug in this table maps 1:1 to its visually verified
 | `nationality` | — | `Greeks` | Гърци | Grecs | Greeks | SG 1942 p. 805 | — |
 | `nationality` | — | `Jews` | Евреи | Juifs | Jews | SG 1942 p. 805 | — |
 | `nationality` | — | `Other_undeclared` | Други и непоказани | Autres et non déclarés | Other and not stated | SG 1942 p. 805 | — |
-| `nationality` | — | `Roma` | Цигани | Tzigans | Gypsies (historical term; Roma) | SG 1942 p. 805 | Modernized ethnonym: historical printed label is 'Цигани / Tzigans' ('Gypsies'), rendered in CSV as 'Roma' |
+| `nationality` | — | `Gypsies` | Цигани | Tzigans | Gypsies | SG 1942 p. 805 | — |
 | `nationality` | — | `Romanians` | Ромъни | Roumains | Romanians | SG 1942 p. 805 | — |
 | `nationality` | — | `Turks` | Турци | Turcs | Turks | SG 1942 p. 805 | — |

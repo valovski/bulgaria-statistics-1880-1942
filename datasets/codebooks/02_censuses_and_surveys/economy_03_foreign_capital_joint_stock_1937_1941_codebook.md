@@ -45,11 +45,11 @@ Every English-only category slug in this table maps 1:1 to its visually verified
 | `origin_country` | — | `Germany` | Германия | Allemagne | Germany | SG 1942 p. 647 | — |
 | `origin_country` | — | `Hungary` | Унгария | Hongrie | Hungary | SG 1942 p. 647 | — |
 | `origin_country` | — | `Italy` | Италия | Italie | Italy | SG 1942 p. 647 | — |
-| `origin_country` | — | `Netherlands` | Холандия | Hollande | Holland | SG 1942 p. 647 | Printed label is 'Холандия' / 'Hollande' (Holland), whereas CSV uses 'Netherlands'. |
+| `origin_country` | — | `Holland` | Холандия | Hollande | Holland | SG 1942 p. 647 | — |
 | `origin_country` | — | `Romania` | Ромъния | Roumanie | Romania | SG 1942 p. 647 | — |
 | `origin_country` | — | `Serbia` | Сърбия | Serbie | Serbia | SG 1942 p. 647 | — |
 | `origin_country` | — | `Spain` | Испания | Espagne | Spain | SG 1942 p. 647 | — |
 | `origin_country` | — | `Sweden` | Швеция | Suède | Sweden | SG 1942 p. 647 | — |
 | `origin_country` | — | `Switzerland` | Швейцария | Suisse | Switzerland | SG 1942 p. 647 | — |
-| `origin_country` | — | `United Kingdom` | Англия | Angleterre | England | SG 1942 p. 647 | Printed label is 'Англия' / 'Angleterre' (England), whereas CSV uses 'United Kingdom'. |
+| `origin_country` | — | `England` | Англия | Angleterre | England | SG 1942 p. 647 | — |
 | `origin_country` | — | `United States` | С. А. Щати | Etats-Unis | U. S. States (United States) | SG 1942 p. 647 | — |
