@@ -504,7 +504,7 @@ else:
 # headers, cell values, codebook_master.csv, and category_value_dictionary.csv.
 # ---------------------------------------------------------------------------
 _ANACHRONISM_GLOBAL_RE = re.compile(
-    r"\b(roma|romani|aromanians?|hearing impaired|visually impaired|intellectual disabilit|mentally handicapped|speech-impaired|differently abled|persons? with disabilit|substance abuse|substance use|out of wedlock|domestic worker|sex work|unhoused|unsheltered)\b|\(historical term\)",
+    r"\b(roma|romani|aromanians?|hearing impaired|visually impaired|intellectual disabilit|mentally handicapped|speech-impaired|differently abled|persons? with disabilit|substance abuse|substance use|out of wedlock|domestic worker|sex work|unhoused|unsheltered|feminist|belarusians)\b|\(historical term\)",
     re.I,
 )
 _ANACHRONISM_COL_RE = re.compile(r"(?:^|_)(roma|romani|aromanians?)(?:_|$)", re.I)
