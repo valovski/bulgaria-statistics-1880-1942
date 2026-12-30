@@ -6,6 +6,10 @@ All notable methodological revisions, archival discoveries, verification milesto
 
 ## [v8.0.0-alpha.2] (2026-12-28)
 
+### Blind-Audit Expansion (`n = 370 / DOI`), Exact Sampling Frame Publication and Metadata Purge (2026-12-30)
+- **Stratified Blind-Audit Upgrade to `n = 370` (`1,110` pooled; `< 1%` two-sided 95% CI) and Exact Sampling Frame (`2026-12-30`):** Upgraded `datasets/audit/sample_blind_audit.py` to `n = 370` (`[99.01%, 100.00%]` two-sided 95% Clopper–Pearson CI per DOI, `[99.67%, 100.00%]` pooled at 0 errors) and published exact sampling-frame counts (`N_frame = 24,935` eligible printed cells across `80/80` primary tables; `59,718` pooled across `130` tables).
+- **Codebook, `datapackage.json` and SPSS `.sav` Crop-Note Purge + Gate A Hardening (`2026-12-30`):** Cleaned `69` remaining internal crop-note strings in `codebook_master.csv` (adding verbatim printed `SG 1942 p. 265` French title for `economy_03`), synced `49` field descriptions in `datasets/datapackage.json` and `43` variable labels across `.sav` files, tightened Gate A in `datasets/audit_integrity.py`, fixed broken `LF` table row and added stripped thousands-separator rule in `METHODOLOGY_EN/BG.md`, and updated `verify_all.py` header version.
+
 ### Complete Column-Origin PDF Verification, Cell-Level Manifest, 4-Rule Derivation Charter and 3-Decimal Ratio Standardization (2026-12-29)
 - **100% Verbatim Footnote and Column-Origin PDF Audit (`81/81` source tables, `875` printed columns):** Verified all archival footnotes against 250-400 DPI PDF scans (fixing `10` factual errors and adding `9` omitted footnotes), removed 100% of crop-note leaks across all 7 codebook fields, and caught `3` remaining hybrid `curator_derived` columns (`education_02`: `enrolled_total`, `graduated_total`; `demography_07`: `total`; `79/81` tables 100% clean).
 - **4-Rule Derivation Charter and Non-Conforming Column Removal:** Dropped `intl_02::life_exp_both_approx` (unweighted `(M+F)/2` proxy) cleanly across CSV, `.sav`, `.xlsx`, Gapminder CSV/XLSX/DDF, `codebook_master.csv`, `datapackage.json`, and docs; reclassified `bulgaria_master_panel::terms_of_trade_export_import` (`D4 -> D2`).

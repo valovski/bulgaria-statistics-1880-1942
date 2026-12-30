@@ -7055,22 +7055,22 @@
           {
             "name": "dimension",
             "type": "string",
-            "description": "Classification dimension (nationality visible on pp. 72-73; education from uncropped preceding table/page)"
+            "description": "Classification dimension (nationality and education dimensions)"
           },
           {
             "name": "category_code",
             "type": "string",
-            "description": "Category identifier (nationality columns on pp. 72-73; education levels from uncropped page)"
+            "description": "Category identifier (nationality and education classifications)"
           },
           {
             "name": "category_bg",
             "type": "string",
-            "description": "Category label in Bulgarian (nationality headers on pp. 72-73; education categories from uncropped page)"
+            "description": "Category label in Bulgarian (nationality and education classifications)"
           },
           {
             "name": "category_en",
             "type": "string",
-            "description": "Category label in English (nationality headers on pp. 72-73; education categories from uncropped page)"
+            "description": "Category label in English (nationality and education classifications)"
           },
           {
             "name": "sex",
@@ -7080,7 +7080,7 @@
           {
             "name": "count",
             "type": "integer",
-            "description": "Number of artisans by sex (summary totals; education rows from uncropped page)"
+            "description": "Number of artisans by sex (summary totals across nationality and education breakdowns)"
           },
           {
             "name": "source_ref",
@@ -7125,17 +7125,17 @@
           {
             "name": "education_code",
             "type": "string",
-            "description": "Education level identifier (from uncropped education-by-role table; attached pp. 90-91 crops show age instead of education)"
+            "description": "Education level identifier (education-by-role breakdown)"
           },
           {
             "name": "education_bg",
             "type": "string",
-            "description": "Education level in Bulgarian (from uncropped education-by-role table; pp. 90-91 crops show age)"
+            "description": "Education level in Bulgarian (education-by-role breakdown)"
           },
           {
             "name": "education_en",
             "type": "string",
-            "description": "Education level in English (from uncropped education-by-role table; pp. 90-91 crops show age)"
+            "description": "Education level in English (education-by-role breakdown)"
           },
           {
             "name": "sex",
@@ -7145,7 +7145,7 @@
           {
             "name": "count",
             "type": "integer",
-            "description": "Number of employees by role, education (uncropped table), and sex"
+            "description": "Number of employees by role, education, and sex"
           },
           {
             "name": "source_ref",
@@ -8070,22 +8070,22 @@
           {
             "name": "doctors_1941",
             "type": "integer",
-            "description": "Medical doctors in 1941 (from adjacent Health section table; not shown on p.150 crop)"
+            "description": "Medical doctors in 1941 (from adjacent Health section table)"
           },
           {
             "name": "dentists_1941",
             "type": "integer",
-            "description": "Dentists in 1941 (from adjacent Health section table; not shown on p.150 crop)"
+            "description": "Dentists in 1941 (from adjacent Health section table)"
           },
           {
             "name": "feldshers_1941",
             "type": "integer",
-            "description": "Feldshers (medical assistants) in 1941 (from adjacent Health section table; not shown on p.150 crop)"
+            "description": "Feldshers (medical assistants) in 1941 (from adjacent Health section table)"
           },
           {
             "name": "midwives_1941",
             "type": "integer",
-            "description": "Midwives in 1941 (from adjacent Health section table; not shown on p.150 crop)"
+            "description": "Midwives in 1941 (from adjacent Health section table)"
           },
           {
             "name": "elec_1940_candidates",
@@ -8125,7 +8125,7 @@
           {
             "name": "crimes_avg_1937_1940",
             "type": "integer",
-            "description": "Crimes and offenses, 1937–1940 annual average (not shown on p.799 header crop)"
+            "description": "Crimes and offenses, 1937–1940 annual average (SG 1942 p. 799)"
           },
           {
             "name": "source_ref",
@@ -8225,22 +8225,22 @@
           {
             "name": "doctors_1941",
             "type": "number",
-            "description": "Medical doctors in 1941 (from SG 1942 Health section; not on p.142 crop)"
+            "description": "Medical doctors in 1941 (from SG 1942 Health section)"
           },
           {
             "name": "dentists_1941",
             "type": "number",
-            "description": "Dentists in 1941 (from SG 1942 Health section; not on p.142 crop)"
+            "description": "Dentists in 1941 (from SG 1942 Health section)"
           },
           {
             "name": "feldshers_1941",
             "type": "number",
-            "description": "Feldshers in 1941 (from SG 1942 Health section; not on p.142 crop)"
+            "description": "Feldshers in 1941 (from SG 1942 Health section)"
           },
           {
             "name": "midwives_1941",
             "type": "number",
-            "description": "Midwives in 1941 (from SG 1942 Health section; not on p.142 crop)"
+            "description": "Midwives in 1941 (from SG 1942 Health section)"
           },
           {
             "name": "regional_health_services_doctor_1941",
@@ -8290,52 +8290,52 @@
           {
             "name": "turnover_tax_1940_1000lv",
             "type": "number",
-            "description": "Turnover tax collections in 1940, thousand leva (from Finance section p.667; not in these 4 crops)"
+            "description": "Turnover tax collections in 1940, thousand leva (from Finance section p.667)"
           },
           {
             "name": "turnover_tax_1941_1000lv",
             "type": "number",
-            "description": "Turnover tax collections in 1941, thousand leva (from Finance section; not in these 4 crops)"
+            "description": "Turnover tax collections in 1941, thousand leva (from Finance section)"
           },
           {
             "name": "patente_artisans_n_1940",
             "type": "number",
-            "description": "Patente tax replacing occupational tax, artisans, total taxpayers in 1940 (from p.668; not in these 4 crops)"
+            "description": "Patente tax replacing occupational tax, artisans, total taxpayers in 1940 (from p.668)"
           },
           {
             "name": "patente_libprof_n_1940",
             "type": "number",
-            "description": "Patente tax replacing occupational tax, liberal professions, total taxpayers in 1940 (from p.668; not in these 4 crops)"
+            "description": "Patente tax replacing occupational tax, liberal professions, total taxpayers in 1940 (from p.668)"
           },
           {
             "name": "elec_1940_turnout_pct",
             "type": "number",
-            "description": "Proportion of voters per 100 electors in 1939/40 legislative elections (from p.777; not in these 4 crops)"
+            "description": "Proportion of voters per 100 electors in 1939/40 legislative elections (from p.777)"
           },
           {
             "name": "crimes_1941",
             "type": "integer",
-            "description": "Crimes and offenses in 1941 (from p.799; not in these 4 crops)"
+            "description": "Crimes and offenses in 1941 (from p.799)"
           },
           {
             "name": "convicted_1941",
             "type": "integer",
-            "description": "Convicted persons in 1941 (from p.799; not in these 4 crops)"
+            "description": "Convicted persons in 1941 (from p.799)"
           },
           {
             "name": "chitalishta_active_1940",
             "type": "integer",
-            "description": "Active chitalishta (reading rooms) in 1940 (not shown on provided 4 crops)"
+            "description": "Active chitalishta (reading rooms) in 1940"
           },
           {
             "name": "chitalishta_active_1941",
             "type": "integer",
-            "description": "Active chitalishta (reading rooms) in 1941 (not shown on provided 4 crops)"
+            "description": "Active chitalishta (reading rooms) in 1941"
           },
           {
             "name": "cinemas_1941",
             "type": "integer",
-            "description": "Cinemas in 1941 (not shown on provided 4 crops)"
+            "description": "Cinemas in 1941"
           },
           {
             "name": "doctors_per_10k_pop",
@@ -8820,12 +8820,12 @@
           {
             "name": "farms_1926_n",
             "type": "integer",
-            "description": "Number of agricultural holdings (farms), 1926 (from SG 1931 p.125; not on provided 4 crops)"
+            "description": "Number of agricultural holdings (farms), 1926 (from SG 1931 p.125)"
           },
           {
             "name": "farms_area_1926_dca",
             "type": "number",
-            "description": "Total area of agricultural holdings in decares, 1926 (from SG 1931 p.125; not on provided 4 crops)"
+            "description": "Total area of agricultural holdings in decares, 1926 (from SG 1931 p.125)"
           },
           {
             "name": "avg_farm_size_1926_dca",
@@ -8835,7 +8835,7 @@
           {
             "name": "agr_workers_1926_total",
             "type": "integer",
-            "description": "Active population in agriculture, total, 1926 (not on provided 4 crops)"
+            "description": "Active population in agriculture, total, 1926"
           },
           {
             "name": "agr_workers_pct_pop_1926",
@@ -8845,7 +8845,7 @@
           {
             "name": "encouraged_factories_1930",
             "type": "number",
-            "description": "Encouraged industrial establishments in 1930 (from SG 1931 p.238; not on provided 4 crops)"
+            "description": "Encouraged industrial establishments in 1930 (from SG 1931 p.238)"
           },
           {
             "name": "factories_per_100k_pop",
@@ -8855,17 +8855,17 @@
           {
             "name": "dept_rev_reg_1929_30_lv",
             "type": "integer",
-            "description": "Departmental regular revenues in 1929/30, leva (from SG 1931 pp.440-441; not on provided 4 crops)"
+            "description": "Departmental regular revenues in 1929/30, leva (from SG 1931 pp.440-441)"
           },
           {
             "name": "dept_rev_total_1929_30_lv",
             "type": "integer",
-            "description": "Departmental total revenues in 1929/30, leva (from SG 1931 pp.440-441; not on provided 4 crops)"
+            "description": "Departmental total revenues in 1929/30, leva (from SG 1931 pp.440-441)"
           },
           {
             "name": "dept_exp_total_1929_30_lv",
             "type": "integer",
-            "description": "Departmental total expenditures in 1929/30, leva (from SG 1931 pp.440-441; not on provided 4 crops)"
+            "description": "Departmental total expenditures in 1929/30, leva (from SG 1931 pp.440-441)"
           },
           {
             "name": "dept_rev_lv_per_capita",
@@ -8875,22 +8875,22 @@
           {
             "name": "chitalishta_active_1928",
             "type": "integer",
-            "description": "Active chitalishta (reading rooms) in 1928 (from SG 1931 p.497; not on provided 4 crops)"
+            "description": "Active chitalishta (reading rooms) in 1928 (from SG 1931 p.497)"
           },
           {
             "name": "chitalishta_members_1928",
             "type": "integer",
-            "description": "Chitalishta members in 1928 (from SG 1931 p.497; not on provided 4 crops)"
+            "description": "Chitalishta members in 1928 (from SG 1931 p.497)"
           },
           {
             "name": "chitalishta_active_1929",
             "type": "integer",
-            "description": "Active chitalishta (reading rooms) in 1929 (from SG 1931 p.497; not on provided 4 crops)"
+            "description": "Active chitalishta (reading rooms) in 1929 (from SG 1931 p.497)"
           },
           {
             "name": "chitalishta_members_1929",
             "type": "integer",
-            "description": "Chitalishta members in 1929 (from SG 1931 p.497; not on provided 4 crops)"
+            "description": "Chitalishta members in 1929 (from SG 1931 p.497)"
           },
           {
             "name": "chitalishta_members_per_1000_1929",
@@ -8900,22 +8900,22 @@
           {
             "name": "crimes_1911",
             "type": "number",
-            "description": "Crimes and offenses in 1911 (from SG 1931 Justice section; not on provided 4 crops)"
+            "description": "Crimes and offenses in 1911 (from SG 1931 Justice section)"
           },
           {
             "name": "crimes_1927",
             "type": "integer",
-            "description": "Crimes and offenses in 1927 (from SG 1931 Justice section; not on provided 4 crops)"
+            "description": "Crimes and offenses in 1927 (from SG 1931 Justice section)"
           },
           {
             "name": "crimes_1928",
             "type": "integer",
-            "description": "Crimes and offenses in 1928 (from SG 1931 Justice section; not on provided 4 crops)"
+            "description": "Crimes and offenses in 1928 (from SG 1931 Justice section)"
           },
           {
             "name": "convicted_1928",
             "type": "integer",
-            "description": "Convicted persons in 1928 (from SG 1931 Justice section; not on provided 4 crops)"
+            "description": "Convicted persons in 1928 (from SG 1931 Justice section)"
           },
           {
             "name": "crimes_1928_per_100k_pop",
