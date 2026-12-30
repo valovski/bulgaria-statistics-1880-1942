@@ -4507,9 +4507,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 2668,
+      "bytes": 2631,
       "rows": 24,
-      "hash": "2dbc8feee29989395a908c7620b5bc36c5e1dcbd5eafc0585da28ba86bd5e4c0",
+      "hash": "c604dd30bc82d2adf9f2d662de56dd9f977a588f331a8c26085e11048339c521",
       "schema": {
         "fields": [
           {
@@ -5927,9 +5927,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 10458,
+      "bytes": 10416,
       "rows": 108,
-      "hash": "582e364e53d9a35f0110dd5af9f728eeb2cf61c27444e8f02acfe9b3845b4429",
+      "hash": "fb01ec692b81a535f6c545aec47ce4bfc9ba4420d4d95a7b83602c36c71b089a",
       "schema": {
         "fields": [
           {
@@ -8507,9 +8507,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 2018,
+      "bytes": 2008,
       "rows": 16,
-      "hash": "ce4ba1046fdac4b1d75d0bf3c05998c0252e4022599657977419f905b8377803",
+      "hash": "c1e8fe2d578e54be5112773e19849842c1178fcfab1b2af8e513cc257618188a",
       "schema": {
         "fields": [
           {
@@ -8587,9 +8587,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 6656,
+      "bytes": 6636,
       "rows": 43,
-      "hash": "c052e47fb45efd0187588e49ddc81af5db3767d104e96e1d06809fbe38cc5309",
+      "hash": "b619bc0ebfc1fa5beed4bb24d1f1352d6b9b7e7ac934043caaec655de37b986b",
       "schema": {
         "fields": [
           {
@@ -8702,9 +8702,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 8713,
+      "bytes": 8703,
       "rows": 16,
-      "hash": "61df0a8c61d44aef14c18ef1595ed9aa635b2a6d5cf3a2a1b28b95070b8ffc5d",
+      "hash": "1e0dbf6bcf22980d8915f7e9676805c0a688366225f8beaca4b6bd9c56af6c76",
       "schema": {
         "fields": [
           {

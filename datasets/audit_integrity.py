@@ -579,6 +579,56 @@ for _cp_e in primary_csvs:
                         _seen_e.add(_pk2)
                         fail(f"Gate E anachronism/euphemism in {_rel_e}::{_c_e} = {_v_e!r}")
 
+# E4. Homoglyph & Non-ASCII Guard (0 Cyrillic in EN/code; 0 mixed Latin+Cyrillic same-word in BG; 0 non-ASCII headers)
+_E_CYR = re.compile(r"[\u0400-\u04FF]")
+_E_LAT = re.compile(r"[A-Za-z]")
+_E_PLACE_RULES = [
+    (re.compile(r"\bveliko\s+tarnovo\b", re.I), 1965),
+    (re.compile(r"\bblagoevgrad\b", re.I), 1950),
+    (re.compile(r"\bgotse\s+delchev\b", re.I), 1951),
+    (re.compile(r"\bsmolyan\b", re.I), 1934),
+    (re.compile(r"\bpomorie\b", re.I), 1934),
+    (re.compile(r"\bparvomay\b", re.I), 1945),
+    (re.compile(r"\bmontana\b", re.I), 1993),
+]
+for _cp_e4 in primary_csvs:
+    _rel_e4 = os.path.relpath(_cp_e4, REPO).replace("\\", "/")
+    _bn_e4 = os.path.basename(_cp_e4)
+    with open(_cp_e4, encoding="utf-8", newline="") as _fe4:
+        _rdr_e4 = csv.DictReader(_fe4)
+        _cols_e4 = list(_rdr_e4.fieldnames or [])
+        for _ce4 in _cols_e4:
+            if not _ce4.isascii():
+                fail(f"Gate E non-ASCII column header: {_rel_e4}::{_ce4}")
+            else:
+                ok()
+        _seen_e4 = set()
+        for _row_e4 in _rdr_e4:
+            _ys4 = (_row_e4.get("year") or _row_e4.get("census_year") or _row_e4.get("ref_date") or "")
+            _my4 = re.search(r"(\d{4})", _ys4)
+            _yr4 = int(_my4.group(1)) if _my4 else (max([int(x) for x in re.findall(r"(18\d\d|19\d\d)", _bn_e4)] or [9999]))
+            for _c4 in _cols_e4:
+                _v4 = (_row_e4.get(_c4) or "").strip()
+                if not _v4:
+                    continue
+                _cl4 = _c4.lower()
+                if _cl4.endswith(("_en", "_code")):
+                    if _E_CYR.search(_v4):
+                        fail(f"Gate E Cyrillic homoglyph in {_rel_e4}::{_c4} = {_v4!r}")
+                if _cl4.endswith("_bg"):
+                    for _wd4 in re.findall(r"[^\s/(),;:\"'\[\]—–\-]+", _v4):
+                        if _E_CYR.search(_wd4) and _E_LAT.search(_wd4) and not re.fullmatch(r"[IVXLCDM]+[-–]?[а-яА-Я]+", _wd4):
+                            fail(f"Gate E mixed Latin+Cyrillic homoglyph word in {_rel_e4}::{_c4} = {_wd4!r}")
+                # Check anachronistic place names in pre-renaming non-crosswalk, non-retrospective rows
+                if "crosswalk" not in _bn_e4 and "okruzi_01_28_okruzi_panel" not in _bn_e4 and _cl4.endswith("_en"):
+                    for _pp4, _min_yr4 in _E_PLACE_RULES:
+                        if _yr4 < _min_yr4 and _pp4.search(_v4):
+                            _pk4 = (_bn_e4, _c4, _v4)
+                            if _pk4 not in _seen_e4:
+                                _seen_e4.add(_pk4)
+                                fail(f"Gate E anachronistic place name ({_yr4} < {_min_yr4}) in {_rel_e4}::{_c4} = {_v4!r}")
+        ok()
+
 print("=" * 72)
 print(f"FINAL INTEGRITY TOTAL: {checks:,} checks executed | {len(errors)} ERRORS")
 print("=" * 72)
