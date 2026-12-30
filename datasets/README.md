@@ -1,10 +1,10 @@
 # Statistical Datasets from the Yearbooks of the Kingdom of Bulgaria (1880–1942)
 
-**Version:** `8.0.0-alpha` (National, Censuses and Surveys, Regional and International Data Package — AI-Assisted Alpha Pre-Release)  
+**Version:** `8.0.0-alpha.2` (National, Censuses and Surveys, Regional and International Data Package — AI-Assisted Alpha Pre-Release)  
 **Standards:** DDI-Codebook 2.5 · Frictionless Data Package 1.0 · FAIR Principles · Datasheets for Datasets (Gebru et al., 2021) · IPUMS Geographic Harmonization / Eurostat NUTS · CESSDA-ELSST · Gapminder DDF · ISO 8601 · ISO 3166-1 alpha-3 · SHA-256  
-**Verification:** `3,400 / 3,400` deterministic Python arithmetic, structural and provenance checks passed (`0` errors; `13` documented original primary-source print quirks preserved faithfully).
+**Verification:** `3,400 / 3,400` deterministic Python arithmetic, structural and provenance checks passed (`0` errors; `12` documented original primary-source print quirks preserved faithfully).
 
-> **ALPHA PRE-RELEASE NOTICE (`v8.0.0-alpha.2` — AI-ASSISTED / UNAUDITED):** Tables were visually transcribed with AI assistance (`0%` raw OCR for numeric cells) and passed `3,400` deterministic checks (`verify_all.py`) and `4,643` integrity checks (`audit_integrity.py`) with `0` errors, alongside a full `23/23` Yearbook preface and `81/81` source-CSV footnote audit. Prose documentation is AI-drafted; the curator's independent stratified blind visual audit (`n = 370` / DOI (`1,110` pooled), `seed = 2026`, Clopper–Pearson 95% CI) and manual line-by-line rewrite have **not yet been completed** ahead of frozen `v8.0.0`.
+> **ALPHA PRE-RELEASE NOTICE (`v8.0.0-alpha.2` — AI-ASSISTED / UNAUDITED):** Tables were visually transcribed with AI assistance (`0%` raw OCR for numeric cells) and passed `3,400` deterministic checks (`verify_all.py`) and `22,118` integrity checks (`audit_integrity.py`) with `0` errors, alongside a full `23/23` Yearbook preface and `81/81` source-CSV footnote audit. Prose documentation is AI-drafted; the curator's independent stratified blind visual audit (`n = 370` / DOI (`1,110` pooled), `seed = 2026`, Clopper–Pearson 95% CI) and manual line-by-line rewrite have **not yet been completed** ahead of frozen `v8.0.0`.
 
 ---
 
@@ -38,8 +38,8 @@ datasets/
 │   └── (41 countries vital stats; 29 life expectancy; 31 economic sectors; 45 radios/vehicles; 43 foreign trade; 39 public debt)
 │
 ├── exports/                           ← Software-ready packages with dedicated usage guides
-│   ├── spss/                          (61 native .sav files with DDI labels & scale/nominal measures + .sps syntax + README_SPSS.md)
-│   ├── gapminder/                     (6 clean .xlsx + csv/ + 8 official DDF folders [276 indicators] + README_GAPMINDER.md)
+│   ├── spss/                          (82 native .sav files with DDI labels and scale/nominal measures + .sps syntax + README_SPSS.md)
+│   ├── gapminder/                     (8 Gapminder .xlsx + indicator catalog + csv/ + 8 official DDF folders [276 indicators] + README_GAPMINDER.md)
 │   └── excel/                         (4 multi-sheet .xlsx workbooks covering all 82 CSVs; starter loaders live at repo root `load_datasets.py` / `load_datasets.R`)
 │
 └── audit/                             ← Pure-text verification protocol & blind-audit registry (zero redistributed NSI scan images)
@@ -64,7 +64,7 @@ All primary archival PDFs originate from official **National Statistical Institu
 
 ## 3. Datasheet for Datasets (Gebru et al., 2021 Summary)
 
-- **Zero Raw OCR for Numbers:** Embedded Cyrillic OCR fails on pre-1945 Bulgarian orthography (`ѣ`, `ѫ`, `ъ`) and numerical grids. **Zero numerical values were extracted via OCR.** All 82 CSVs were visually transcribed from 240–400 DPI renders using an AI-assisted multimodal vision workflow (December 2026), checked via deterministic Python arithmetic and provenance assertions (`verify_all.py` — `3,400` checks, `0` errors), and resolved with 350–400 DPI crops on every mismatch (`13` confirmed original print quirks preserved verbatim). Earlier `v7` manual verification (`55/55` blocks) is documented in `METHODOLOGY_BG.md`, and a seeded (`seed = 2026`, `n = 370` / DOI (`1,110` pooled)) blind visual audit across all 82 CSVs is scheduled before freezing `v8.0.0` (no third-party NSI scan images are redistributed in `audit/`).
+- **Zero Raw OCR for Numbers:** Embedded Cyrillic OCR fails on pre-1945 Bulgarian orthography (`ѣ`, `ѫ`, `ъ`) and numerical grids. **Zero numerical values were extracted via OCR.** All 82 CSVs were visually transcribed from 240–400 DPI renders using an AI-assisted multimodal vision workflow (December 2026), checked via deterministic Python arithmetic and provenance assertions (`verify_all.py` — `3,400` checks, `0` errors), and resolved with 350–400 DPI crops on every mismatch (`12` confirmed original print quirks preserved verbatim). Earlier `v7` manual verification (`55/55` blocks) is documented in `METHODOLOGY_BG.md`, and a seeded (`seed = 2026`, `n = 370` / DOI (`1,110` pooled)) blind visual audit across all 82 CSVs is scheduled before freezing `v8.0.0` (no third-party NSI scan images are redistributed in `audit/`).
 - **Epistemological and Methodological Safeguards:**
   1. **State Categories as Social Constructions (Desrosières / Hacking):** "Orthodox divorces," "convicted by nationality," "non-Bulgarian / ethnic-minority (`инородни`) chitalishta," and "probable suicide causes" reflect administrative/police taxonomies of the Kingdom of Bulgaria.
   2. **Political Regimes and Censorship:** Zero strikes after 1936 reflect the post-1934 authoritarian ban on strikes; removal of national ethnicity/religion tables after 1938 reflects pre-WWII state policy; `civil_society_01_unions_associations_1932_1933.csv` captures the final official snapshot before independent associations were dissolved after May 19, 1934.
@@ -77,14 +77,14 @@ All primary archival PDFs originate from official **National Statistical Institu
 ## 4. Citation (APA 7th Edition and BibTeX)
 
 **APA 7th Edition:**
-> Valovski, V. (2026). *Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)* (Version 8.0.0) [Data set]. Digitized from the General Directorate of Statistics of the Kingdom of Bulgaria (*Annuaire statistique du Royaume de Bulgarie*, 1909–1942; NSI Digital Library `https://statlib.nsi.bg/bg` and `https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192`). Zenodo. https://doi.org/10.5281/zenodo.24783494
+> Valovski, V. (2026). *Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880–1942)* (Version 8.0.0-alpha.2) [Data set]. Digitized from the General Directorate of Statistics of the Kingdom of Bulgaria (*Annuaire statistique du Royaume de Bulgarie*, 1909–1942; NSI Digital Library `https://statlib.nsi.bg/bg` and `https://www.nsi.bg/publications/statisticheski-godishnik-1925-godina-2192`). Zenodo. https://doi.org/10.5281/zenodo.24783494
 
 **BibTeX:**
 ```bibtex
 @dataset{valovski_2026_bulgaria_yearbooks_1880_1942,
   author       = {Valovski, Vladimir},
   title        = {{Regional, National and International Datasets from the Statistical Yearbooks of the Kingdom of Bulgaria (1880--1942)}},
-  version      = {8.0.0},
+  version      = {8.0.0-alpha.2},
   year         = {2026},
   month        = dec,
   publisher    = {Zenodo},
