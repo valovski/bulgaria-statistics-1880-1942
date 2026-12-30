@@ -97,20 +97,20 @@ census_date,role_code,role_bg,role_en,education_code,education_bg,education_en,s
 1936-06-01,teachers,Учители,Teachers,higher_complete,Висше завършено,Higher complete,female,84,1942_G34_p90-91
 1936-06-01,teachers,Учители,Teachers,unspecified,Непоказано,Unspecified,male,2,1942_G34_p90-91
 1936-06-01,teachers,Учители,Teachers,unspecified,Непоказано,Unspecified,female,1,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_incomplete,Основно незавършено,Primary incomplete,male,0,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_complete,Основно завършено,Primary complete,male,0,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,primary_complete,Основно завършено,Primary complete,female,0,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,secondary_incomplete,Средно незавършено,Secondary incomplete,male,10,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,secondary_incomplete,Средно незавършено,Secondary incomplete,female,1,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,secondary_complete,Средно завършено,Secondary complete,male,15,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,secondary_complete,Средно завършено,Secondary complete,female,7,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,higher_incomplete,Висше незавършено,Higher incomplete,male,0,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,higher_incomplete,Висше незавършено,Higher incomplete,female,3,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,higher_complete,Висше завършено,Higher complete,male,3,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,higher_complete,Висше завършено,Higher complete,female,0,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,unspecified,Непоказано,Unspecified,male,0,1942_G34_p90-91
-1936-06-01,other_science_edu,Други заети в наука и образование,Other science & education,unspecified,Непоказано,Unspecified,female,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,primary_incomplete,Основно незавършено,Primary incomplete,male,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,primary_complete,Основно завършено,Primary complete,male,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,primary_complete,Основно завършено,Primary complete,female,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,secondary_incomplete,Средно незавършено,Secondary incomplete,male,10,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,secondary_incomplete,Средно незавършено,Secondary incomplete,female,1,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,secondary_complete,Средно завършено,Secondary complete,male,15,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,secondary_complete,Средно завършено,Secondary complete,female,7,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,higher_incomplete,Висше незавършено,Higher incomplete,male,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,higher_incomplete,Висше незавършено,Higher incomplete,female,3,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,higher_complete,Висше завършено,Higher complete,male,3,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,higher_complete,Висше завършено,Higher complete,female,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,unspecified,Непоказано,Unspecified,male,0,1942_G34_p90-91
+1936-06-01,other_science_edu,Други заети в наука и образование,Other science and education,unspecified,Непоказано,Unspecified,female,0,1942_G34_p90-91
 1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,primary_incomplete,Основно незавършено,Primary incomplete,male,64,1942_G34_p90-91
 1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,primary_incomplete,Основно незавършено,Primary incomplete,female,0,1942_G34_p90-91
 1936-06-01,special_managers,Други специални служби — Ръководители,Other special roles — Managers,primary_complete,Основно завършено,Primary complete,male,59,1942_G34_p90-91

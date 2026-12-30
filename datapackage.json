@@ -4870,92 +4870,92 @@
           {
             "name": "wage_over18_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): workers over 18 years, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): workers over 18 years, male (leva)"
           },
           {
             "name": "wage_over18_female_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): workers over 18 years, female (leva)"
+            "description": "Gross average daily wage (Jan and Jul): workers over 18 years, female (leva)"
           },
           {
             "name": "wage_over18_total_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): workers over 18 years, male and female total (leva)"
+            "description": "Gross average daily wage (Jan and Jul): workers over 18 years, male and female total (leva)"
           },
           {
             "name": "wage_18_and_under_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): workers up to 18 years inclusive, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): workers up to 18 years inclusive, male (leva)"
           },
           {
             "name": "wage_18_and_under_female_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): workers up to 18 years inclusive, female (leva)"
+            "description": "Gross average daily wage (Jan and Jul): workers up to 18 years inclusive, female (leva)"
           },
           {
             "name": "wage_18_and_under_total_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): workers up to 18 years inclusive, male and female total (leva)"
+            "description": "Gross average daily wage (Jan and Jul): workers up to 18 years inclusive, male and female total (leva)"
           },
           {
             "name": "wage_all_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): all workers over and up to 18 years, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all workers over and up to 18 years, male (leva)"
           },
           {
             "name": "wage_all_female_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): all workers over and up to 18 years, female (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all workers over and up to 18 years, female (leva)"
           },
           {
             "name": "wage_all_total_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): all workers over and up to 18 years, male and female total (leva)"
+            "description": "Gross average daily wage (Jan and Jul): all workers over and up to 18 years, male and female total (leva)"
           },
           {
             "name": "wage_coal_time_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): coal mines, paid by time (per day), male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): coal mines, paid by time (per day), male (leva)"
           },
           {
             "name": "wage_coal_piece_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): coal mines, paid by piece (per day), male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): coal mines, paid by piece (per day), male (leva)"
           },
           {
             "name": "wage_metallurgy_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): metallurgy, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): metallurgy, male (leva)"
           },
           {
             "name": "wage_cotton_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): cotton industry, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): cotton industry, male (leva)"
           },
           {
             "name": "wage_cotton_female_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): cotton industry, female (leva)"
+            "description": "Gross average daily wage (Jan and Jul): cotton industry, female (leva)"
           },
           {
             "name": "wage_cotton_total_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): cotton industry, male and female total (leva)"
+            "description": "Gross average daily wage (Jan and Jul): cotton industry, male and female total (leva)"
           },
           {
             "name": "wage_tobacco_wh_male_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): tobacco warehouses, male (leva)"
+            "description": "Gross average daily wage (Jan and Jul): tobacco warehouses, male (leva)"
           },
           {
             "name": "wage_tobacco_wh_female_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): tobacco warehouses, female (leva)"
+            "description": "Gross average daily wage (Jan and Jul): tobacco warehouses, female (leva)"
           },
           {
             "name": "wage_tobacco_wh_total_lv",
             "type": "number",
-            "description": "Gross average daily wage (Jan & Jul): tobacco warehouses, male and female total (leva)"
+            "description": "Gross average daily wage (Jan and Jul): tobacco warehouses, male and female total (leva)"
           },
           {
             "name": "female_to_male_wage_pct_all",
@@ -5340,12 +5340,12 @@
           {
             "name": "year",
             "type": "integer",
-            "description": "Year (calendar year in Tables 1 & 3; starting year of fiscal period in Tables 5 & 6)"
+            "description": "Year (calendar year in Tables 1 and 3; starting year of fiscal period in Tables 5 and 6)"
           },
           {
             "name": "budget_fiscal_period",
             "type": "string",
-            "description": "Fiscal/budget year printed in Tables 5 & 6"
+            "description": "Fiscal/budget year printed in Tables 5 and 6"
           },
           {
             "name": "conscripts_railways_ports",
@@ -5360,7 +5360,7 @@
           {
             "name": "conscripts_agri_commerce",
             "type": "integer",
-            "description": "Labor conscripts (prestataires) working for Ministry of Agriculture & Domains and Ministry of Commerce, Industry & Labor (count; bracketed together in 1934–1936, summed across two rows in 1929–1933 & 1938)"
+            "description": "Labor conscripts (prestataires) working for Ministry of Agriculture and Domains and Ministry of Commerce, Industry and Labor (count; bracketed together in 1934–1936, summed across two rows in 1929–1933 and 1938)"
           },
           {
             "name": "conscripts_war_ministry",
@@ -5827,9 +5827,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 39185,
+      "bytes": 39395,
       "rows": 156,
-      "hash": "2da3cc2753d7ec6d3d1357aaca7629d3e6825cbbe719c653563e53a5da7a94f6",
+      "hash": "38ab6bc2f957ab87758bb6cd39951872a74284157900c157b8c834a4bde2ad85",
       "schema": {
         "fields": [
           {
@@ -6537,9 +6537,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 6190,
+      "bytes": 6226,
       "rows": 32,
-      "hash": "35677809fefedbcddfdcb27072cd2c5155a3637b282d7c9524b894fc219d68f7",
+      "hash": "fe8514fd1a9cccb89be15d83d9f943d723032b4e8109cf788b46d8a8cf993653",
       "schema": {
         "fields": [
           {
@@ -6727,9 +6727,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 340595,
+      "bytes": 340631,
       "rows": 1056,
-      "hash": "3b89651e645e44cfafba4d5cd408dca83d401a0cc286de5e9f5ae5bc6a77fcd1",
+      "hash": "57d1b0005bf905cb80ecb55e8cd80f43c43e886d4b7ae40274343e93530eb77c",
       "schema": {
         "fields": [
           {
@@ -6827,9 +6827,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 12344,
+      "bytes": 12376,
       "rows": 72,
-      "hash": "b2a7368c848b29799471867cba7578191e548ddcc7ea05be507dfd4d0311df5e",
+      "hash": "9e85c8e09ca36e3ebb48231aef932dae5ee6abe2c3b300787c15293a2534c70e",
       "schema": {
         "fields": [
           {
@@ -7097,9 +7097,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 26649,
+      "bytes": 26677,
       "rows": 140,
-      "hash": "fdd2b91c496e4b20f7d0cfa3fd160f0223cc2974fb27990d8f5848d803e63a25",
+      "hash": "4b67079b0c98f973e00c8800f518e0dd8c8dae2c97eb155521cf00bad142acc2",
       "schema": {
         "fields": [
           {
@@ -7242,9 +7242,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 2628,
+      "bytes": 2634,
       "rows": 12,
-      "hash": "d006ffca6de59e09b84e22d8d4059486426a46ea68d13d2a2177600f61e8947b",
+      "hash": "3e7a81f2d8a27937fcf35426e1684b484f21aa7eef1003b0c8380ed693195754",
       "schema": {
         "fields": [
           {
@@ -7482,9 +7482,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 2702,
+      "bytes": 2722,
       "rows": 19,
-      "hash": "7ee149aa9f9d39c77f91f39d467d84acd1a3bc39997c2ac81e48ae7b5093dfe5",
+      "hash": "77a6356c4e77e77ba650695da8e245f3680045fa14d6c9980c2e5f8619f2e860",
       "schema": {
         "fields": [
           {
@@ -8587,9 +8587,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 6612,
+      "bytes": 6614,
       "rows": 43,
-      "hash": "9b292597de8d2fcca60cdce4af021f91716c55b39cb104bc39710be099c25d46",
+      "hash": "4470f57512e677ad55679bcb4c6261b92c249b1a03fbf786ea4495b8453eed02",
       "schema": {
         "fields": [
           {
@@ -8942,9 +8942,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 4803,
+      "bytes": 4807,
       "rows": 19,
-      "hash": "1c6c51be1bc423e4752a2e73a242d2885f01c65e947b6f97d39b53884f2d2f62",
+      "hash": "1aaa1fcf6993d6ce452d8d8ae1e290975fc9f0c1a611e5a7792c1c59153aab20",
       "schema": {
         "fields": [
           {
@@ -9322,9 +9322,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 9384,
+      "bytes": 9386,
       "rows": 45,
-      "hash": "d7390f2f9b63f343d30808f33cd7d8e6557f82f30923959f12ee2bcf1d3454c8",
+      "hash": "44aca4bc989d2c306f700ecdfaba860c751a6710f5d1a24877ab7a707c679c93",
       "schema": {
         "fields": [
           {
@@ -9442,9 +9442,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 8660,
+      "bytes": 8668,
       "rows": 43,
-      "hash": "94fe67c64322c58b1ca922b148c07642b8bb07e85078b439ed945f50607cffce",
+      "hash": "2a74c9e233929969705be0d6cf64ce10a691547733dde0124fd4fbff081e71ff",
       "schema": {
         "fields": [
           {
