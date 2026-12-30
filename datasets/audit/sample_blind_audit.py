@@ -83,26 +83,35 @@ def is_numeric_val(v):
         return False
 
 
+SKIP_KEY_SUBS = ("source", "note", "basis", "unit", "panel", "regime", "flag_", "is_", "tier", "currency", "measure")
+EXACT_TOTALS = {
+    "total", "all", "grand total", "grand_total", "subtotal", "sub-total", "sub_total",
+    "kingdom total", "kingdom_total", "bulgaria total", "bulgaria_total",
+    "all foreign", "all_foreign", "foreign_total", "bulgarian_total",
+    "all ages", "all_ages", "all stories", "all_stories", "all pensions", "all_pensions",
+    "total_households", "all households", "all_households",
+    "общо", "всичко", "изобщо", "всички", "сбор", "ensemble", "both sexes", "both",
+    "общо за царството", "общо за страната", "общо за нрб", "всичко за царството",
+}
+PREFIX_TOTALS = (
+    "total ", "total_", "total(", "grand total", "kingdom total", "subtotal",
+    "общо ", "общо(", "общо-", "всичко ", "всичко(", "изобщо ", "изобщо(", "all ",
+)
+
+
 def is_total_row(row):
     for k, v in row.items():
         if not v:
             continue
         kl = k.lower()
-        if any(x in kl for x in (
-            "region", "okrug", "oblast", "category", "sector", "group", "class",
-            "residence", "settlement", "party", "country", "sex", "gender", "type",
-            "branch", "disease", "cause", "level"
-        )):
-            vl = str(v).strip().lower()
-            if vl in (
-                "total", "all", "kingdom total", "kingdom_total", "bulgaria total",
-                "grand total", "общо", "всичко", "ensemble", "both sexes", "both"
-            ):
-                return True
-            if vl.startswith(("total ", "kingdom total", "общо ", "всичко ")):
-                return True
+        if any(s in kl for s in SKIP_KEY_SUBS):
+            continue
+        vl = str(v).strip().lower()
+        if not vl:
+            continue
+        if vl in EXACT_TOTALS or vl.startswith(PREFIX_TOTALS) or vl.endswith("_total"):
+            return True
     return False
-
 
 def extract_candidate_cells(csv_path, repo_root, origin_map=None, derived_cells=None):
     if origin_map is None:
