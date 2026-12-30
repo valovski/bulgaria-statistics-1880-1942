@@ -63,6 +63,7 @@ jobs:
           assert os.path.exists("CHANGELOG.md")
           assert os.path.exists("datasets/ARCHIVAL_FOOTNOTES.md")
           assert os.path.exists("datasets/cell_derivation_manifest.csv")
+          assert os.path.exists("datasets/category_value_dictionary.csv")
           assert len(glob.glob("datasets/audit/*.html")) == 0
           print("[OK] All 82 CSV schemas, 8 Gapminder DDF packages, 82 SPSS .sav, 4 Excel workbooks & clean audit registry verified!")
           EOF

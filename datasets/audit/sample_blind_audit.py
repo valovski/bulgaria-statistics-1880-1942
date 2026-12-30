@@ -152,12 +152,31 @@ def extract_candidate_cells(csv_path, repo_root, origin_map=None, derived_cells=
         elif orig == "printed_agg_rate":
             agg_cols.append(c)
 
+    hybrid_cols = [
+        c for c in cols
+        if origin_map.get((rel, c), "") == "curator_derived"
+        and any(is_numeric_val(r.get(c)) for r in rows)
+    ]
+    hybrid_primary_cols = [
+        c for c in hybrid_cols
+        if not any(k in c.lower() for k in ("pct", "rate", "ratio", "index", "share", "per_"))
+    ]
+
     if strict_cols:
         tier = "primary_raw"
         target_cols = strict_cols
-    else:
+    elif agg_cols:
         tier = "printed_rate_or_index"
         target_cols = agg_cols
+    elif hybrid_primary_cols:
+        # Hybrid-column fallback (only when a table has zero pure printed_* columns):
+        # sample strictly from non-manifest (verbatim printed) count cells;
+        # every derived cell in cell_derivation_manifest.csv is still 100% excluded below.
+        tier = "primary_raw"
+        target_cols = hybrid_primary_cols
+    else:
+        tier = "printed_rate_or_index"
+        target_cols = hybrid_cols
 
     non_total_rows = [(i + 2, r) for i, r in enumerate(rows) if not is_total_row(r)]
     use_rows = non_total_rows if non_total_rows else [(i + 2, r) for i, r in enumerate(rows)]

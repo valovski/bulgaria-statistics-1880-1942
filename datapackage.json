@@ -59,7 +59,7 @@
       "encoding": "utf-8-sig",
       "bytes": 54174,
       "rows": 62,
-      "hash": "sha256:c65a5f746f64d69066fd4fdafd4d939ecadd208ca2906d6219abec06508ed203",
+      "hash": "c65a5f746f64d69066fd4fdafd4d939ecadd208ca2906d6219abec06508ed203",
       "schema": {
         "fields": [
           {
@@ -1299,7 +1299,7 @@
       "encoding": "utf-8-sig",
       "bytes": 18027,
       "rows": 164,
-      "hash": "sha256:d9fb85b132b03ab45241441149f843ab3d3f30d2f955ac544558fc340fa9146a",
+      "hash": "d9fb85b132b03ab45241441149f843ab3d3f30d2f955ac544558fc340fa9146a",
       "schema": {
         "fields": [
           {
@@ -1364,7 +1364,7 @@
       "encoding": "utf-8-sig",
       "bytes": 7051,
       "rows": 48,
-      "hash": "sha256:944684933f0db1fb5bcbe93b461e7f7ffe0020f7feacc95f9cd65be8ff4902c2",
+      "hash": "944684933f0db1fb5bcbe93b461e7f7ffe0020f7feacc95f9cd65be8ff4902c2",
       "schema": {
         "fields": [
           {
@@ -1529,7 +1529,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3805,
       "rows": 33,
-      "hash": "sha256:e35aabb976e8aa8b625707c23ef47bbd3f5424cdfd19785c1f440c9dc18c6592",
+      "hash": "e35aabb976e8aa8b625707c23ef47bbd3f5424cdfd19785c1f440c9dc18c6592",
       "schema": {
         "fields": [
           {
@@ -1545,12 +1545,12 @@
           {
             "name": "ownership",
             "type": "string",
-            "description": "Theater ownership group (state, regional, municipal)"
+            "description": "Theater ownership group (state, regional, municipal). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "theater_type",
             "type": "string",
-            "description": "Theater institution / type subheader"
+            "description": "Theater institution / type subheader. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "theaters_n",
@@ -1669,7 +1669,7 @@
       "encoding": "utf-8-sig",
       "bytes": 8495,
       "rows": 62,
-      "hash": "sha256:99151048874046530ac5a519b9577e58306608ce5c7b9da67a4737486a295142",
+      "hash": "99151048874046530ac5a519b9577e58306608ce5c7b9da67a4737486a295142",
       "schema": {
         "fields": [
           {
@@ -1764,7 +1764,7 @@
       "encoding": "utf-8-sig",
       "bytes": 10463,
       "rows": 45,
-      "hash": "sha256:b4639e0d0a9d50ba8e128090fa606aea2a5995de1e8fe91da4d9eccb6992a76d",
+      "hash": "b4639e0d0a9d50ba8e128090fa606aea2a5995de1e8fe91da4d9eccb6992a76d",
       "schema": {
         "fields": [
           {
@@ -1929,7 +1929,7 @@
       "encoding": "utf-8-sig",
       "bytes": 5431,
       "rows": 58,
-      "hash": "sha256:62dac4fdaf92a51487568d5c27c614e96be7367b85262734d12a349332db72d6",
+      "hash": "62dac4fdaf92a51487568d5c27c614e96be7367b85262734d12a349332db72d6",
       "schema": {
         "fields": [
           {
@@ -2019,7 +2019,7 @@
       "encoding": "utf-8-sig",
       "bytes": 7040,
       "rows": 60,
-      "hash": "sha256:395a6d18191982b23e13fd551f4ba57f841889987e8542d80192e0c1b65fe216",
+      "hash": "395a6d18191982b23e13fd551f4ba57f841889987e8542d80192e0c1b65fe216",
       "schema": {
         "fields": [
           {
@@ -2119,7 +2119,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3309,
       "rows": 36,
-      "hash": "sha256:d020f59bce856e7faf74328d0b8c414427f0f203bcbdfd64e95824abd70a39dd",
+      "hash": "d020f59bce856e7faf74328d0b8c414427f0f203bcbdfd64e95824abd70a39dd",
       "schema": {
         "fields": [
           {
@@ -2214,7 +2214,7 @@
       "encoding": "utf-8-sig",
       "bytes": 1911,
       "rows": 16,
-      "hash": "sha256:49a28ea76b834552e115dea8a8ecdd3474941e085d7bad74b1aa343bc4eab63c",
+      "hash": "49a28ea76b834552e115dea8a8ecdd3474941e085d7bad74b1aa343bc4eab63c",
       "schema": {
         "fields": [
           {
@@ -2274,7 +2274,7 @@
       "encoding": "utf-8-sig",
       "bytes": 57981,
       "rows": 456,
-      "hash": "sha256:48f3348b6bea154496b3c297343263c0ef7b7c99864c10bbc243ec873b5c8768",
+      "hash": "48f3348b6bea154496b3c297343263c0ef7b7c99864c10bbc243ec873b5c8768",
       "schema": {
         "fields": [
           {
@@ -2344,7 +2344,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3181,
       "rows": 47,
-      "hash": "sha256:c86cbd2ed018d1e55d210f93138d5dae49438886818c7ce7798ff623abb36d8d",
+      "hash": "c86cbd2ed018d1e55d210f93138d5dae49438886818c7ce7798ff623abb36d8d",
       "schema": {
         "fields": [
           {
@@ -2409,7 +2409,7 @@
       "encoding": "utf-8-sig",
       "bytes": 1966,
       "rows": 13,
-      "hash": "sha256:88195f0db3758e2448f16ed424977a306bd938cc5d481e462dab1d451ccec971",
+      "hash": "88195f0db3758e2448f16ed424977a306bd938cc5d481e462dab1d451ccec971",
       "schema": {
         "fields": [
           {
@@ -2529,7 +2529,7 @@
       "encoding": "utf-8-sig",
       "bytes": 5391,
       "rows": 41,
-      "hash": "sha256:d7a7351a13b1a999a8369c5f15b8d8ff39bd7a265406962a58b3512faa50b61a",
+      "hash": "d7a7351a13b1a999a8369c5f15b8d8ff39bd7a265406962a58b3512faa50b61a",
       "schema": {
         "fields": [
           {
@@ -2684,7 +2684,7 @@
       "encoding": "utf-8-sig",
       "bytes": 7362,
       "rows": 25,
-      "hash": "sha256:37e9133c03bbc44f847ccdf0e737b8e1bb22e69de347be115fbc76cc7bd70f01",
+      "hash": "37e9133c03bbc44f847ccdf0e737b8e1bb22e69de347be115fbc76cc7bd70f01",
       "schema": {
         "fields": [
           {
@@ -2934,7 +2934,7 @@
       "encoding": "utf-8-sig",
       "bytes": 18675,
       "rows": 112,
-      "hash": "sha256:dc5a919f9d0256e501fe967eecc83f548915b9d215395cf3072c9ed0cc38d0ee",
+      "hash": "dc5a919f9d0256e501fe967eecc83f548915b9d215395cf3072c9ed0cc38d0ee",
       "schema": {
         "fields": [
           {
@@ -2994,7 +2994,7 @@
       "encoding": "utf-8-sig",
       "bytes": 5593,
       "rows": 51,
-      "hash": "sha256:eb51d167bf64096c8158c4ea708304096953bf4ffb86401a42a790bf247ed2f4",
+      "hash": "eb51d167bf64096c8158c4ea708304096953bf4ffb86401a42a790bf247ed2f4",
       "schema": {
         "fields": [
           {
@@ -3074,7 +3074,7 @@
       "encoding": "utf-8-sig",
       "bytes": 6012,
       "rows": 70,
-      "hash": "sha256:f6ce5e1d005b2270b385afd0e13e7510673efa3c5ba15600dfacc2f512311b04",
+      "hash": "f6ce5e1d005b2270b385afd0e13e7510673efa3c5ba15600dfacc2f512311b04",
       "schema": {
         "fields": [
           {
@@ -3134,7 +3134,7 @@
       "encoding": "utf-8-sig",
       "bytes": 4095,
       "rows": 28,
-      "hash": "sha256:9fcee28f16efbc082d2e6f0d42b97bf019ab541c4396e703f919f3988d2cd3db",
+      "hash": "9fcee28f16efbc082d2e6f0d42b97bf019ab541c4396e703f919f3988d2cd3db",
       "schema": {
         "fields": [
           {
@@ -3194,7 +3194,7 @@
       "encoding": "utf-8-sig",
       "bytes": 818,
       "rows": 15,
-      "hash": "sha256:6d1fd500f3f0a32698c36172fcf9bce01e24960672f8eb456f2e8b06f77eb8b4",
+      "hash": "6d1fd500f3f0a32698c36172fcf9bce01e24960672f8eb456f2e8b06f77eb8b4",
       "schema": {
         "fields": [
           {
@@ -3244,7 +3244,7 @@
       "encoding": "utf-8-sig",
       "bytes": 4406,
       "rows": 31,
-      "hash": "sha256:3a62ad657e838103e20171e13354859782d8c0e775c3fb02398a41d500f843dc",
+      "hash": "3a62ad657e838103e20171e13354859782d8c0e775c3fb02398a41d500f843dc",
       "schema": {
         "fields": [
           {
@@ -3354,7 +3354,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3961,
       "rows": 14,
-      "hash": "sha256:41af21329a5eaa5f4a484a1ffa8dfb4b8877d561ef158efb89f032d465653a86",
+      "hash": "41af21329a5eaa5f4a484a1ffa8dfb4b8877d561ef158efb89f032d465653a86",
       "schema": {
         "fields": [
           {
@@ -3569,7 +3569,7 @@
       "encoding": "utf-8-sig",
       "bytes": 6235,
       "rows": 46,
-      "hash": "sha256:5f56e426742a4ed7a3a46b179f6ff71c8b754043fbb51356c7c638e0a1468fd3",
+      "hash": "5f56e426742a4ed7a3a46b179f6ff71c8b754043fbb51356c7c638e0a1468fd3",
       "schema": {
         "fields": [
           {
@@ -3719,7 +3719,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3148,
       "rows": 33,
-      "hash": "sha256:6a3f7e1818d07cae25b546128512418ceb2fd58fe13b6d171aca7ce051cf8671",
+      "hash": "6a3f7e1818d07cae25b546128512418ceb2fd58fe13b6d171aca7ce051cf8671",
       "schema": {
         "fields": [
           {
@@ -3809,7 +3809,7 @@
       "encoding": "utf-8-sig",
       "bytes": 2522,
       "rows": 12,
-      "hash": "sha256:f0809d97b45b5cd6cd66ee3da3e572eaf84da84f4034f072f308bc900b731d65",
+      "hash": "f0809d97b45b5cd6cd66ee3da3e572eaf84da84f4034f072f308bc900b731d65",
       "schema": {
         "fields": [
           {
@@ -3989,7 +3989,7 @@
       "encoding": "utf-8-sig",
       "bytes": 16844,
       "rows": 132,
-      "hash": "sha256:5c0a872c0420e8276319a662b18caef007ff989f98ff1e529ab32e72cbc89b73",
+      "hash": "5c0a872c0420e8276319a662b18caef007ff989f98ff1e529ab32e72cbc89b73",
       "schema": {
         "fields": [
           {
@@ -4074,7 +4074,7 @@
       "encoding": "utf-8-sig",
       "bytes": 1577,
       "rows": 6,
-      "hash": "sha256:c9638b8afce96173c75c0537f037fc4c142c174a7f4554c433832697d5b06677",
+      "hash": "c9638b8afce96173c75c0537f037fc4c142c174a7f4554c433832697d5b06677",
       "schema": {
         "fields": [
           {
@@ -4259,7 +4259,7 @@
       "encoding": "utf-8-sig",
       "bytes": 2468,
       "rows": 18,
-      "hash": "sha256:a86404314c5d9d794177c5e1fb245e8cbe46dbdf14a4c75060b5446e5871d20d",
+      "hash": "a86404314c5d9d794177c5e1fb245e8cbe46dbdf14a4c75060b5446e5871d20d",
       "schema": {
         "fields": [
           {
@@ -4384,7 +4384,7 @@
       "encoding": "utf-8-sig",
       "bytes": 12046,
       "rows": 105,
-      "hash": "sha256:0671ed0a25fb50d84a694afa583ea164d3b528d1225161a021fc04f5ff19c9ea",
+      "hash": "0671ed0a25fb50d84a694afa583ea164d3b528d1225161a021fc04f5ff19c9ea",
       "schema": {
         "fields": [
           {
@@ -4395,7 +4395,7 @@
           {
             "name": "crime_group",
             "type": "string",
-            "description": "Crime and misdemeanor group"
+            "description": "Crime and misdemeanor group. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "crimes_by_perp_year",
@@ -4509,7 +4509,7 @@
       "encoding": "utf-8-sig",
       "bytes": 2668,
       "rows": 24,
-      "hash": "sha256:2dbc8feee29989395a908c7620b5bc36c5e1dcbd5eafc0585da28ba86bd5e4c0",
+      "hash": "2dbc8feee29989395a908c7620b5bc36c5e1dcbd5eafc0585da28ba86bd5e4c0",
       "schema": {
         "fields": [
           {
@@ -4614,7 +4614,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3269,
       "rows": 15,
-      "hash": "sha256:a8b54c701f1b9afd5805deb50850505bf1b9398812fcc0bab75ce9970680b938",
+      "hash": "a8b54c701f1b9afd5805deb50850505bf1b9398812fcc0bab75ce9970680b938",
       "schema": {
         "fields": [
           {
@@ -4769,7 +4769,7 @@
       "encoding": "utf-8-sig",
       "bytes": 919,
       "rows": 9,
-      "hash": "sha256:e6a967f8392735b78824135694acfc221892fcfb9582384bb52b1487b0ece8bd",
+      "hash": "e6a967f8392735b78824135694acfc221892fcfb9582384bb52b1487b0ece8bd",
       "schema": {
         "fields": [
           {
@@ -4859,7 +4859,7 @@
       "encoding": "utf-8-sig",
       "bytes": 1591,
       "rows": 5,
-      "hash": "sha256:e83e3560038ed97d7acdcf1a9d33858766902e1f297c5d965b5dfb36cb28af6c",
+      "hash": "e83e3560038ed97d7acdcf1a9d33858766902e1f297c5d965b5dfb36cb28af6c",
       "schema": {
         "fields": [
           {
@@ -4989,7 +4989,7 @@
       "encoding": "utf-8-sig",
       "bytes": 2550,
       "rows": 15,
-      "hash": "sha256:3a4bfbc7c5e0a54a3b155204dcdba3435cd7d1ed2ff9925fae1a97b4d318af80",
+      "hash": "3a4bfbc7c5e0a54a3b155204dcdba3435cd7d1ed2ff9925fae1a97b4d318af80",
       "schema": {
         "fields": [
           {
@@ -5114,7 +5114,7 @@
       "encoding": "utf-8-sig",
       "bytes": 5967,
       "rows": 16,
-      "hash": "sha256:1be79144fc08b7b8c748016188eccf099a886e6df426fc14067dc90b6f35ff42",
+      "hash": "1be79144fc08b7b8c748016188eccf099a886e6df426fc14067dc90b6f35ff42",
       "schema": {
         "fields": [
           {
@@ -5334,7 +5334,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3278,
       "rows": 14,
-      "hash": "sha256:63fb5d06830bb0701f1ebbd18c7a466789c1278371b7ce67f9bc83ea26e5dc6a",
+      "hash": "63fb5d06830bb0701f1ebbd18c7a466789c1278371b7ce67f9bc83ea26e5dc6a",
       "schema": {
         "fields": [
           {
@@ -5479,7 +5479,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3426,
       "rows": 60,
-      "hash": "sha256:29cb558347658325dbfe4ea4d9e9070fa37c9d3e2e1bb15ebacc3afd082fb572",
+      "hash": "29cb558347658325dbfe4ea4d9e9070fa37c9d3e2e1bb15ebacc3afd082fb572",
       "schema": {
         "fields": [
           {
@@ -5529,7 +5529,7 @@
       "encoding": "utf-8-sig",
       "bytes": 8294,
       "rows": 33,
-      "hash": "sha256:68304742e7b12bcfaee8b815058b139fc1fd95501bf3820e043c7689d4faa8fa",
+      "hash": "68304742e7b12bcfaee8b815058b139fc1fd95501bf3820e043c7689d4faa8fa",
       "schema": {
         "fields": [
           {
@@ -5664,7 +5664,7 @@
       "encoding": "utf-8-sig",
       "bytes": 12340,
       "rows": 100,
-      "hash": "sha256:fd7784c082a65eb774390d391f7c62206377c02fb152cc9055666c14a6aa544f",
+      "hash": "fd7784c082a65eb774390d391f7c62206377c02fb152cc9055666c14a6aa544f",
       "schema": {
         "fields": [
           {
@@ -5739,7 +5739,7 @@
       "encoding": "utf-8-sig",
       "bytes": 8111,
       "rows": 90,
-      "hash": "sha256:ceca6cf0768088bb694213d1018fc1c3bd2838a33f43d1551a9fc41772c35a53",
+      "hash": "ceca6cf0768088bb694213d1018fc1c3bd2838a33f43d1551a9fc41772c35a53",
       "schema": {
         "fields": [
           {
@@ -5827,9 +5827,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 38094,
+      "bytes": 39185,
       "rows": 156,
-      "hash": "sha256:2e20b4b1450ab6d62682fac9b29d44645b61b383fcd08c49882fdf90f1cf52da",
+      "hash": "2da3cc2753d7ec6d3d1357aaca7629d3e6825cbbe719c653563e53a5da7a94f6",
       "schema": {
         "fields": [
           {
@@ -5840,7 +5840,7 @@
           {
             "name": "category_en",
             "type": "string",
-            "description": "English label of union/society section heading"
+            "description": "English label of union/society section heading. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "item_no",
@@ -5929,7 +5929,7 @@
       "encoding": "utf-8-sig",
       "bytes": 10458,
       "rows": 108,
-      "hash": "sha256:582e364e53d9a35f0110dd5af9f728eeb2cf61c27444e8f02acfe9b3845b4429",
+      "hash": "582e364e53d9a35f0110dd5af9f728eeb2cf61c27444e8f02acfe9b3845b4429",
       "schema": {
         "fields": [
           {
@@ -5987,9 +5987,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 10135,
+      "bytes": 10147,
       "rows": 156,
-      "hash": "sha256:3a1170613ea6744665344a071de3a671f4f63d41d41f1a2b20a9ac41260a87ff",
+      "hash": "f9bff8b46a88612c88d10d734395481785e77f4c5503ffcb953e9eea0bc91197",
       "schema": {
         "fields": [
           {
@@ -6015,7 +6015,7 @@
           {
             "name": "cause",
             "type": "string",
-            "description": "Probable cause of suicide or attempt (unpivoted column header)"
+            "description": "Probable cause of suicide or attempt (unpivoted column header). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "count",
@@ -6037,9 +6037,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 13215,
+      "bytes": 13231,
       "rows": 208,
-      "hash": "sha256:d119f70bc6173e49a826126c46b7478bc3bf883703ae3de20df4047c078fb188",
+      "hash": "7d9274a1d005b5004d4c4e2973750c307e02195be0db5d2f8fe763321333b29e",
       "schema": {
         "fields": [
           {
@@ -6060,12 +6060,12 @@
           {
             "name": "cause",
             "type": "string",
-            "description": "Probable cause of suicide or attempt (stub category)"
+            "description": "Probable cause of suicide or attempt (stub category). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "marital_status",
             "type": "string",
-            "description": "Marital status (unpivoted column header)"
+            "description": "Marital status (unpivoted column header). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "count",
@@ -6089,7 +6089,7 @@
       "encoding": "utf-8-sig",
       "bytes": 1882,
       "rows": 20,
-      "hash": "sha256:1b1b5d92b5dd849bdb3b555da5b19b1d31afdcf9ec29f638c9f447dba980a7ff",
+      "hash": "1b1b5d92b5dd849bdb3b555da5b19b1d31afdcf9ec29f638c9f447dba980a7ff",
       "schema": {
         "fields": [
           {
@@ -6199,7 +6199,7 @@
       "encoding": "utf-8-sig",
       "bytes": 1666,
       "rows": 12,
-      "hash": "sha256:c2cb8fd88828ca99f4ed1ed97d69965099c9242ce72c0465d360d92f513903d9",
+      "hash": "c2cb8fd88828ca99f4ed1ed97d69965099c9242ce72c0465d360d92f513903d9",
       "schema": {
         "fields": [
           {
@@ -6284,7 +6284,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3873,
       "rows": 32,
-      "hash": "sha256:c8afbdce52ab1e010d731b1ffcd87d4de8c4d2911589c81577c8fc15bd6400f8",
+      "hash": "c8afbdce52ab1e010d731b1ffcd87d4de8c4d2911589c81577c8fc15bd6400f8",
       "schema": {
         "fields": [
           {
@@ -6359,7 +6359,7 @@
       "encoding": "utf-8-sig",
       "bytes": 2486,
       "rows": 14,
-      "hash": "sha256:ec0783e84c643e299a2210e9e56cbb5650d6e66d13074aa21b14d58796544d38",
+      "hash": "ec0783e84c643e299a2210e9e56cbb5650d6e66d13074aa21b14d58796544d38",
       "schema": {
         "fields": [
           {
@@ -6434,7 +6434,7 @@
       "encoding": "utf-8-sig",
       "bytes": 5064,
       "rows": 24,
-      "hash": "sha256:c88213464bed499eff99184dde9b06663f6a69a3201ea5a2ddf8e8d376850de8",
+      "hash": "c88213464bed499eff99184dde9b06663f6a69a3201ea5a2ddf8e8d376850de8",
       "schema": {
         "fields": [
           {
@@ -6450,7 +6450,7 @@
           {
             "name": "origin_country",
             "type": "string",
-            "description": "Country of capital origin (or total row label)"
+            "description": "Country of capital origin (or total row label). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "credit_foundation_mln_lv",
@@ -6537,20 +6537,20 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 6240,
+      "bytes": 6190,
       "rows": 32,
-      "hash": "sha256:36230984acf63c8eb8a0f725bf3c5399b08b202f282ba0e9ee8704274b7a6841",
+      "hash": "35677809fefedbcddfdcb27072cd2c5155a3637b282d7c9524b894fc219d68f7",
       "schema": {
         "fields": [
           {
             "name": "debt_class",
             "type": "string",
-            "description": "Debt classification section (external/internal, consolidated/unconsolidated)"
+            "description": "Debt classification section (external/internal, consolidated/unconsolidated). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "loan_name",
             "type": "string",
-            "description": "Designation/name of debt or loan"
+            "description": "Designation/name of debt or loan. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "currency",
@@ -6624,7 +6624,7 @@
       "encoding": "utf-8-sig",
       "bytes": 24413,
       "rows": 451,
-      "hash": "sha256:db1e77640abb02e3f89d9d6d2dd770583541896046425a36596c770b07609225",
+      "hash": "db1e77640abb02e3f89d9d6d2dd770583541896046425a36596c770b07609225",
       "schema": {
         "fields": [
           {
@@ -6635,12 +6635,12 @@
           {
             "name": "sector",
             "type": "string",
-            "description": "Domain of economic activity of household head"
+            "description": "Domain of economic activity of household head. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "occupational_status",
             "type": "string",
-            "description": "Status/position in occupation of household head"
+            "description": "Status/position in occupation of household head. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "hh_size",
@@ -6679,7 +6679,7 @@
       "encoding": "utf-8-sig",
       "bytes": 15183,
       "rows": 287,
-      "hash": "sha256:81da1545338510a79d811900297baecad0d87a7a3f258fb8fe1a343948b09c52",
+      "hash": "81da1545338510a79d811900297baecad0d87a7a3f258fb8fe1a343948b09c52",
       "schema": {
         "fields": [
           {
@@ -6690,12 +6690,12 @@
           {
             "name": "sector",
             "type": "string",
-            "description": "Domain of economic activity of household head"
+            "description": "Domain of economic activity of household head. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "occupational_status",
             "type": "string",
-            "description": "Status/position in occupation of household head"
+            "description": "Status/position in occupation of household head. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "children_up_to_14",
@@ -6729,7 +6729,7 @@
       "encoding": "utf-8-sig",
       "bytes": 340595,
       "rows": 1056,
-      "hash": "sha256:3b89651e645e44cfafba4d5cd408dca83d401a0cc286de5e9f5ae5bc6a77fcd1",
+      "hash": "3b89651e645e44cfafba4d5cd408dca83d401a0cc286de5e9f5ae5bc6a77fcd1",
       "schema": {
         "fields": [
           {
@@ -6829,7 +6829,7 @@
       "encoding": "utf-8-sig",
       "bytes": 12344,
       "rows": 72,
-      "hash": "sha256:b2a7368c848b29799471867cba7578191e548ddcc7ea05be507dfd4d0311df5e",
+      "hash": "b2a7368c848b29799471867cba7578191e548ddcc7ea05be507dfd4d0311df5e",
       "schema": {
         "fields": [
           {
@@ -6840,12 +6840,12 @@
           {
             "name": "usage_group",
             "type": "string",
-            "description": "Mode of use group identifier (for dwelling only / for dwelling and other purposes / non-dwelling)"
+            "description": "Mode of use group identifier (for dwelling only / for dwelling and other purposes / non-dwelling). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "building_type",
             "type": "string",
-            "description": "Categories of buildings (slug)"
+            "description": "Categories of buildings (slug). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "type_bg",
@@ -6884,7 +6884,7 @@
       "encoding": "utf-8-sig",
       "bytes": 13764,
       "rows": 180,
-      "hash": "sha256:4253187f1b63140f458a3c18645e9910277fcea81790add2f8c3bb7b4445e817",
+      "hash": "4253187f1b63140f458a3c18645e9910277fcea81790add2f8c3bb7b4445e817",
       "schema": {
         "fields": [
           {
@@ -6905,12 +6905,12 @@
           {
             "name": "crime_group",
             "type": "string",
-            "description": "Groups of crimes and offences"
+            "description": "Groups of crimes and offences. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "occupation",
             "type": "string",
-            "description": "Domains of economic activity (table title: by occupations/professions)"
+            "description": "Domains of economic activity (table title: by occupations/professions). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "count",
@@ -6934,7 +6934,7 @@
       "encoding": "utf-8-sig",
       "bytes": 5975,
       "rows": 96,
-      "hash": "sha256:cc540a3440242bc3091c01e6f161a01a371ea021642db050f2c7493cfb19b323",
+      "hash": "cc540a3440242bc3091c01e6f161a01a371ea021642db050f2c7493cfb19b323",
       "schema": {
         "fields": [
           {
@@ -6955,12 +6955,12 @@
           {
             "name": "crime_group",
             "type": "string",
-            "description": "Groups of crimes and offences"
+            "description": "Groups of crimes and offences. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "nationality",
             "type": "string",
-            "description": "Nationality"
+            "description": "Nationality. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "count",
@@ -6984,7 +6984,7 @@
       "encoding": "utf-8-sig",
       "bytes": 908,
       "rows": 12,
-      "hash": "sha256:2d7179606b8e5715cd2116229efa65e181a25f5a8886a5696a29782ac6eae1ca",
+      "hash": "2d7179606b8e5715cd2116229efa65e181a25f5a8886a5696a29782ac6eae1ca",
       "schema": {
         "fields": [
           {
@@ -7044,7 +7044,7 @@
       "encoding": "utf-8-sig",
       "bytes": 2665,
       "rows": 26,
-      "hash": "sha256:4cde57001cc9e695f2e9f055d544a6a89b9dd5fce75cde378d674ecdf84a0f96",
+      "hash": "4cde57001cc9e695f2e9f055d544a6a89b9dd5fce75cde378d674ecdf84a0f96",
       "schema": {
         "fields": [
           {
@@ -7099,7 +7099,7 @@
       "encoding": "utf-8-sig",
       "bytes": 26649,
       "rows": 140,
-      "hash": "sha256:fdd2b91c496e4b20f7d0cfa3fd160f0223cc2974fb27990d8f5848d803e63a25",
+      "hash": "fdd2b91c496e4b20f7d0cfa3fd160f0223cc2974fb27990d8f5848d803e63a25",
       "schema": {
         "fields": [
           {
@@ -7164,7 +7164,7 @@
       "encoding": "utf-8-sig",
       "bytes": 1648,
       "rows": 18,
-      "hash": "sha256:d00dcd62e81fd7bdb5e7ad112d7247fa56fc980a487e958dd6561cd2a23c115f",
+      "hash": "d00dcd62e81fd7bdb5e7ad112d7247fa56fc980a487e958dd6561cd2a23c115f",
       "schema": {
         "fields": [
           {
@@ -7244,18 +7244,18 @@
       "encoding": "utf-8-sig",
       "bytes": 2628,
       "rows": 12,
-      "hash": "sha256:d006ffca6de59e09b84e22d8d4059486426a46ea68d13d2a2177600f61e8947b",
+      "hash": "d006ffca6de59e09b84e22d8d4059486426a46ea68d13d2a2177600f61e8947b",
       "schema": {
         "fields": [
           {
             "name": "branch",
             "type": "string",
-            "description": "Armed service branch (Army, Gendarmerie, Border Guard)"
+            "description": "Armed service branch (Army, Gendarmerie, Border Guard). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "unit_type",
             "type": "string",
-            "description": "Units / Types of arms"
+            "description": "Units / Types of arms. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "officers",
@@ -7304,7 +7304,7 @@
       "encoding": "utf-8-sig",
       "bytes": 25249,
       "rows": 364,
-      "hash": "sha256:872344fcdc6d9e3891d0ad26374182da7f85c1c7180392ea3daa215b986d757d",
+      "hash": "872344fcdc6d9e3891d0ad26374182da7f85c1c7180392ea3daa215b986d757d",
       "schema": {
         "fields": [
           {
@@ -7320,7 +7320,7 @@
           {
             "name": "category",
             "type": "string",
-            "description": "Stub category under Age or Instruction"
+            "description": "Stub category under Age or Instruction. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "status",
@@ -7352,9 +7352,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 60278,
+      "bytes": 60432,
       "rows": 882,
-      "hash": "sha256:6e3fa31c5bfa2d2d48c923895cac6e018e7429d2c43c1662e6c0459555e85ff3",
+      "hash": "479972d5b00d56e9910db6606c81e17862aa8ecb94a56585f41d1ef9afbdaf44",
       "schema": {
         "fields": [
           {
@@ -7375,7 +7375,7 @@
           {
             "name": "category",
             "type": "string",
-            "description": "Stub category under party, profession, or education"
+            "description": "Stub category under party, profession, or education. See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "count",
@@ -7409,7 +7409,7 @@
       "encoding": "utf-8-sig",
       "bytes": 1153,
       "rows": 16,
-      "hash": "sha256:8f63c15f1c3fa1c941566c9d566cf8d0801008ce478e8bd377654006b1e2b0a0",
+      "hash": "8f63c15f1c3fa1c941566c9d566cf8d0801008ce478e8bd377654006b1e2b0a0",
       "schema": {
         "fields": [
           {
@@ -7482,20 +7482,20 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 2628,
+      "bytes": 2702,
       "rows": 19,
-      "hash": "sha256:6e3cb37c09754ea76998aeb4912ce75739e4b3378dbc24f5290c4183c04a6710",
+      "hash": "7ee149aa9f9d39c77f91f39d467d84acd1a3bc39997c2ac81e48ae7b5093dfe5",
       "schema": {
         "fields": [
           {
             "name": "budget_category",
             "type": "string",
-            "description": "Budget section (state budget, autonomous railways, autonomous funds)"
+            "description": "Budget section (state budget, autonomous railways, autonomous funds). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "institution_en",
             "type": "string",
-            "description": "Ministries / Directorates / Funds (English rendering)"
+            "description": "Ministries / Directorates / Funds (English rendering). See datasets/category_value_dictionary.csv for verbatim BG/FR to EN category mappings."
           },
           {
             "name": "staff_1941",
@@ -7544,7 +7544,7 @@
       "encoding": "utf-8-sig",
       "bytes": 9487,
       "rows": 102,
-      "hash": "sha256:445c859ce80747be551bb8bcc83344a99d4c8117af4baa4efcf7cac3672e3d89",
+      "hash": "445c859ce80747be551bb8bcc83344a99d4c8117af4baa4efcf7cac3672e3d89",
       "schema": {
         "fields": [
           {
@@ -7619,7 +7619,7 @@
       "encoding": "utf-8-sig",
       "bytes": 4304,
       "rows": 28,
-      "hash": "sha256:bff2447f4994cb71f08adb77c45fe6abf2d16ba0509200f37745e5a1c48ac470",
+      "hash": "bff2447f4994cb71f08adb77c45fe6abf2d16ba0509200f37745e5a1c48ac470",
       "schema": {
         "fields": [
           {
@@ -7789,7 +7789,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3025,
       "rows": 21,
-      "hash": "sha256:a3583389f3fa3249a3eb647df781d0fe42e66df57e9ded68bfbbd3349be298d8",
+      "hash": "a3583389f3fa3249a3eb647df781d0fe42e66df57e9ded68bfbbd3349be298d8",
       "schema": {
         "fields": [
           {
@@ -7919,7 +7919,7 @@
       "encoding": "utf-8-sig",
       "bytes": 3384,
       "rows": 22,
-      "hash": "sha256:41b8e08c5901092926e4b5ee47b32ae3ac57e072ff5b68814e00d0f3a809a179",
+      "hash": "41b8e08c5901092926e4b5ee47b32ae3ac57e072ff5b68814e00d0f3a809a179",
       "schema": {
         "fields": [
           {
@@ -8029,7 +8029,7 @@
       "encoding": "utf-8-sig",
       "bytes": 2453,
       "rows": 8,
-      "hash": "sha256:29c65058ea865e2299d8c229928c17243c0ff75bce84a9cae53cc2156a3dca87",
+      "hash": "29c65058ea865e2299d8c229928c17243c0ff75bce84a9cae53cc2156a3dca87",
       "schema": {
         "fields": [
           {
@@ -8149,7 +8149,7 @@
       "encoding": "utf-8-sig",
       "bytes": 5189,
       "rows": 8,
-      "hash": "sha256:76b711cc1a11e60f6ae8ba2642716a98657dbc9b3c770b72278a925e322156e2",
+      "hash": "76b711cc1a11e60f6ae8ba2642716a98657dbc9b3c770b72278a925e322156e2",
       "schema": {
         "fields": [
           {
@@ -8399,7 +8399,7 @@
       "encoding": "utf-8-sig",
       "bytes": 5994,
       "rows": 41,
-      "hash": "sha256:92c48d9e720a72a0f44999cd101e1e92ea8edb184479a8183a447e093b99f1c2",
+      "hash": "92c48d9e720a72a0f44999cd101e1e92ea8edb184479a8183a447e093b99f1c2",
       "schema": {
         "fields": [
           {
@@ -8509,7 +8509,7 @@
       "encoding": "utf-8-sig",
       "bytes": 2018,
       "rows": 16,
-      "hash": "sha256:ce4ba1046fdac4b1d75d0bf3c05998c0252e4022599657977419f905b8377803",
+      "hash": "ce4ba1046fdac4b1d75d0bf3c05998c0252e4022599657977419f905b8377803",
       "schema": {
         "fields": [
           {
@@ -8589,7 +8589,7 @@
       "encoding": "utf-8-sig",
       "bytes": 6656,
       "rows": 43,
-      "hash": "sha256:c052e47fb45efd0187588e49ddc81af5db3767d104e96e1d06809fbe38cc5309",
+      "hash": "c052e47fb45efd0187588e49ddc81af5db3767d104e96e1d06809fbe38cc5309",
       "schema": {
         "fields": [
           {
@@ -8704,7 +8704,7 @@
       "encoding": "utf-8-sig",
       "bytes": 8713,
       "rows": 16,
-      "hash": "sha256:61df0a8c61d44aef14c18ef1595ed9aa635b2a6d5cf3a2a1b28b95070b8ffc5d",
+      "hash": "61df0a8c61d44aef14c18ef1595ed9aa635b2a6d5cf3a2a1b28b95070b8ffc5d",
       "schema": {
         "fields": [
           {
@@ -8944,7 +8944,7 @@
       "encoding": "utf-8-sig",
       "bytes": 4803,
       "rows": 19,
-      "hash": "sha256:1c6c51be1bc423e4752a2e73a242d2885f01c65e947b6f97d39b53884f2d2f62",
+      "hash": "1c6c51be1bc423e4752a2e73a242d2885f01c65e947b6f97d39b53884f2d2f62",
       "schema": {
         "fields": [
           {
@@ -9014,7 +9014,7 @@
       "encoding": "utf-8-sig",
       "bytes": 25830,
       "rows": 123,
-      "hash": "sha256:b933636a385d39be4936766f0b6a77088f523e9ef374c5bf4d3ed1b63f0c90a3",
+      "hash": "b933636a385d39be4936766f0b6a77088f523e9ef374c5bf4d3ed1b63f0c90a3",
       "schema": {
         "fields": [
           {
@@ -9144,7 +9144,7 @@
       "encoding": "utf-8-sig",
       "bytes": 10090,
       "rows": 66,
-      "hash": "sha256:9b024db88e11f7b8e53142425a94758407516fa748313630b4d074bb3c66448c",
+      "hash": "9b024db88e11f7b8e53142425a94758407516fa748313630b4d074bb3c66448c",
       "schema": {
         "fields": [
           {
@@ -9214,7 +9214,7 @@
       "encoding": "utf-8-sig",
       "bytes": 10446,
       "rows": 57,
-      "hash": "sha256:d236ab8fada0083104dd959d824ecfcc79aeada28d6ff51fc130d4c7dd754ff5",
+      "hash": "d236ab8fada0083104dd959d824ecfcc79aeada28d6ff51fc130d4c7dd754ff5",
       "schema": {
         "fields": [
           {
@@ -9324,7 +9324,7 @@
       "encoding": "utf-8-sig",
       "bytes": 9379,
       "rows": 45,
-      "hash": "sha256:56ff1267077ca821935a90e35b3c52ad4b41bf92d214b241d57db5539c131b33",
+      "hash": "56ff1267077ca821935a90e35b3c52ad4b41bf92d214b241d57db5539c131b33",
       "schema": {
         "fields": [
           {
@@ -9444,7 +9444,7 @@
       "encoding": "utf-8-sig",
       "bytes": 8635,
       "rows": 43,
-      "hash": "sha256:527839e34ffa4d2db5fc065ead821191739cdca507c8b91839b7438df963acb5",
+      "hash": "527839e34ffa4d2db5fc065ead821191739cdca507c8b91839b7438df963acb5",
       "schema": {
         "fields": [
           {
@@ -9569,7 +9569,7 @@
       "encoding": "utf-8-sig",
       "bytes": 6521,
       "rows": 39,
-      "hash": "sha256:2edf0421c2dc915e8012bbc534697a1c3b247b3a19c441807a428a75f09002fd",
+      "hash": "2edf0421c2dc915e8012bbc534697a1c3b247b3a19c441807a428a75f09002fd",
       "schema": {
         "fields": [
           {

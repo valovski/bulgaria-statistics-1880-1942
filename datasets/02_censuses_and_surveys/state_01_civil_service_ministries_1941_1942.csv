@@ -12,9 +12,9 @@ state_budget,"Ministry of Commerce, Industry & Labor (incl. Statistics)",2278,87
 state_budget,Ministry of Agriculture & State Domains,10049,299057,291578,11437,375525,,SG_1942_p650-651_pdf672-673
 state_budget,"Ministry of Public Works, Roads & Buildings",1538,58454,59184,1820,89006,,SG_1942_p650-651_pdf672-673
 state_budget,"Ministry of Railways, Posts & Telegraphs (PTT Directorate)",8493,254820,231960,8849,265399,,SG_1942_p650-651_pdf672-673
-state_budget,Temporary Wartime Pay & Family Supplements (All Ministries),,776990,,,1715470,Paid 1941 wartime supplements included inside individual ministry paid_1941 rows; credits shown separately.,SG_1942_p650-651_pdf672-673
+state_budget,Temporary percentage salary increase and supplementary family allowance (all ministries),,776990,,,1715470,Paid 1941 wartime supplements included inside individual ministry paid_1941 rows; credits shown separately.,SG_1942_p650-651_pdf672-673
 autonomous_railways,State Railways & Ports (BDZ + Water Comms),27499,930900,832154,28252,1284068,,SG_1942_p650-651_pdf672-673
-autonomous_funds,"State-Controlled Funds (Pensions, Debt Relief, Social Insurance, Grain Export, Construction)",10587,366157,318528,11432,495966,,SG_1942_p650-651_pdf672-673
-autonomous_banks_mines,Bulgarian National Bank (BNB),1881,140112,129400,1866,153648,,SG_1942_p650-651_pdf672-673
-autonomous_banks_mines,Bulgarian Agricultural & Cooperative Bank (BZKB),3543,201157,163361,3610,220516,,SG_1942_p650-651_pdf672-673
-autonomous_banks_mines,State Coal Mines Pernik,940,46329,42449,973,53997,,SG_1942_p650-651_pdf672-673
+autonomous_funds,"Funds under state control (Pensions, Municipal Taxes, Debt Relief, Social Insurance, Labor, Grain Purchase and Export, Construction, Other Funds)",10587,366157,318528,11432,495966,,SG_1942_p650-651_pdf672-673
+autonomous_institutions,Bulgarian National Bank (BNB),1881,140112,129400,1866,153648,,SG_1942_p650-651_pdf672-673
+autonomous_institutions,Bulgarian Agricultural & Cooperative Bank (BZKB),3543,201157,163361,3610,220516,,SG_1942_p650-651_pdf672-673
+autonomous_institutions,Pernik Mines,940,46329,42449,973,53997,,SG_1942_p650-651_pdf672-673

@@ -64,3 +64,14 @@ All three companion collections preserve verbatim printed time spans alongside m
    - **Kingdom fiscal years (`budget_fiscal_period`, Apr–Mar, DOI #1 `state_01` / `state_02`):** Indexed by starting calendar year (`1926/27` → `1926`, standard IMF GFS majority-months convention).
    - **School / academic years (`school_year`):** DOI #1 (`education_01`, `education_01b`, `education_02`) follows the UNESCO graduation-year convention (`1941/42` → `1942`), whereas DOI #3 (`education_01`) follows the TsSU/NSI fall-enrollment census convention (`1944/45` → `1944`, `1991/92` → `1991`). **Always align cross-regime education panels on the verbatim `school_year` string, never blindly on integer `year`.**
 3. **Demographic stocks vs. flow exposure:** Start-of-year (`pop_start_*`, Jan 1), end-of-year (`pop_end_*`, Dec 31), and mid-year exposure (`pop_mid_*`, Jul 1) populations are kept in strictly separate columns and never silently bridged.
+
+---
+
+## Shared provenance companions across all three DOIs
+
+Every companion repository ships the same machine-verified metadata companions at identical paths:
+
+- **`datasets/codebook_master.csv`** + **`datasets/codebooks/`** + **`datasets/CODEBOOK.md`**: 1:1 variable dictionary with verbatim printed BG/FR headers, literal EN labels, 4-type `Origin` tags, and D1–D4 formulas.
+- **`datasets/cell_derivation_manifest.csv`** (CI Gate C): exact cell-level coordinate registry for every non-verbatim derived cell (`6,312` DOI #1; `3,223` DOI #2; `4,232` DOI #3; `13,767` pooled).
+- **`datasets/category_value_dictionary.csv`** (CI Gate D): 1:1 visually verified mapping from every English or compact `snake_case` category value in English-only category tables back to its verbatim printed BG/FR archival label (`304` DOI #1; `20` DOI #2; `80` DOI #3; `404` pooled across 22 tables), also embedded automatically into each per-table codebook.
+- **`datasets/audit/sample_blind_audit.py`**: reproducible seeded stratified blind-audit sampler (`n = 370 / DOI`, `1,110` pooled across `59,689` eligible printed cells and `132/132` non-crosswalk primary tables; `seed = 2026`).

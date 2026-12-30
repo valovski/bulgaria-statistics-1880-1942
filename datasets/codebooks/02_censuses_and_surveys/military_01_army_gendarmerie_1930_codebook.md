@@ -11,8 +11,8 @@
 
 | # | Column | Type | SPSS Measure | Origin | Verbatim BG Header | Verbatim FR Header | Literal EN Label | Derivation (D1–D4) and Formula | Official Source Definition | Missing | Sample Values |
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
-| 1 | `branch` | string | `nominal` | `structural_key` | I. Войска (и Жандармерия / Гранична стража) | I. Armée (et Gendarmerie / Garde frontière) | Armed service branch (Army, Gendarmerie, Border Guard) | — | — | 0 | `Army`, `Gendarmerie`, `Border Guard` |
-| 2 | `unit_type` | string | `nominal` | `structural_key` | Части | Espèces d'armes | Units / Types of arms | — | — | 0 | `Royal Suite`, `Ministry of War`, `Military School` |
+| 1 | `branch` | string | `nominal` | `structural_key` | I. Войска (и Жандармерия / Гранична стража) | I. Armée (et Gendarmerie / Garde frontière) | Armed service branch (Army, Gendarmerie, Border Guard) | — | See datasets/category_value_dictionary.csv and the per-table codebook for the 1:1 verbatim printed BG/FR to EN category dictionary. | 0 | `Army`, `Gendarmerie`, `Border Guard` |
+| 2 | `unit_type` | string | `nominal` | `structural_key` | Части | Espèces d'armes | Units / Types of arms | — | See datasets/category_value_dictionary.csv and the per-table codebook for the 1:1 verbatim printed BG/FR to EN category dictionary. | 0 | `Royal Suite`, `Ministry of War`, `Military School` |
 | 3 | `officers` | integer | `scale` | `printed_primary` | Офицери | Officiers | Officers | — | — | 0 | `4`, `58`, `35` |
 | 4 | `ncos` | integer | `scale` | `printed_primary` | Подофицери | Sous-officiers | Non-commissioned officers | — | — | 0 | `0`, `65`, `836` |
 | 5 | `volunteers` | integer | `scale` | `printed_primary` | Доброволци | Volontaires | Volunteers | — | — | 0 | `0`, `300`, `11335` |

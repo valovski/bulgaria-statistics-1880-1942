@@ -13,7 +13,7 @@
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `election_year` | string | `nominal` | `structural_key` | 1939/40 | 1939/40 | Legislative elections 1939/40 | — | — | 0 | `1939/40` |
 | 2 | `dimension` | string | `nominal` | `structural_key` | Възрасть / Образование (и Занятие отъ Таблица 7 на стр. 779-780) | Age / Instruction (et Profession du Tableau 7, pp. 779-780) | Age / Instruction (and Occupation from Table 7 continuing past p. 779) | — | — | 0 | `age`, `education`, `occupation` |
-| 3 | `category` | string | `nominal` | `structural_key` | Възрасть / Образование | Age / Instruction | Stub category under Age or Instruction | — | — | 0 | `30-34`, `35-39`, `40-44` |
+| 3 | `category` | string | `nominal` | `structural_key` | Възрасть / Образование | Age / Instruction | Stub category under Age or Instruction | — | See datasets/category_value_dictionary.csv and the per-table codebook for the 1:1 verbatim printed BG/FR to EN category dictionary. | 0 | `30-34`, `35-39`, `40-44` |
 | 4 | `status` | string | `nominal` | `structural_key` | Кандидати / Избрани | Candidats / Elus | Candidates / Elected | — | — | 0 | `candidate`, `elected` |
 | 5 | `region` | string | `nominal` | `structural_key` | Бургасъ / Вратца / Пловдивъ / Плѣвенъ / София / Ст.-Загора / Шуменъ / Всичко / XXIV О. Н. С. | Bourgas / Vratza / Plovdiv / Pléven / Sofia / St.-Zagora / Choumen / Total / XXIV A. N. Ordinaire | Administrative region column header | — | — | 0 | `Bourgas`, `Vratsa`, `Plovdiv` |
 | 6 | `count` | integer | `scale` | `printed_primary` | Лица, кандидати и избрани за народни представители | Candidats pour députés et députés élus | Number of candidates / elected deputies | — | — | 0 | `7`, `5`, `6` |

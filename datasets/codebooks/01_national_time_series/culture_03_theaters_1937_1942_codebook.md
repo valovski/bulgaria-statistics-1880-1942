@@ -13,8 +13,8 @@
 |---:|---|---|---|---:|---|---|---|---|---|---:|---|
 | 1 | `season` | string | `nominal` | `structural_key` | Години | Années | Theatrical season / years (e.g. 1937/38) | — | — | 0 | `1937/38`, `1938/39`, `1939/40` |
 | 2 | `year_end` | integer | `scale` | `structural_key` | — | — | Ending calendar year extracted from season | — | — | 0 | `1938`, `1939`, `1940` |
-| 3 | `ownership` | string | `nominal` | `structural_key` | Държавни; Областни; ... | De l'Etat; Régionaux; ... | Theater ownership group (state, regional, municipal) | — | — | 0 | `state`, `regional`, `municipal` |
-| 4 | `theater_type` | string | `nominal` | `structural_key` | Народна опера; Народенъ театъръ; Други драматични театри; ... | Opéra national; Théâtre national; Autres théâtres dramatiques; ... | Theater institution / type subheader | — | — | 0 | `national_opera`, `national_theater`, `other_drama` |
+| 3 | `ownership` | string | `nominal` | `structural_key` | Държавни; Областни; ... | De l'Etat; Régionaux; ... | Theater ownership group (state, regional, municipal) | — | See datasets/category_value_dictionary.csv and the per-table codebook for the 1:1 verbatim printed BG/FR to EN category dictionary. | 0 | `state`, `regional`, `municipal` |
+| 4 | `theater_type` | string | `nominal` | `structural_key` | Народна опера; Народенъ театъръ; Други драматични театри; ... | Opéra national; Théâtre national; Autres théâtres dramatiques; ... | Theater institution / type subheader | — | See datasets/category_value_dictionary.csv and the per-table codebook for the 1:1 verbatim printed BG/FR to EN category dictionary. | 0 | `national_opera`, `national_theater`, `other_drama` |
 | 5 | `theaters_n` | integer | `scale` | `printed_primary` | Брой на театритѣ | Nombre des théâtres | Number of theaters | — | — | 0 | `1`, `4`, `3` |
 | 6 | `seats` | integer | `scale` | `printed_primary` | Мѣста | Places | Number of seats / places | — | — | 10 | `1126`, `1171`, `2465` |
 | 7 | `attendance` | integer | `scale` | `printed_primary` | Посѣщения | Fréquentations | Number of visits / attendances | — | — | 0 | `129032`, `114295`, `133232` |

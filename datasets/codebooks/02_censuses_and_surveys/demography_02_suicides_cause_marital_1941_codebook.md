@@ -14,8 +14,8 @@
 | 1 | `year` | integer | `scale` | `structural_key` | 1941 (отъ заглавието) | 1941 (du titre) | Year (1941) | — | — | 0 | `1941` |
 | 2 | `outcome` | string | `nominal` | `structural_key` | Самоубийства / Опити | Suicides / Tentatives | Outcome: suicides vs. attempts | — | — | 0 | `suicide`, `attempt` |
 | 3 | `sex` | string | `nominal` | `structural_key` | Мѫже / Жени | Hommes / Femmes | Sex: men vs. women | — | — | 0 | `male`, `female` |
-| 4 | `cause` | string | `nominal` | `structural_key` | Вѣроятни причини на самоубийствата | Causes probables des suicides | Probable cause of suicide or attempt (stub category) | — | — | 0 | `mental_disorder`, `physical_illness`, `love_jealousy` |
-| 5 | `marital_status` | string | `nominal` | `structural_key` | неженени (неомѫжени) / женени (омѫжени) / овдовѣли / разведени | célibataires / mariés (mariées) / veufs (veuves) / divorcés (divorcées) | Marital status (unpivoted column header) | — | — | 0 | `single`, `married`, `widowed` |
+| 4 | `cause` | string | `nominal` | `structural_key` | Вѣроятни причини на самоубийствата | Causes probables des suicides | Probable cause of suicide or attempt (stub category) | — | See datasets/category_value_dictionary.csv and the per-table codebook for the 1:1 verbatim printed BG/FR to EN category dictionary. | 0 | `mental_disorder`, `physical_illness`, `love_jealousy` |
+| 5 | `marital_status` | string | `nominal` | `structural_key` | неженени (неомѫжени) / женени (омѫжени) / овдовѣли / разведени | célibataires / mariés (mariées) / veufs (veuves) / divorcés (divorcées) | Marital status (unpivoted column header) | — | See datasets/category_value_dictionary.csv and the per-table codebook for the 1:1 verbatim printed BG/FR to EN category dictionary. | 0 | `single`, `married`, `widowed` |
 | 6 | `count` | integer | `scale` | `printed_primary` | брой (клетки по семейно положение) | nombre (cellules par état civil) | Number of suicides or attempts (count) | — | — | 0 | `25`, `56`, `14` |
 | 7 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source volume, page, and PDF page reference | — | — | 0 | `SG_1942_p821_pdf843` |
 
@@ -26,7 +26,7 @@ Every English-only category slug in this table maps 1:1 to its visually verified
 
 | Column | Dimension | CSV Value | Verbatim Printed BG | Verbatim Printed FR | Literal EN Translation | Source Page | Archival Note |
 |---|---|---|---|---|---|---|---|
-| `cause` | — | `alcoholism` | Пиянство | Ivrognerie | Drunkenness | SG 1942 p. 821 | Printed label is 'Пиянство' / 'Ivrognerie' (drunkenness), whereas CSV slug 'alcoholism' uses modern clinical terminology. |
+| `cause` | — | `drunkenness` | Пиянство | Ivrognerie | Drunkenness | SG 1942 p. 821 | — |
 | `cause` | — | `family_discord` | Семейни неприятности и раздори | Désagréments et discordes de famille | Family troubles and discords | SG 1942 p. 821 | — |
 | `cause` | — | `financial_ruin` | Разорение | Perte de fortune | Ruin (loss of fortune) | SG 1942 p. 821 | — |
 | `cause` | — | `grief_offense` | Скръбь и обида | Chagrin et outrage | Grief and offense | SG 1942 p. 821 | — |
