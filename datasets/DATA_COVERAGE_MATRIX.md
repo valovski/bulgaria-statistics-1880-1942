@@ -24,7 +24,7 @@ Structured reference for **all 82 primary CSV tables** in the Kingdom of Bulgari
 | Economy | `tables/economy_03_crop_yields_1896_1940.csv` | **1896–1940** | 41 × 28 | `1942_Г34`, p. 264 | Mean crop yields (**kg/ha**); winter/spring/combined wheat, rye, maslin, barley; rice `flag_rice_paddy_from_1935` |
 | Economy | `tables/economy_04_consumption_1911_1940.csv` | **1911–1940** | 25 × 47 | `1942_Г34`, pp. 600–601 | Per-capita food and commodity consumption |
 | Economy / State | `tables/economy_05_state_budget_1914_1941.csv` | **1914, 1936–1941** | 112 × 8 | `1942_Г34`, pp. 664–665 | State expenditure across 13 ministries (War 47.5% in 1941 vs. Education 8.6%) |
-| Economy | `tables/economy_06_foreign_trade_1891_1941.csv` | **1891–1941** | 51 × 12 | `1942_Г34`, p. 513 | Imports/exports in **leva and Swiss francs** (inflation-robust series) |
+| Economy | `tables/economy_06_foreign_trade_1891_1941.csv` | **1891–1941** | 51 × 12 | `1942_Г34`, p. 513 | Imports/exports in **leva and Swiss francs** (gold-parity series) |
 | Economy | `tables/economy_06b_foreign_trade_partners_1937_1941.csv` | **1937–1941** | 70 × 9 | `1942_Г34`, pp. 514–515 | 12 major trading partners (Germany 71.5% imports / 70.5% exports in 1941) |
 | Economy | `tables/economy_07_cooperatives_1938_1941.csv` | **1938–1941** | 28 × 9 | `1942_Г34`, p. 628 | 6 cooperative groups (`3,923` societies / `1.30M` members in 1941) |
 | Economy / Finance | `tables/economy_08_bankruptcies_protests_1927_1941.csv` | **1927–1941** | 15 × 7 | `1942_Г34`, pp. 792–793 | Protested bills (`1927–1941`, peak 1930) and bankruptcies (`1934–1941`) |
