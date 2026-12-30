@@ -31,7 +31,7 @@
 | 18 | `motorcycles_1938` | numeric | `scale` | `printed_primary` | 1938 -> Мотоциклети (p.853) | 1938 -> Motocyclettes (p.853) | Motorcycles, 1938 | — | — | 12 | `2000.0`, `80250.0`, `67946.0` |
 | 19 | `data_tier` | string | `nominal` | `structural_key` | — | — | Source provenance and compilation tier label | — | — | 0 | `secondary_compiled (League o...` |
 | 20 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source volume and page reference string | — | — | 0 | `1941_G33_p850_853` |
-| 21 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator editorial and source footnote text | — | — | 37 | `per_1000 = 1937`, `1938 excl. Sudetenland`, `1938 incl. Austria & Sudeten...` |
+| 21 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator editorial and source footnote text | — | — | 37 | `per_1000 = 1937`, `1938 excl. Sudetenland`, `1938 incl. Austria and Sudeten...` |
 
 ## Curator-Derived Variables in This Table (4-Class Policy D1–D4)
 

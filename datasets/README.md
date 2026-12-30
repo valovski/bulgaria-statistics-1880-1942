@@ -14,10 +14,10 @@ This collection follows international social-science data archiving standards (I
 
 ```text
 datasets/
-├── README.md                          ← Overview, Datasheet for Datasets, Citation (APA 7th & BibTeX)
-├── METHODOLOGY_EN.md                  ← English Methodology, Epistemology, QA & Cross-DOI Guide
-├── PROVENANCE_AND_EXCLUSIONS.md       ← Explicit 23-volume & 17-domain selection/exclusion registry + 82-table provenance
-├── master_panel_provenance.csv        ← Machine-readable 245-variable lineage, formulas & exact missing-year map
+├── README.md                          ← Overview, Datasheet for Datasets, Citation (APA 7th and BibTeX)
+├── METHODOLOGY_EN.md                  ← English Methodology, Epistemology, QA and Cross-DOI Guide
+├── PROVENANCE_AND_EXCLUSIONS.md       ← Explicit 23-volume and 17-domain selection/exclusion registry + 82-table provenance
+├── master_panel_provenance.csv        ← Machine-readable 245-variable lineage, formulas and exact missing-year map
 ├── DATA_COVERAGE_MATRIX.md            ← Complete 82-table map: indicators × years × gaps × verification status
 ├── CODEBOOK.md                        ← Unified DDI-Codebook 2.5 reference (all 245 Master vars + 82 CSV schemas + quirks)
 ├── CITATION.cff                       ← Machine-readable citation metadata (GitHub / Zenodo)
@@ -42,7 +42,7 @@ datasets/
 │   ├── gapminder/                     (8 Gapminder .xlsx + indicator catalog + csv/ + 8 official DDF folders [276 indicators] + README_GAPMINDER.md)
 │   └── excel/                         (4 multi-sheet .xlsx workbooks covering all 82 CSVs; starter loaders live at repo root `load_datasets.py` / `load_datasets.R`)
 │
-└── audit/                             ← Pure-text verification protocol & blind-audit registry (zero redistributed NSI scan images)
+└── audit/                             ← Pure-text verification protocol and blind-audit registry (zero redistributed NSI scan images)
 ```
 
 See [DATA_COVERAGE_MATRIX.md](DATA_COVERAGE_MATRIX.md) for the exact years, row counts, gaps, and verification status of every file.
@@ -90,7 +90,7 @@ All primary archival PDFs originate from official **National Statistical Institu
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24783494},
   url          = {https://doi.org/10.5281/zenodo.24783494},
-  note         = {Digitized from the General Directorate of Statistics of the Kingdom of Bulgaria (1909--1942). 82 primary CSV tables, 245-variable Master Panel & provenance registry, 82 SPSS .sav files + .sps syntax, 8 Gapminder Excel/CSV + DDF sets (276 indicators), 4 Excel workbooks + R/Python loaders; 0\% raw OCR for numbers; 3,400 deterministic verification checks, 0 errors.},
+  note         = {Digitized from the General Directorate of Statistics of the Kingdom of Bulgaria (1909--1942). 82 primary CSV tables, 245-variable Master Panel and provenance registry, 82 SPSS .sav files + .sps syntax, 8 Gapminder Excel/CSV + DDF sets (276 indicators), 4 Excel workbooks + R/Python loaders; 0\% raw OCR for numbers; 3,400 deterministic verification checks, 0 errors.},
   license      = {CC-BY-4.0}
 }
 ```

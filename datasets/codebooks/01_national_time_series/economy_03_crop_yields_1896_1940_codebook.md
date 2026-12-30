@@ -35,7 +35,7 @@
 | 22 | `rapeseed_kgha` | integer | `scale` | `printed_agg_rate` | Индустриални растения  /  рѣпица  /  килограми | colza | Yield per hectare, rapeseed (kg/ha) | — | — | 0 | `544`, `248`, `413` |
 | 23 | `cotton_seed_kgha` | integer | `scale` | `printed_agg_rate` | Индустриални растения  /  памукъ, засѣтъ отдѣлно  /  семе  /  килограми | coton ensemencé séparément  /  graines | Yield per hectare, cotton sown separately: seed (kg/ha) | — | — | 26 | `442`, `368`, `338` |
 | 24 | `cotton_fiber_kgha` | integer | `scale` | `printed_agg_rate` | Индустриални растения  /  памукъ, засѣтъ отдѣлно  /  влакна  /  килограми | coton ensemencé séparément  /  filasses | Yield per hectare, cotton sown separately: fiber (kg/ha) | — | — | 0 | `107`, `171`, `238` |
-| 25 | `wheat_primary_kgha` | integer | `scale` | `curator_derived` | — | — | Curator-derived primary wheat yield per hectare coalescing combined (1896–1899) and winter wheat series (kg/ha) | **D4:** wheat_combined_kgha for 1896/97-1898/99 & 1936/37-1939/40 where NSI printed a single combined column; wheat_winter_kgha for 1902/03-1935/36 where NSI split winter/spring wheat | — | 0 | `896`, `1182`, `713` |
+| 25 | `wheat_primary_kgha` | integer | `scale` | `curator_derived` | — | — | Curator-derived primary wheat yield per hectare coalescing combined (1896–1899) and winter wheat series (kg/ha) | **D4:** wheat_combined_kgha for 1896/97-1898/99 and 1936/37-1939/40 where NSI printed a single combined column; wheat_winter_kgha for 1902/03-1935/36 where NSI split winter/spring wheat | — | 0 | `896`, `1182`, `713` |
 | 26 | `flag_rice_paddy_from_1935` | integer | `nominal` | `structural_key` | — | — | Flag for 1935+ rice measurement shift from clean rice to paddy (per footnote 1) | — | — | 0 | `0`, `1` |
 | 27 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator note on footnote 1 | — | — | 40 | `Footnote 1: Rice yield measu...` |
 | 28 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source yearbook page reference | — | — | 0 | `SG_1942_p264_pdf286` |
@@ -44,4 +44,4 @@
 
 The following variables are computed deterministically by the curator rather than transcribed verbatim from a printed cell, and are automatically excluded from `datasets/audit/sample_blind_audit.py`:
 
-- **`wheat_primary_kgha` (`D4`):** wheat_combined_kgha for 1896/97-1898/99 & 1936/37-1939/40 where NSI printed a single combined column; wheat_winter_kgha for 1902/03-1935/36 where NSI split winter/spring wheat
+- **`wheat_primary_kgha` (`D4`):** wheat_combined_kgha for 1896/97-1898/99 and 1936/37-1939/40 where NSI printed a single combined column; wheat_winter_kgha for 1902/03-1935/36 where NSI split winter/spring wheat
