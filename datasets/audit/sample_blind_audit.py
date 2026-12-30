@@ -113,6 +113,26 @@ def is_total_row(row):
             return True
     return False
 
+def exclude_repeated_group_constants(target_cols, use_rows):
+    """Exclude long-format repeated group-level constants (e.g., footnote bracket n_households
+    or regional totals repeated identically 50-80x per item row) when independent item-level
+    columns exist in the same table, preventing cluster/duplication inflation of N_frame."""
+    if len(target_cols) <= 1 or len(use_rows) < 50:
+        return target_cols
+    kept = []
+    for c in target_cols:
+        vals = [r.get(c, "").strip() for _, r in use_rows if is_numeric_val(r.get(c))]
+        if len(vals) >= 50:
+            uniq = set(vals)
+            ratio = len(vals) / max(1, len(uniq))
+            nums = sorted(float(v) for v in vals)
+            med = nums[len(nums) // 2]
+            if len(uniq) <= 25 and ratio >= 25.0 and med > 5.0:
+                continue
+        kept.append(c)
+    return kept if kept else target_cols
+
+
 def extract_candidate_cells(csv_path, repo_root, origin_map=None, derived_cells=None):
     if origin_map is None:
         origin_map = load_origin_map()
@@ -186,6 +206,7 @@ def extract_candidate_cells(csv_path, repo_root, origin_map=None, derived_cells=
 
     non_total_rows = [(i + 2, r) for i, r in enumerate(rows) if not is_total_row(r)]
     use_rows = non_total_rows if non_total_rows else [(i + 2, r) for i, r in enumerate(rows)]
+    target_cols = exclude_repeated_group_constants(target_cols, use_rows)
 
     cands = []
     for csv_line, r in use_rows:
