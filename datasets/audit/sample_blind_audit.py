@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Reproducible Stratified Blind-Audit Sampler (Zero External Dependencies)
-Generates the exact deterministic random sample (seed = 2026, n = 150 per DOI;
-450 pooled across the 3-DOI collection) of independent, non-summing primary
+Generates the exact deterministic random sample (seed = 2026, n = 370 per DOI;
+1,110 pooled across the 3-DOI collection) of independent, non-summing primary
 printed numeric cells across all repository layers.
 
 Design rules:
@@ -27,7 +27,7 @@ Design rules:
 
 Usage:
     python datasets/audit/sample_blind_audit.py
-    python datasets/audit/sample_blind_audit.py --out datasets/audit/audit_sample_seed2026_n150.csv
+    python datasets/audit/sample_blind_audit.py --out datasets/audit/audit_sample_seed2026_n370.csv
 """
 
 import argparse
@@ -39,7 +39,7 @@ import random
 import re
 
 SEED = 2026
-N_SAMPLE = 150
+N_SAMPLE = 370
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATASETS_DIR = os.path.abspath(os.path.join(HERE, ".."))
@@ -107,7 +107,6 @@ def is_total_row(row):
 def extract_candidate_cells(csv_path, repo_root, origin_map=None, derived_cells=None):
     if origin_map is None:
         origin_map = load_origin_map()
-    derived_cells = load_derived_cells_set()
     if derived_cells is None:
         derived_cells = load_derived_cells_set()
     rel = os.path.relpath(csv_path, repo_root).replace("\\", "/")
@@ -157,6 +156,8 @@ def extract_candidate_cells(csv_path, repo_root, origin_map=None, derived_cells=
     cands = []
     for csv_line, r in use_rows:
         for c in target_cols:
+            if (rel, csv_line, c) in derived_cells:
+                continue
             v = r.get(c, "").strip()
             if is_numeric_val(v):
                 ctx = " | ".join(f"{k}={r[k].strip()}" for k in key_cols if r.get(k, "").strip() != "")
@@ -238,7 +239,7 @@ def sample_stratified(csv_paths, repo_root, n_target=N_SAMPLE, seed=SEED):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Reproduce stratified blind-audit cell sample (seed=2026, n=150).")
+    ap = argparse.ArgumentParser(description="Reproduce stratified blind-audit cell sample (seed=2026, n=370).")
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--n", type=int, default=N_SAMPLE)
     ap.add_argument("--out", default="", help="Optional output CSV path (prints summary if omitted).")
@@ -258,9 +259,14 @@ def main():
         tables.add(s["csv_rel"])
         tiers[s["sampling_tier"]] = tiers.get(s["sampling_tier"], 0) + 1
 
-    print(f"Sampled {len(sampled)} cells across {len(tables)} tables (seed={args.seed}) | tiers={tiers}")
+    strata_N = {s["csv_rel"]: (s["layer"], s["stratum_N"]) for s in sampled}
+    N_frame = sum(v[1] for v in strata_N.values())
+    layer_N = {}
+    for _, (lay, nh) in strata_N.items():
+        layer_N[lay] = layer_N.get(lay, 0) + nh
+    print(f"Sampled n={len(sampled)} cells from exact frame N_frame={N_frame:,} eligible printed cells across H={len(tables)} strata (f={100*len(sampled)/max(1,N_frame):.2f}%, seed={args.seed}) | tiers={tiers}")
     for l in sorted(layers):
-        print(f"  {l}: {layers[l]}")
+        print(f"  {l}: N_h={layer_N[l]:,} ({100*layer_N[l]/max(1,N_frame):.1f}%) -> n_h={layers[l]} ({100*layers[l]/max(1,len(sampled)):.1f}%)")
 
     if args.out:
         out_path = args.out if os.path.isabs(args.out) else os.path.join(REPO_ROOT, args.out)
