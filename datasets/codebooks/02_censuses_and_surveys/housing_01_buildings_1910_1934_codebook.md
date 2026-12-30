@@ -19,3 +19,23 @@
 | 6 | `residence` | string | `nominal` | `structural_key` | Въ градоветѣ / Въ селата | Dans les villes / Dans les villages | In towns / In villages (urban/rural column subheader) | — | — | 0 | `urban`, `rural` |
 | 7 | `count` | integer | `scale` | `printed_primary` | Въ градоветѣ / Въ селата (число сгради) | Dans les villes / Dans les villages (nombre de bâtiments) | Number of buildings in towns / in villages | — | — | 0 | `117656`, `356327`, `147246` |
 | 8 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source yearbook and page reference | — | — | 0 | `1942_G34_p456` |
+
+
+## Category Value Dictionary (Verbatim Archival BG / FR -> EN)
+
+Every English-only category slug in this table maps 1:1 to its visually verified printed archival label in [`category_value_dictionary.csv`](../../category_value_dictionary.csv):
+
+| Column | Dimension | CSV Value | Verbatim Printed BG | Verbatim Printed FR | Literal EN Translation | Source Page | Archival Note |
+|---|---|---|---|---|---|---|---|
+| `building_type` | — | `agricultural_mixed` | Селско-стопански сгради | Bâtiments d'économie rurale | Agricultural buildings (under for dwelling and other purposes) | SG 1942 p. 456 | — |
+| `building_type` | — | `agricultural_only` | Селско-стопански сгради | Bâtiments d'économie rurale | Agricultural buildings (under for other purposes only) | SG 1942 p. 456 | — |
+| `building_type` | — | `collective_dwellings` | Други сгради за живѣене (хотели, ханища, болници, приюти, манастири, казарми и затвори) | Autres bâtiments servant d'habitation (hôtels, auberges, hôpitaux, asiles, monastères, casernes et prisons) | Other buildings for habitation (hotels, inns, hospitals, asylums, monasteries, barracks, and prisons) | SG 1942 p. 456 | — |
+| `building_type` | — | `industrial_commercial_mixed` | Промишлени и търговски сгради | Bâtiments industriels et commerciaux | Industrial and commercial buildings (under for dwelling and other purposes) | SG 1942 p. 456 | — |
+| `building_type` | — | `industrial_commercial_only` | Промишлени и търговски сгради | Bâtiments industriels et commerciaux | Industrial and commercial buildings (under for other purposes only) | SG 1942 p. 456 | — |
+| `building_type` | — | `ordinary_houses` | Обикновени кѫщи | Maisons ordinaires | Ordinary houses | SG 1942 p. 456 | — |
+| `building_type` | — | `other_mixed` | Други и смѣсени | Autres et mixtes | Other and mixed (under for dwelling and other purposes) | SG 1942 p. 456 | — |
+| `building_type` | — | `other_non_dwelling` | Други и смѣсени | Autres et mixtes | Other and mixed (under for other purposes only) | SG 1942 p. 456 | CSV slug 'other_non_dwelling' omits 'and mixed' (Други и смѣсени / Autres et mixtes) under 'For other purposes only' |
+| `building_type` | — | `public_admin` | Учреждения и сгради за обществено ползуване | Administrations et bâtiments pour usage public | Institutions and buildings for public use | SG 1942 p. 456 | — |
+| `usage_group` | — | `dwelling_only` | Само за живѣене | Pour habitation seulement | For dwelling only | SG 1942 p. 456 | — |
+| `usage_group` | — | `mixed_dwelling_other` | За живѣене и за други цели | Pour habitation et autres buts | For dwelling and other purposes | SG 1942 p. 456 | — |
+| `usage_group` | — | `non_dwelling_only` | Само за други цели | Pour d'autres buts seulement | For other purposes only | SG 1942 p. 456 | — |

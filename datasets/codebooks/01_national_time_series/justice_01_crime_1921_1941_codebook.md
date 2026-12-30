@@ -41,3 +41,16 @@ The following variables are computed deterministically by the curator rather tha
 - **`pop_mid_total` (`D4`):** Joined mid-year total population denominator from demography_01_population_1881_1942.csv (not printed on SG 1942 pp. 796-797)
 - **`conv_rate_per100k` (`D2`):** 100000 * crimes_by_judgment_year / pop_mid_total
 - **`perp_rate_per100k` (`D2`):** 100000 * crimes_by_perpetration_year / pop_mid_total
+
+
+## Category Value Dictionary (Verbatim Archival BG / FR -> EN)
+
+Every English-only category slug in this table maps 1:1 to its visually verified printed archival label in [`category_value_dictionary.csv`](../../category_value_dictionary.csv):
+
+| Column | Dimension | CSV Value | Verbatim Printed BG | Verbatim Printed FR | Literal EN Translation | Source Page | Archival Note |
+|---|---|---|---|---|---|---|---|
+| `crime_group` | — | `office` | Престѫпления по служба | Crimes et délits commis dans l'exercice d'une fonction | Crimes and offenses committed in office (in the exercise of a function) | SG 1942 p. 797 | — |
+| `crime_group` | — | `persons` | Престѫпления противъ личностьта | Crimes et délits contre les personnes | Crimes and offenses against the person | SG 1942 p. 796 | — |
+| `crime_group` | — | `property` | Престѫпления противъ имота | Crimes et délits contre les biens | Crimes and offenses against property | SG 1942 p. 796 | — |
+| `crime_group` | — | `state` | Престѫпления противъ държавата, обществения редъ и религията | Crimes et délits contre l'Etat, l'ordre public et la religion | Crimes and offenses against the state, public order and religion | SG 1942 p. 796 | CSV slug 'state' omits 'public order and religion' from the full printed category. |
+| `crime_group` | — | `total` | Общо по Наказателния законъ и по нарочнитѣ закони | Total général d'après le code pénal et les lois spéciales | General total under the Penal Code and special laws | SG 1942 pp. 796-797 | — |

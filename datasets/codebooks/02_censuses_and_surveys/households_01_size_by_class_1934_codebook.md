@@ -19,3 +19,26 @@
 | 6 | `count` | integer | `scale` | `printed_primary` | брой (клетки въ 'Домакинства съ членове') | nombre (cellules sous 'Ménages ayant des membres') | Number of ordinary households (count) | — | — | 0 | `8510`, `42860`, `86920` |
 | 7 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator editorial note on print typos | — | — | 450 | `Original 1942 print typo: pr...` |
 | 8 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source volume, page, and PDF page reference | — | — | 0 | `SG_1942_p33_pdf55` |
+
+
+## Category Value Dictionary (Verbatim Archival BG / FR -> EN)
+
+Every English-only category slug in this table maps 1:1 to its visually verified printed archival label in [`category_value_dictionary.csv`](../../category_value_dictionary.csv):
+
+| Column | Dimension | CSV Value | Verbatim Printed BG | Verbatim Printed FR | Literal EN Translation | Source Page | Archival Note |
+|---|---|---|---|---|---|---|---|
+| `occupational_status` | — | `employee` | сл — служащи | e — employés | salaried employees | SG 1942 p. 33 | — |
+| `occupational_status` | — | `helper` | п — помощници | a — aides | helpers (aides) | SG 1942 p. 33 | — |
+| `occupational_status` | — | `inactive` | н — неактивни | in — personnes inactives | inactive persons | SG 1942 p. 33 | — |
+| `occupational_status` | — | `independent` | с — самостоятелни | i — indépendants | independent (self-employed) | SG 1942 p. 33 | — |
+| `occupational_status` | — | `unknown` | ? — непоказано | ? — non indiqué | not indicated | SG 1942 p. 33 | — |
+| `occupational_status` | — | `worker` | р — работници | o — ouvriers | workers (manual laborers) | SG 1942 p. 33 | — |
+| `sector` | — | `agriculture` | Земедѣлие, лесовъдство, ловъ, риболовъ | Agriculture, syviculture, pêche, chasse | Agriculture, forestry, hunting, fishing | SG 1942 p. 33 | CSV slug 'agriculture' omits 'forestry, hunting, fishing' from the full printed category. |
+| `sector` | — | `commerce` | Търговия, кредитъ, застраховки | Commerce, crédit, assurances | Commerce, credit, insurance | SG 1942 p. 33 | CSV slug 'commerce' omits 'credit, insurance' from the full printed category. |
+| `sector` | — | `manufacturing` | Преработка на материали | Transformation de matériaux | Processing (transformation) of materials | SG 1942 p. 33 | — |
+| `sector` | — | `mining` | Мини, кариери, солници | Mines, carrières, salines | Mines, quarries, saltworks | SG 1942 p. 33 | — |
+| `sector` | — | `public_admin` | Обществено устройство | Organisation publique | Public organization | SG 1942 p. 33 | — |
+| `sector` | — | `science_edu_rel` | Наука, образование, религия | Science, instruction, religion | Science, education, religion | SG 1942 p. 33 | — |
+| `sector` | — | `services_health` | Домашни и лични услуги; изкуство, развлѣчения, спортъ; здравеопазване, лѣчение | Services domestiques et personnels; art, divertissement, sport, hygiène et soins médicaux | Domestic and personal services; art, entertainment, sport; public health, medical care | SG 1942 p. 33 | — |
+| `sector` | — | `transport` | Преносъ, съобщения | Transport, communications | Transport, communications | SG 1942 p. 33 | — |
+| `sector` | — | `unspecified_rentier` | Неточно опредѣлени; лица безъ занятие, издържани отъ имущества, учреждения, дружества и фондации | Professions inexactement déterminées; personnes sans profession, entretenues par des biens, établissements, sociétés et fondations | Inexactly specified; persons without occupation, supported by property, institutions, societies and foundations | SG 1942 p. 33 | — |

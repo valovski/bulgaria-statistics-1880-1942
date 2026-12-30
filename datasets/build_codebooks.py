@@ -24,6 +24,19 @@ REPO = os.path.abspath(os.path.join(HERE, ".."))
 MASTER_CSV = os.path.join(HERE, "codebook_master.csv")
 CODEBOOKS_DIR = os.path.join(HERE, "codebooks")
 CODEBOOK_MD = os.path.join(HERE, "CODEBOOK.md")
+
+CAT_DICT_CSV = os.path.join(HERE, "category_value_dictionary.csv")
+
+
+def load_category_dict():
+    by_stem = {}
+    if not os.path.exists(CAT_DICT_CSV):
+        return by_stem
+    with open(CAT_DICT_CSV, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            by_stem.setdefault(r["table_stem"], []).append(r)
+    return by_stem
+
 IS_DOI1 = os.path.exists(os.path.join(HERE, "exports", "gapminder"))
 IS_DOI3 = os.path.exists(os.path.join(HERE, "01_national_time_series", "prb_master_panel_1943_1991.csv"))
 
@@ -50,6 +63,7 @@ def md_esc(s):
 
 
 def main():
+    cat_dict = load_category_dict()
     with open(MASTER_CSV, encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
 
@@ -118,6 +132,42 @@ def main():
                 lines.append(f"- **`{cname}` (`{dc}`):** {md_esc(df)}")
 
         lines.append("")
+
+
+        cat_entries = cat_dict.get(stem, [])
+
+        if cat_entries:
+
+            lines.append("")
+
+            lines.append("## Category Value Dictionary (Verbatim Archival BG / FR -> EN)")
+
+            lines.append("")
+
+            lines.append("Every English-only category slug in this table maps 1:1 to its visually verified printed archival label in [`category_value_dictionary.csv`](../../category_value_dictionary.csv):")
+
+            lines.append("")
+
+            lines.append("| Column | Dimension | CSV Value | Verbatim Printed BG | Verbatim Printed FR | Literal EN Translation | Source Page | Archival Note |")
+
+            lines.append("|---|---|---|---|---|---|---|---|")
+
+            for ce in cat_entries:
+
+                dim_s = f"`{ce['dimension']}`" if ce["dimension"] else "—"
+
+                note_s = ce["semantic_note"].replace("|", "/") if ce["semantic_note"] else "—"
+
+                lines.append(
+
+                    f"| `{ce['column_name']}` | {dim_s} | `{ce['csv_value']}` | "
+
+                    f"{ce['verbatim_bg'].replace('|', '/')} | {ce['verbatim_fr'].replace('|', '/')} | "
+
+                    f"{ce['literal_en'].replace('|', '/')} | {ce['source_page'].replace('|', '/')} | {note_s} |"
+
+                )
+
         with open(out_md, "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(lines))
         generated += 1

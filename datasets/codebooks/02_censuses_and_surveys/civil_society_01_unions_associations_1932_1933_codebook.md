@@ -34,3 +34,18 @@
 The following variables are computed deterministically by the curator rather than transcribed verbatim from a printed cell, and are automatically excluded from `datasets/audit/sample_blind_audit.py`:
 
 - **`surplus_deficit_lv` (`D2`):** Revenue/exports minus expenditure/imports
+
+
+## Category Value Dictionary (Verbatim Archival BG / FR -> EN)
+
+Every English-only category slug in this table maps 1:1 to its visually verified printed archival label in [`category_value_dictionary.csv`](../../category_value_dictionary.csv):
+
+| Column | Dimension | CSV Value | Verbatim Printed BG | Verbatim Printed FR | Literal EN Translation | Source Page | Archival Note |
+|---|---|---|---|---|---|---|---|
+| `category_en` | — | `Cultural, educational & philanthropic societies` | Културно-просвѣтни и благотворителни дружества и съюзи | Sociétés et unions de haute culture et de bienfaisance | Cultural-educational and charitable societies and unions | SG 1934 p. 374 | — |
+| `category_en` | — | `Liberal professions societies & unions` | Дружества и съюзи на упражняващи свободни професии | Sociétés et unions des personnes exerçant des professions libres | Societies and unions of practitioners of free professions | SG 1934 p. 373 | — |
+| `category_en` | — | `Miscellaneous societies & unions` | Разни дружества и съюзи | Diverses sociétés et unions | Various societies and unions | SG 1934 p. 377 | — |
+| `category_en` | — | `Physical education & sports unions` | Дружества и съюзи за физическо възпитание | Sociétés et unions d'éducation physique | Societies and unions for physical education | SG 1934 p. 377 | CSV adds '& sports' (printed heading says 'physical education' only) and omits 'societies'. |
+| `category_en` | — | `Private-sector workers & employees unions` | Съюзи на работници и служители въ частни предприятия | Unions des ouvriers et employés des entreprises privées | Unions of workers and employees in private enterprises | SG 1934 p. 372 | — |
+| `category_en` | — | `Proprietors & employers associations` | Дружества и съюзи на собственици | Sociétés et unions de propriétaires | Societies and unions of proprietors | SG 1934 p. 374 | CSV adds '& employers' (printed heading is 'Societies and unions of proprietors' only). |
+| `category_en` | — | `State & municipal civil servants unions` | Дружества и съюзи на държавни служители и на служители при изборни учреждения | Sociétés et unions des fonctionnaires et employés de l'Etat et des administrations électorales | Societies and unions of state employees and of employees at elective institutions | SG 1934 p. 372 | Printed heading specifies 'employees at elective institutions' (broader than 'municipal civil servants') and includes both societies and unions. |

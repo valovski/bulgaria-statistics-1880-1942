@@ -7352,9 +7352,9 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8-sig",
-      "bytes": 59158,
+      "bytes": 60278,
       "rows": 882,
-      "hash": "sha256:6843609c90eb4300057af80b73aa32ec9452a25f8544095f7e8315fba40ed154",
+      "hash": "sha256:6e3fa31c5bfa2d2d48c923895cac6e018e7429d2c43c1662e6c0459555e85ff3",
       "schema": {
         "fields": [
           {

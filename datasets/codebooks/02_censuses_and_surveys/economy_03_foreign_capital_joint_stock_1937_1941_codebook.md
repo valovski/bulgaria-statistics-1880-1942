@@ -29,3 +29,27 @@
 | 16 | `share_of_foreign_paid_pct` | numeric | `scale` | `printed_agg_rate` | Всичко: % | Total: % | Percentage share of total foreign paid-in capital (percent) | — | — | 9 | `1.9`, `5.1`, `10.1` |
 | 17 | `source_note` | string | `nominal` | `structural_key` | — | — | Curator editorial note on >50% foreign capital definition | — | — | 0 | `Predominant (>50%) foreign v...` |
 | 18 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source volume, page, and PDF page reference | — | — | 0 | `SG_1942_p647_pdf669` |
+
+
+## Category Value Dictionary (Verbatim Archival BG / FR -> EN)
+
+Every English-only category slug in this table maps 1:1 to its visually verified printed archival label in [`category_value_dictionary.csv`](../../category_value_dictionary.csv):
+
+| Column | Dimension | CSV Value | Verbatim Printed BG | Verbatim Printed FR | Literal EN Translation | Source Page | Archival Note |
+|---|---|---|---|---|---|---|---|
+| `origin_country` | — | `All Foreign` | Всичко чуждъ капиталъ | Total du capital étranger | Total foreign capital | SG 1942 p. 647 | — |
+| `origin_country` | — | `Belgium` | Белгия | Belgique | Belgium | SG 1942 p. 647 | — |
+| `origin_country` | — | `Bohemia and Moravia` | Бохемия и Моравия | Bohême et Moravie | Bohemia and Moravia | SG 1942 p. 647 | — |
+| `origin_country` | — | `Bulgaria` | Всичко български капиталъ | Total du capital bulgare | Total Bulgarian capital | SG 1942 p. 647 | Printed row is 'Total Bulgarian capital' ('Всичко български капиталъ'), whereas CSV encodes it as origin_country 'Bulgaria'. |
+| `origin_country` | — | `France` | Франция | France | France | SG 1942 p. 647 | — |
+| `origin_country` | — | `Germany` | Германия | Allemagne | Germany | SG 1942 p. 647 | — |
+| `origin_country` | — | `Hungary` | Унгария | Hongrie | Hungary | SG 1942 p. 647 | — |
+| `origin_country` | — | `Italy` | Италия | Italie | Italy | SG 1942 p. 647 | — |
+| `origin_country` | — | `Netherlands` | Холандия | Hollande | Holland | SG 1942 p. 647 | Printed label is 'Холандия' / 'Hollande' (Holland), whereas CSV uses 'Netherlands'. |
+| `origin_country` | — | `Romania` | Ромъния | Roumanie | Romania | SG 1942 p. 647 | — |
+| `origin_country` | — | `Serbia` | Сърбия | Serbie | Serbia | SG 1942 p. 647 | — |
+| `origin_country` | — | `Spain` | Испания | Espagne | Spain | SG 1942 p. 647 | — |
+| `origin_country` | — | `Sweden` | Швеция | Suède | Sweden | SG 1942 p. 647 | — |
+| `origin_country` | — | `Switzerland` | Швейцария | Suisse | Switzerland | SG 1942 p. 647 | — |
+| `origin_country` | — | `United Kingdom` | Англия | Angleterre | England | SG 1942 p. 647 | Printed label is 'Англия' / 'Angleterre' (England), whereas CSV uses 'United Kingdom'. |
+| `origin_country` | — | `United States` | С. А. Щати | Etats-Unis | U. S. States (United States) | SG 1942 p. 647 | — |

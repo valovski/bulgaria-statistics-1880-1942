@@ -123,7 +123,7 @@ The default rule for all substantive data columns is **no derivation**: estimati
 | **Rule 3** | `D3` (`*_calc`) | Arithmetic verification counterpart paired beside an untouched printed figure when NSI/GDS printed an internal sum or index error | Untouched printed value preserved; `*_calc` ratios rounded to `0.001` |
 | **Rule 4** | `D2` | Denominator-safe analytical ratios, shares, per-capita rates, and net balances | Standardized to **3 decimal places (`0.001`)**; excluded from blind printed-cell audits |
 
-**Exact cell-level provenance for this collection (DOI #1, 1880–1942):** Out of **42,940** substantive non-key data cells across **82** tables, **37,188 (86.605%)** are transcribed verbatim from printed archival tables (including **215** verbatim printed cells within hybrid columns) and **5,752 (13.395%)** are logged individually in `datasets/cell_derivation_manifest.csv` (Rule 1: 1,366, Rule 2: 971, Rule 3: 1,254, Rule 4: 2,161).
+**Exact cell-level provenance for this collection (DOI #1, 1880–1942):** Out of **42,940** substantive non-key data cells across **82** tables, **36,628 (85.300%)** are transcribed verbatim from printed archival tables (including **215** verbatim printed cells within hybrid columns) and **6,312 (14.700%)** are logged individually in `datasets/cell_derivation_manifest.csv` (Rule 1: 1,366, Rule 2: 971, Rule 3: 1,254, Rule 4: 2,721).
 ---
 
 ## 5. Primary source methodological definitions, prefaces and verbatim sampling designs

@@ -18,3 +18,28 @@
 | 5 | `marital_status` | string | `nominal` | `structural_key` | неженени (неомѫжени) / женени (омѫжени) / овдовѣли / разведени | célibataires / mariés (mariées) / veufs (veuves) / divorcés (divorcées) | Marital status (unpivoted column header) | — | — | 0 | `single`, `married`, `widowed` |
 | 6 | `count` | integer | `scale` | `printed_primary` | брой (клетки по семейно положение) | nombre (cellules par état civil) | Number of suicides or attempts (count) | — | — | 0 | `25`, `56`, `14` |
 | 7 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source volume, page, and PDF page reference | — | — | 0 | `SG_1942_p821_pdf843` |
+
+
+## Category Value Dictionary (Verbatim Archival BG / FR -> EN)
+
+Every English-only category slug in this table maps 1:1 to its visually verified printed archival label in [`category_value_dictionary.csv`](../../category_value_dictionary.csv):
+
+| Column | Dimension | CSV Value | Verbatim Printed BG | Verbatim Printed FR | Literal EN Translation | Source Page | Archival Note |
+|---|---|---|---|---|---|---|---|
+| `cause` | — | `alcoholism` | Пиянство | Ivrognerie | Drunkenness | SG 1942 p. 821 | Printed label is 'Пиянство' / 'Ivrognerie' (drunkenness), whereas CSV slug 'alcoholism' uses modern clinical terminology. |
+| `cause` | — | `family_discord` | Семейни неприятности и раздори | Désagréments et discordes de famille | Family troubles and discords | SG 1942 p. 821 | — |
+| `cause` | — | `financial_ruin` | Разорение | Perte de fortune | Ruin (loss of fortune) | SG 1942 p. 821 | — |
+| `cause` | — | `grief_offense` | Скръбь и обида | Chagrin et outrage | Grief and offense | SG 1942 p. 821 | — |
+| `cause` | — | `love_jealousy` | Любовь и ревность | Amour et jalousie | Love and jealousy | SG 1942 p. 821 | — |
+| `cause` | — | `mental_disorder` | Душевни и нервни разстройства | Troubles mentaux et nerveux | Mental and nervous disorders | SG 1942 p. 821 | — |
+| `cause` | — | `other` | Други | Autres causes | Other causes | SG 1942 p. 821 | — |
+| `cause` | — | `physical_illness` | Физически болести и страдания | Maladies et souffrances physiques | Physical illnesses and sufferings | SG 1942 p. 821 | — |
+| `cause` | — | `poverty_misery` | Мизерия | Misère | Misery (destitution) | SG 1942 p. 821 | — |
+| `cause` | — | `remorse_shame_fear` | Разкаяние, срамъ и страхъ отъ наказание | Repentir, honte et peur de punition | Remorse, shame and fear of punishment | SG 1942 p. 821 | CSV slug 'remorse_shame_fear' omits 'of punishment' ('отъ наказание'). |
+| `cause` | — | `undeclared` | Непоказани причини | Causes non déclarées | Undeclared causes | SG 1942 p. 821 | — |
+| `cause` | — | `unemployment` | Безработица | Chômage | Unemployment | SG 1942 p. 821 | — |
+| `cause` | — | `weariness_of_life` | Умора и отвращение отъ живота | Fatigue et dégoût de la vie | Fatigue and disgust with life | SG 1942 p. 821 | — |
+| `marital_status` | — | `divorced` | разведени | divorcés / divorcées | divorced | SG 1942 p. 821 | — |
+| `marital_status` | — | `married` | женени / омѫжени | mariés / mariées | married (men) / married (women) | SG 1942 p. 821 | — |
+| `marital_status` | — | `single` | неженени / неомѫжени | célibataires | unmarried (men) / unmarried (women) | SG 1942 p. 821 | — |
+| `marital_status` | — | `widowed` | овдовѣли | veufs / veuves | widowed | SG 1942 p. 821 | — |

@@ -26,3 +26,26 @@
 The following variables are computed deterministically by the curator rather than transcribed verbatim from a printed cell, and are automatically excluded from `datasets/audit/sample_blind_audit.py`:
 
 - **`personnel_total_calc` (`D3`):** officers + ncos + volunteers (exact additive verification counterpart)
+
+
+## Category Value Dictionary (Verbatim Archival BG / FR -> EN)
+
+Every English-only category slug in this table maps 1:1 to its visually verified printed archival label in [`category_value_dictionary.csv`](../../category_value_dictionary.csv):
+
+| Column | Dimension | CSV Value | Verbatim Printed BG | Verbatim Printed FR | Literal EN Translation | Source Page | Archival Note |
+|---|---|---|---|---|---|---|---|
+| `branch` | — | `Army` | I. Войска | Armée | Army | SG 1931 p. 445 | — |
+| `branch` | — | `Border Guard` | III. Гранична стража | Garde frontière | Border guard | SG 1931 p. 445 | — |
+| `branch` | — | `Gendarmerie` | II. Жандармерия | Gendarmerie | Gendarmerie | SG 1931 p. 445 | — |
+| `unit_type` | — | `1 State Military Repair & Arms Factory` | 1 държавна фабрика за поправки и фабрикация на военни материали | 1 fabrique d'Etat pour fabrication et réparation des matériaux de l'armée | 1 state factory for repair and manufacture of military materiel | SG 1931 p. 445 | — |
+| `unit_type` | — | `16 Regional Foot Gendarmeries` | 16 пехотни окрѫжни жандармерии | 16 gendarmeries départementales à pied | 16 foot district gendarmeries | SG 1931 p. 445 | — |
+| `unit_type` | — | `3 Army Cavalry Regiments` | 3 армейски конни полкове | 3 régiments de cavalerie | 3 army cavalry regiments | SG 1931 p. 445 | — |
+| `unit_type` | — | `3 Pioneer & 2 Cyclist Battalions` | 3 пионерни и 2 колоездачни дружини | 3 bataillons pionniers et 2 bataillons vélocipédistes | 3 pioneer and 2 cyclist battalions | SG 1931 p. 445 | — |
+| `unit_type` | — | `7 Mounted Gendarmerie Groups` | 7 жандармерийски конни групи | 7 groupes de gendarmerie à cheval | 7 mounted gendarmerie groups | SG 1931 p. 445 | — |
+| `unit_type` | — | `8 Artillery Detachments & 5 Fortresses` | 8 артилерийски отдѣления и 5 укрепени пунктове | 8 groupes d'artillerie et 5 places fortes | 8 artillery detachments and 5 fortified points / strongholds | SG 1931 p. 445 | — |
+| `unit_type` | — | `8 Border Sectors` | 8 гранични сектори | 8 secteurs | 8 border sectors | SG 1931 p. 445 | — |
+| `unit_type` | — | `8 Infantry Regiments` | 8 пехотни полкове | 8 régiments d'infanterie | 8 infantry regiments | SG 1931 p. 445 | — |
+| `unit_type` | — | `Gendarmerie General Staff` | Щабъ на жандармерията | Etat-major de la gendarmerie | Staff (Headquarters) of the Gendarmerie | SG 1931 p. 445 | — |
+| `unit_type` | — | `Military School` | Военно училище | Ecole militaire | Military School | SG 1931 p. 445 | — |
+| `unit_type` | — | `Ministry of War` | Министерство на войната | Ministère de la guerre | Ministry of War | SG 1931 p. 445 | — |
+| `unit_type` | — | `Royal Suite` | Свита на Н. В. Царя | Suite de sa Majesté le Roi | Suite of His Majesty the Tsar/King | SG 1931 p. 445 | — |

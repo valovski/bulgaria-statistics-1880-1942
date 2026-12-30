@@ -468,6 +468,36 @@ for _walk_root, _dirs, _files in os.walk(_repo_root_c):
             else:
                 ok()
 
+
+# ---------------------------------------------------------------------------
+# Gate D: Category Value Dictionary (100% Live CSV Membership & UTF-8 LF)
+# ---------------------------------------------------------------------------
+_cat_dict_path = os.path.join(os.path.dirname(_cm_path), "category_value_dictionary.csv")
+if not os.path.exists(_cat_dict_path):
+    fail("Missing datasets/category_value_dictionary.csv")
+else:
+    _cd_raw = open(_cat_dict_path, "rb").read()
+    if _cd_raw.startswith(b"\xef\xbb\xbf") or b"\r\n" in _cd_raw:
+        fail("category_value_dictionary.csv must be UTF-8 without BOM and LF")
+    else:
+        ok()
+    _cd_cache = {}
+    with open(_cat_dict_path, encoding="utf-8", newline="") as _cdf:
+        for _cdr in csv.DictReader(_cdf):
+            _crel = _cdr["csv_rel"].replace("\\", "/")
+            if _crel not in _cd_cache:
+                _cfp = os.path.join(REPO, _crel.replace("/", os.sep))
+                if not os.path.exists(_cfp):
+                    fail(f"category_value_dictionary.csv missing CSV: {_crel}")
+                    _cd_cache[_crel] = []
+                else:
+                    _cd_cache[_crel] = list(csv.DictReader(open(_cfp, encoding="utf-8", newline="")))
+            _ccol, _cdim, _cval = _cdr["column_name"], _cdr.get("dimension", "").strip(), _cdr["csv_value"]
+            if any((_dr.get(_ccol) or "").strip() == _cval and (not _cdim or (_dr.get("dimension") or "").strip() == _cdim) for _dr in _cd_cache[_crel]):
+                ok()
+            else:
+                fail(f"category_value_dictionary.csv orphan value: {_crel}::{_ccol}({_cdim})={_cval!r}")
+
 print("=" * 72)
 print(f"FINAL INTEGRITY TOTAL: {checks:,} checks executed | {len(errors)} ERRORS")
 print("=" * 72)

@@ -742,7 +742,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `subject_bg` | string | `nominal` | `structural_key` | Съдържание | Matière | Printed Bulgarian subject label | — | 0 | `Общи съчинения. Книжнина`, `Философия. Морал`, `Религия. Теология` |
 | `subject_en` | string | `nominal` | `structural_key` | — | — | English translation of printed subject label | — | 0 | `General works. Bibliology`, `Philosophy. Morals`, `Religion. Theology` |
 | `bg_original` | integer | `scale` | `printed_primary` | На български езикъ  /  оригинални | En langue bulgare  /  originaux | Books in Bulgarian language: original works | — | 0 | `536`, `541`, `359` |
-| `bg_trans_en` | integer | `scale` | `structural_key` | На български езикъ  /  преведени отъ  /  английски | En langue bulgare  /  livres traduits  /  de l'anglais | Books in Bulgarian language: translated from English | — | 0 | `0`, `2`, `7` |
+| `bg_trans_en` | integer | `scale` | `printed_primary` | На български езикъ  /  преведени отъ  /  английски | En langue bulgare  /  livres traduits  /  de l'anglais | Books in Bulgarian language: translated from English | — | 0 | `0`, `2`, `7` |
 | `bg_trans_gr` | integer | `scale` | `printed_primary` | На български езикъ  /  преведени отъ  /  гръцки | En langue bulgare  /  livres traduits  /  du grec | Books in Bulgarian language: translated from Greek | — | 0 | `0`, `1`, `3` |
 | `bg_trans_it` | integer | `scale` | `printed_primary` | На български езикъ  /  преведени отъ  /  италиански | En langue bulgare  /  livres traduits  /  de l'italien | Books in Bulgarian language: translated from Italian | — | 0 | `0`, `1`, `3` |
 | `bg_trans_la` | integer | `scale` | `printed_primary` | На български езикъ  /  преведени отъ  /  латински | En langue bulgare  /  livres traduits  /  du latin | Books in Bulgarian language: translated from Latin | — | 0 | `0`, `1`, `9` |
@@ -753,7 +753,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `bg_trans_other` | integer | `scale` | `printed_primary` | На български езикъ  /  преведени отъ  /  други | En langue bulgare  /  livres traduits  /  autres | Books in Bulgarian language: translated from other languages | — | 0 | `0`, `1`, `2` |
 | `bg_trans_total` | integer | `scale` | `printed_agg_rate` | На български езикъ  /  преведени отъ  /  всичко | En langue bulgare  /  livres traduits  /  total | Books in Bulgarian language: total translated | — | 0 | `1`, `0`, `10` |
 | `bg_total` | integer | `scale` | `printed_agg_rate` | На български езикъ  /  общо | En langue bulgare  /  en général | Books in Bulgarian language: total (original and translated) | — | 0 | `537`, `541`, `360` |
-| `fl_en` | integer | `scale` | `structural_key` | На чужди езици  /  английски | En langues étrangères  /  anglais | Books in foreign languages: English | — | 0 | `0`, `1`, `2` |
+| `fl_en` | integer | `scale` | `printed_primary` | На чужди езици  /  английски | En langues étrangères  /  anglais | Books in foreign languages: English | — | 0 | `0`, `1`, `2` |
 | `fl_am` | integer | `scale` | `printed_primary` | На чужди езици  /  арменски | En langues étrangères  /  arménien | Books in foreign languages: Armenian | — | 0 | `0`, `1`, `3` |
 | `fl_it` | integer | `scale` | `printed_primary` | На чужди езици  /  италиански | En langues étrangères  /  italien | Books in foreign languages: Italian | — | 0 | `0`, `2`, `1` |
 | `fl_de` | integer | `scale` | `printed_primary` | На чужди езици  /  нѣмски | En langues étrangères  /  allemand | Books in foreign languages: German | — | 0 | `3`, `5`, `8` |
@@ -782,7 +782,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `perf_daytime` | integer | `scale` | `printed_primary` | Представления  /  дневни | Spectacles  /  de jours | Daytime performances | — | 0 | `30`, `24`, `35` |
 | `perf_evening` | integer | `scale` | `printed_primary` | Представления  /  вечерни | Spectacles  /  de soirs | Evening performances | — | 0 | `153`, `144`, `135` |
 | `perf_total` | integer | `scale` | `printed_agg_rate` | Представления  /  всичко | Spectacles  /  total | Total performances | — | 0 | `183`, `168`, `170` |
-| `new_plays_bg` | integer | `scale` | `structural_key` | Представени нови пиеси  /  български | Pièces nouvelles représentées  /  bulgares | New plays performed: Bulgarian | — | 0 | `1`, `0`, `2` |
+| `new_plays_bg` | integer | `scale` | `printed_primary` | Представени нови пиеси  /  български | Pièces nouvelles représentées  /  bulgares | New plays performed: Bulgarian | — | 0 | `1`, `0`, `2` |
 | `new_plays_trans` | integer | `scale` | `printed_primary` | Представени нови пиеси  /  преводни | Pièces nouvelles représentées  /  de traduction | New plays performed: translated | — | 0 | `5`, `7`, `3` |
 | `new_plays_total` | integer | `scale` | `printed_agg_rate` | Представени нови пиеси  /  всичко | Pièces nouvelles représentées  /  total | New plays performed: total | — | 0 | `6`, `7`, `4` |
 | `staff_art_m` | integer | `scale` | `printed_primary` | Персоналъ *  /  артистиченъ  /  м | Personnel *  /  artistique  /  m | Artistic personnel: male | — | 0 | `108`, `118`, `121` |
@@ -2120,7 +2120,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `category` | string | `nominal` | `structural_key` | Партии, къмъ които се числятъ народнитѣ прѣдставители / Професии / Образование | Partis auxquels sont attachés les députés / Professions / Instruction | Stub category under party, profession, or education | — | 0 | `farmers_landowners`, `industrialists_artisans`, `merchants_bankers` |
 | `count` | integer | `scale` | `printed_primary` | а) Абсолютни числа | a) Nombres absolus | Absolute numbers of deputies | — | 0 | `17`, `35`, `42` |
 | `assembly_total` | integer | `scale` | `printed_primary` | а) Абсолютни числа  /  Всичко (редъ въ края на таблицата) | a) Nombres absolus  /  Total (ligne au bas du tableau) | Total deputies in assembly (printed bottom total row on SG 1931 pp. 452–454) | — | 0 | `169`, `167`, `189` |
-| `share_pct` | numeric | `scale` | `printed_agg_rate` | б) Относителни числа | b) Nombres relatifs | Percentage share of assembly total (1 decimal, printed section b) Относителни числа) | Printed directly under b) Относителни числа in Tables 4-5 (SG 1931 pp. 453-454); derived as count / assembly_total * 100 for Table 3 (dimension="party", p. 452) which prints absolute numbers only. | 0 | `10.1`, `21.0`, `22.2` |
+| `share_pct` | numeric | `scale` | `curator_derived` | б) Относителни числа | b) Nombres relatifs | Percentage share of assembly total (1 decimal, printed section b) Относителни числа) [D2: round(100 * count / assembly_total, 3) for dimension='party' (SG 1931 p.452 prints counts only); verbatim printed under b) Относителни числа for profession and education (pp.453-454)] | Printed directly under b) Относителни числа in Tables 4-5 (SG 1931 pp. 453-454); derived as count / assembly_total * 100 for Table 3 (dimension="party", p. 452) which prints absolute numbers only. | 0 | `10.1`, `21.0`, `22.2` |
 | `source_ref` | string | `nominal` | `structural_key` | — | — | Source yearbook and page reference | — | 0 | `SG_1931_p453_pdf480`, `SG_1931_p454_pdf481`, `SG_1931_p452_pdf479` |
 
 ### 64. `datasets/02_censuses_and_surveys/politics_03_parliament_elites_harmonized_1899_1940.csv` (`16` rows × `12` columns)
@@ -2493,7 +2493,7 @@ Five tables in this collection retain published aggregate/subtotal rows alongsid
 | `country_bg` | string | `nominal` | `structural_key` | Държави | Pays | Country or territory name in Bulgarian | — | 0 | `Белгия`, `България`, `Англия и Уелс` |
 | `country_en` | string | `nominal` | `structural_key` | — | — | Country or territory name in English | — | 0 | `Belgium`, `Bulgaria`, `England and Wales` |
 | `year` | integer | `scale` | `structural_key` | Години | Années | Calendar year | — | 0 | `1937`, `1938`, `1939` |
-| `pop_midyear` | integer | `scale` | `structural_key` | Население изчислено къмъ срѣдата на годината | Population calculée vers le milieu de l'année | Population estimated towards mid-year | — | 0 | `8346089`, `8373887`, `8391415` |
+| `pop_midyear` | integer | `scale` | `printed_primary` | Население изчислено къмъ срѣдата на годината | Population calculée vers le milieu de l'année | Population estimated towards mid-year | — | 0 | `8346089`, `8373887`, `8391415` |
 | `marriages` | integer | `scale` | `printed_primary` | Женитби -> общъ брой | Mariages -> nombre total | Marriages, total number | — | 11 | `63435`, `61549`, `54871` |
 | `marriage_rate_per_1000` | numeric | `scale` | `printed_agg_rate` | Женитби -> на 1000 жители | Mariages -> pour 1000 habitants | Marriages per 1,000 inhabitants | — | 11 | `7.6`, `7.34`, `6.42` |
 | `divorces` | integer | `scale` | `printed_primary` | Бракоразводи -> общъ брой | Divorces -> nombre total | Divorces, total number | — | 55 | `3208`, `3501`, `3423` |

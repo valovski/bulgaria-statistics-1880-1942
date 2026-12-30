@@ -16,7 +16,7 @@
 | 3 | `country_bg` | string | `nominal` | `structural_key` | Държави | Pays | Country or territory name in Bulgarian | — | — | 0 | `Белгия`, `България`, `Англия и Уелс` |
 | 4 | `country_en` | string | `nominal` | `structural_key` | — | — | Country or territory name in English | — | — | 0 | `Belgium`, `Bulgaria`, `England and Wales` |
 | 5 | `year` | integer | `scale` | `structural_key` | Години | Années | Calendar year | — | — | 0 | `1937`, `1938`, `1939` |
-| 6 | `pop_midyear` | integer | `scale` | `structural_key` | Население изчислено къмъ срѣдата на годината | Population calculée vers le milieu de l'année | Population estimated towards mid-year | — | — | 0 | `8346089`, `8373887`, `8391415` |
+| 6 | `pop_midyear` | integer | `scale` | `printed_primary` | Население изчислено къмъ срѣдата на годината | Population calculée vers le milieu de l'année | Population estimated towards mid-year | — | — | 0 | `8346089`, `8373887`, `8391415` |
 | 7 | `marriages` | integer | `scale` | `printed_primary` | Женитби -> общъ брой | Mariages -> nombre total | Marriages, total number | — | — | 11 | `63435`, `61549`, `54871` |
 | 8 | `marriage_rate_per_1000` | numeric | `scale` | `printed_agg_rate` | Женитби -> на 1000 жители | Mariages -> pour 1000 habitants | Marriages per 1,000 inhabitants | — | — | 11 | `7.6`, `7.34`, `6.42` |
 | 9 | `divorces` | integer | `scale` | `printed_primary` | Бракоразводи -> общъ брой | Divorces -> nombre total | Divorces, total number | — | — | 55 | `3208`, `3501`, `3423` |
